@@ -34,6 +34,7 @@ export function SettingsView({
   compatibilityResolution,
   focusGroupId,
   onOpenGames,
+  onOpenExtensionView,
   showSubscriptionChoice,
   version,
 }: {
@@ -59,6 +60,7 @@ export function SettingsView({
   compatibilityResolution?: PopupCompatibilityResolution;
   focusGroupId?: string;
   onOpenGames?(platform: Platform): void;
+  onOpenExtensionView?(view: "fortnite" | "nopixel"): void;
   // Per platform, whether its campaigns include a subscription reward.
   showSubscriptionChoice?: Partial<Record<Platform, boolean>>;
   // The extension version, shown with the project links in the About section.
@@ -348,7 +350,34 @@ export function SettingsView({
                     ))}
                   </SettingsGroup>
                 ))}
+                {section.id === "twitch" && extensionEnabledChange ? (
+                  <div data-tour="settings-twitch-extensions" className="divide-y divide-zinc-100 dark:divide-zinc-800/70">
+                    <SettingRow
+                      title="Extensiones de Twitch"
+                      description="Fortnite y NoPixel: recompensas de sus extensiones en Twitch."
+                      checked={extensionsShown || anyExtensionOn}
+                      disabled={anyExtensionOn}
+                      disabledReason="Apaga Fortnite y NoPixel para ocultarlas."
+                      onChange={setExtensionsShown}
+                    />
+                    {onOpenExtensionView && (extensionsShown || anyExtensionOn) ? (
+                      <div className="flex flex-wrap gap-2 py-3">
+                        {(["fortnite", "nopixel"] as const).map((id) => (
+                          <button
+                            key={id}
+                            type="button"
+                            onClick={() => onOpenExtensionView(id)}
+                            className="rounded-md border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                          >
+                            {id === "fortnite" ? "Ver Fortnite" : "Ver NoPixel"}
+                          </button>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                ) : null}
               </SettingsSection>
+              {section.id === "twitch" ? extensionSettings : null}
             </React.Fragment>
           ))}
 
@@ -364,19 +393,8 @@ export function SettingsView({
                 generalSection.groups.find((group) => group.id === "general.advanced")!,
                 false,
               )}
-              {extensionEnabledChange ? (
-                <SettingRow
-                  title="Extensiones de Twitch"
-                  description="Muestra los ajustes de Fortnite y NoPixel (recompensas de sus extensiones en Twitch)."
-                  checked={extensionsShown || anyExtensionOn}
-                  disabled={anyExtensionOn}
-                  disabledReason="Apaga Fortnite y NoPixel para ocultarlas."
-                  onChange={setExtensionsShown}
-                />
-              ) : null}
             </SettingsSection>
           ) : null}
-          {extensionSettings}
         </div>
       )}
 
