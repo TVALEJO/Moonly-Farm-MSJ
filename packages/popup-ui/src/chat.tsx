@@ -267,13 +267,12 @@ function useCountdown(nextAt: number | undefined, active: boolean): number | nul
   return Math.max(0, Math.round((nextAt - now) / 1000));
 }
 
-export function ChatHomeView({ onOpenMessages }: { onOpenMessages(): void }) {
+export function ChatHomeView({ onOpenSettings }: { onOpenSettings(): void }) {
   const bot = useChatBot();
-  const { cfg, state, history } = bot;
+  const { cfg, state } = bot;
   const live = state.live;
   const on = cfg.enabled !== false;
   const secs = useCountdown(state.nextAt, on && Boolean(live));
-  const [newChannel, setNewChannel] = useState("");
   const [pendingText, setPendingText] = useState("");
   useEffect(() => { if (state.pending) setPendingText(state.pending.text); }, [state.pending?.text]);
 
@@ -282,19 +281,15 @@ export function ChatHomeView({ onOpenMessages }: { onOpenMessages(): void }) {
 
   const otherHost = live?.host && live.host.toLowerCase() !== live.name.toLowerCase();
   const name = live?.name ?? cfg.channels[0] ?? "Sin streamer";
-  const addChannel = () => {
-    const slug = newChannel.trim().toLowerCase().replace(/^.*kick\.com\//, "").replace(/[^a-z0-9_-]/g, "");
-    if (!slug || cfg.channels.includes(slug)) return;
-    void bot.save({ channels: [...cfg.channels, slug] });
-    setNewChannel("");
-  };
   const countdown = secs === null ? "—" : secs > 0 ? `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}` : "pensando…";
 
   return (
     <div className="space-y-2.5">
       {!cfg.groqKey ? <KeyOnboarding bot={bot} /> : null}
 
+      {/* Canal en visualización y estado */}
       <div className={cn(card, "p-3")}>
+        <div className={cn(label, "mb-2")}>Canal en visualización</div>
         <div className="flex items-center gap-3">
           <span className="font-display grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[var(--ink-soft)] text-[15px] font-bold text-zinc-700 dark:text-zinc-200">
             {name.slice(0, 1).toUpperCase()}
@@ -308,20 +303,27 @@ export function ChatHomeView({ onOpenMessages }: { onOpenMessages(): void }) {
           </div>
           <Toggle checked={on} onChange={(v) => void bot.save({ enabled: v })} label="Bot activo" />
         </div>
-        <div className="mt-2.5 truncate border-t border-[var(--surface-edge)] pt-2 text-[11.5px] text-zinc-500 dark:text-zinc-400">{state.status || "—"}</div>
+        <div className="mt-2.5 border-t border-[var(--surface-edge)] pt-2">
+          <div className={label}>Estado</div>
+          <div className="mt-0.5 text-[12px] text-zinc-700 dark:text-zinc-200">{state.status || "—"}</div>
+        </div>
+        {!cfg.channels.length ? (
+          <button type="button" onClick={onOpenSettings} className="mt-2 inline-flex items-center gap-1 text-[11.5px] font-semibold text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white">
+            Agrega un streamer en Ajustes del bot <ChevronRight size={12} />
+          </button>
+        ) : null}
       </div>
 
-      <div className="grid grid-cols-3 gap-2">
-        {[
-          ["Próximo", countdown],
-          ["Enviados hoy", String(bot.todayCount)],
-          ["Llamadas API", String(bot.usage)],
-        ].map(([k, v]) => (
-          <div key={k} className={cn(card, "px-2.5 py-2")}>
-            <div className="tabular font-mono text-[16px] font-semibold tracking-[-0.02em] text-zinc-900 dark:text-zinc-50">{v}</div>
-            <div className={label}>{k}</div>
-          </div>
-        ))}
+      {/* Cuenta atrás y enviados */}
+      <div className="grid grid-cols-2 gap-2">
+        <div className={cn(card, "px-3 py-2.5")}>
+          <div className="tabular font-mono text-[22px] font-semibold tracking-[-0.03em] text-zinc-900 dark:text-zinc-50">{countdown}</div>
+          <div className={label}>Próximo mensaje</div>
+        </div>
+        <div className={cn(card, "px-3 py-2.5")}>
+          <div className="tabular font-mono text-[22px] font-semibold tracking-[-0.03em] text-zinc-900 dark:text-zinc-50">{bot.todayCount}</div>
+          <div className={label}>Mensajes enviados hoy</div>
+        </div>
       </div>
 
       {state.pending ? (
@@ -334,20 +336,22 @@ export function ChatHomeView({ onOpenMessages }: { onOpenMessages(): void }) {
           </div>
         </div>
       ) : null}
+    </div>
+  );
+}
 
-      <div className="grid grid-cols-2 gap-2">
-        <Button
-          onClick={() => void bot.send({ type: "testComment" })}
-          disabled={!live || !on || (secs ?? 0) > 0}
-          title={(secs ?? 0) > 0 ? "Mínimo 3 minutos entre mensajes" : undefined}
-        >
-          <Zap size={13} /> Comentar ahora
-        </Button>
-        <Button onClick={openJournal}><BookOpen size={13} /> Bitácora</Button>
-      </div>
-
-      <div className={cn(card, "p-3")}>
-        <div className={cn(label, "mb-2")}>Streamers</div>
+function StreamersSection({ bot }: { bot: ChatBot }) {
+  const { cfg, state } = bot;
+  const [newChannel, setNewChannel] = useState("");
+  const addChannel = () => {
+    const slug = newChannel.trim().toLowerCase().replace(/^.*kick\.com\//, "").replace(/[^a-z0-9_-]/g, "");
+    if (!slug || cfg.channels.includes(slug)) return;
+    void bot.save({ channels: [...cfg.channels, slug] });
+    setNewChannel("");
+  };
+  return (
+    <SettingsSection id="kac-streamers" title="Streamers" description="El bot se conecta solo cuando alguno prende live.">
+      <div className="py-2.5">
         <div className="flex gap-2">
           <input className={input} placeholder="canal o link de kick.com" value={newChannel} onChange={(e) => setNewChannel(e.target.value)} onKeyDown={(e) => e.key === "Enter" && addChannel()} />
           <Button primary onClick={addChannel}><Plus size={13} /> Agregar</Button>
@@ -356,7 +360,7 @@ export function ChatHomeView({ onOpenMessages }: { onOpenMessages(): void }) {
           <div className="mt-2 flex flex-wrap gap-1.5">
             {cfg.channels.map((c) => (
               <span key={c} className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 py-0.5 ps-2.5 pe-1 text-[11.5px] text-zinc-700 dark:border-zinc-700 dark:text-zinc-200">
-                {live?.slug === c ? <span className="h-1.5 w-1.5 rounded-full bg-[var(--platform-kick)]" /> : null}
+                {state.live?.slug === c ? <span className="h-1.5 w-1.5 rounded-full bg-[var(--platform-kick)]" /> : null}
                 {c}
                 <button type="button" aria-label={`Quitar ${c}`} onClick={() => void bot.save({ channels: cfg.channels.filter((k) => k !== c) })} className="grid h-4 w-4 place-items-center rounded-full text-zinc-400 hover:bg-[var(--ink-soft)] hover:text-zinc-800 dark:hover:text-zinc-100">
                   <X size={10} />
@@ -364,28 +368,42 @@ export function ChatHomeView({ onOpenMessages }: { onOpenMessages(): void }) {
               </span>
             ))}
           </div>
-        ) : (
-          <div className="mt-2 text-[11.5px] text-zinc-500 dark:text-zinc-400">El bot se conecta solo cuando el streamer prende live.</div>
-        )}
+        ) : null}
       </div>
+    </SettingsSection>
+  );
+}
 
-      <div className={cn(card, "p-1")}>
-        <button type="button" onClick={onOpenMessages} className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-start outline-none hover:bg-[var(--ink-soft)] focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)]">
-          <span className={label}>Últimos mensajes</span>
-          <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">Ver todos <ChevronRight size={12} /></span>
-        </button>
-        {history.length ? (
-          history.slice(0, 3).map((h) => (
-            <div key={h.t} className="flex items-baseline justify-between gap-3 border-t border-[var(--surface-edge)] px-2.5 py-2">
-              <span className="min-w-0 text-[12.5px] text-zinc-800 dark:text-zinc-100"><Pretty text={h.text} /></span>
-              <time className="tabular shrink-0 font-mono text-[10.5px] text-zinc-400">{hhmm(h.t)}</time>
-            </div>
-          ))
-        ) : (
-          <div className="border-t border-[var(--surface-edge)] px-2.5 py-3 text-[11.5px] text-zinc-500 dark:text-zinc-400">Aún no se ha enviado ningún mensaje.</div>
-        )}
+function ActionsSection({ bot }: { bot: ChatBot }) {
+  const live = bot.state.live;
+  const on = bot.cfg.enabled !== false;
+  const secs = useCountdown(bot.state.nextAt, on && Boolean(live));
+  return (
+    <SettingsSection id="kac-actions" title="Acciones y uso">
+      <div className="flex items-center gap-4 py-2.5">
+        <div className="min-w-0 flex-1">
+          <div className="text-[12.5px] font-semibold text-zinc-800 dark:text-zinc-100">Comentar ahora</div>
+          <div className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">Respeta el mínimo de 3 minutos entre mensajes.</div>
+        </div>
+        <Button onClick={() => void bot.send({ type: "testComment" })} disabled={!live || !on || (secs ?? 0) > 0}>
+          <Zap size={13} /> {(secs ?? 0) > 0 ? `En ${Math.floor(secs! / 60)}:${String(secs! % 60).padStart(2, "0")}` : "Comentar"}
+        </Button>
       </div>
-    </div>
+      <div className="flex items-center gap-4 border-t border-[var(--surface-edge)] py-2.5">
+        <div className="min-w-0 flex-1">
+          <div className="text-[12.5px] font-semibold text-zinc-800 dark:text-zinc-100">Llamadas a la API hoy</div>
+          <div className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">Groq gratis tiene un límite diario; si se acaba, el bot espera solo.</div>
+        </div>
+        <span className="tabular font-mono text-[15px] font-semibold text-zinc-900 dark:text-zinc-50">{bot.usage}</span>
+      </div>
+      <div className="flex items-center gap-4 border-t border-[var(--surface-edge)] py-2.5">
+        <div className="min-w-0 flex-1">
+          <div className="text-[12.5px] font-semibold text-zinc-800 dark:text-zinc-100">Bitácora</div>
+          <div className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">La historia de cada streamer y lo que pasó en cada live.</div>
+        </div>
+        <Button onClick={openJournal}><BookOpen size={13} /> Abrir</Button>
+      </div>
+    </SettingsSection>
   );
 }
 
@@ -512,6 +530,8 @@ export function ChatSettingsView() {
   };
   return (
     <div className="space-y-2.5">
+      <StreamersSection bot={bot} />
+      <ActionsSection bot={bot} />
       <SettingsSection id="kac-ai" title="Inteligencia artificial" description="Groq transcribe el live y escribe los comentarios.">
         <FieldRow title="API key de Groq" description="Gratis. Cada persona usa la suya.">
           <div className="flex gap-2">
@@ -592,7 +612,6 @@ export function ChatSettingsView() {
           <CommitInput value={cfg.banned} onCommit={(v) => void bot.save({ banned: v.trim() })} />
         </FieldRow>
       </SettingsSection>
-      <div className="px-1 pb-1 text-center text-[10.5px] text-zinc-400">Llamadas a la API hoy: <span className="tabular font-mono">{bot.usage}</span></div>
     </div>
   );
 }

@@ -518,7 +518,12 @@ describe("settings actions and about", () => {
     const links = [...(about?.querySelectorAll("a") ?? [])].map((link) =>
       link.getAttribute("aria-label"),
     );
-    expect(links).toEqual(["siteAttribution", "chromeWebStoreAttribution", "githubAttribution"]);
+    // Moonly Farm: el proyecto, el original (Lurkloot) y su sitio.
+    expect(links).toEqual([
+      "Moonly Farm MSJ en GitHub",
+      "Lurkloot, el proyecto original, en GitHub",
+      "siteAttribution",
+    ]);
     expect(container.querySelector("footer")).toBeNull();
     // The footer is always open: no collapse toggle on its heading.
     expect(about?.querySelector("[aria-expanded]")).toBeNull();
