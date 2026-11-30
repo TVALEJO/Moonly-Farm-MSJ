@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg:#0b0c0e; --s1:#131518; --s2:#1a1d21; --line:rgba(255,255,255,.06); --line2:rgba(255,255,255,.1);
+    --txt:#eceff1; --mut:#8a939b; --dim:#5d656c; --acc:#53fc18; --acc-soft:rgba(83,252,24,.12); --warn:#ffb547;
+    --r:14px; --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  * { box-sizing:border-box; margin:0; }
+  body { width:380px; min-height:540px; background:var(--bg); color:var(--txt); font:13px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
+  button, input, select, textarea { font:inherit; color:inherit; }
+  ::-webkit-scrollbar { width:6px; } ::-webkit-scrollbar-thumb { background:var(--line2); border-radius:9px; }
+
+  header { display:flex; align-items:center; gap:10px; padding:14px 16px 10px; }
+  .logo { width:26px; height:26px; border-radius:8px; background:var(--acc); color:#000; display:grid; place-items:center; font-weight:800; font-size:13px; }
+  header h1 { font-size:14px; font-weight:650; letter-spacing:-.01em; flex:1; }
+  header h1 span { color:var(--mut); font-weight:500; }
+
+  .toggle { position:relative; width:38px; height:22px; flex:0 0 auto; cursor:pointer; }
+  .toggle input { position:absolute; opacity:0; inset:0; cursor:pointer; z-index:1; }
+  .toggle i { position:absolute; inset:0; background:var(--s2); border:1px solid var(--line2); border-radius:99px; transition:background .2s var(--ease); }
+  .toggle i::after { content:''; position:absolute; width:16px; height:16px; left:2px; top:2px; background:#c9cfd4; border-radius:50%; transition:transform .25s var(--ease), background .2s; }
+  .toggle input:checked + i { background:var(--acc); border-color:transparent; }
+  .toggle input:checked + i::after { transform:translateX(16px); background:#000; }
+
+  .tabs { position:relative; display:grid; grid-template-columns:repeat(3,1fr); margin:0 16px; padding:3px; background:var(--s1); border:1px solid var(--line); border-radius:11px; }
+  .tabs button { position:relative; z-index:1; background:none; border:0; padding:7px 0; border-radius:8px; color:var(--mut); font-weight:550; cursor:pointer; transition:color .2s; }
+  .tabs button.on { color:var(--txt); }
+  .tabs .pill { position:absolute; top:3px; bottom:3px; left:3px; width:calc((100% - 6px)/3); background:var(--s2); border:1px solid var(--line2); border-radius:8px; transition:transform .3s var(--ease); }
+  .badge-n { display:inline-block; min-width:16px; padding:0 5px; margin-left:5px; border-radius:99px; background:var(--acc-soft); color:var(--acc); font-size:10.5px; line-height:16px; }
+
+  main { padding:14px 16px 18px; }
+  .view { display:none; animation:in .25s var(--ease); }
+  .view.on { display:block; }
+  @keyframes in { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+
+  .card { background:var(--s1); border:1px solid var(--line); border-radius:var(--r); padding:14px; margin-bottom:10px; }
+  .label { font-size:11px; color:var(--dim); text-transform:uppercase; letter-spacing:.07em; font-weight:600; margin-bottom:8px; }
+
+  .hero { display:flex; gap:12px; align-items:center; }
+  .avatar { width:42px; height:42px; border-radius:12px; background:var(--s2); border:1px solid var(--line2); display:grid; place-items:center; font-weight:700; font-size:16px; color:var(--mut); flex:0 0 auto; }
+  .hero h2 { font-size:15px; font-weight:650; letter-spacing:-.01em; margin-bottom:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .chip { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:2px 8px; border-radius:99px; background:var(--s2); color:var(--mut); }
+  .chip.live { background:var(--acc-soft); color:var(--acc); }
+  .chip.live::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--acc); animation:pulse 1.6s infinite; }
+  @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(83,252,24,.5)} 70%{box-shadow:0 0 0 6px rgba(83,252,24,0)} 100%{box-shadow:0 0 0 0 rgba(83,252,24,0)} }
+  .status { color:var(--mut); font-size:12px; margin-top:10px; min-height:18px; }
+
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px; }
+  .stat { background:var(--s1); border:1px solid var(--line); border-radius:12px; padding:10px 11px; }
+  .stat b { display:block; font-size:18px; font-weight:650; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .stat span { font-size:11px; color:var(--dim); }
+
+  .btns { display:flex; gap:8px; }
+  .btn { flex:1; display:inline-flex; justify-content:center; align-items:center; gap:6px; background:var(--s2); border:1px solid var(--line2); border-radius:10px; padding:9px 10px; font-weight:600; cursor:pointer; transition:transform .12s var(--ease), border-color .2s, background .2s; }
+  .btn:hover { border-color:rgba(255,255,255,.18); }
+  .btn:active { transform:scale(.97); }
+  .btn:disabled { opacity:.4; cursor:not-allowed; transform:none; }
+  .btn.primary { background:var(--acc); color:#000; border-color:transparent; }
+
+  .add { display:flex; gap:6px; }
+  input[type=text], input[type=password], input[type=number], select, textarea {
+    width:100%; background:var(--bg); border:1px solid var(--line2); border-radius:9px; padding:8px 10px; outline:none; transition:border-color .2s, box-shadow .2s;
+  }
+  input:focus, select:focus, textarea:focus { border-color:rgba(83,252,24,.5); box-shadow:0 0 0 3px rgba(83,252,24,.08); }
+  textarea { resize:vertical; min-height:56px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .ch { display:inline-flex; align-items:center; gap:6px; padding:4px 6px 4px 10px; background:var(--s2); border:1px solid var(--line); border-radius:99px; font-size:12px; }
+  .ch.live { border-color:rgba(83,252,24,.35); }
+  .ch.live::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--acc); }
+  .ch button { background:none; border:0; color:var(--dim); cursor:pointer; width:18px; height:18px; border-radius:50%; line-height:1; }
+  .ch button:hover { background:var(--line2); color:var(--txt); }
+
+  .pending { display:none; border-color:rgba(255,181,71,.35); }
+  .pending.on { display:block; }
+
+  .seg { display:flex; gap:6px; margin-bottom:12px; }
+  .seg button { background:var(--s1); border:1px solid var(--line); color:var(--mut); padding:5px 11px; border-radius:99px; cursor:pointer; font-size:12px; font-weight:550; }
+  .seg button.on { color:var(--txt); border-color:var(--line2); background:var(--s2); }
+  .list { max-height:410px; overflow:auto; margin:0 -4px; padding:0 4px; }
+  .day { font-size:11px; color:var(--dim); margin:12px 2px 6px; font-weight:600; text-transform:capitalize; }
+  .day:first-child { margin-top:0; }
+  .msg { background:var(--s1); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:6px; cursor:pointer; transition:border-color .2s; animation:in .25s var(--ease) both; }
+  .msg:hover { border-color:var(--line2); }
+  .msg .top { display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+  .msg .txt { font-size:13.5px; word-break:break-word; }
+  .msg time { font-size:11px; color:var(--dim); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .msg .emote { color:var(--acc); font-weight:600; }
+  .msg .more { display:none; margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:12px; color:var(--mut); }
+  .msg.open .more { display:block; }
+  .msg .more b { color:var(--dim); font-weight:600; font-size:11px; display:block; margin-top:6px; }
+  .msg .more b:first-child { margin-top:0; }
+  .msg.bad { cursor:default; }
+  .msg.bad .txt { color:var(--mut); }
+  .msg.bad .why { font-size:11px; color:var(--warn); margin-top:3px; }
+  .empty { text-align:center; color:var(--dim); padding:48px 10px; }
+  .empty div { font-size:26px; margin-bottom:6px; opacity:.6; }
+
+  .field { margin-bottom:10px; }
+  .field:last-child { margin-bottom:0; }
+  .field > span { display:block; font-size:12px; color:var(--mut); margin-bottom:5px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .switchrow { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .switchrow p { font-size:12px; color:var(--mut); }
+  details summary { cursor:pointer; color:var(--mut); font-size:12px; list-style:none; }
+  details summary::-webkit-details-marker { display:none; }
+  details summary::before { content:'›'; display:inline-block; margin-right:6px; transition:transform .2s; }
+  details[open] summary::before { transform:rotate(90deg); }
+  details[open] summary { margin-bottom:10px; }
+  a { color:var(--acc); text-decoration:none; }
+  .usage { font-size:11px; color:var(--dim); text-align:center; margin-top:6px; }
+
+
+  .welcome h2 { font-size:18px; font-weight:700; letter-spacing:-.02em; margin-bottom:4px; }
+  .welcome p { color:var(--mut); font-size:12.5px; margin-bottom:12px; }
+  .steps { list-style:none; padding:0; margin:0 0 12px; counter-reset:st; }
+  .steps li { counter-increment:st; display:flex; gap:10px; align-items:flex-start; padding:7px 0; font-size:12.5px; color:var(--txt); }
+  .steps li::before { content:counter(st); flex:0 0 20px; height:20px; border-radius:50%; background:var(--acc-soft); color:var(--acc); font-size:11px; font-weight:700; display:grid; place-items:center; }
+  .msgline { font-size:12px; min-height:18px; margin-top:8px; }
+  .msgline.err { color:#ff6b6b; } .msgline.ok { color:var(--acc); }
+  body.onboarding .tabs, body.onboarding main > .view:not(#v-welcome) { display:none !important; }
+  .host { font-size:11.5px; color:var(--mut); margin-top:3px; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">K</div>
+  <h1>Kick AI Chat <span>· bot</span></h1>
+  <label class="toggle" title="Encender / apagar"><input type="checkbox" id="enabled"><i></i></label>
+</header>
+
+<nav class="tabs" id="tabs">
+  <div class="pill" id="pill"></div>
+  <button data-v="home" class="on">Inicio</button>
+  <button data-v="msgs">Mensajes<span class="badge-n" id="todayBadge" hidden>0</span></button>
+  <button data-v="cfg">Ajustes</button>
+</nav>
+
+<main>
+  <section class="view welcome" id="v-welcome">
+    <div class="card">
+      <h2>Bienvenido 👋</h2>
+      <p>El bot escucha el live y comenta solo. Usa <b>Groq</b>, una IA gratuita: solo necesitas tu propia key (toma 1 minuto).</p>
+      <ol class="steps">
+        <li>Crea tu cuenta gratis en Groq (con Google sirve).</li>
+        <li>Toca «Create API Key» y copia la key (empieza con gsk_).</li>
+        <li>Pégala aquí abajo.</li>
+      </ol>
+      <a class="btn" href="https://console.groq.com/keys" target="_blank" style="margin-bottom:10px;text-decoration:none;color:var(--txt)">Abrir Groq ↗</a>
+      <div class="field"><input type="password" id="welcomeKey" placeholder="gsk_…"></div>
+      <button class="btn primary" id="welcomeSave" style="width:100%">Guardar y probar</button>
+      <div class="msgline" id="welcomeMsg"></div>
+    </div>
+  </section>
+
+  <section class="view on" id="v-home">
+    <div class="card">
+      <div class="hero">
+        <div class="avatar" id="avatar">?</div>
+        <div style="flex:1;min-width:0">
+          <h2 id="liveName">Sin conexión</h2>
+          <span class="chip" id="liveChip">Esperando</span>
+          <div class="host" id="host" hidden></div>
+        </div>
+      </div>
+      <div class="status" id="status">—</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="stNext">—</b><span>próximo</span></div>
+      <div class="stat"><b id="stToday">0</b><span>enviados hoy</span></div>
+      <div class="stat"><b id="stApi">0</b><span>llamadas API</span></div>
+    </div>
+
+    <div class="card pending" id="pending">
+      <div class="label" style="color:var(--warn)">Para aprobar</div>
+      <textarea id="pendingText"></textarea>
+      <div class="btns" style="margin-top:8px"><button class="btn primary" id="approve">Enviar</button><button class="btn" id="discard">Descartar</button></div>
+    </div>
+
+    <div class="btns" style="margin-bottom:10px">
+      <button class="btn" id="test">⚡ Comentar ahora</button>
+      <button class="btn" id="notes">📚 Bitácora</button>
+    </div>
+
+    <div class="card">
+      <div class="label">Streamers</div>
+      <div class="add"><input type="text" id="newChannel" placeholder="canal o link de kick.com"><button class="btn primary" id="add" style="flex:0 0 auto">Agregar</button></div>
+      <div class="chips" id="channels"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-msgs">
+    <div class="seg"><button class="on" data-f="sent">Enviados</button><button data-f="bad">Descartados</button></div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section class="view" id="v-cfg">
+    <div class="card">
+      <div class="label">Inteligencia artificial</div>
+      <div class="field"><span>API key de Groq · <a href="https://console.groq.com/keys" target="_blank">obtener</a></span><input type="password" id="groqKey" placeholder="gsk_…"></div>
+      <div class="field"><span>Modelo</span>
+        <select id="groqModel">
+          <option value="openai/gpt-oss-120b">GPT-OSS 120B · recomendado</option>
+          <option value="llama-3.3-70b-versatile">Llama 3.3 70B</option>
+          <option value="llama-3.1-8b-instant">Llama 3.1 8B · más cuota</option>
+        </select></div>
+    </div>
+
+    <div class="card">
+      <div class="label">Comportamiento</div>
+      <div class="field"><span>Envío</span>
+        <select id="mode"><option value="auto">Automático (revisor IA)</option><option value="approve">Aprobar yo</option></select></div>
+      <div class="row">
+        <div class="field"><span>Cada (seg) mín.</span><input type="number" id="minInterval" min="180"></div>
+        <div class="field"><span>máx.</span><input type="number" id="maxInterval" min="180"></div>
+      </div>
+      <div class="field"><span>Personalidad</span><textarea id="persona"></textarea></div>
+      <div class="switchrow"><p>Guardar lo que se dice (Bitácora)</p><label class="toggle"><input type="checkbox" id="record"><i></i></label></div>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary>Avanzado</summary>
+        <div class="field"><span>Idioma y estilo</span><textarea id="language" style="min-height:44px"></textarea></div>
+        <div class="row">
+          <div class="field"><span>Audio (seg)</span><input type="number" id="audioSeconds" min="10" max="45"></div>
+          <div class="field"><span>Latencia máx. (seg)</span><input type="number" id="maxLatency" min="2"></div>
+        </div>
+        <div class="field"><span>Palabras prohibidas (coma)</span><input type="text" id="banned"></div>
+      </details>
+    </div>
+    <div class="usage" id="usage"></div>
+  </section>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>
