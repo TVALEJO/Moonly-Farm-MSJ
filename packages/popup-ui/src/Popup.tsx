@@ -910,7 +910,10 @@ export function PopupFrame({
     setPlatform(nextPlatform);
     // Extensions are Twitch-only: switching to Kick while standing in that view
     // would leave the rail pointing at a destination it no longer lists.
-    setView((current: PopupView) => viewForPlatform(current, nextPlatform));
+    // Desde el Chat IA, tocar Twitch/Kick lleva a los drops de esa plataforma.
+    setView((current: PopupView) =>
+      CHAT_VIEWS.includes(current) ? "queue" : viewForPlatform(current, nextPlatform),
+    );
     if (!preview) void adapter.setStorage({ [SELECTED_PLATFORM_KEY]: nextPlatform });
   }
 
