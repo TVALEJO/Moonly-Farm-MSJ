@@ -122,6 +122,7 @@ import { IdleWatchlistPanel } from "./idleWatchlist";
 import { AccountProgressSlot } from "./accountProgress";
 import { StatusStrip } from "./statusStrip";
 import { ChatHomeView, ChatMessagesView, ChatSettingsView, openJournal } from "./chat";
+const GAMES_SHARED_KEY = "moonly.gamesShared";
 const CHAT_VIEWS: readonly string[] = ["chat", "chatMessages", "chatSettings"];
 import { ViewToolbarSlotContext } from "./viewToolbar";
 import { CombinedDropsPage, useCombinedDropsViewport } from "./combinedDrops";
@@ -395,6 +396,13 @@ export function PopupFrame({
   const [snapshot, setSnapshot] = useState<RuntimeSnapshot | null>(null);
   const [overrideCatalog, setOverrideCatalog] = useState<MessageCatalog | undefined>();
   const [fallbackCatalog, setFallbackCatalog] = useState<MessageCatalog | undefined>();
+  const [gamesShared, setGamesShared] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(GAMES_SHARED_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
   const [platform, setPlatform] = useState<Platform>(
     preview && variantShowsPopup(initialVariant) ? initialVariant.platform : "twitch",
   );
@@ -1194,10 +1202,27 @@ export function PopupFrame({
     return result.categories;
   }
 
+  // Moonly Farm: con "Mismos juegos en Kick y Twitch" activo, cada cambio
+  // en una plataforma se replica en la otra (por nombre).
+  type GamesPatch = Partial<Pick<typeof settings.platform.twitch, "categoryMode" | "categories" | "favouriteCategories" | "blockedCategories">>;
+  async function saveGames(patch: GamesPatch): Promise<void> {
+    await updateSettings(
+      { platform: { [platform]: patch } },
+      { tickAfterSave: true, tickAfterSavePlatforms: [platform] },
+    );
+    if (!gamesShared) return;
+    const other: Platform = platform === "twitch" ? "kick" : "twitch";
+    await copyGamesBetweenPlatforms(platform, other, { ...settings.platform[platform], ...patch });
+  }
+
   // Moonly Farm: copia juegos, favoritos, bloqueados y modo de una plataforma a otra.
   // Los ids difieren entre Twitch y Kick, así que cada juego se busca por nombre.
-  async function copyGamesBetweenPlatforms(source: Platform, target: Platform): Promise<string> {
-    const from = settings.platform[source];
+  async function copyGamesBetweenPlatforms(
+    source: Platform,
+    target: Platform,
+    fromOverride?: Pick<typeof settings.platform.twitch, "categoryMode" | "categories" | "favouriteCategories" | "blockedCategories">,
+  ): Promise<string> {
+    const from = fromOverride ?? settings.platform[source];
     const to = settings.platform[target];
     const key = (name: string) => name.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
     const known = new Map<string, CategorySelection>();
@@ -1564,34 +1589,24 @@ export function PopupFrame({
       settings={settings}
       suggestions={dropCategorySuggestions[platform]}
       campaignCounts={gameCampaignCounts}
-      onCategoryModeChange={(categoryMode) =>
-        void updateSettings(
-          { platform: { [platform]: { categoryMode } } },
-          { tickAfterSave: true, tickAfterSavePlatforms: [platform] },
-        )
-      }
-      onCategoriesChange={(categories) =>
-        void updateSettings(
-          { platform: { [platform]: { categories } } },
-          { tickAfterSave: true, tickAfterSavePlatforms: [platform] },
-        )
-      }
-      onFavouritesChange={(favouriteCategories) =>
-        void updateSettings(
-          { platform: { [platform]: { favouriteCategories } } },
-          { tickAfterSave: true, tickAfterSavePlatforms: [platform] },
-        )
-      }
-      onBlockedChange={(blockedCategories) =>
-        void updateSettings(
-          { platform: { [platform]: { blockedCategories } } },
-          { tickAfterSave: true, tickAfterSavePlatforms: [platform] },
-        )
-      }
+      onCategoryModeChange={(categoryMode) => void saveGames({ categoryMode })}
+      onCategoriesChange={(categories) => void saveGames({ categories })}
+      onFavouritesChange={(favouriteCategories) => void saveGames({ favouriteCategories })}
+      onBlockedChange={(blockedCategories) => void saveGames({ blockedCategories })}
       onSearchCategories={(query) => searchCategories(platform, query)}
       copyFrom={{
         label: PLATFORMS[platform === "twitch" ? "kick" : "twitch"].label,
         run: () => copyGamesBetweenPlatforms(platform === "twitch" ? "kick" : "twitch", platform),
+      }}
+      shared={gamesShared}
+      onSharedChange={(next) => {
+        setGamesShared(next);
+        try {
+          localStorage.setItem(GAMES_SHARED_KEY, next ? "1" : "0");
+        } catch {
+          // Sin almacenamiento: vale solo mientras el popup está abierto.
+        }
+        return next ? copyGamesBetweenPlatforms(platform, platform === "twitch" ? "kick" : "twitch") : Promise.resolve("");
       }}
     />
   );
