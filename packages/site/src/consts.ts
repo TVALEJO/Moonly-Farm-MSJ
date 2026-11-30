@@ -20,10 +20,10 @@ export const SITE = {
 export const DOCKER_IMAGE = "ghcr.io/tvalejo/moonly-farm-cli:latest";
 
 export const EXTERNAL_URLS = {
-  chrome: "https://github.com/TVALEJO/Moonly-Farm-MSJ/releases/latest",
-  github: "https://github.com/TVALEJO/Moonly-Farm-MSJ",
-  cli: "https://github.com/TVALEJO/Moonly-Farm-MSJ/tree/main/packages/cli",
-  ghcr: "https://github.com/TVALEJO/Moonly-Farm-MSJ/pkgs/container/moonly-farm-cli",
+  chrome: "https://github.com/TVALEJO/Moonly-Stream/releases/latest",
+  github: "https://github.com/TVALEJO/Moonly-Stream",
+  cli: "https://github.com/TVALEJO/Moonly-Stream/tree/main/packages/cli",
+  ghcr: "https://github.com/TVALEJO/Moonly-Stream/pkgs/container/moonly-farm-cli",
 } as const;
 
 function withCampaign(url: string, campaign: "extension_install" | "open_source"): string {

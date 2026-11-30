@@ -2,7 +2,7 @@
 
 Marketing site for the [Moonly Farm](../README.md) browser extension. Built
 with [Astro](https://astro.build) (static, mostly zero-JS), deployed to
-**Cloudflare Pages** at **https://github.com/TVALEJO/Moonly-Farm-MSJ**.
+**Cloudflare Pages** at **https://github.com/TVALEJO/Moonly-Stream**.
 
 ## Develop
 
@@ -50,14 +50,14 @@ Long-cache headers for fingerprinted assets are in `public/_headers`.
 
 GitHub release deployments use the same Pages project with channel-specific
 branches. Pre-releases deploy to the `next` preview branch at
-`https://github.com/TVALEJO/Moonly-Farm-MSJ`, while stable releases deploy to `main` and
-therefore update `https://github.com/TVALEJO/Moonly-Farm-MSJ`. GitHub records these against
+`https://github.com/TVALEJO/Moonly-Stream`, while stable releases deploy to `main` and
+therefore update `https://github.com/TVALEJO/Moonly-Stream`. GitHub records these against
 the `prerelease-site` and `production-site` environments, respectively. The
 pre-release build blocks all crawlers in `robots.txt` and sends an
 `X-Robots-Tag: noindex, nofollow, noarchive` header for every route; production
 remains crawlable.
 
-**Custom domain — `github.com/TVALEJO/Moonly-Farm-MSJ`** (zone already on this
+**Custom domain — `github.com/TVALEJO/Moonly-Stream`** (zone already on this
 Cloudflare account). The domain is attached to the project; it needs one DNS
 record (wrangler's OAuth scope can't edit DNS, so add it once):
 

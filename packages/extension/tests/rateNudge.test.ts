@@ -50,7 +50,7 @@ describe("shouldShowGithubStarNudge", () => {
 describe("reviewStoreLink", () => {
   it("sends a host that names no store to the Chrome Web Store", () => {
     const chrome = {
-      href: "https://github.com/TVALEJO/Moonly-Farm-MSJ",
+      href: "https://github.com/TVALEJO/Moonly-Stream",
       bodyKey: "rateNudgeBody",
     };
     expect(reviewStoreLink(undefined)).toEqual(chrome);

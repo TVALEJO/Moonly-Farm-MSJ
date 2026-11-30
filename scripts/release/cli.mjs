@@ -62,7 +62,7 @@ export function candidateStatus({ version, sha = "", state, url = "" }) {
   const lines = [`## Release candidate ${version}`, "", `- State: **${state}**`];
   if (sha) lines.push(`- Source: \`${sha.slice(0, 7)}\``);
   if (url) lines.push(`- Candidate: ${url}`);
-  lines.push("- Site: https://github.com/TVALEJO/Moonly-Farm-MSJ");
+  lines.push("- Site: https://github.com/TVALEJO/Moonly-Stream");
   return lines.join("\n");
 }
 
