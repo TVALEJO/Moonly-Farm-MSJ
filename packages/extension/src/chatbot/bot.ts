@@ -44,23 +44,29 @@ async function bumpUsage() {
 async function llmText(system, user) {
   const cfg = await getSettings();
   const models = ['openai/gpt-oss-120b', 'meta-llama/llama-4-scout-17b-16e-instruct', 'openai/gpt-oss-20b', 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
+  // varias keys separadas por coma: si una se queda sin cuota, prueba la siguiente
+  const keys = String(cfg.groqKey || '').split(/[\s,;]+/).filter((k) => /^gsk_/.test(k));
   let last = '';
-  for (const m of models) {
-    bumpUsage();
-    const body = { model: m, temperature: 0.3, max_completion_tokens: 3500, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] };
-    if (m.includes('gpt-oss')) body.reasoning_effort = 'low';
-    const r = await kfetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${cfg.groqKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
-    });
-    if (r.ok) {
-      const t = ((await r.json()).choices?.[0]?.message?.content || '').trim();
-      if (t) return t;
-      continue;
+  outer: for (const m of models) {
+    for (const key of keys) {
+      bumpUsage();
+      const body = { model: m, temperature: 0.3, max_completion_tokens: 3500, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] };
+      if (m.includes('gpt-oss')) body.reasoning_effort = 'low';
+      const r = await kfetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      if (r.ok) {
+        const t = ((await r.json()).choices?.[0]?.message?.content || '').trim();
+        if (t) return t;
+        continue outer;
+      }
+      last = `${r.status} ${(await r.text()).slice(0, 120)}`;
+      if (r.status === 429 || r.status === 401) continue;      // otra key puede tener cuota
+      if (![400, 404, 413, 500, 503].includes(r.status)) break outer;
+      continue outer;
     }
-    last = `${r.status} ${(await r.text()).slice(0, 120)}`;
-    if (![400, 404, 413, 429, 500, 503].includes(r.status)) break;
   }
   throw new Error('Groq: ' + last);
 }

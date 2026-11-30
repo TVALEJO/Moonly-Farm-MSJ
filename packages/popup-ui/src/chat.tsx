@@ -11,6 +11,7 @@ import {
   Plus,
   Radio,
   Send,
+  Trash2,
   X,
   Zap,
 } from "lucide-react";
@@ -208,8 +209,8 @@ function KeyOnboarding({ bot }: { bot: ChatBot }) {
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
   async function submit() {
-    const k = key.trim();
-    if (!/^gsk_\w{20,}/.test(k)) { setMsg({ ok: false, text: "La key debe empezar con gsk_" }); return; }
+    const k = splitKeys(key).join(", ");
+    if (!k) { setMsg({ ok: false, text: "La key debe empezar con gsk_" }); return; }
     setBusy(true); setMsg(null);
     const err = await testGroqKey(k);
     setBusy(false);
@@ -247,14 +248,25 @@ function KeyOnboarding({ bot }: { bot: ChatBot }) {
     </div>
   );
 }
-async function testGroqKey(key: string): Promise<string> {
-  try {
-    const r = await fetch("https://api.groq.com/openai/v1/models", { headers: { Authorization: `Bearer ${key}` } });
-    if (r.ok) return "";
-    return r.status === 401 ? "Esa key no es válida. Revisa que la copiaste completa." : `Groq respondió ${r.status}. Intenta de nuevo.`;
-  } catch {
-    return "Sin conexión con Groq. Revisa tu internet.";
+// Acepta una o varias keys separadas por coma; si una se queda sin cuota, el bot usa la siguiente
+function splitKeys(raw: string): string[] {
+  return [...new Set(raw.split(/[\s,;]+/).map((k) => k.trim()).filter(Boolean))];
+}
+
+async function testGroqKey(raw: string): Promise<string> {
+  const keys = splitKeys(raw);
+  for (const [i, key] of keys.entries()) {
+    const which = keys.length > 1 ? `La key ${i + 1}` : "Esa key";
+    if (!/^gsk_\w{20,}/.test(key)) return `${which} debe empezar con gsk_`;
+    try {
+      const r = await fetch("https://api.groq.com/openai/v1/models", { headers: { Authorization: `Bearer ${key}` } });
+      if (r.ok) continue;
+      return r.status === 401 ? `${which} no es válida. Revisa que la copiaste completa.` : `Groq respondió ${r.status}. Intenta de nuevo.`;
+    } catch {
+      return "Sin conexión con Groq. Revisa tu internet.";
+    }
   }
+  return "";
 }
 
 // ---------- Inicio ----------
@@ -497,6 +509,89 @@ export function ChatMessagesView() {
 }
 
 // ---------- Ajustes ----------
+const maskKey = (k: string) => `gsk_••••${k.slice(-4)}`;
+
+function GroqKeysEditor({ bot }: { bot: ChatBot }) {
+  const keys = splitKeys(bot.cfg.groqKey || "");
+  const [draft, setDraft] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [confirmDel, setConfirmDel] = useState<string | null>(null);
+
+  async function add() {
+    const k = draft.trim();
+    if (!k) return;
+    if (keys.includes(k)) { setMsg({ ok: false, text: "Esa key ya está en la lista." }); return; }
+    setBusy(true); setMsg(null);
+    const err = await testGroqKey(k);
+    setBusy(false);
+    if (err) { setMsg({ ok: false, text: err }); return; }
+    await bot.save({ groqKey: [...keys, k].join(", ") });
+    setDraft("");
+    setMsg({ ok: true, text: keys.length ? `Key ${keys.length + 1} agregada como respaldo.` : "Key agregada." });
+  }
+  async function remove(k: string) {
+    setConfirmDel(null);
+    await bot.save({ groqKey: keys.filter((x) => x !== k).join(", ") });
+    setMsg({ ok: true, text: "Key quitada." });
+  }
+
+  return (
+    <div className="space-y-2">
+      {keys.length ? (
+        <ul className="divide-y divide-[var(--surface-edge)] overflow-hidden rounded-lg border border-[var(--surface-edge)]" data-groq-keys>
+          {keys.map((k, i) => (
+            <li key={k} className="flex items-center gap-2.5 px-2.5 py-2">
+              <span className="tabular grid h-[20px] w-[20px] shrink-0 place-items-center rounded-full bg-[var(--ink-soft)] font-mono text-[10.5px] font-semibold text-zinc-700 dark:text-zinc-200">{i + 1}</span>
+              <div className="min-w-0 flex-1">
+                <div className="truncate font-mono text-[12px] text-zinc-800 dark:text-zinc-100">{maskKey(k)}</div>
+                <div className="text-[10.5px] text-zinc-500 dark:text-zinc-400">{i === 0 ? "Principal" : "Respaldo"}</div>
+              </div>
+              {confirmDel === k ? (
+                <div className="flex items-center gap-1.5">
+                  <Button className="px-2 py-1 text-[11px]" onClick={() => setConfirmDel(null)}>Cancelar</Button>
+                  <Button primary className="px-2 py-1 text-[11px]" onClick={() => void remove(k)}>Quitar</Button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  title="Quitar key"
+                  aria-label={`Quitar key ${i + 1}`}
+                  onClick={() => setConfirmDel(k)}
+                  className="grid h-7 w-7 place-items-center rounded-md text-zinc-400 outline-none transition-colors hover:bg-[var(--ink-soft)] hover:text-zinc-700 focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] dark:hover:text-zinc-200"
+                >
+                  <Trash2 size={13} />
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <div className="flex gap-2">
+        <input
+          className={input}
+          type="password"
+          placeholder={keys.length ? "Pega otra key (gsk_…)" : "Pega tu key (gsk_…)"}
+          value={draft}
+          onChange={(e) => { setDraft(e.target.value); setMsg(null); }}
+          onKeyDown={(e) => e.key === "Enter" && void add()}
+        />
+        <Button primary disabled={busy || !draft.trim()} onClick={() => void add()}>
+          <Plus size={12} /> {busy ? "Probando…" : "Agregar"}
+        </Button>
+      </div>
+      <div className="flex items-center justify-between gap-2">
+        <div className={cn("text-[11px]", msg ? (msg.ok ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400") : "text-zinc-500 dark:text-zinc-400")}>
+          {msg ? msg.text : keys.length > 1 ? `${keys.length} keys: se turnan solas cuando una se queda sin cuota.` : "Con 2 o 3 keys el bot funciona todo el día sin pausas."}
+        </div>
+        <button type="button" onClick={() => openUrl("https://console.groq.com/keys")} className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-zinc-600 underline-offset-2 hover:underline dark:text-zinc-300">
+          Obtener key <ArrowUpRight size={11} />
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function FieldRow({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return (
     <div className="py-2.5">
@@ -522,7 +617,6 @@ function CommitInput({ value, onCommit, type = "text", min, max, multiline, plac
 export function ChatSettingsView() {
   const bot = useChatBot();
   const { cfg } = bot;
-  const [keyMsg, setKeyMsg] = useState<string>("");
   const [tab, setTab] = useState<"bot" | "ai" | "behavior">("bot");
   if (!bot.available) return <Unavailable />;
   if (!bot.ready) return null;
@@ -550,22 +644,8 @@ export function ChatSettingsView() {
       ) : null}
       {tab === "ai" ? (
       <SettingsSection id="kac-ai" title="Inteligencia artificial" description="Groq transcribe el live y escribe los comentarios.">
-        <FieldRow title="API key de Groq" description="Gratis. Cada persona usa la suya.">
-          <div className="flex gap-2">
-            <CommitInput
-              type="password"
-              placeholder="gsk_…"
-              value={cfg.groqKey}
-              onCommit={async (v) => {
-                const k = v.trim();
-                const err = k ? await testGroqKey(k) : "";
-                setKeyMsg(err || (k ? "Key válida y guardada." : ""));
-                if (!err) void bot.save({ groqKey: k });
-              }}
-            />
-            <Button onClick={() => openUrl("https://console.groq.com/keys")}>Obtener <ArrowUpRight size={12} /></Button>
-          </div>
-          {keyMsg ? <div className="mt-1 text-[11px] text-zinc-500 dark:text-zinc-400">{keyMsg}</div> : null}
+        <FieldRow title="API keys de Groq" description="Gratis. Agrega varias: si una se queda sin cuota, el bot usa la siguiente.">
+          <GroqKeysEditor bot={bot} />
         </FieldRow>
         <div className="flex items-center gap-4 py-2.5">
           <div className="min-w-0 flex-1">
