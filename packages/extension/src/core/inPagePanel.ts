@@ -85,7 +85,7 @@ const ANCHORS: Record<Platform, Anchor[]> = {
     // Without the crown, the start of the right-hand icon cluster. Never append
     // to `.top-nav__menu` itself: 7TV inserts its settings button before the
     // last child of `.top-nav__menu.lastChild`, expecting that to be Twitch's
-    // cluster, and ended up inside the Moonly Farm button when it was (#1008).
+    // cluster, and ended up inside the Moonly Stream button when it was (#1008).
     {
       find: () =>
         [...document.querySelectorAll(".top-nav__menu")].map((menu) => menu.lastElementChild),
@@ -121,7 +121,7 @@ const BUTTON_METRICS: Record<Platform, { height: number; radius: number; padding
   kick: { height: 36, radius: 6, padding: 14 },
 };
 
-// The Moonly Farm mark as a monochrome glyph. Drawn inline (not the packaged
+// The Moonly Stream mark as a monochrome glyph. Drawn inline (not the packaged
 // logo-ring.svg) for two reasons: referencing the file from a content script
 // would mean making it a second web-accessible resource, and the nav's other
 // icons are single-colour, so the gradient logo would look pasted on.
@@ -145,7 +145,7 @@ function createIcon(): SVGElement {
     "aria-hidden": "true",
     focusable: "false",
   });
-  // Moonly Farm: luna creciente dentro del aro.
+  // Moonly Stream: luna creciente dentro del aro.
   svg.append(
     svgElement("circle", {
       cx: "12",
@@ -285,7 +285,7 @@ function ensureButton(): void {
     // resolves itself would burn the one message a real nav change needs.
     if (target === "noMatch")
       warnOnce(
-        "could not find a place in the page nav for the Moonly Farm button; the toolbar popup still works",
+        "could not find a place in the page nav for the Moonly Stream button; the toolbar popup still works",
       );
     return;
   }
@@ -372,7 +372,7 @@ let warned = false;
 function warnOnce(message: string): void {
   if (warned) return;
   warned = true;
-  console.warn(`[Moonly Farm] ${message}`);
+  console.warn(`[Moonly Stream] ${message}`);
 }
 
 // Exported for tests, which supply their own rendered predicate: the DOM
@@ -407,7 +407,7 @@ function createButton(): HTMLButtonElement {
   el.id = BUTTON_ID;
   el.type = "button";
   const label = document.createElement("span");
-  label.textContent = "Moonly Farm";
+  label.textContent = "Moonly Stream";
   const caret = document.createElement("span");
   caret.id = CARET_ID;
   caret.setAttribute("aria-hidden", "true");
@@ -418,7 +418,7 @@ function createButton(): HTMLButtonElement {
   // override what the user can actually read. Neither string is localized —
   // this module is dependency-free by design and cannot reach the locale
   // catalogs without pulling the popup bundle into every page load.
-  el.title = message("inPageOpenPanel", "Open Moonly Farm");
+  el.title = message("inPageOpenPanel", "Open Moonly Stream");
   el.setAttribute("aria-expanded", "false");
   el.style.cssText = [
     "all:unset",
@@ -534,7 +534,7 @@ async function buildMenu(): Promise<void> {
 
   const items: Array<{ label: string; run(): void }> = [
     {
-      label: message("inPageOpenPanel", "Open Moonly Farm"),
+      label: message("inPageOpenPanel", "Open Moonly Stream"),
       run: () => {
         void togglePanel();
       },
@@ -716,7 +716,7 @@ async function openPanel(): Promise<void> {
   ].join(";");
 
   const title = document.createElement("span");
-  title.textContent = "Moonly Farm";
+  title.textContent = "Moonly Stream";
   const close = document.createElement("button");
   close.type = "button";
   close.textContent = "×";
@@ -749,7 +749,7 @@ async function openPanel(): Promise<void> {
   // the user has actually asked for the panel, and it is what keeps the popup
   // bundle off every page view.
   frame = document.createElement("iframe");
-  frame.title = "Moonly Farm";
+  frame.title = "Moonly Stream";
   frame.src = browser.runtime.getURL("/inpagePanel.html");
   frame.style.cssText = [
     `height:${PANEL_HEIGHT}px`,

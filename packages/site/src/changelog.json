@@ -4,23 +4,23 @@
     "changes": [
       {
         "kind": "new",
-        "text": "The CLI has a new command, moonly-farm serve. It farms like moonly-farm run and also serves a Moonly Farm app you open in your browser, with the same views as the extension popup in a full window. From there you can turn platforms on and off, change settings, which are saved to config.json, and sign in to Twitch and Kick without a terminal. The Docker image includes it, and the new compose.yaml runs it at http://127.0.0.1:8420 behind an access token."
+        "text": "The CLI has a new command, moonly-farm serve. It farms like moonly-farm run and also serves a Moonly Stream app you open in your browser, with the same views as the extension popup in a full window. From there you can turn platforms on and off, change settings, which are saved to config.json, and sign in to Twitch and Kick without a terminal. The Docker image includes it, and the new compose.yaml runs it at http://127.0.0.1:8420 behind an access token."
       },
       {
         "kind": "improved",
-        "text": "On Firefox, the request to rate Moonly Farm now links to Firefox Add-ons instead of the Chrome Web Store."
+        "text": "On Firefox, the request to rate Moonly Stream now links to Firefox Add-ons instead of the Chrome Web Store."
       },
       {
         "kind": "fixed",
-        "text": "Moonly Farm no longer keeps opening and closing twitch.tv tabs when Twitch rejects every integrity token they give it. After two rejected tokens it stops opening tabs and logs a warning. Opening twitch.tv yourself, or turning Twitch off and on, lets it try again."
+        "text": "Moonly Stream no longer keeps opening and closing twitch.tv tabs when Twitch rejects every integrity token they give it. After two rejected tokens it stops opening tabs and logs a warning. Opening twitch.tv yourself, or turning Twitch off and on, lets it try again."
       },
       {
         "kind": "fixed",
-        "text": "When you are signed out of Twitch, Moonly Farm shows Needs sign-in straight away instead of first opening a twitch.tv tab and waiting about 30 seconds."
+        "text": "When you are signed out of Twitch, Moonly Stream shows Needs sign-in straight away instead of first opening a twitch.tv tab and waiting about 30 seconds."
       },
       {
         "kind": "fixed",
-        "text": "With 7TV installed, its settings badge no longer ends up inside the Moonly Farm button in Twitch's top bar, so clicking the button no longer opens both."
+        "text": "With 7TV installed, its settings badge no longer ends up inside the Moonly Stream button in Twitch's top bar, so clicking the button no longer opens both."
       }
     ],
     "date": "2026-11-12"
@@ -38,7 +38,7 @@
       },
       {
         "kind": "fixed",
-        "text": "A Twitch drop whose game account isn't linked is no longer reported as claimed when Twitch granted nothing. Moonly Farm asks you to link the account and claims the drop once you have."
+        "text": "A Twitch drop whose game account isn't linked is no longer reported as claimed when Twitch granted nothing. Moonly Stream asks you to link the account and claims the drop once you have."
       }
     ],
     "date": "2026-11-03"
@@ -48,7 +48,7 @@
     "changes": [
       {
         "kind": "new",
-        "text": "Moonly Farm now farms Twitch's sitewide reward campaigns, such as the Pokémon watch-time events that award Pichu, Pikachu and Gastly badges. They appear in the Drops queue grouped under their brand. Rewards earned once a day show which day you're on and when the next one opens. When a campaign makes you pick a lane, its card lets you choose one, and it waits under Action required until you do."
+        "text": "Moonly Stream now farms Twitch's sitewide reward campaigns, such as the Pokémon watch-time events that award Pichu, Pikachu and Gastly badges. They appear in the Drops queue grouped under their brand. Rewards earned once a day show which day you're on and when the next one opens. When a campaign makes you pick a lane, its card lets you choose one, and it waits under Action required until you do."
       },
       {
         "kind": "improved",
@@ -66,7 +66,7 @@
       },
       {
         "kind": "new",
-        "text": "Three new Twitch settings under Advanced & compatibility tune watch streaks: how long Moonly Farm watches a channel for its streak (5 to 60 minutes, 15 by default), how long it waits before trying again when the stream won't play (10 to 240 minutes, 30 by default), and how many times it tries (1 to 5, 3 by default). The CLI accepts them too."
+        "text": "Three new Twitch settings under Advanced & compatibility tune watch streaks: how long Moonly Stream watches a channel for its streak (5 to 60 minutes, 15 by default), how long it waits before trying again when the stream won't play (10 to 240 minutes, 30 by default), and how many times it tries (1 to 5, 3 by default). The CLI accepts them too."
       },
       {
         "kind": "improved",
@@ -74,7 +74,7 @@
       },
       {
         "kind": "fixed",
-        "text": "A Twitch watch streak is no longer used up when the stream won't play. Moonly Farm sets the channel aside for a while, keeps farming everything else, and tries again later. Only when playback fails on every try is the channel marked Couldn't watch."
+        "text": "A Twitch watch streak is no longer used up when the stream won't play. Moonly Stream sets the channel aside for a while, keeps farming everything else, and tries again later. Only when playback fails on every try is the channel marked Couldn't watch."
       },
       {
         "kind": "fixed",
@@ -82,7 +82,7 @@
       },
       {
         "kind": "fixed",
-        "text": "Moonly Farm no longer claims Twitch drops from campaigns whose game account isn't linked. Twitch accepted those claims but granted nothing, and the same drops showed up as claimed again each time Twitch farming was turned back on. Once you link the account, they are claimed as usual."
+        "text": "Moonly Stream no longer claims Twitch drops from campaigns whose game account isn't linked. Twitch accepted those claims but granted nothing, and the same drops showed up as claimed again each time Twitch farming was turned back on. Once you link the account, they are claimed as usual."
       }
     ],
     "date": "2026-10-31"
@@ -122,15 +122,15 @@
     "changes": [
       {
         "kind": "new",
-        "text": "Moonly Farm can now keep your Twitch watch streaks going. Turn on Maintain watch streak for a Twitch channel in the Watchlist, and when that channel goes live Moonly Farm watches it long enough for the stream to count toward your streak, up to 15 minutes per broadcast, then goes back to what it was farming. Watch streaks come first in the Twitch watch order by default, and you can move them in Settings. Nothing changes until you turn it on for a channel."
+        "text": "Moonly Stream can now keep your Twitch watch streaks going. Turn on Maintain watch streak for a Twitch channel in the Watchlist, and when that channel goes live Moonly Stream watches it long enough for the stream to count toward your streak, up to 15 minutes per broadcast, then goes back to what it was farming. Watch streaks come first in the Twitch watch order by default, and you can move them in Settings. Nothing changes until you turn it on for a channel."
       },
       {
         "kind": "new",
-        "text": "The toolbar icon now shows what Moonly Farm is doing. It gets a green dot while watching, a pause symbol while paused, and a red ! when a platform needs attention, such as being signed out. It turns grey when every platform is off. Hover it to see each platform's status."
+        "text": "The toolbar icon now shows what Moonly Stream is doing. It gets a green dot while watching, a pause symbol while paused, and a red ! when a platform needs attention, such as being signed out. It turns grey when every platform is off. Hover it to see each platform's status."
       },
       {
         "kind": "new",
-        "text": "Moonly Farm is now available in Persian."
+        "text": "Moonly Stream is now available in Persian."
       },
       {
         "kind": "improved",
@@ -138,11 +138,11 @@
       },
       {
         "kind": "fixed",
-        "text": "Updating from 1.18.0 no longer narrows what Moonly Farm farms. If you had picked several reward types, such as badges and subscriptions, Moonly Farm could end up farming only rewards that were all of them at once. Selections that can't be carried over exactly now farm everything. If you already updated to 1.18.1 or later and Moonly Farm farms less than you expect, check Rewards to farm."
+        "text": "Updating from 1.18.0 no longer narrows what Moonly Stream farms. If you had picked several reward types, such as badges and subscriptions, Moonly Stream could end up farming only rewards that were all of them at once. Selections that can't be carried over exactly now farm everything. If you already updated to 1.18.1 or later and Moonly Stream farms less than you expect, check Rewards to farm."
       },
       {
         "kind": "fixed",
-        "text": "Moonly Farm no longer gets stuck loading after you go back to an older version. Its settings now load, and Reset everything works again."
+        "text": "Moonly Stream no longer gets stuck loading after you go back to an older version. Its settings now load, and Reset everything works again."
       },
       {
         "kind": "fixed",
@@ -156,7 +156,7 @@
     "changes": [
       {
         "kind": "new",
-        "text": "Moonly Farm now shows a short tour the first time you open it. It walks through the queue and how it picks what to farm, the Rewards to farm filter, Completed, Games, the Idle Watchlist, Twitch extensions, your Kick level and daily challenges, Activity and Settings, using sample data so nothing you have set up changes. Move through it with the buttons or the arrow keys, or skip it at any step. If you already use Moonly Farm, it is offered once after this update, and Reset everything brings it back."
+        "text": "Moonly Stream now shows a short tour the first time you open it. It walks through the queue and how it picks what to farm, the Rewards to farm filter, Completed, Games, the Idle Watchlist, Twitch extensions, your Kick level and daily challenges, Activity and Settings, using sample data so nothing you have set up changes. Move through it with the buttons or the arrow keys, or skip it at any step. If you already use Moonly Stream, it is offered once after this update, and Reset everything brings it back."
       },
       {
         "kind": "fixed",
@@ -170,11 +170,11 @@
     "changes": [
       {
         "kind": "fixed",
-        "text": "Kick tabless farming no longer falls back to a watch tab after a streamer switches category. Moonly Farm was reading a copy of the channel's details that Kick lets the browser keep for hours, so it kept seeing the old category and gave up on tabless farming."
+        "text": "Kick tabless farming no longer falls back to a watch tab after a streamer switches category. Moonly Stream was reading a copy of the channel's details that Kick lets the browser keep for hours, so it kept seeing the old category and gave up on tabless farming."
       },
       {
         "kind": "fixed",
-        "text": "When tabless farming falls back to a watch tab, Moonly Farm now tries tabless again after 10 minutes, then after 20, instead of keeping the tab open until the channel changes. If tabless keeps failing, it stays on the tab after the third fallback."
+        "text": "When tabless farming falls back to a watch tab, Moonly Stream now tries tabless again after 10 minutes, then after 20, instead of keeping the tab open until the channel changes. If tabless keeps failing, it stays on the tab after the third fallback."
       }
     ],
     "date": "2026-10-22"
@@ -200,7 +200,7 @@
       },
       {
         "kind": "new",
-        "text": "Moonly Farm is now available in Japanese, Indonesian, Polish, Korean, Ukrainian and Czech."
+        "text": "Moonly Stream is now available in Japanese, Indonesian, Polish, Korean, Ukrainian and Czech."
       },
       {
         "kind": "improved",
@@ -220,7 +220,7 @@
       },
       {
         "kind": "fixed",
-        "text": "Moonly Farm no longer tries to claim Kick rewards every minute when the campaign needs a linked Kick account. It waits before trying again and warns once, instead of filling the activity log with failed claims."
+        "text": "Moonly Stream no longer tries to claim Kick rewards every minute when the campaign needs a linked Kick account. It waits before trying again and warns once, instead of filling the activity log with failed claims."
       }
     ],
     "date": "2026-10-18"
@@ -234,7 +234,7 @@
       },
       {
         "kind": "fixed",
-        "text": "Moonly Farm now decides whether a Twitch campaign needs a linked account the way Twitch does. With farming of campaigns without a linked account turned off, campaigns like Kakele Online are skipped again instead of being watched for drops you can't claim. Campaigns that only give Twitch badges or emotes never ask for a link, so they're no longer marked Not linked."
+        "text": "Moonly Stream now decides whether a Twitch campaign needs a linked account the way Twitch does. With farming of campaigns without a linked account turned off, campaigns like Kakele Online are skipped again instead of being watched for drops you can't claim. Campaigns that only give Twitch badges or emotes never ask for a link, so they're no longer marked Not linked."
       },
       {
         "kind": "improved",
@@ -252,7 +252,7 @@
       },
       {
         "kind": "fixed",
-        "text": "Moonly Farm no longer piles up Kick tabs when Kick blocks a page with \"Request blocked by security policy\". It now waits before trying again, and if the block doesn't lift, it pauses Kick and lets you know instead of opening tab after tab. A tab that the browser refuses to close is no longer forgotten and replaced with a new one."
+        "text": "Moonly Stream no longer piles up Kick tabs when Kick blocks a page with \"Request blocked by security policy\". It now waits before trying again, and if the block doesn't lift, it pauses Kick and lets you know instead of opening tab after tab. A tab that the browser refuses to close is no longer forgotten and replaced with a new one."
       }
     ],
     "date": "2026-10-14"
@@ -262,11 +262,11 @@
     "changes": [
       {
         "kind": "new",
-        "text": "New Always enter channel chat setting for Twitch and Kick. Moonly Farm joins the chat of the channel it is watching, without ever sending messages, which some rewards need to count your watch time. Streamers and moderators can see you in the chat's viewer list. The CLI supports it for Twitch."
+        "text": "New Always enter channel chat setting for Twitch and Kick. Moonly Stream joins the chat of the channel it is watching, without ever sending messages, which some rewards need to count your watch time. Streamers and moderators can see you in the chat's viewer list. The CLI supports it for Twitch."
       },
       {
         "kind": "new",
-        "text": "NoPixel V rewards now earn daily watch time without a tab. NoPixel only counts viewers who are in the channel's chat, so Moonly Farm joins it automatically while farming NoPixel V."
+        "text": "NoPixel V rewards now earn daily watch time without a tab. NoPixel only counts viewers who are in the channel's chat, so Moonly Stream joins it automatically while farming NoPixel V."
       },
       {
         "kind": "improved",
@@ -278,11 +278,11 @@
       },
       {
         "kind": "improved",
-        "text": "When a Twitch stream ends, Moonly Farm now moves to another channel within about a minute instead of waiting through several checks."
+        "text": "When a Twitch stream ends, Moonly Stream now moves to another channel within about a minute instead of waiting through several checks."
       },
       {
         "kind": "improved",
-        "text": "Moonly Farm now asks for all the Twitch and Kick site access it needs when it is installed or updated, so Twitch no longer asks separately when you turn it on, and Export credentials no longer asks for an extra permission. After this update, Chrome may pause Moonly Farm until you approve the new site access."
+        "text": "Moonly Stream now asks for all the Twitch and Kick site access it needs when it is installed or updated, so Twitch no longer asks separately when you turn it on, and Export credentials no longer asks for an extra permission. After this update, Chrome may pause Moonly Stream until you approve the new site access."
       },
       {
         "kind": "improved",
@@ -290,7 +290,7 @@
       },
       {
         "kind": "fixed",
-        "text": "Twitch Special Events and IRL campaigns are now farmed. Their participating channels stream other categories, so Moonly Farm used to reject every one of them."
+        "text": "Twitch Special Events and IRL campaigns are now farmed. Their participating channels stream other categories, so Moonly Stream used to reject every one of them."
       },
       {
         "kind": "fixed",
@@ -298,7 +298,7 @@
       },
       {
         "kind": "fixed",
-        "text": "When a Twitch extension reward such as NoPixel V needs you to link your account, Moonly Farm now pauses that reward and checks again later, instead of hopping between channels every minute. Channels that don't have the extension installed now show as Waiting instead of looking like an error."
+        "text": "When a Twitch extension reward such as NoPixel V needs you to link your account, Moonly Stream now pauses that reward and checks again later, instead of hopping between channels every minute. Channels that don't have the extension installed now show as Waiting instead of looking like an error."
       }
     ],
     "date": "2026-10-13"
@@ -308,11 +308,11 @@
     "changes": [
       {
         "kind": "fixed",
-        "text": "Twitch drops progress again. A recent change on Twitch's side stopped counting the watch time Moonly Farm reported, so Twitch campaigns looked active but never moved. Moonly Farm now watches the way the Twitch website does, by loading the stream itself, and progress counts again. This needs access to Twitch's video servers, so after updating, Twitch is switched off until you turn it back on and allow that access."
+        "text": "Twitch drops progress again. A recent change on Twitch's side stopped counting the watch time Moonly Stream reported, so Twitch campaigns looked active but never moved. Moonly Stream now watches the way the Twitch website does, by loading the stream itself, and progress counts again. This needs access to Twitch's video servers, so after updating, Twitch is switched off until you turn it back on and allow that access."
       },
       {
         "kind": "fixed",
-        "text": "Idle Watchlist channels now keep being watched without a tab on Kick and Twitch when no drop campaign is running, including after the browser puts Moonly Farm to sleep. On Kick, a channel could show as watched while Kick wasn't counting it, so your channel level didn't go up."
+        "text": "Idle Watchlist channels now keep being watched without a tab on Kick and Twitch when no drop campaign is running, including after the browser puts Moonly Stream to sleep. On Kick, a channel could show as watched while Kick wasn't counting it, so your channel level didn't go up."
       }
     ],
     "date": "2026-10-09"
@@ -326,7 +326,7 @@
       },
       {
         "kind": "new",
-        "text": "Each Twitch reward that needs a subscription now has Mark as subscribed. If you subscribed or gifted a sub and Moonly Farm did not notice, mark it and Moonly Farm treats the subscription as made: the reward counts as earned, drops that need it first are farmed, and a reward that needs a subscription plus watch time is farmed for its watch time. Moonly Farm still only claims what Twitch releases, and Undo removes the mark."
+        "text": "Each Twitch reward that needs a subscription now has Mark as subscribed. If you subscribed or gifted a sub and Moonly Stream did not notice, mark it and Moonly Stream treats the subscription as made: the reward counts as earned, drops that need it first are farmed, and a reward that needs a subscription plus watch time is farmed for its watch time. Moonly Stream still only claims what Twitch releases, and Undo removes the mark."
       },
       {
         "kind": "improved",
@@ -334,7 +334,7 @@
       },
       {
         "kind": "improved",
-        "text": "Claiming a reward or opening and closing a watch tab no longer holds up everything else Moonly Farm is tracking, so playback, heartbeats and tab changes are recorded as they happen instead of queueing behind them. A reward claimed just before Moonly Farm switched to another target is now still recorded and shown in Activity."
+        "text": "Claiming a reward or opening and closing a watch tab no longer holds up everything else Moonly Stream is tracking, so playback, heartbeats and tab changes are recorded as they happen instead of queueing behind them. A reward claimed just before Moonly Stream switched to another target is now still recorded and shown in Activity."
       },
       {
         "kind": "improved",
@@ -354,7 +354,7 @@
       },
       {
         "kind": "improved",
-        "text": "When NoPixelV or Fortnite keeps failing to count watch time on a channel, Moonly Farm now moves on to another channel or reward source for a few minutes instead of staying on it."
+        "text": "When NoPixelV or Fortnite keeps failing to count watch time on a channel, Moonly Stream now moves on to another channel or reward source for a few minutes instead of staying on it."
       },
       {
         "kind": "improved",
@@ -370,15 +370,15 @@
       },
       {
         "kind": "fixed",
-        "text": "If Moonly Farm keeps failing to load a platform's drop campaigns, it now counts toward the prompt that offers to report a persistent problem, as it did before campaign loading moved out of the regular check. Until now only failures later in the check counted, so a platform that could never load its campaigns never showed the prompt."
+        "text": "If Moonly Stream keeps failing to load a platform's drop campaigns, it now counts toward the prompt that offers to report a persistent problem, as it did before campaign loading moved out of the regular check. Until now only failures later in the check counted, so a platform that could never load its campaigns never showed the prompt."
       },
       {
         "kind": "fixed",
-        "text": "The scheduler interval setting no longer offers 30 to 59 seconds. Moonly Farm always checked at most once a minute, so those values were quietly treated as 60 seconds. The shortest interval you can pick is now 60 seconds."
+        "text": "The scheduler interval setting no longer offers 30 to 59 seconds. Moonly Stream always checked at most once a minute, so those values were quietly treated as 60 seconds. The shortest interval you can pick is now 60 seconds."
       },
       {
         "kind": "fixed",
-        "text": "When Moonly Farm fails to save a setting, the popup now puts the switch or value back where it was instead of showing a change that was never saved. A failed refresh or automation switch no longer leaves the popup showing an empty or broken view."
+        "text": "When Moonly Stream fails to save a setting, the popup now puts the switch or value back where it was instead of showing a change that was never saved. A failed refresh or automation switch no longer leaves the popup showing an empty or broken view."
       },
       {
         "kind": "fixed",
@@ -394,11 +394,11 @@
       },
       {
         "kind": "fixed",
-        "text": "Turning off Twitch or channel points claiming, losing the Twitch sign-in, or resetting Moonly Farm now also cancels a channel points claim that is still in progress, instead of letting it finish."
+        "text": "Turning off Twitch or channel points claiming, losing the Twitch sign-in, or resetting Moonly Stream now also cancels a channel points claim that is still in progress, instead of letting it finish."
       },
       {
         "kind": "fixed",
-        "text": "Importing settings that switch Twitch off now also stops Moonly Farm from refreshing its Twitch request token in the background, the same as turning Twitch off with its switch. Importing settings that switch it back on resumes the refresh."
+        "text": "Importing settings that switch Twitch off now also stops Moonly Stream from refreshing its Twitch request token in the background, the same as turning Twitch off with its switch. Importing settings that switch it back on resumes the refresh."
       },
       {
         "kind": "fixed",
@@ -406,7 +406,7 @@
       },
       {
         "kind": "fixed",
-        "text": "If the connection that listens for Kick flash drop announcements fails to open, Moonly Farm now opens a fresh one on the next check instead of retrying the one that failed. This applies to both the extension and the CLI."
+        "text": "If the connection that listens for Kick flash drop announcements fails to open, Moonly Stream now opens a fresh one on the next check instead of retrying the one that failed. This applies to both the extension and the CLI."
       },
       {
         "kind": "fixed",
@@ -418,15 +418,15 @@
       },
       {
         "kind": "fixed",
-        "text": "If you close the Kick tab Moonly Farm keeps open for requests Kick rejects in the background, Moonly Farm now forgets it straight away, and opens a fresh one the next time Kick needs it instead of first looking for the tab you closed. Closing it never pauses farming."
+        "text": "If you close the Kick tab Moonly Stream keeps open for requests Kick rejects in the background, Moonly Stream now forgets it straight away, and opens a fresh one the next time Kick needs it instead of first looking for the tab you closed. Closing it never pauses farming."
       },
       {
         "kind": "fixed",
-        "text": "A Kick daily challenge check that happened just before Moonly Farm switched to another target is now remembered, so the next check waits the usual ten minutes instead of running again at once."
+        "text": "A Kick daily challenge check that happened just before Moonly Stream switched to another target is now remembered, so the next check waits the usual ten minutes instead of running again at once."
       },
       {
         "kind": "fixed",
-        "text": "Claiming a drop by hand while Moonly Farm was already claiming it could send the claim twice and show it twice in Activity. A drop Moonly Farm has just claimed is now held until the claim is saved, so it is claimed and shown once."
+        "text": "Claiming a drop by hand while Moonly Stream was already claiming it could send the claim twice and show it twice in Activity. A drop Moonly Stream has just claimed is now held until the claim is saved, so it is claimed and shown once."
       },
       {
         "kind": "fixed",
@@ -434,7 +434,7 @@
       },
       {
         "kind": "fixed",
-        "text": "NoPixelV and Fortnite now remember which rewards are finished, and which channels to avoid for a while, when the browser stops and restarts Moonly Farm in the background. A finished provider is no longer checked again on every restart, where it could keep taking turns from the other one."
+        "text": "NoPixelV and Fortnite now remember which rewards are finished, and which channels to avoid for a while, when the browser stops and restarts Moonly Stream in the background. A finished provider is no longer checked again on every restart, where it could keep taking turns from the other one."
       }
     ],
     "date": "2026-10-03"
@@ -468,7 +468,7 @@
       },
       {
         "kind": "new",
-        "text": "The Queue now shows the exact order Moonly Farm farms in. Pinned campaigns come first, in the order you drag or type. Campaigns for games you have starred come next, in the order you starred them. Everything else follows your strategy, Ending soonest or Low availability first. A higher campaign takes over as soon as it can be farmed, even partway through a reward, and the reward it interrupted keeps its watched time until it is back on top. Changes to pins, stars, or the strategy apply immediately. When you update, your existing campaign order becomes pins, “Priority list only” becomes “Farm pinned only”, and a category list you had set to exclude becomes blocked games."
+        "text": "The Queue now shows the exact order Moonly Stream farms in. Pinned campaigns come first, in the order you drag or type. Campaigns for games you have starred come next, in the order you starred them. Everything else follows your strategy, Ending soonest or Low availability first. A higher campaign takes over as soon as it can be farmed, even partway through a reward, and the reward it interrupted keeps its watched time until it is back on top. Changes to pins, stars, or the strategy apply immediately. When you update, your existing campaign order becomes pins, “Priority list only” becomes “Farm pinned only”, and a category list you had set to exclude becomes blocked games."
       },
       {
         "kind": "new",
@@ -480,7 +480,7 @@
       },
       {
         "kind": "new",
-        "text": "You can now choose which source is watched first, separately for Twitch and Kick, under Watch-source priority in each platform’s settings. Twitch defaults to Drops, then NoPixel V, then Fortnite, then the Idle Watchlist. Kick defaults to Drops, then the Idle Watchlist. Moonly Farm watches the first source that has something to watch and skips any that are disabled or unavailable. If you had turned off “Prioritize drops over the Idle Watchlist”, the Idle Watchlist moves to the front. The CLI follows the same order."
+        "text": "You can now choose which source is watched first, separately for Twitch and Kick, under Watch-source priority in each platform’s settings. Twitch defaults to Drops, then NoPixel V, then Fortnite, then the Idle Watchlist. Kick defaults to Drops, then the Idle Watchlist. Moonly Stream watches the first source that has something to watch and skips any that are disabled or unavailable. If you had turned off “Prioritize drops over the Idle Watchlist”, the Idle Watchlist moves to the front. The CLI follows the same order."
       },
       {
         "kind": "improved",
@@ -492,7 +492,7 @@
       },
       {
         "kind": "improved",
-        "text": "The Moonly Farm button on Twitch and Kick is now split in two. The button still opens the panel, and its menu adds or removes the current channel from the Idle Watchlist."
+        "text": "The Moonly Stream button on Twitch and Kick is now split in two. The button still opens the panel, and its menu adds or removes the current channel from the Idle Watchlist."
       },
       {
         "kind": "fixed",
@@ -500,7 +500,7 @@
       },
       {
         "kind": "fixed",
-        "text": "Fixed farming staying paused after you stopped watching a stream yourself, until the next scheduled check. Moonly Farm now pauses and resumes as soon as playback starts or stops, the tab is hidden, or you close it or leave the channel. Another stream you are still watching keeps farming paused. Settings, inventory, clips, and past broadcasts do not count as watching."
+        "text": "Fixed farming staying paused after you stopped watching a stream yourself, until the next scheduled check. Moonly Stream now pauses and resumes as soon as playback starts or stops, the tab is hidden, or you close it or leave the channel. Another stream you are still watching keeps farming paused. Settings, inventory, clips, and past broadcasts do not count as watching."
       },
       {
         "kind": "fixed",
@@ -514,7 +514,7 @@
     "changes": [
       {
         "kind": "new",
-        "text": "Moonly Farm now adds its own button to the top-right navigation on twitch.tv and kick.com, which opens a draggable panel on the page showing drop progress and the farming toggles. The toolbar popup is awkward to reach when the extension is not pinned, and most people do not pin it. Settings, the activity log, and import/export stay in the toolbar popup. Turn the panel off with “Show panel on Twitch and Kick”."
+        "text": "Moonly Stream now adds its own button to the top-right navigation on twitch.tv and kick.com, which opens a draggable panel on the page showing drop progress and the farming toggles. The toolbar popup is awkward to reach when the extension is not pinned, and most people do not pin it. Settings, the activity log, and import/export stay in the toolbar popup. Turn the panel off with “Show panel on Twitch and Kick”."
       },
       {
         "kind": "new",
@@ -526,7 +526,7 @@
       },
       {
         "kind": "improved",
-        "text": "Simplified Chinese has been reworked by a community contributor. Drops, claiming, and farming now use consistent wording throughout, drop campaigns are no longer confused with the Activity page, the Idle Watchlist has a name that explains what it does, and several literal translations were replaced with descriptions of what Moonly Farm actually does. Popup labels that were still English-only are now translated."
+        "text": "Simplified Chinese has been reworked by a community contributor. Drops, claiming, and farming now use consistent wording throughout, drop campaigns are no longer confused with the Activity page, the Idle Watchlist has a name that explains what it does, and several literal translations were replaced with descriptions of what Moonly Stream actually does. Popup labels that were still English-only are now translated."
       },
       {
         "kind": "improved",
@@ -534,7 +534,7 @@
       },
       {
         "kind": "improved",
-        "text": "Moonly Farm does considerably less work on every check. Twitch reuses campaign details across consecutive checks and stops re-searching a campaign for five minutes once it is confirmed unavailable, Kick discards campaigns you cannot earn before enumerating their channels and no longer looks up the same channel twice in one pass, overlapping checks on the same platform are merged into one instead of stacking up, and a check that changed nothing no longer rewrites saved state."
+        "text": "Moonly Stream does considerably less work on every check. Twitch reuses campaign details across consecutive checks and stops re-searching a campaign for five minutes once it is confirmed unavailable, Kick discards campaigns you cannot earn before enumerating their channels and no longer looks up the same channel twice in one pass, overlapping checks on the same platform are merged into one instead of stacking up, and a check that changed nothing no longer rewrites saved state."
       },
       {
         "kind": "fixed",
@@ -542,19 +542,19 @@
       },
       {
         "kind": "fixed",
-        "text": "Fixed Twitch campaign discovery quietly freezing on an out-of-date campaign list. Two of the internal request identifiers Twitch expects had been rotated, and one of them failed silently enough that Moonly Farm kept reusing the last list it had managed to read, so new campaigns never appeared."
+        "text": "Fixed Twitch campaign discovery quietly freezing on an out-of-date campaign list. Two of the internal request identifiers Twitch expects had been rotated, and one of them failed silently enough that Moonly Stream kept reusing the last list it had managed to read, so new campaigns never appeared."
       },
       {
         "kind": "fixed",
-        "text": "Fixed a burst of notifications for rewards you had already earned, which appeared after reinstalling Moonly Farm or resetting its data. Rewards that are already finished the first time Moonly Farm sees them are now treated as your existing inventory, and a reward claimed immediately after becoming available no longer notifies twice."
+        "text": "Fixed a burst of notifications for rewards you had already earned, which appeared after reinstalling Moonly Stream or resetting its data. Rewards that are already finished the first time Moonly Stream sees them are now treated as your existing inventory, and a reward claimed immediately after becoming available no longer notifies twice."
       },
       {
         "kind": "fixed",
-        "text": "Fixed Kick opening a background fallback page more often than necessary and occasionally leaving one behind. Recovery is now judged once per check rather than once per request, only the exact page Moonly Farm opened is ever closed, and a new “Kick fallback-page recovery” advanced setting controls how many clean cycles are required first, from 1 to 10 with a default of 3."
+        "text": "Fixed Kick opening a background fallback page more often than necessary and occasionally leaving one behind. Recovery is now judged once per check rather than once per request, only the exact page Moonly Stream opened is ever closed, and a new “Kick fallback-page recovery” advanced setting controls how many clean cycles are required first, from 1 to 10 with a default of 3."
       },
       {
         "kind": "fixed",
-        "text": "Fixed internal watch-session messages surfacing in the popup's automation status line, where they read as raw diagnostics instead of a plain description of what Moonly Farm is doing."
+        "text": "Fixed internal watch-session messages surfacing in the popup's automation status line, where they read as raw diagnostics instead of a plain description of what Moonly Stream is doing."
       },
       {
         "kind": "fixed",
@@ -572,7 +572,7 @@
       },
       {
         "kind": "fixed",
-        "text": "Fixed a dragged row sometimes snapping back to its old place after you closed the popup. The list looked reordered on screen, but the saved order — including which campaign Moonly Farm farms — did not change. Drops, Idle Watchlist, and category lists now keep the order you dropped."
+        "text": "Fixed a dragged row sometimes snapping back to its old place after you closed the popup. The list looked reordered on screen, but the saved order — including which campaign Moonly Stream farms — did not change. Drops, Idle Watchlist, and category lists now keep the order you dropped."
       }
     ],
     "date": "2026-08-30"
@@ -592,7 +592,7 @@
     "changes": [
       {
         "kind": "new",
-        "text": "Moonly Farm now picks up Kick flash drops the moment they are announced instead of waiting for the next check, so short-lived campaigns no longer lose farming time before they are even discovered. This works in both the extension and the CLI, and needs no new permissions."
+        "text": "Moonly Stream now picks up Kick flash drops the moment they are announced instead of waiting for the next check, so short-lived campaigns no longer lose farming time before they are even discovered. This works in both the extension and the CLI, and needs no new permissions."
       },
       {
         "kind": "new",
@@ -604,7 +604,7 @@
       },
       {
         "kind": "new",
-        "text": "Added a “Strict campaign availability” advanced setting for Twitch, off by default. When on, Moonly Farm only farms a campaign on channels Twitch explicitly lists it for."
+        "text": "Added a “Strict campaign availability” advanced setting for Twitch, off by default. When on, Moonly Stream only farms a campaign on channels Twitch explicitly lists it for."
       },
       {
         "kind": "improved",
@@ -620,11 +620,11 @@
       },
       {
         "kind": "fixed",
-        "text": "Fixed Twitch farming nothing at all on many accounts. Moonly Farm re-checked every candidate channel against a Twitch endpoint that routinely omits campaigns that are in fact farmable, so hundreds of channels could be checked and every one rejected. That check is now opt-in via the new “Strict campaign availability” setting."
+        "text": "Fixed Twitch farming nothing at all on many accounts. Moonly Stream re-checked every candidate channel against a Twitch endpoint that routinely omits campaigns that are in fact farmable, so hundreds of channels could be checked and every one rejected. That check is now opt-in via the new “Strict campaign availability” setting."
       },
       {
         "kind": "fixed",
-        "text": "Fixed Moonly Farm getting stuck on a stale “not available” answer for a Twitch channel — it now rechecks when a channel starts a new broadcast, retries a negative result after 30 seconds, keeps results scoped per campaign rather than per channel, and trusts real watch-time progress when Twitch contradicts itself."
+        "text": "Fixed Moonly Stream getting stuck on a stale “not available” answer for a Twitch channel — it now rechecks when a channel starts a new broadcast, retries a negative result after 30 seconds, keeps results scoped per campaign rather than per channel, and trusts real watch-time progress when Twitch contradicts itself."
       },
       {
         "kind": "fixed",
@@ -654,7 +654,7 @@
       },
       {
         "kind": "new",
-        "text": "When a drop is available on more than one channel, Moonly Farm now prefers a channel you follow or have in your Idle Watchlist over an anonymous higher-viewer channel, on both Twitch and Kick. This can be turned off in Settings."
+        "text": "When a drop is available on more than one channel, Moonly Stream now prefers a channel you follow or have in your Idle Watchlist over an anonymous higher-viewer channel, on both Twitch and Kick. This can be turned off in Settings."
       },
       {
         "kind": "new",
@@ -692,7 +692,7 @@
     "changes": [
       {
         "kind": "fixed",
-        "text": "Fixed the Twitch inventory page opening and closing in a loop on every check. When Twitch rejected one of its anti-bot verification tokens mid-check, Moonly Farm could not take delivery of the replacement it had just asked for, so it waited the full 30 seconds, gave up, and opened another tab to try again. Drop claims and progress could stall for minutes while this repeated."
+        "text": "Fixed the Twitch inventory page opening and closing in a loop on every check. When Twitch rejected one of its anti-bot verification tokens mid-check, Moonly Stream could not take delivery of the replacement it had just asked for, so it waited the full 30 seconds, gave up, and opened another tab to try again. Drop claims and progress could stall for minutes while this repeated."
       }
     ],
     "date": "2026-08-03"
@@ -702,11 +702,11 @@
     "changes": [
       {
         "kind": "new",
-        "text": "Campaign filters now decide what Moonly Farm farms, not just what the Drops list shows. Two new settings control farming — “Farm campaigns without a linked account” and “Farm campaigns that require a subscription”, both on by default — while the Drops list keeps its own show/hide chips. Anything being farmed always stays visible in the list."
+        "text": "Campaign filters now decide what Moonly Stream farms, not just what the Drops list shows. Two new settings control farming — “Farm campaigns without a linked account” and “Farm campaigns that require a subscription”, both on by default — while the Drops list keeps its own show/hide chips. Anything being farmed always stays visible in the list."
       },
       {
         "kind": "new",
-        "text": "Added a dedicated Diagnostics view with full English detail on what Moonly Farm is doing, and the popup now warns you when the extension has critically failed instead of silently going idle."
+        "text": "Added a dedicated Diagnostics view with full English detail on what Moonly Stream is doing, and the popup now warns you when the extension has critically failed instead of silently going idle."
       },
       {
         "kind": "new",
@@ -764,7 +764,7 @@
     "changes": [
       {
         "kind": "new",
-        "text": "Moonly Farm now tracks your Twitch and Kick sign-in status, shows each platform's authentication health in the popup, and automatically pauses farming when you are signed out or blocked so it can resume cleanly once access is restored."
+        "text": "Moonly Stream now tracks your Twitch and Kick sign-in status, shows each platform's authentication health in the popup, and automatically pauses farming when you are signed out or blocked so it can resume cleanly once access is restored."
       },
       {
         "kind": "new",
@@ -826,7 +826,7 @@
       },
       {
         "kind": "new",
-        "text": "Moonly Farm now avoids farming rewards that cannot be completed before their deadline, with an adjustable safety margin."
+        "text": "Moonly Stream now avoids farming rewards that cannot be completed before their deadline, with an adjustable safety margin."
       },
       {
         "kind": "improved",
@@ -872,7 +872,7 @@
     "changes": [
       {
         "kind": "new",
-        "text": "Moonly Farm’s source code is now public under the Apache License 2.0."
+        "text": "Moonly Stream’s source code is now public under the Apache License 2.0."
       },
       {
         "kind": "new",
@@ -919,7 +919,7 @@
     "changes": [
       {
         "kind": "new",
-        "text": "Renamed to Moonly Farm."
+        "text": "Renamed to Moonly Stream."
       },
       {
         "kind": "new",
@@ -935,7 +935,7 @@
       },
       {
         "kind": "new",
-        "text": "Added a link to the Moonly Farm website in the popup footer."
+        "text": "Added a link to the Moonly Stream website in the popup footer."
       },
       {
         "kind": "new",

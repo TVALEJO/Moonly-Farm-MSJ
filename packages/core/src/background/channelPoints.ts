@@ -49,8 +49,8 @@ function eligibleTwitchChannelPointsChannel(
 // several seconds, and a quick restart sends stream-up within the minute.
 export const TWITCH_STREAM_DOWN_CHECK_DELAY_MS = 60_000;
 
-// The channel Moonly Farm itself is watching on Twitch, whose playback topic the
-// Hermes connection follows. Not during a manual watch: Moonly Farm is not
+// The channel Moonly Stream itself is watching on Twitch, whose playback topic the
+// Hermes connection follows. Not during a manual watch: Moonly Stream is not
 // watching then.
 function watchedTwitchChannelId(
   settings: EngineSettings,
@@ -67,7 +67,7 @@ function watchedTwitchChannelId(
 }
 
 // The watching Twitch Extension provider whose Hermes broadcast topic says
-// when to refresh it (#757), on the channel Moonly Farm itself watches.
+// when to refresh it (#757), on the channel Moonly Stream itself watches.
 function watchedExtensionBroadcast(
   settings: EngineSettings,
   state: SchedulerState,

@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 #
-# Headless Moonly Farm CLI image. Both transports (http, impersonate) use
+# Headless Moonly Stream CLI image. Both transports (http, impersonate) use
 # Node + cycletls; Kick's viewer connection uses ws. No browser is needed.
 # `serve` also serves the app UI, built here and shipped as static files.
 

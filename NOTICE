@@ -1,4 +1,4 @@
-Moonly Farm MSJ
+Moonly Stream
 Copyright 2026 TVALEJO
 
 Este producto incluye software de Lurkloot (https://github.com/jamezrin/lurkloot),
@@ -10,4 +10,4 @@ Cambios sobre Lurkloot 1.25.0:
   packages/extension/public/chatbot, packages/extension/entrypoints/kickchat.content.ts,
   packages/popup-ui/src/chat.tsx).
 - El documento offscreen (socketHost) se comparte con el audio del Chat IA.
-- Grupo "Chat IA" en la barra lateral del popup y nombre "Moonly Farm".
+- Grupo "Chat IA" en la barra lateral del popup y nombre "Moonly Stream".

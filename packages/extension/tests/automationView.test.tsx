@@ -22,14 +22,14 @@ const messages: Record<string, string> = {
   authBrowserProfileBlocked:
     "Kick rejected this browser profile. Signing in alone may not resolve it.",
   authPlatformTemporarilyUnavailable:
-    "The platform is temporarily unavailable. Moonly Farm will retry automatically.",
+    "The platform is temporarily unavailable. Moonly Stream will retry automatically.",
   signInToTwitch: "Sign in to Twitch",
   signInToKick: "Sign in to Kick",
   watchingLabel: "Watching",
   farmingLabel: "Farming",
   waitingEligibleStream: "No eligible live stream is currently available for this campaign",
   automationPausedTabClosed: "Paused — tab closed",
-  watchTabClosedPauseDetail: "You closed the farming tab, so Moonly Farm stopped farming here.",
+  watchTabClosedPauseDetail: "You closed the farming tab, so Moonly Stream stopped farming here.",
   resumeFarming: "Resume farming",
   automationPausedManualWatch: "Manual watching",
   manualWatchPauseDetail:

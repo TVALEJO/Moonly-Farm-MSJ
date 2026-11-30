@@ -86,7 +86,7 @@ export async function syncBranches({
   if (dirty) throw new Error(`refusing to synchronize with a dirty working tree:\n${dirty}`);
 
   await git(cwd, "switch", "--detach", develop);
-  await git(cwd, "config", "user.name", "Moonly Farm Release Sync[bot]");
+  await git(cwd, "config", "user.name", "Moonly Stream Release Sync[bot]");
   await git(cwd, "config", "user.email", "release-sync@moonly-farm.invalid");
 
   let mode;

@@ -13,7 +13,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const REPORT = "# Moonly Farm critical failure report\n\nREPORT BODY";
+const REPORT = "# Moonly Stream critical failure report\n\nREPORT BODY";
 
 async function mountPanel(overrides?: {
   reason?: CriticalFailureReason;

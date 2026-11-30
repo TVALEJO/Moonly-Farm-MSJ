@@ -1,9 +1,9 @@
 {
   "extensionName": {
-    "message": "Moonly Farm"
+    "message": "Moonly Stream"
   },
   "extensionStoreName": {
-    "message": "Moonly Farm - Farmer Drop Twitch & Kick"
+    "message": "Moonly Stream - Farmer Drop Twitch & Kick"
   },
   "extensionDescription": {
     "message": "Farm drop Twitch dan Kick lewat sesi browser biasa, tab bisu yang terlihat, dan mode hemat sumber daya opsional."
@@ -153,7 +153,7 @@
     "message": "Perlu tindakan"
   },
   "queueActionRequiredHint": {
-    "message": "Butuh langganan atau langkah di luar Moonly Farm. Sematkan dan favorit hanya mengubah urutan."
+    "message": "Butuh langganan atau langkah di luar Moonly Stream. Sematkan dan favorit hanya mengubah urutan."
   },
   "queueUpcoming": {
     "message": "Akan datang"
@@ -222,7 +222,7 @@
     "message": "Tindakan lanjutan"
   },
   "settingsSectionAdvancedActionsDescription": {
-    "message": "Impor, ekspor, atau reset pengaturan Moonly Farm."
+    "message": "Impor, ekspor, atau reset pengaturan Moonly Stream."
   },
   "activityTitle": {
     "message": "Aktivitas"
@@ -303,7 +303,7 @@
     "message": "Tampilkan panel di Twitch dan Kick"
   },
   "inPagePanelDescription": {
-    "message": "Menambahkan tombol Moonly Farm di twitch.tv dan kick.com yang membuka popup ini sebagai panel di halaman."
+    "message": "Menambahkan tombol Moonly Stream di twitch.tv dan kick.com yang membuka popup ini sebagai panel di halaman."
   },
   "tipCampaignPriority": {
     "message": "Seret kampanye untuk menyematkan di urutan pertama, atau beri bintang pada game agar kampanyanya selalu di atas. Sisanya mengikuti urutan yang Anda pilih di Antrean."
@@ -321,7 +321,7 @@
     "message": "Mode tanpa tab memakai lebih sedikit sumber daya dan beralih ke tab bisu jika diperlukan."
   },
   "tipCli": {
-    "message": "Lebih suka tanpa ekstensi? Moonly Farm juga tersedia sebagai CLI berbasis Docker."
+    "message": "Lebih suka tanpa ekstensi? Moonly Stream juga tersedia sebagai CLI berbasis Docker."
   },
   "tipCliAction": {
     "message": "Baca panduan CLI"
@@ -342,13 +342,13 @@
     "message": "Baca panduan terjemahan"
   },
   "tourWelcomeTitle": {
-    "message": "Selamat datang di Moonly Farm"
+    "message": "Selamat datang di Moonly Stream"
   },
   "tourWelcomeBody": {
-    "message": "Moonly Farm memfarm drop Twitch dan Kick untuk Anda di latar belakang. Mau lihat sekilas cara kerjanya? Tips: gunakan tombol panah untuk berpindah di tur ini."
+    "message": "Moonly Stream memfarm drop Twitch dan Kick untuk Anda di latar belakang. Mau lihat sekilas cara kerjanya? Tips: gunakan tombol panah untuk berpindah di tur ini."
   },
   "tourWelcomeReturningTitle": {
-    "message": "Baru di Moonly Farm: tur singkat"
+    "message": "Baru di Moonly Stream: tur singkat"
   },
   "tourWelcomeReturningBody": {
     "message": "Lihat dalam waktu kurang dari semenit apa yang baru dan mungkin terlewat. Tips: gunakan tombol panah untuk berpindah di tur ini."
@@ -408,7 +408,7 @@
     "message": "Daftar pantau"
   },
   "tourWatchlistBody": {
-    "message": "Saat tidak ada drop untuk di-farm, Moonly Farm menonton saluran ini agar Anda terus mendapat poin saluran di Twitch, serta hadiah harian dan streak tonton di Kick. Prioritas sumber tontonan di Pengaturan menentukan kapan saluran ditonton."
+    "message": "Saat tidak ada drop untuk di-farm, Moonly Stream menonton saluran ini agar Anda terus mendapat poin saluran di Twitch, serta hadiah harian dan streak tonton di Kick. Prioritas sumber tontonan di Pengaturan menentukan kapan saluran ditonton."
   },
   "tourExtensionsTitle": {
     "message": "Ekstensi Twitch"
@@ -426,10 +426,10 @@
     "message": "Tantangan harian"
   },
   "tourKickChallengesBody": {
-    "message": "Moonly Farm bisa mengklaim hadiah tantangan harian Kick untuk Anda. Aktifkan atau nonaktifkan di sini."
+    "message": "Moonly Stream bisa mengklaim hadiah tantangan harian Kick untuk Anda. Aktifkan atau nonaktifkan di sini."
   },
   "tourActivityTitle": {
-    "message": "Apa yang dilakukan Moonly Farm"
+    "message": "Apa yang dilakukan Moonly Stream"
   },
   "tourActivityBody": {
     "message": "Aktivitas mencatat setiap klaim, pergantian saluran, dan kampanye yang selesai, supaya Anda bisa melihat apa yang terjadi saat Anda pergi."
@@ -438,13 +438,13 @@
     "message": "Pengaturan yang berguna"
   },
   "tourSettingsBody": {
-    "message": "Moonly Farm sangat bisa dikonfigurasi dan tersedia dalam 17 bahasa. Gunakan kolom pencarian untuk menemukan pengaturan tertentu. Di sini juga Anda bisa mereset Moonly Farm, atau mengekspor dan mengimpor pengaturan untuk dibagikan antarkomputer dan browser."
+    "message": "Moonly Stream sangat bisa dikonfigurasi dan tersedia dalam 17 bahasa. Gunakan kolom pencarian untuk menemukan pengaturan tertentu. Di sini juga Anda bisa mereset Moonly Stream, atau mengekspor dan mengimpor pengaturan untuk dibagikan antarkomputer dan browser."
   },
   "tourDoneTitle": {
     "message": "Siap! Mari farm drop ini!"
   },
   "tourDoneBody": {
-    "message": "Masuk ke Twitch atau Kick lewat situs resminya di browser ini. Moonly Farm tidak pernah meminta kredensial Anda. Lalu aktifkan platform yang ingin Anda farm (atau keduanya)."
+    "message": "Masuk ke Twitch atau Kick lewat situs resminya di browser ini. Moonly Stream tidak pernah meminta kredensial Anda. Lalu aktifkan platform yang ingin Anda farm (atau keduanya)."
   },
   "tourFinish": {
     "message": "Ayo mulai!"
@@ -834,10 +834,10 @@
     "message": "Prioritas sumber tonton, tantangan harian, kategori, saluran dikecualikan, dan kompatibilitas Kick."
   },
   "twitchAdvancedDescription": {
-    "message": "Ketersediaan kampanye, plus transport heartbeat dan inventaris yang dipakai Moonly Farm. Ubah hanya jika Twitch berhenti bekerja."
+    "message": "Ketersediaan kampanye, plus transport heartbeat dan inventaris yang dipakai Moonly Stream. Ubah hanya jika Twitch berhenti bekerja."
   },
   "kickAdvancedDescription": {
-    "message": "Cara Moonly Farm membuka tautan klaim Kick, dan profil perilaku di baliknya. Ubah hanya jika Kick berhenti bekerja."
+    "message": "Cara Moonly Stream membuka tautan klaim Kick, dan profil perilaku di baliknya. Ubah hanya jika Kick berhenti bekerja."
   },
   "schedulerIntervalTitle": {
     "message": "Interval scheduler"
@@ -1011,7 +1011,7 @@
     "message": "Batas waktu streak menonton"
   },
   "watchStreakBudgetDescription": {
-    "message": "Berapa lama baris streak ditonton sebelum Moonly Farm lanjut, jika Twitch belum mengonfirmasi streak."
+    "message": "Berapa lama baris streak ditonton sebelum Moonly Stream lanjut, jika Twitch belum mengonfirmasi streak."
   },
   "watchStreakRetryCooldownTitle": {
     "message": "Jeda coba ulang streak menonton"
@@ -1107,7 +1107,7 @@
     "message": "Hapus centang semua untuk $1"
   },
   "rewardFilterDescription": {
-    "message": "Yang di-farm Moonly Farm di $1. Menu filter di Antrean mengubah pengaturan yang sama."
+    "message": "Yang di-farm Moonly Stream di $1. Menu filter di Antrean mengubah pengaturan yang sama."
   },
   "rewardKindsTitle": {
     "message": "Jenis hadiah"
@@ -1362,25 +1362,25 @@
     "message": "Tautan atribusi"
   },
   "githubAttribution": {
-    "message": "Moonly Farm di GitHub"
+    "message": "Moonly Stream di GitHub"
   },
   "githubAttributionShort": {
     "message": "GitHub"
   },
   "chromeWebStoreAttribution": {
-    "message": "Moonly Farm di Chrome Web Store"
+    "message": "Moonly Stream di Chrome Web Store"
   },
   "chromeWebStoreAttributionShort": {
     "message": "Chrome"
   },
   "siteAttribution": {
-    "message": "Situs web Moonly Farm"
+    "message": "Situs web Moonly Stream"
   },
   "siteAttributionShort": {
     "message": "Situs web"
   },
   "updateNoticeTitle": {
-    "message": "Moonly Farm diperbarui ke $1"
+    "message": "Moonly Stream diperbarui ke $1"
   },
   "updateNoticeBody": {
     "message": "Lihat yang baru dan apa yang berubah."
@@ -1392,7 +1392,7 @@
     "message": "Tutup pemberitahuan pembaruan"
   },
   "rateNudgeTitle": {
-    "message": "Suka Moonly Farm?"
+    "message": "Suka Moonly Stream?"
   },
   "rateNudgeBody": {
     "message": "Ulasan singkat di Chrome Web Store sangat membantu."
@@ -1407,7 +1407,7 @@
     "message": "Nanti saja"
   },
   "githubStarNudgeTitle": {
-    "message": "Moonly Farm open source"
+    "message": "Moonly Stream open source"
   },
   "githubStarNudgeBody": {
     "message": "Jika berguna, bintang GitHub membantu orang lain menemukannya. Kontribusi dipersilakan, terutama fitur dan terjemahan."
@@ -1422,7 +1422,7 @@
     "message": "CLI headless"
   },
   "cliExportDescription": {
-    "message": "Jalankan farming drop di server atau Docker dengan CLI Moonly Farm, memakai sesi login browser ini."
+    "message": "Jalankan farming drop di server atau Docker dengan CLI Moonly Stream, memakai sesi login browser ini."
   },
   "cliExportHint": {
     "message": "Mengekspor token sesi Twitch dan Kick agar “login --import” CLI bisa memakainya. Jaga file tetap pribadi — siapa pun yang memilikinya bisa memakai sesi Anda."
@@ -1461,22 +1461,22 @@
     "message": "Pilih file dan impor"
   },
   "settingsImportFailed": {
-    "message": "File itu bukan ekspor pengaturan Moonly Farm yang valid."
+    "message": "File itu bukan ekspor pengaturan Moonly Stream yang valid."
   },
   "settingsExportFailed": {
-    "message": "Moonly Farm tidak bisa mengekspor pengaturan. Coba lagi."
+    "message": "Moonly Stream tidak bisa mengekspor pengaturan. Coba lagi."
   },
   "factoryResetTitle": {
-    "message": "Setel ulang Moonly Farm"
+    "message": "Setel ulang Moonly Stream"
   },
   "factoryResetHint": {
-    "message": "Hapus semua pengaturan Moonly Farm, progres farming, dan riwayat aktivitas. Akun Twitch dan Kick tetap login."
+    "message": "Hapus semua pengaturan Moonly Stream, progres farming, dan riwayat aktivitas. Akun Twitch dan Kick tetap login."
   },
   "factoryResetButton": {
-    "message": "Setel ulang Moonly Farm"
+    "message": "Setel ulang Moonly Stream"
   },
   "factoryResetConfirm": {
-    "message": "Ini menghentikan farming, menutup tab yang dibuka Moonly Farm, dan menghapus permanen semua data Moonly Farm. Twitch dan Kick tetap login."
+    "message": "Ini menghentikan farming, menutup tab yang dibuka Moonly Stream, dan menghapus permanen semua data Moonly Stream. Twitch dan Kick tetap login."
   },
   "factoryResetCancel": {
     "message": "Batal"
@@ -1488,7 +1488,7 @@
     "message": "Mereset…"
   },
   "factoryResetFailed": {
-    "message": "Moonly Farm tidak bisa reset sepenuhnya. Coba lagi."
+    "message": "Moonly Stream tidak bisa reset sepenuhnya. Coba lagi."
   },
   "factoryResetRetry": {
     "message": "Coba reset lagi"
@@ -1629,7 +1629,7 @@
     "message": "tab terus dibuka ulang"
   },
   "criticalFailureTitle": {
-    "message": "Moonly Farm berhenti berfungsi"
+    "message": "Moonly Stream berhenti berfungsi"
   },
   "criticalFailureBodyNoProgress": {
     "message": "Error berulang dan tidak ada progres drop untuk waktu lama. Sesuatu di platform ini mungkin berubah dan ekstensi tidak lagi bisa memperoleh drop."
@@ -1770,13 +1770,13 @@
     "message": "Profil kompatibilitas Twitch"
   },
   "compatibilityTwitchProfileDescription": {
-    "message": "Pilih profil Twitch bundled atau biarkan Moonly Farm memilih otomatis."
+    "message": "Pilih profil Twitch bundled atau biarkan Moonly Stream memilih otomatis."
   },
   "compatibilityKickProfileTitle": {
     "message": "Profil kompatibilitas Kick"
   },
   "compatibilityKickProfileDescription": {
-    "message": "Pilih profil Kick bundled atau biarkan Moonly Farm memilih otomatis."
+    "message": "Pilih profil Kick bundled atau biarkan Moonly Stream memilih otomatis."
   },
   "compatibilitySectionTitle": {
     "message": "Kompatibilitas"
@@ -1902,19 +1902,19 @@
     "message": "Kick menolak profil browser ini. Masuk saja mungkin tidak menyelesaikannya."
   },
   "authCredentialCheckUnavailable": {
-    "message": "Sesi browser tidak bisa diperiksa. Moonly Farm akan mencoba lagi otomatis."
+    "message": "Sesi browser tidak bisa diperiksa. Moonly Stream akan mencoba lagi otomatis."
   },
   "authNetworkTemporarilyUnavailable": {
-    "message": "Jaringan sementara tidak tersedia. Moonly Farm akan mencoba lagi otomatis."
+    "message": "Jaringan sementara tidak tersedia. Moonly Stream akan mencoba lagi otomatis."
   },
   "authPlatformTemporarilyUnavailable": {
-    "message": "Platform sementara tidak tersedia. Moonly Farm akan mencoba lagi otomatis."
+    "message": "Platform sementara tidak tersedia. Moonly Stream akan mencoba lagi otomatis."
   },
   "automationPausedTabClosed": {
     "message": "Dijeda — tab ditutup"
   },
   "watchTabClosedPauseDetail": {
-    "message": "Anda menutup tab farming, jadi Moonly Farm berhenti farming di sini."
+    "message": "Anda menutup tab farming, jadi Moonly Stream berhenti farming di sini."
   },
   "resumeFarming": {
     "message": "Lanjutkan farming"
@@ -2127,7 +2127,7 @@
     "message": "Tidak ada kampanye $1 yang live saat ini."
   },
   "inPageOpenPanel": {
-    "message": "Buka Moonly Farm"
+    "message": "Buka Moonly Stream"
   },
   "inPageAddToWatchlist": {
     "message": "Tambahkan $1 ke daftar pantau"
@@ -2412,7 +2412,7 @@
     "message": "Belum ada riwayat aktivitas di sini"
   },
   "activityNoHistoryBody": {
-    "message": "Moonly Farm mencatat apa yang dilakukannya di sini, bukan di riwayat yang bisa Anda telusuri. Di bawah ini apa yang sedang dilakukannya sekarang."
+    "message": "Moonly Stream mencatat apa yang dilakukannya di sini, bukan di riwayat yang bisa Anda telusuri. Di bawah ini apa yang sedang dilakukannya sekarang."
   },
   "activityLastCheck": {
     "message": "Pemeriksaan terakhir"
@@ -2430,7 +2430,7 @@
     "message": "Kelola akun"
   },
   "appAccountsIntro": {
-    "message": "Masukkan Moonly Farm ke Twitch dan Kick. Sesi masuk Anda disimpan di penyimpanan pribadi Moonly Farm di mesin tempat ia berjalan. Halaman ini tidak pernah menampilkan atau menyimpan token."
+    "message": "Masukkan Moonly Stream ke Twitch dan Kick. Sesi masuk Anda disimpan di penyimpanan pribadi Moonly Stream di mesin tempat ia berjalan. Halaman ini tidak pernah menampilkan atau menyimpan token."
   },
   "appAccountSignedIn": {
     "message": "Sudah masuk"
@@ -2448,13 +2448,13 @@
     "message": "Tidak bisa diperiksa sekarang"
   },
   "appAccountSourceStored": {
-    "message": "Disimpan oleh Moonly Farm"
+    "message": "Disimpan oleh Moonly Stream"
   },
   "appAccountSourceEnvironment": {
     "message": "Dari variabel lingkungan"
   },
   "appAccountEnvironmentNote": {
-    "message": "Variabel lingkungan SA_* masih menyediakan masuk ini, jadi Moonly Farm terus memakainya apa pun yang Anda masuk atau keluarkan di sini. Hapus variabel itu dan mulai ulang Moonly Farm untuk memakai masuk dari halaman ini."
+    "message": "Variabel lingkungan SA_* masih menyediakan masuk ini, jadi Moonly Stream terus memakainya apa pun yang Anda masuk atau keluarkan di sini. Hapus variabel itu dan mulai ulang Moonly Stream untuk memakai masuk dari halaman ini."
   },
   "appAccountSignOut": {
     "message": "Keluar"
@@ -2463,7 +2463,7 @@
     "message": "Sudah keluar."
   },
   "appAccountSignedOutEnvironment": {
-    "message": "Sudah keluar, tetapi variabel lingkungan SA_* masih memasukkan Moonly Farm."
+    "message": "Sudah keluar, tetapi variabel lingkungan SA_* masih memasukkan Moonly Stream."
   },
   "appAccountNothingToForget": {
     "message": "Tidak ada masuk tersimpan untuk dihapus."
@@ -2562,7 +2562,7 @@
     "message": "Tidak dapat menjangkau $1. Coba lagi sebentar lagi."
   },
   "appErrorNetwork": {
-    "message": "Tidak dapat menjangkau Moonly Farm. Apakah moonly-farm serve masih berjalan?"
+    "message": "Tidak dapat menjangkau Moonly Stream. Apakah moonly-farm serve masih berjalan?"
   },
   "appErrorUnauthorized": {
     "message": "Token akses ditolak."
@@ -2571,22 +2571,22 @@
     "message": "Permintaan gagal ($1)."
   },
   "appErrorSettingsUnrepresentable": {
-    "message": "Moonly Farm tidak bisa menyimpan pengaturan ini ke file konfigurasinya: $1"
+    "message": "Moonly Stream tidak bisa menyimpan pengaturan ini ke file konfigurasinya: $1"
   },
   "appErrorSettingsInvalid": {
-    "message": "Moonly Farm menolak nilai ini: $1"
+    "message": "Moonly Stream menolak nilai ini: $1"
   },
   "appErrorSettingsNotSaved": {
-    "message": "Moonly Farm tidak dapat memperbarui file konfigurasinya. Tidak ada yang diubah."
+    "message": "Moonly Stream tidak dapat memperbarui file konfigurasinya. Tidak ada yang diubah."
   },
   "appErrorUnsupported": {
-    "message": "Moonly Farm tidak bisa melakukan itu di sini."
+    "message": "Moonly Stream tidak bisa melakukan itu di sini."
   },
   "appConnecting": {
-    "message": "Menghubungkan ke Moonly Farm…"
+    "message": "Menghubungkan ke Moonly Stream…"
   },
   "appUnreachableTitle": {
-    "message": "Tidak dapat menjangkau Moonly Farm"
+    "message": "Tidak dapat menjangkau Moonly Stream"
   },
   "appUnreachableBody": {
     "message": "Jalankan dengan moonly-farm serve, lalu coba lagi."
@@ -2595,7 +2595,7 @@
     "message": "Coba lagi"
   },
   "appConnectionLost": {
-    "message": "Koneksi ke Moonly Farm terputus. Mencoba lagi…"
+    "message": "Koneksi ke Moonly Stream terputus. Mencoba lagi…"
   },
   "appDismiss": {
     "message": "Tutup"
@@ -2604,7 +2604,7 @@
     "message": "Token akses"
   },
   "appTokenBody": {
-    "message": "Moonly Farm ini memerlukan token aksesnya, yaitu nilai MOONLY_FARM_SERVE_TOKEN. Token hanya disimpan di tab browser ini."
+    "message": "Moonly Stream ini memerlukan token aksesnya, yaitu nilai MOONLY_FARM_SERVE_TOKEN. Token hanya disimpan di tab browser ini."
   },
   "appTokenRejected": {
     "message": "Token itu ditolak. Periksa dan coba lagi."

@@ -168,7 +168,7 @@ export interface WatchStreakAccrualInput {
   // with no heartbeat yet) is not healthy yet, but not failing either: it
   // neither accrues nor counts towards the failure bound.
   settling?: boolean;
-  // A manual watch or another pause: Moonly Farm is not the one watching.
+  // A manual watch or another pause: Moonly Stream is not the one watching.
   paused: boolean;
   now: number;
   policy: WatchStreakPolicy;

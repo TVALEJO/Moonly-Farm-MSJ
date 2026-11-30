@@ -58,7 +58,7 @@ export function GamesPanel({
   shared,
   onSharedChange,
 }: {
-  // Moonly Farm: copia la selección de juegos de la otra plataforma (por nombre).
+  // Moonly Stream: copia la selección de juegos de la otra plataforma (por nombre).
   copyFrom?: { label: string; run(): Promise<string> };
   shared?: boolean;
   onSharedChange?(next: boolean): Promise<string>;

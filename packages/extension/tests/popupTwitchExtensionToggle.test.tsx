@@ -21,7 +21,7 @@ function providerSwitch(container: Element): HTMLButtonElement {
 }
 
 describe("popup Twitch extension toggle", () => {
-  // Moonly Farm: Fortnite/NoPixel salieron del riel; viven en Ajustes → Twitch.
+  // Moonly Stream: Fortnite/NoPixel salieron del riel; viven en Ajustes → Twitch.
   it.skip("reflects the committed setting without waiting for the follow-up tick", async () => {
     document.body.innerHTML = "<div id=app></div>";
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);

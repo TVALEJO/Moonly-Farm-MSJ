@@ -189,7 +189,7 @@ export function SettingsView({
     [sections, t, query],
   );
   const searching = query.trim().length > 0;
-  // Moonly Farm: Fortnite y NoPixel son configuración avanzada. Se ven al
+  // Moonly Stream: Fortnite y NoPixel son configuración avanzada. Se ven al
   // activarlas aquí o si ya hay alguna encendida.
   const anyExtensionOn = Boolean(
     settings.twitchExtensions?.nopixel?.enabled || settings.twitchExtensions?.fortnite?.enabled,
@@ -675,7 +675,7 @@ function ActionButton({
   );
 }
 
-// Moonly Farm: Ajustes en pestañas, con lo esencial a la vista y el resto en "Más opciones".
+// Moonly Stream: Ajustes en pestañas, con lo esencial a la vista y el resto en "Más opciones".
 type SettingsTab = "general" | "twitch" | "kick" | "advanced";
 const SETTINGS_TABS: { id: SettingsTab; label: string }[] = [
   { id: "general", label: "General" },

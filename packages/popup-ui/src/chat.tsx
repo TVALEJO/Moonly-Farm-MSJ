@@ -1,4 +1,4 @@
-// Moonly Farm · Chat IA — vistas del bot de chat dentro del popup de Moonly Farm.
+// Moonly Stream · Chat IA — vistas del bot de chat dentro del popup de Moonly Stream.
 // El bot vive en el service worker (packages/extension/src/chatbot/bot.ts) y guarda
 // sus datos con el prefijo "kac." en chrome.storage; sus mensajes llevan ns: "kac".
 import { GlassTabs } from "./settings";

@@ -86,7 +86,7 @@ function expectStep(container: HTMLElement, step: (typeof TOUR_STEPS)[number]): 
 }
 
 describe("popup frame in tour mode", () => {
-  // Moonly Farm: el paso de extensiones apunta a Ajustes → Twitch (necesita el permiso del host).
+  // Moonly Stream: el paso de extensiones apunta a Ajustes → Twitch (necesita el permiso del host).
   it.each(TOUR_STEPS.filter((step) => step.id !== "extensions").map((step) => [step.id, step] as const))(
     "shows every target of the %s step",
     async (_id, step) => {
@@ -98,7 +98,7 @@ describe("popup frame in tour mode", () => {
     },
   );
 
-  // Moonly Farm: Fortnite/NoPixel salieron del riel; viven en Ajustes → Twitch.
+  // Moonly Stream: Fortnite/NoPixel salieron del riel; viven en Ajustes → Twitch.
 
   it.skip("follows the tour from step to step in one frame", async () => {
     const adapter = createDemoPopupAdapter({ scenario: "tour" });

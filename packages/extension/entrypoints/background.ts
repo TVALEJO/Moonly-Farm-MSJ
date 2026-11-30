@@ -193,8 +193,8 @@ let platformWebSocket: WebSocketFactory = createAdmittedWebSocketFactory(
   createBrowserWebSocket,
 );
 
-// Moonly Farm: el documento offscreen es uno solo y lo comparten el socket host
-// de Moonly Farm y el audio del Chat IA. Mientras el bot está conectado a un live
+// Moonly Stream: el documento offscreen es uno solo y lo comparten el socket host
+// de Moonly Stream y el audio del Chat IA. Mientras el bot está conectado a un live
 // no se cierra; en su lugar se le pide al documento que rehaga su Worker.
 async function sharedDocumentOpen(): Promise<boolean> {
   return (
@@ -592,7 +592,7 @@ const dispatchRuntimeMessage = createRuntimeMessageDispatcher({
 
 export default defineBackground(() => {
   installChromeSocketHost();
-  // Moonly Farm · Chat IA (solo Chrome: necesita el documento offscreen para el audio)
+  // Moonly Stream · Chat IA (solo Chrome: necesita el documento offscreen para el audio)
   if (chromeOffscreen?.offscreen) {
     installChatBot({
       ensureDocument: async () => {
@@ -666,7 +666,7 @@ export default defineBackground(() => {
     await reconcileExtensions();
   });
 
-  // Las alarmas del Chat IA (kac-*) no son trabajos de Moonly Farm: runBackgroundJob las ignora.
+  // Las alarmas del Chat IA (kac-*) no son trabajos de Moonly Stream: runBackgroundJob las ignora.
   browser.alarms.onAlarm.addListener(createBackgroundAlarmListener(controller));
 
   async function reconsiderTab(tabId: number, url: string | undefined): Promise<void> {

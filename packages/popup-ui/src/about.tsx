@@ -5,26 +5,26 @@ import { GITHUB_REPO_URL, SITE_URL } from "./constants";
 import { SettingsSection } from "./settingsControls";
 import { Tip } from "./tooltip";
 
-// Where Moonly Farm lives, as the last section of Settings: the version and the
+// Where Moonly Stream lives, as the last section of Settings: the version and the
 // links that used to sit in a footer under the page.
 export function AboutSection({ version }: { version: string }): React.ReactElement {
   const t = useT();
   return (
     <SettingsSection
       id="about"
-      title="Moonly Farm MSJ"
-      description={`v${version} · basado en Moonly Farm (Apache-2.0)`}
+      title="Moonly Stream"
+      description={`v${version} · basado en Moonly Stream (Apache-2.0)`}
       collapsible={false}
     >
       <nav aria-label={t("attributionLinks")} className="flex flex-wrap items-center gap-1.5 py-1">
         <AboutLink
           href="https://github.com/TVALEJO/Moonly-Stream"
-          label="Moonly Farm MSJ en GitHub"
-          text="Moonly Farm"
+          label="Moonly Stream en GitHub"
+          text="Moonly Stream"
         >
           <GithubIcon />
         </AboutLink>
-        <AboutLink href={GITHUB_REPO_URL} label="Moonly Farm, el proyecto original, en GitHub" text="Moonly Farm">
+        <AboutLink href={GITHUB_REPO_URL} label="Moonly Stream, el proyecto original, en GitHub" text="Moonly Stream">
           <GithubIcon />
         </AboutLink>
         <AboutLink href={SITE_URL} label={t("siteAttribution")} text={t("siteAttributionShort")}>

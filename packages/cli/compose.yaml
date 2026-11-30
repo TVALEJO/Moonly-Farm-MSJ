@@ -1,4 +1,4 @@
-# Moonly Farm in Docker with the app UI: `moonly-farm serve` farms like `run` and
+# Moonly Stream in Docker with the app UI: `moonly-farm serve` farms like `run` and
 # serves the app at http://127.0.0.1:8420.
 #
 #   echo "MOONLY_FARM_SERVE_TOKEN=$(openssl rand -hex 32)" > .env

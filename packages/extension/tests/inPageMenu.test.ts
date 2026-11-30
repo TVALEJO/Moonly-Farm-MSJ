@@ -98,7 +98,7 @@ describe("in-page nav menu", () => {
 
     await openMenu();
 
-    expect(menuItems()).toEqual(["Open Moonly Farm", "Add summit1g to the watchlist"]);
+    expect(menuItems()).toEqual(["Open Moonly Stream", "Add summit1g to the watchlist"]);
   });
 
   it("sends the addition as one change, not a copy of the whole list", async () => {
@@ -160,7 +160,7 @@ describe("in-page nav menu", () => {
 
     await openMenu();
 
-    expect(menuItems()).toEqual(["Open Moonly Farm"]);
+    expect(menuItems()).toEqual(["Open Moonly Stream"]);
   });
 
   it("closes on Escape", async () => {
@@ -189,7 +189,7 @@ describe("in-page nav menu", () => {
     await settle();
 
     expect(globalThis.document.querySelectorAll("#moonly-farm-nav-menu")).toHaveLength(1);
-    expect(menuItems()).toEqual(["Open Moonly Farm", "Add summit1g to the watchlist"]);
+    expect(menuItems()).toEqual(["Open Moonly Stream", "Add summit1g to the watchlist"]);
   });
 
   it("keeps the button reported as expanded while the panel is open behind a closed menu", async () => {

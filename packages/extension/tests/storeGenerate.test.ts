@@ -76,7 +76,7 @@ function bundleDirectory() {
 const quiet = () => {};
 const pathsFor = (bundle: string) => ({ ...PATHS, bundle, build: "/not-built" });
 
-describe("the Moonly Farm listing profile", () => {
+describe("the Moonly Stream listing profile", () => {
   it("has a readiness check for every story a screenshot renders", () => {
     for (const shot of SCREENSHOTS as { file: string; story: string }[]) {
       expect(STORY_READINESS[shot.story as keyof typeof STORY_READINESS], shot.file).toBeDefined();
@@ -258,7 +258,7 @@ describe("the generate command", () => {
   });
 });
 
-describe("syncing through the Moonly Farm entry point", () => {
+describe("syncing through the Moonly Stream entry point", () => {
   async function generated(version = "9.9.9") {
     const bundle = bundleDirectory();
     const root = bundleDirectory();

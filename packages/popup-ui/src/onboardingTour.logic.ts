@@ -57,7 +57,7 @@ export const TOUR_STEPS: readonly TourStep[] = [
   step("watchlist", "twitch", "watchlist", ['[data-tour="watchlist"]'], "tourWatchlistTitle", {
     railView: "watchlist",
   }),
-  // Moonly Farm: Fortnite/NoPixel viven en Ajustes → Twitch, no en el riel.
+  // Moonly Stream: Fortnite/NoPixel viven en Ajustes → Twitch, no en el riel.
   step("extensions", "twitch", "settings", ['[data-tour="settings-twitch-extensions"]'], "tourExtensionsTitle", {
     settingsFocus: "twitch",
   }),

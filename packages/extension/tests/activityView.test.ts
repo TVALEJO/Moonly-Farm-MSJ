@@ -712,7 +712,7 @@ describe("activity export", () => {
     );
 
     expect(text.split("\n\n")[0].split("\n")).toEqual([
-      "Moonly Farm activity log",
+      "Moonly Stream activity log",
       "version: 1.9.0",
       "platform: kick",
       "locale: en",
@@ -729,7 +729,7 @@ describe("activity export", () => {
   it("labels the diagnostics view and handles an empty list", () => {
     const text = buildActivityExport({ ...exportInput, diagnostics: true, events: [] }, t);
 
-    expect(text).toContain("Moonly Farm diagnostics log");
+    expect(text).toContain("Moonly Stream diagnostics log");
     expect(text).toContain("events: 0");
     expect(text.trimEnd().endsWith("(no events)")).toBe(true);
   });

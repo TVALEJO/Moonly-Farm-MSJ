@@ -67,7 +67,7 @@ describe("dashboard locators against real page snapshots", () => {
     const field = dashboardFor(page).descriptionControl();
 
     expect(await field.count()).toBe(1);
-    expect(await field.inputValue()).toMatch(/^Moonly Farm /);
+    expect(await field.inputValue()).toMatch(/^Moonly Stream /);
   });
 
   // These snapshots were taken while the item was in review, which is what the
@@ -86,7 +86,7 @@ describe("dashboard locators against real page snapshots", () => {
     await load("es");
     const dashboard = dashboardFor(page);
 
-    expect(await dashboard.packageText("Title from package")).toMatch(/Moonly Farm/);
+    expect(await dashboard.packageText("Title from package")).toMatch(/Moonly Stream/);
     expect(await dashboard.packageText("Summary from package")).not.toBe("");
   });
 

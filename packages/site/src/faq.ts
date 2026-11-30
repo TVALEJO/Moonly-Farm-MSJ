@@ -8,7 +8,7 @@ export interface FaqItem {
 
 export const multipleAccountsFaq: FaqItem = {
   q: "Can I farm drops on multiple accounts at once?",
-  a: "Yes, one account per browser profile. The extension farms whichever account is signed in to the browser it runs in, so create a separate profile for each account (in Chrome, click your profile icon in the top-right corner), sign in to a different Twitch or Kick account in each one, and install Moonly Farm in every profile. Each profile farms on its own with its own settings; there is no single dashboard across them. For many accounts, the headless CLI works the same way: give each account its own config directory, or its own Docker container and data volume.",
+  a: "Yes, one account per browser profile. The extension farms whichever account is signed in to the browser it runs in, so create a separate profile for each account (in Chrome, click your profile icon in the top-right corner), sign in to a different Twitch or Kick account in each one, and install Moonly Stream in every profile. Each profile farms on its own with its own settings; there is no single dashboard across them. For many accounts, the headless CLI works the same way: give each account its own config directory, or its own Docker container and data volume.",
 };
 
 // Twitch landing page (/twitch-drops-farmer). Deliberately different questions
@@ -17,12 +17,12 @@ export const multipleAccountsFaq: FaqItem = {
 // headless CLI.
 export const twitchFaqItems: FaqItem[] = [
   {
-    q: "How does Moonly Farm farm Twitch Drops automatically?",
+    q: "How does Moonly Stream farm Twitch Drops automatically?",
     a: "It reads your Twitch inventory and the live drops directory to work out which campaigns you can still earn, picks a channel that is actually live in the campaign's game and has drops enabled, and keeps your watch time counting there. When a campaign ends, a stream goes offline, or a reward tier completes, it re-routes to the next eligible channel on its own.",
   },
   {
     q: "Do I need to keep a Twitch tab open?",
-    a: "No. The default mode sends the same minute-watched heartbeat Twitch's own player sends, with no video tab open at all, so your machine stays cool and your bandwidth stays free. If those heartbeats ever stop registering progress, Moonly Farm falls back to a pinned, muted twitch.tv tab automatically so the drop keeps moving.",
+    a: "No. The default mode sends the same minute-watched heartbeat Twitch's own player sends, with no video tab open at all, so your machine stays cool and your bandwidth stays free. If those heartbeats ever stop registering progress, Moonly Stream falls back to a pinned, muted twitch.tv tab automatically so the drop keeps moving.",
   },
   {
     q: "Does it claim Twitch Drops and channel points for me?",
@@ -48,12 +48,12 @@ export const twitchFaqItems: FaqItem[] = [
 // cards, and the Cloudflare-fingerprint constraint on the headless path.
 export const kickFaqItems: FaqItem[] = [
   {
-    q: "How does Moonly Farm farm Kick Drops automatically?",
+    q: "How does Moonly Stream farm Kick Drops automatically?",
     a: "It follows Kick's live drops campaigns, picks a channel streaming the campaign's category right now, and holds a viewer session on it so the drop's watch timer advances. As campaigns finish or a streamer ends their broadcast, it moves to the next channel that still counts toward a reward you have not earned.",
   },
   {
     q: "How fast does it notice a new Kick campaign?",
-    a: "Usually within seconds. Alongside its regular polling, Moonly Farm subscribes to Kick's realtime campaign channel and gets pushed a signal the moment a campaign starts in a category you farm — which is what makes short flash-drop windows catchable at all instead of being missed between polls.",
+    a: "Usually within seconds. Alongside its regular polling, Moonly Stream subscribes to Kick's realtime campaign channel and gets pushed a signal the moment a campaign starts in a category you farm — which is what makes short flash-drop windows catchable at all instead of being missed between polls.",
   },
   {
     q: "Does it claim Kick Drops and daily challenges?",
@@ -61,7 +61,7 @@ export const kickFaqItems: FaqItem[] = [
   },
   {
     q: "Does Kick farming need a visible tab?",
-    a: "Usually not. Moonly Farm opens Kick's viewer socket directly from the extension's background worker, which advances the watch timer with no video playing. Because that socket is opened from the extension rather than from kick.com itself, Kick can occasionally refuse the handshake — when that happens Moonly Farm notices the watch is unhealthy and falls back to a pinned, muted kick.com tab, so farming carries on either way.",
+    a: "Usually not. Moonly Stream opens Kick's viewer socket directly from the extension's background worker, which advances the watch timer with no video playing. Because that socket is opened from the extension rather than from kick.com itself, Kick can occasionally refuse the handshake — when that happens Moonly Stream notices the watch is unhealthy and falls back to a pinned, muted kick.com tab, so farming carries on either way.",
   },
   {
     q: "Can I farm Kick Drops headless, in Docker?",
@@ -76,20 +76,20 @@ export const kickFaqItems: FaqItem[] = [
 // The homepage FAQ, rendered in its accordion and its FAQPage structured data.
 export const homeFaqItems: FaqItem[] = [
   {
-    q: "Is Moonly Farm really free?",
-    a: "Yes. The browser extension, headless CLI, and Docker image are free and open source. There are no subscriptions or paywalled features, and you do not need a separate Moonly Farm account.",
+    q: "Is Moonly Stream really free?",
+    a: "Yes. The browser extension, headless CLI, and Docker image are free and open source. There are no subscriptions or paywalled features, and you do not need a separate Moonly Stream account.",
   },
   {
     q: "What do I need to get started?",
-    a: "Install the extension from the Chrome Web Store in a compatible Chromium browser, then sign in to Twitch or Kick as usual. Choose your games and enable farming. Some campaigns also require linking your game account; Moonly Farm cannot complete that step for you.",
+    a: "Install the extension from the Chrome Web Store in a compatible Chromium browser, then sign in to Twitch or Kick as usual. Choose your games and enable farming. Some campaigns also require linking your game account; Moonly Stream cannot complete that step for you.",
   },
   {
     q: "Does my browser need to stay open?",
-    a: "Yes, when you use the extension. Your computer must stay awake and your browser must remain running. Background farming can work without a video tab; if it stalls, Moonly Farm can fall back to a muted tab. For a machine without a desktop browser, use the headless CLI or Docker image.",
+    a: "Yes, when you use the extension. Your computer must stay awake and your browser must remain running. Background farming can work without a video tab; if it stalls, Moonly Stream can fall back to a muted tab. For a machine without a desktop browser, use the headless CLI or Docker image.",
   },
   {
-    q: "Can I watch streams myself while Moonly Farm is farming?",
-    a: "Yes. When Moonly Farm detects that you are watching a stream yourself, it pauses farming, and it resumes automatically once you pause, close, or switch away from that stream. You can turn this off in Settings under Appearance & behavior (Pause when watching manually), but watching several channels at the same time is not recommended: Twitch and Kick may not count your watch time correctly when more than one stream is playing, and the result is undefined.",
+    q: "Can I watch streams myself while Moonly Stream is farming?",
+    a: "Yes. When Moonly Stream detects that you are watching a stream yourself, it pauses farming, and it resumes automatically once you pause, close, or switch away from that stream. You can turn this off in Settings under Appearance & behavior (Pause when watching manually), but watching several channels at the same time is not recommended: Twitch and Kick may not count your watch time correctly when more than one stream is playing, and the result is undefined.",
   },
   multipleAccountsFaq,
   {
@@ -102,6 +102,6 @@ export const homeFaqItems: FaqItem[] = [
   },
   {
     q: "Will it work with every campaign?",
-    a: "Moonly Farm discovers campaigns from Twitch and Kick, but earning a reward still depends on campaign availability, eligible channels, and your account meeting the requirements. It is an independent, unofficial tool. Platform changes can affect farming, and rewards are not guaranteed.",
+    a: "Moonly Stream discovers campaigns from Twitch and Kick, but earning a reward still depends on campaign availability, eligible channels, and your account meeting the requirements. It is an independent, unofficial tool. Platform changes can affect farming, and rewards are not guaranteed.",
   },
 ];

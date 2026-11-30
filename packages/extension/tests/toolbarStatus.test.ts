@@ -160,13 +160,13 @@ describe("toolbarTitle", () => {
       }),
     );
     expect(await toolbarTitle(view, englishTranslate)).toBe(
-      "Moonly Farm\nTwitch: farming\nKick: signed out",
+      "Moonly Stream\nTwitch: farming\nKick: signed out",
     );
   });
 
   it("says farming is off when nothing is enabled", async () => {
     expect(await toolbarTitle(deriveToolbarView(settings({}), state()), englishTranslate)).toBe(
-      "Moonly Farm\nFarming is off",
+      "Moonly Stream\nFarming is off",
     );
   });
 });
@@ -227,7 +227,7 @@ describe("createToolbarStatusApplier", () => {
     release();
     await Promise.all([older, newer]);
     expect(action.setIcon.mock.calls.at(-1)).toEqual([{ path: toolbarIconPaths("off") }]);
-    expect(action.setTitle.mock.calls.at(-1)).toEqual([{ title: "Moonly Farm\nFarming is off" }]);
+    expect(action.setTitle.mock.calls.at(-1)).toEqual([{ title: "Moonly Stream\nFarming is off" }]);
   });
 
   it("swallows browser failures and tolerates a missing action API", async () => {

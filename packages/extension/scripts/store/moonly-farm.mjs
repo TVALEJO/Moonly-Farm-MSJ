@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 
-// Everything about the Moonly Farm listing that is not about uploading it. The
+// Everything about the Moonly Stream listing that is not about uploading it. The
 // generators here turn the built popup and the repository's own text into a
 // bundle; @moonly-farm/store-sync reads that bundle and knows nothing of this.
 
