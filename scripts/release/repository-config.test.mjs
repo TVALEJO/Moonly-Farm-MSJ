@@ -88,7 +88,7 @@ test("removes classic protection only after both rulesets read back", async () =
     ),
   }));
   const client = {
-    repoPath: (path) => `/repos/TVAlejo20/Moonly-Farm-MSJ${path}`,
+    repoPath: (path) => `/repos/TVALEJO/Moonly-Farm-MSJ${path}`,
     async request(path, init = {}) {
       calls.push({ path, init });
       if (path.endsWith("/rulesets") && !init.method) return [];
@@ -110,8 +110,8 @@ test("removes classic protection only after both rulesets read back", async () =
   assert.deepEqual(
     deletes.map(({ path }) => path),
     [
-      "/repos/TVAlejo20/Moonly-Farm-MSJ/branches/main/protection",
-      "/repos/TVAlejo20/Moonly-Farm-MSJ/branches/develop/protection",
+      "/repos/TVALEJO/Moonly-Farm-MSJ/branches/main/protection",
+      "/repos/TVALEJO/Moonly-Farm-MSJ/branches/develop/protection",
     ],
   );
   const lastRulesetRead = calls
@@ -129,11 +129,11 @@ function previewClient(initial) {
   const created = [];
   return {
     created,
-    repoPath: (path) => `/repos/TVAlejo20/Moonly-Farm-MSJ${path}`,
+    repoPath: (path) => `/repos/TVALEJO/Moonly-Farm-MSJ${path}`,
     async request(path, init = {}) {
       assert.equal(
         path,
-        "/repos/TVAlejo20/Moonly-Farm-MSJ/environments/preview/deployment-branch-policies",
+        "/repos/TVALEJO/Moonly-Farm-MSJ/environments/preview/deployment-branch-policies",
       );
       if (init.method === "POST") {
         created.push(init.body.name);
@@ -160,7 +160,7 @@ test("an already configured preview environment is left untouched", async () => 
 
 test("a preview policy that does not read back is a failure", async () => {
   const client = {
-    repoPath: (path) => `/repos/TVAlejo20/Moonly-Farm-MSJ${path}`,
+    repoPath: (path) => `/repos/TVALEJO/Moonly-Farm-MSJ${path}`,
     async request(path, init = {}) {
       if (init.method === "POST") return {};
       return { branch_policies: [{ name: "main", type: "branch" }] };

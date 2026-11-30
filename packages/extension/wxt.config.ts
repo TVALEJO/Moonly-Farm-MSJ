@@ -125,7 +125,7 @@ export default defineConfig({
     },
     browser_specific_settings: {
       gecko: {
-        id: "moonly-farm@TVAlejo20.name",
+        id: "moonly-farm@TVALEJO.name",
         strict_min_version: "140.0",
         data_collection_permissions: {
           required: ["none"],

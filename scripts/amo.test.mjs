@@ -98,13 +98,13 @@ function fakeAmo(routes) {
   const client = new AddonsClient({
     issuer: "user:1:2",
     secret: "s3cret",
-    addonId: "moonly-farm@TVAlejo20.name",
+    addonId: "moonly-farm@TVALEJO.name",
     fetchImpl,
   });
   return { client, calls };
 }
 
-const addon = "/api/v5/addons/addon/moonly-farm%40TVAlejo20.name";
+const addon = "/api/v5/addons/addon/moonly-farm%40TVALEJO.name";
 const publishArgs = (client) => ({
   client,
   version: "1.25.0",

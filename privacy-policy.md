@@ -35,4 +35,4 @@ The extension does not use remote code. All extension code is included in the in
 
 ## Contact
 
-For privacy questions about Moonly Farm, contact the developer at jaime@TVAlejo20.name.
+For privacy questions about Moonly Farm, contact the developer at jaime@TVALEJO.name.

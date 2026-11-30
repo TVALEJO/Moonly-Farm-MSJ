@@ -74,7 +74,7 @@ jobs:
     # {prerelease, production}), while the environment name comes from the two-environment model.
     environment:
       name: ${{ inputs.channel == 'production' && 'production' || 'preview' }}
-      url: ${{ inputs.channel == 'production' && 'https://github.com/TVAlejo20/Moonly-Farm-MSJ' || 'https://github.com/TVAlejo20/Moonly-Farm-MSJ' }}
+      url: ${{ inputs.channel == 'production' && 'https://github.com/TVALEJO/Moonly-Farm-MSJ' || 'https://github.com/TVALEJO/Moonly-Farm-MSJ' }}
     steps:
       # The local deployment action comes from the trusted caller commit. Candidate source remains
       # confined to the credential-free build job and crosses this boundary only as checksummed data.
@@ -97,6 +97,6 @@ jobs:
         env:
           DEPLOY_CHANNEL: ${{ inputs.channel }}
           SOURCE_REF: ${{ inputs.ref }}
-          DEPLOY_URL: ${{ inputs.channel == 'production' && 'https://github.com/TVAlejo20/Moonly-Farm-MSJ' || 'https://github.com/TVAlejo20/Moonly-Farm-MSJ' }}
+          DEPLOY_URL: ${{ inputs.channel == 'production' && 'https://github.com/TVALEJO/Moonly-Farm-MSJ' || 'https://github.com/TVALEJO/Moonly-Farm-MSJ' }}
         run: |
           printf '## Site deployed\n\n- Channel: `%s`\n- Source ref: `%s`\n- URL: %s\n' "$DEPLOY_CHANNEL" "$SOURCE_REF" "$DEPLOY_URL" >> "$GITHUB_STEP_SUMMARY"

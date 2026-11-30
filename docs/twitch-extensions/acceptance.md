@@ -2,7 +2,7 @@
 
 Scope: ship a reusable extension-support foundation and NoPixelV/Fortnite automation without requiring any Twitch channel tab, player, supervisor or overlay iframe. This audit preserves the full scope, including eligible-channel switching, giveaway joining and reward delivery. PR #541 remains draft; implementation coverage does not establish authenticated live earning.
 
-Audited implementation: `a6aacaf5`. Latest CI run [34751942993](https://github.com/TVAlejo20/Moonly-Farm-MSJ/actions/runs/34751942993) passed verification, Chromium/Firefox packaging and both Docker architectures. Local `pnpm check` passed 2,186 extension tests, 196 CLI tests, script tests, workspace typechecks and site build. Test evidence below is deterministic; it cannot replace the live gates.
+Audited implementation: `a6aacaf5`. Latest CI run [34751942993](https://github.com/TVALEJO/Moonly-Farm-MSJ/actions/runs/34751942993) passed verification, Chromium/Firefox packaging and both Docker architectures. Local `pnpm check` passed 2,186 extension tests, 196 CLI tests, script tests, workspace typechecks and site build. Test evidence below is deterministic; it cannot replace the live gates.
 
 | Requirement | Current implementation evidence | Acceptance status |
 | --- | --- | --- |
