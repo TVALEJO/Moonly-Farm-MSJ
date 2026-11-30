@@ -16,10 +16,10 @@ import {
   type SettingsMigrationDiagnostic,
 } from "./settingsSchema";
 
-export const SETTINGS_EXPORT_KIND = "lurkloot-settings";
+export const SETTINGS_EXPORT_KIND = "moonly-farm-settings";
 
 // Generic over the settings shape so each host can alias it to its own
-// settings type (ExtensionSettings here, CliSettings in @lurkloot/cli)
+// settings type (ExtensionSettings here, CliSettings in @moonly-farm/cli)
 // without redeclaring the shared kind/schemaVersion/exportedAt envelope.
 export interface SettingsExportEnvelope<TSettings> {
   kind: typeof SETTINGS_EXPORT_KIND;
@@ -32,7 +32,7 @@ export type SettingsExportPayload = SettingsExportEnvelope<ExtensionSettings>;
 
 export class InvalidSettingsImportError extends Error {
   constructor(reason: string) {
-    super(`Not a lurkloot settings file: ${reason}`);
+    super(`Not a moonly-farm settings file: ${reason}`);
     this.name = "InvalidSettingsImportError";
   }
 }

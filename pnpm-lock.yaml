@@ -20,16 +20,16 @@ importers:
 
   packages/app-ui:
     dependencies:
-      '@lurkloot/core':
+      '@moonly-farm/core':
         specifier: workspace:*
         version: link:../core
-      '@lurkloot/locales':
+      '@moonly-farm/locales':
         specifier: workspace:*
         version: link:../locales
-      '@lurkloot/popup-ui':
+      '@moonly-farm/popup-ui':
         specifier: workspace:*
         version: link:../popup-ui
-      '@lurkloot/shared':
+      '@moonly-farm/shared':
         specifier: workspace:*
         version: link:../shared
       lucide-react:
@@ -78,10 +78,10 @@ importers:
 
   packages/cli:
     dependencies:
-      '@lurkloot/core':
+      '@moonly-farm/core':
         specifier: workspace:*
         version: link:../core
-      '@lurkloot/shared':
+      '@moonly-farm/shared':
         specifier: workspace:*
         version: link:../shared
       cycletls:
@@ -97,7 +97,7 @@ importers:
         specifier: ^18.0.0
         version: 18.2.0
     devDependencies:
-      '@lurkloot/app-ui':
+      '@moonly-farm/app-ui':
         specifier: workspace:*
         version: link:../app-ui
       '@types/node':
@@ -121,7 +121,7 @@ importers:
 
   packages/core:
     dependencies:
-      '@lurkloot/shared':
+      '@moonly-farm/shared':
         specifier: workspace:*
         version: link:../shared
     devDependencies:
@@ -140,19 +140,19 @@ importers:
       '@dnd-kit/react':
         specifier: ^0.5.0
         version: 0.5.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@lurkloot/core':
+      '@moonly-farm/core':
         specifier: workspace:*
         version: link:../core
-      '@lurkloot/locales':
+      '@moonly-farm/locales':
         specifier: workspace:*
         version: link:../locales
-      '@lurkloot/popup-ui':
+      '@moonly-farm/popup-ui':
         specifier: workspace:*
         version: link:../popup-ui
-      '@lurkloot/shared':
+      '@moonly-farm/shared':
         specifier: workspace:*
         version: link:../shared
-      '@lurkloot/store-sync':
+      '@moonly-farm/store-sync':
         specifier: workspace:*
         version: link:../store-sync
       '@vitejs/plugin-react':
@@ -228,7 +228,7 @@ importers:
 
   packages/locales:
     dependencies:
-      '@lurkloot/shared':
+      '@moonly-farm/shared':
         specifier: workspace:*
         version: link:../shared
     devDependencies:
@@ -256,10 +256,10 @@ importers:
       '@fontsource-variable/geist-mono':
         specifier: ^5.3.0
         version: 5.3.0
-      '@lurkloot/locales':
+      '@moonly-farm/locales':
         specifier: workspace:*
         version: link:../locales
-      '@lurkloot/shared':
+      '@moonly-farm/shared':
         specifier: workspace:*
         version: link:../shared
       lucide-react:
@@ -317,10 +317,10 @@ importers:
       '@fontsource-variable/geist-mono':
         specifier: ^5.1.1
         version: 5.3.0
-      '@lurkloot/popup-ui':
+      '@moonly-farm/popup-ui':
         specifier: workspace:*
         version: link:../popup-ui
-      '@lurkloot/shared':
+      '@moonly-farm/shared':
         specifier: workspace:*
         version: link:../shared
       '@tailwindcss/vite':

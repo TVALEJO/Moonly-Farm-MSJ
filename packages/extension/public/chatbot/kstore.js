@@ -1,4 +1,4 @@
-// Moonly Farm · Chat IA: espacio propio de datos y mensajes, separado de los de Lurkloot.
+// Moonly Farm · Chat IA: espacio propio de datos y mensajes, separado de los de Moonly Farm.
 (() => {
   const P = 'kac.';
   const wrap = (area) => ({

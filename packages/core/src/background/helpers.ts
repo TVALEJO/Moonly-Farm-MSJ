@@ -7,13 +7,13 @@ import type {
   SchedulerState,
   WatchReasonCode,
   WatchSession,
-} from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/models";
 import type {
   ActivityEvent,
   EngineEvent,
   EventEmitter,
   FarmingStopReason,
-} from "@lurkloot/shared/events";
+} from "@moonly-farm/shared/events";
 import type { SettingsEffects } from "./stateTransaction";
 import type { TickDiagnosticContext, TickTrigger } from "./types";
 

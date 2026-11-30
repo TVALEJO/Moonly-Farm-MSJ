@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
-import { KickChatPresenceClient, kickChatChannels } from "@lurkloot/core/kick/chatPresence";
+import { KickChatPresenceClient, kickChatChannels } from "@moonly-farm/core/kick/chatPresence";
 import {
   KickRealtimeConnection,
   kickRealtimeNegotiation,
   kickRealtimePost,
   type KickRealtimeEndpoint,
   type KickRealtimeStatus,
-} from "@lurkloot/core/kick/realtime";
-import { SafeFetchError } from "@lurkloot/core/fetchError";
+} from "@moonly-farm/core/kick/realtime";
+import { SafeFetchError } from "@moonly-farm/core/fetchError";
 import { kickAdapter } from "./helpers/adapters";
 
 class FakeConnection {

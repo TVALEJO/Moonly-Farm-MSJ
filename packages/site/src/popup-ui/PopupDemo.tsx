@@ -22,7 +22,7 @@ export default function PopupDemo({ frameless = false }: { frameless?: boolean }
       ref={hostRef}
       className="sg-demo__host"
       data-lenis-prevent
-      aria-label="Lurkloot popup — interactive demo"
+      aria-label="Moonly Farm popup — interactive demo"
     />
   );
 }

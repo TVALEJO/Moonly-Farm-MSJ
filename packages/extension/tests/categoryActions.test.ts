@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mergeSettings } from "@lurkloot/shared/settings";
+import { mergeSettings } from "@moonly-farm/shared/settings";
 import {
   blockTogglePatch,
   favouriteTogglePatch,

@@ -1,5 +1,5 @@
-import type { DropCampaign, DropReward } from "@lurkloot/shared/models";
-import { isRecord } from "@lurkloot/shared/records";
+import type { DropCampaign, DropReward } from "@moonly-farm/shared/models";
+import { isRecord } from "@moonly-farm/shared/records";
 
 export type KickClaimOutcome =
   | { kind: "claimed" }
@@ -25,4 +25,4 @@ export function isKickClaimSuccess(response: unknown): boolean {
   return isRecord(response.data) && response.data.id != null;
 }
 
-export { safeHttpsUrl } from "@lurkloot/shared/rewardEvents";
+export { safeHttpsUrl } from "@moonly-farm/shared/rewardEvents";

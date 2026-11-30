@@ -1,4 +1,4 @@
-import type { Platform } from "@lurkloot/shared/models";
+import type { Platform } from "@moonly-farm/shared/models";
 import { ACCOUNT_PROGRESS_JOBS } from "./accountProgress";
 import { KICK_ALARM_NAME, TWITCH_ALARM_NAME } from "./constants";
 import { TWITCH_CHANNEL_POINTS_JOBS } from "./channelPoints";

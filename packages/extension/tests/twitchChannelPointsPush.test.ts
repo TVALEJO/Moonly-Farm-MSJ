@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { TwitchChannelPointsPushController } from "@lurkloot/core/twitch/channelPointsPush";
-import type { WebSocketLike, WebSocketMessageEventLike } from "@lurkloot/core/webSocket";
-import { TwitchDiscoveryState } from "@lurkloot/core/twitch";
+import { TwitchChannelPointsPushController } from "@moonly-farm/core/twitch/channelPointsPush";
+import type { WebSocketLike, WebSocketMessageEventLike } from "@moonly-farm/core/webSocket";
+import { TwitchDiscoveryState } from "@moonly-farm/core/twitch";
 import { twitchAdapter } from "./helpers/adapters";
 
 const liveControllers: TwitchChannelPointsPushController[] = [];

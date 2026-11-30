@@ -5,13 +5,13 @@ import type {
   Platform,
   PlaybackTelemetry,
   SchedulerState,
-} from "@lurkloot/shared/models";
-import type { DiagnosticEvent, EngineEvent, EventEmitter } from "@lurkloot/shared/events";
+} from "@moonly-farm/shared/models";
+import type { DiagnosticEvent, EngineEvent, EventEmitter } from "@moonly-farm/shared/events";
 import type {
   CompatibilityResolution,
   ResolvedCompatibility,
-} from "@lurkloot/shared/compatibility";
-import { isWatchReward } from "@lurkloot/shared/rewards";
+} from "@moonly-farm/shared/compatibility";
+import { isWatchReward } from "@moonly-farm/shared/rewards";
 import type { PlatformAdapter } from "../platforms/adapter";
 import { withActivityDiagnostics } from "../core/activityDiagnostics";
 import { PLATFORMS } from "./constants";

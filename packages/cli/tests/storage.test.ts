@@ -6,7 +6,7 @@ import { loadState, saveState } from "../src/storage";
 
 let dir: string;
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), "lurkloot-state-"));
+  dir = await mkdtemp(join(tmpdir(), "moonly-farm-state-"));
 });
 afterEach(async () => {
   await rm(dir, { recursive: true, force: true });

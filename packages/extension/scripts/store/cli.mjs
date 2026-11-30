@@ -1,14 +1,14 @@
 import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { main as storeSync } from "@lurkloot/store-sync/cli";
-import { DEFAULT_LOCALE, LOCALES, NAME, PATHS, validateLocales } from "./lurkloot.mjs";
+import { main as storeSync } from "@moonly-farm/store-sync/cli";
+import { DEFAULT_LOCALE, LOCALES, NAME, PATHS, validateLocales } from "./moonly-farm.mjs";
 import { descriptionSource, generateDescriptions } from "./generate/descriptions.mjs";
 import { generatePromo } from "./generate/promo.mjs";
 import { generateScreenshots } from "./generate/screenshots.mjs";
 
-// The Lurkloot entry point. `generate` makes the bundle from this repository;
-// everything else is @lurkloot/store-sync, given this repository's bundle, the
+// The Moonly Farm entry point. `generate` makes the bundle from this repository;
+// everything else is @moonly-farm/store-sync, given this repository's bundle, the
 // command to rerun and the version the checkout is at. Wrapping it adds options
 // and nothing else.
 export const GENERATORS = Object.freeze(["screenshots", "promo", "descriptions"]);

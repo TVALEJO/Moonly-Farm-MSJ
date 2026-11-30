@@ -1,5 +1,5 @@
-import type { EngineSettings, Platform, SchedulerState } from "@lurkloot/shared/models";
-import type { EngineEvent } from "@lurkloot/shared/events";
+import type { EngineSettings, Platform, SchedulerState } from "@moonly-farm/shared/models";
+import type { EngineEvent } from "@moonly-farm/shared/events";
 import { lateBound } from "./context";
 import type { StateTransaction } from "./stateTransaction";
 import type { ControllerCalls } from "./types";

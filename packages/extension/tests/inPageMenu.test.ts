@@ -61,13 +61,13 @@ async function settle(): Promise<void> {
 }
 
 function caret(): HTMLElement {
-  const element = globalThis.document.getElementById("lurkloot-nav-caret");
+  const element = globalThis.document.getElementById("moonly-farm-nav-caret");
   if (!element) throw new Error("Missing caret");
   return element as unknown as HTMLElement;
 }
 
 function menuItems(): string[] {
-  const menu = globalThis.document.getElementById("lurkloot-nav-menu");
+  const menu = globalThis.document.getElementById("moonly-farm-nav-menu");
   return menu
     ? [...menu.querySelectorAll("[role=menuitem]")].map((item) => item.textContent ?? "")
     : [];
@@ -98,7 +98,7 @@ describe("in-page nav menu", () => {
 
     await openMenu();
 
-    expect(menuItems()).toEqual(["Open Lurkloot", "Add summit1g to the watchlist"]);
+    expect(menuItems()).toEqual(["Open Moonly Farm", "Add summit1g to the watchlist"]);
   });
 
   it("sends the addition as one change, not a copy of the whole list", async () => {
@@ -106,7 +106,7 @@ describe("in-page nav menu", () => {
     await mount("twitch");
     await openMenu();
 
-    const add = globalThis.document.querySelectorAll("#lurkloot-nav-menu [role=menuitem]")[1]!;
+    const add = globalThis.document.querySelectorAll("#moonly-farm-nav-menu [role=menuitem]")[1]!;
     add.dispatchEvent(new globalThis.window.Event("click", { bubbles: true }));
     await settle();
 
@@ -119,7 +119,7 @@ describe("in-page nav menu", () => {
       action: "add",
     });
     // The menu closes behind the action rather than leaving a stale list open.
-    expect(globalThis.document.getElementById("lurkloot-nav-menu")).toBeNull();
+    expect(globalThis.document.getElementById("moonly-farm-nav-menu")).toBeNull();
   });
 
   it("offers removal once the channel is already listed", async () => {
@@ -160,7 +160,7 @@ describe("in-page nav menu", () => {
 
     await openMenu();
 
-    expect(menuItems()).toEqual(["Open Lurkloot"]);
+    expect(menuItems()).toEqual(["Open Moonly Farm"]);
   });
 
   it("closes on Escape", async () => {
@@ -168,7 +168,7 @@ describe("in-page nav menu", () => {
     await mount("twitch");
     await openMenu();
 
-    const menu = globalThis.document.getElementById("lurkloot-nav-menu")!;
+    const menu = globalThis.document.getElementById("moonly-farm-nav-menu")!;
     const escape = new globalThis.window.Event("keydown", { bubbles: true }) as unknown as {
       key: string;
     };
@@ -176,7 +176,7 @@ describe("in-page nav menu", () => {
     menu.dispatchEvent(escape as unknown as Event);
     await settle();
 
-    expect(globalThis.document.getElementById("lurkloot-nav-menu")).toBeNull();
+    expect(globalThis.document.getElementById("moonly-farm-nav-menu")).toBeNull();
   });
 
   it("builds one menu even when the caret is clicked twice in a row", async () => {
@@ -188,15 +188,15 @@ describe("in-page nav menu", () => {
     caret().dispatchEvent(new globalThis.window.Event("click", { bubbles: true }));
     await settle();
 
-    expect(globalThis.document.querySelectorAll("#lurkloot-nav-menu")).toHaveLength(1);
-    expect(menuItems()).toEqual(["Open Lurkloot", "Add summit1g to the watchlist"]);
+    expect(globalThis.document.querySelectorAll("#moonly-farm-nav-menu")).toHaveLength(1);
+    expect(menuItems()).toEqual(["Open Moonly Farm", "Add summit1g to the watchlist"]);
   });
 
   it("keeps the button reported as expanded while the panel is open behind a closed menu", async () => {
     setUpPage("https://www.twitch.tv/summit1g");
     await mount("twitch");
 
-    const button = globalThis.document.getElementById("lurkloot-nav-button")!;
+    const button = globalThis.document.getElementById("moonly-farm-nav-button")!;
     button.dispatchEvent(new globalThis.window.Event("click", { bubbles: true }));
     await settle();
     expect(button.getAttribute("aria-expanded")).toBe("true");
@@ -206,7 +206,7 @@ describe("in-page nav menu", () => {
     await settle();
 
     // The menu closed; the panel did not, and one attribute speaks for both.
-    expect(globalThis.document.getElementById("lurkloot-nav-menu")).toBeNull();
+    expect(globalThis.document.getElementById("moonly-farm-nav-menu")).toBeNull();
     expect(button.getAttribute("aria-expanded")).toBe("true");
   });
 
@@ -227,11 +227,11 @@ describe("in-page nav menu", () => {
     await mount("twitch");
     await openMenu();
     globalThis.document
-      .querySelectorAll("#lurkloot-nav-menu [role=menuitem]")[0]!
+      .querySelectorAll("#moonly-farm-nav-menu [role=menuitem]")[0]!
       .dispatchEvent(new globalThis.window.Event("click", { bubbles: true }));
     await settle();
     const panel = () =>
-      globalThis.document.getElementById("lurkloot-panel") as unknown as HTMLElement;
+      globalThis.document.getElementById("moonly-farm-panel") as unknown as HTMLElement;
     const frame = () => panel().querySelector("iframe") as unknown as HTMLElement;
 
     expect(panel().style.width).toBe("568px");

@@ -4,7 +4,7 @@ import {
   DEFAULT_SETTINGS,
   mergeEngineSettings,
   mergeSettings,
-} from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/settings";
 
 describe("extension-only provider settings", () => {
   it("defaults all providers and takeovers off without changing tabless defaults", () => {

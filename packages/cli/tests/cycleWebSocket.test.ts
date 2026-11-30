@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { WebSocketLike } from "@lurkloot/core/webSocket";
+import type { WebSocketLike } from "@moonly-farm/core/webSocket";
 import { createNodeKickWebSocketFactory } from "../src/transport/cycle";
 
 describe("Kick WebSocket transport", () => {

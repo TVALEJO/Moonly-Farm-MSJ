@@ -1,6 +1,6 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterEach, expect } from "vitest";
-import type { LockTracker, TransactionLock } from "@lurkloot/core/controller";
+import type { LockTracker, TransactionLock } from "@moonly-farm/core/controller";
 
 // The state transaction's test instrumentation (#585). Each operation knows
 // which transaction locks it holds, through AsyncLocalStorage, so:

@@ -5,7 +5,7 @@ import type {
   Platform,
   RewardFilter,
   WatchSession,
-} from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/models";
 import {
   NO_CATEGORY_ID,
   categoryListIndex,
@@ -13,7 +13,7 @@ import {
   isCampaignCategoryBlocked,
   isUncategorizedCampaign,
   twitchCategoryDropsUrl,
-} from "@lurkloot/shared/categories";
+} from "@moonly-farm/shared/categories";
 import {
   applySubscriptionMarks,
   campaignHasSubscriptionRewards,
@@ -25,13 +25,13 @@ import {
   rewardRequirementType,
   rewardFeasibility,
   rewardRequiresSubscription,
-} from "@lurkloot/shared/rewards";
-import { isCampaignExpired, isCampaignFinished } from "@lurkloot/shared/campaignFilters";
+} from "@moonly-farm/shared/rewards";
+import { isCampaignExpired, isCampaignFinished } from "@moonly-farm/shared/campaignFilters";
 import {
   campaignFarmingBlockers,
   farmingRewardFilter,
   OUTSIDE_ACTION_REJECTION_CODES,
-} from "@lurkloot/shared/campaignFarming";
+} from "@moonly-farm/shared/campaignFarming";
 export {
   campaignFilterCategories,
   campaignSection,
@@ -39,7 +39,7 @@ export {
   isCampaignFinished,
   isCampaignUpcoming,
   type CampaignSection,
-} from "@lurkloot/shared/campaignFilters";
+} from "@moonly-farm/shared/campaignFilters";
 import { CAMPAIGN_TINTS, GAME_ACCENTS, NO_CATEGORY_ACCENT, REWARD_TINTS } from "./constants";
 import { initials } from "./format";
 import type {
@@ -73,9 +73,9 @@ export {
   platformPins,
   replacePlatformPins,
   type CampaignRankTier,
-} from "@lurkloot/shared/ranking";
-import { campaignRankTier } from "@lurkloot/shared/ranking";
-import { campaignSection } from "@lurkloot/shared/campaignFilters";
+} from "@moonly-farm/shared/ranking";
+import { campaignRankTier } from "@moonly-farm/shared/ranking";
+import { campaignSection } from "@moonly-farm/shared/campaignFilters";
 
 export function gameItemsFromCampaigns(campaigns: DropCampaign[], t: TFunction): GameItem[] {
   const discovered = new Map<string, GameItem>();

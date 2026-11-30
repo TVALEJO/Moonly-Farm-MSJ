@@ -1,6 +1,6 @@
 import { join } from "node:path";
-import { GLOBAL, sectionId } from "@lurkloot/store-sync";
-import { DEFAULT_LOCALE, PATHS, SCREENSHOT_SIZE, SCREENSHOTS } from "../lurkloot.mjs";
+import { GLOBAL, sectionId } from "@moonly-farm/store-sync";
+import { DEFAULT_LOCALE, PATHS, SCREENSHOT_SIZE, SCREENSHOTS } from "../moonly-farm.mjs";
 import { STORY_READINESS, withPopup } from "./popup.mjs";
 import {
   installSection,

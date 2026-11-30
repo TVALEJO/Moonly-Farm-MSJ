@@ -3,8 +3,8 @@ import type {
   DiagnosticEvent,
   EngineEvent,
   EventEmitter,
-} from "@lurkloot/shared/events";
-import { tallyKey } from "@lurkloot/shared/farmingSessions";
+} from "@moonly-farm/shared/events";
+import { tallyKey } from "@moonly-farm/shared/farmingSessions";
 
 // Activity entries are structured (code + data) and localized by the host UI,
 // so on their own they are useless in a bug report: the reader gets a sentence

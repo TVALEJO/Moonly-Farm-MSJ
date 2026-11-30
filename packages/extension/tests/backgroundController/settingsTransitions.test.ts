@@ -4,11 +4,11 @@ import {
   isRankingOnlyPatch,
   KICK_ALARM_NAME,
   TWITCH_ALARM_NAME,
-} from "@lurkloot/core/controller";
-import type { DropCampaign } from "@lurkloot/shared/models";
-import type { DiagnosticEvent } from "@lurkloot/shared/events";
-import type { RewardFilter } from "@lurkloot/shared/models";
-import { DEFAULT_SETTINGS, IDLE_WATCHLIST_LIMIT, isFarmingActive } from "@lurkloot/shared/settings";
+} from "@moonly-farm/core/controller";
+import type { DropCampaign } from "@moonly-farm/shared/models";
+import type { DiagnosticEvent } from "@moonly-farm/shared/events";
+import type { RewardFilter } from "@moonly-farm/shared/models";
+import { DEFAULT_SETTINGS, IDLE_WATCHLIST_LIMIT, isFarmingActive } from "@moonly-farm/shared/settings";
 import {
   asSnapshot,
   campaign,

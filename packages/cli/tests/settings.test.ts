@@ -1,8 +1,8 @@
-import { CURRENT_SETTINGS_SCHEMA_VERSION } from "@lurkloot/shared/settingsSchema";
+import { CURRENT_SETTINGS_SCHEMA_VERSION } from "@moonly-farm/shared/settingsSchema";
 import { describe, expect, it } from "vitest";
-import { mergeSettings } from "@lurkloot/shared/settings";
-import { migrateSettings } from "@lurkloot/shared/settingsSchema";
-import { SETTINGS_EXPORT_KIND } from "@lurkloot/shared/settingsExport";
+import { mergeSettings } from "@moonly-farm/shared/settings";
+import { migrateSettings } from "@moonly-farm/shared/settingsSchema";
+import { SETTINGS_EXPORT_KIND } from "@moonly-farm/shared/settingsExport";
 import {
   DEFAULT_CLI_SETTINGS,
   buildCliSettingsExportPayload,
@@ -517,7 +517,7 @@ describe("CLI settings export/import", () => {
     expect(JSON.stringify(payload)).not.toMatch(/authToken|sessionToken|deviceId|twitchIntegrity/i);
   });
 
-  it("rejects a file that is not a lurkloot settings export", () => {
+  it("rejects a file that is not a moonly-farm settings export", () => {
     expect(() => parseCliSettingsImportPayload({ foo: "bar" })).toThrow(/unrecognized "kind"/);
     expect(() => parseCliSettingsImportPayload(null)).toThrow(/expected a JSON object/);
     expect(() => parseCliSettingsImportPayload({ kind: SETTINGS_EXPORT_KIND })).toThrow(

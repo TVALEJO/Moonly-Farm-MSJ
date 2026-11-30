@@ -1,8 +1,8 @@
 import type {
   CompatibilityResolution,
   ResolvedCompatibility,
-} from "@lurkloot/shared/compatibility";
-import type { EventEmitter, EventReporter } from "@lurkloot/shared/events";
+} from "@moonly-farm/shared/compatibility";
+import type { EventEmitter, EventReporter } from "@moonly-farm/shared/events";
 import type {
   ChannelCandidate,
   EngineSettings,
@@ -15,8 +15,8 @@ import type {
   WatchSession,
   WatchSourceId,
   WatchTabOptions,
-} from "@lurkloot/shared/models";
-import type { SettingsPatch } from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/models";
+import type { SettingsPatch } from "@moonly-farm/shared/settings";
 import type { selectWatchTargetFromSnapshot, StopPageContextTabs } from "../core/scheduler";
 import type { TabRegistry, TwitchIntegrityRequest } from "../core/tabRegistry";
 import type { TwitchIntegrity } from "../core/twitchIntegrity";

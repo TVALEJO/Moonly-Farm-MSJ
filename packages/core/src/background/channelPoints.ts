@@ -3,9 +3,9 @@ import type {
   ChannelIdentity,
   EngineSettings,
   SchedulerState,
-} from "@lurkloot/shared/models";
-import type { EventEmitter } from "@lurkloot/shared/events";
-import { autoClaimChannelPointsFor, watchStreakChannelsFor } from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/models";
+import type { EventEmitter } from "@moonly-farm/shared/events";
+import { autoClaimChannelPointsFor, watchStreakChannelsFor } from "@moonly-farm/shared/settings";
 import { twitchExtensionProvider } from "../extensions/registry";
 import { pausedForManualWatch, recentManualWatch } from "../core/manualWatch";
 import type { PlatformAdapter } from "../platforms/adapter";
@@ -30,7 +30,7 @@ import type { BackgroundJob } from "./jobs";
 import { ObserverSlot } from "./observerSlot";
 import type { TickEffectExecutor } from "./tickEffects";
 import type { ControllerCalls } from "./types";
-import { errorMessage } from "@lurkloot/shared/errors";
+import { errorMessage } from "@moonly-farm/shared/errors";
 
 function eligibleTwitchChannelPointsChannel(
   settings: EngineSettings,
@@ -49,8 +49,8 @@ function eligibleTwitchChannelPointsChannel(
 // several seconds, and a quick restart sends stream-up within the minute.
 export const TWITCH_STREAM_DOWN_CHECK_DELAY_MS = 60_000;
 
-// The channel LurkLoot itself is watching on Twitch, whose playback topic the
-// Hermes connection follows. Not during a manual watch: LurkLoot is not
+// The channel Moonly Farm itself is watching on Twitch, whose playback topic the
+// Hermes connection follows. Not during a manual watch: Moonly Farm is not
 // watching then.
 function watchedTwitchChannelId(
   settings: EngineSettings,
@@ -67,7 +67,7 @@ function watchedTwitchChannelId(
 }
 
 // The watching Twitch Extension provider whose Hermes broadcast topic says
-// when to refresh it (#757), on the channel LurkLoot itself watches.
+// when to refresh it (#757), on the channel Moonly Farm itself watches.
 function watchedExtensionBroadcast(
   settings: EngineSettings,
   state: SchedulerState,

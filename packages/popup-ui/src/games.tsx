@@ -7,8 +7,8 @@ import type {
   CategorySelection,
   ExtensionSettings,
   Platform,
-} from "@lurkloot/shared/models";
-import { rankedFavouriteCategories } from "@lurkloot/shared/categories";
+} from "@moonly-farm/shared/models";
+import { rankedFavouriteCategories } from "@moonly-farm/shared/categories";
 import { useT } from "./context";
 import { ViewToolbar } from "./viewToolbar";
 import { GAME_ACCENTS, PLATFORMS } from "./constants";

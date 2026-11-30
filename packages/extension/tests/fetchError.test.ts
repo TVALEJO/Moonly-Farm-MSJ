@@ -4,7 +4,7 @@ import {
   isSafeFetchError,
   SafeFetchError,
   safeFetchFailure,
-} from "@lurkloot/core/fetchError";
+} from "@moonly-farm/core/fetchError";
 
 describe("sanitized fetch failures", () => {
   it("retains only bounded troubleshooting metadata", () => {

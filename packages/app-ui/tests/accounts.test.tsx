@@ -11,7 +11,7 @@ import { ControlPlaneError } from "../src/api";
 import { type AuthApi, createAuthApi, type DeviceLogin } from "../src/auth";
 import { resetFixture } from "../fixture/controlPlane";
 import { fixtureClient } from "./helpers";
-import { createDemoPopupAdapter } from "@lurkloot/popup-ui";
+import { createDemoPopupAdapter } from "@moonly-farm/popup-ui";
 // Not exported from the package root: the frame provides it to host views.
 import { I18nContext, PopupRuntimeContext } from "../../popup-ui/src/context";
 

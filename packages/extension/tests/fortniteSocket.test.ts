@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { connectFortniteSocket } from "../src/extensions/fortnite/socket";
-import type { WebSocketMessageEventLike } from "@lurkloot/core/webSocket";
+import type { WebSocketMessageEventLike } from "@moonly-farm/core/webSocket";
 class Socket {
   readyState = 1;
   sent: Record<string, unknown>[] = [];

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { HEARTBEAT_REQUEST_TIMEOUT_MS } from "@lurkloot/core/twitch/heartbeat";
+import { HEARTBEAT_REQUEST_TIMEOUT_MS } from "@moonly-farm/core/twitch/heartbeat";
 import {
   twitchHeartbeatFetchText,
   twitchHeartbeatPost,

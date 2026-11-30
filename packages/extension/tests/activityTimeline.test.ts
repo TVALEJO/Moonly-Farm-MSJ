@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import type { ActivityHistoryRecord } from "@lurkloot/shared/events";
-import type { FarmingSessionSummary } from "@lurkloot/shared/farmingSessions";
-import { buildActivityTimeline, buildRewardView, groupTimelineByDay } from "@lurkloot/popup-ui";
+import type { ActivityHistoryRecord } from "@moonly-farm/shared/events";
+import type { FarmingSessionSummary } from "@moonly-farm/shared/farmingSessions";
+import { buildActivityTimeline, buildRewardView, groupTimelineByDay } from "@moonly-farm/popup-ui";
 
 const t = (key: string, substitutions?: string | string[]) =>
   [

@@ -2,7 +2,7 @@ import type {
   WebSocketFactory,
   WebSocketLike,
   WebSocketMessageEventLike,
-} from "@lurkloot/core/webSocket";
+} from "@moonly-farm/core/webSocket";
 import type { SocketAdmission } from "./socketAdmission";
 import {
   CLOSE_ABNORMAL,

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import type { EngineEvent } from "@lurkloot/shared/events";
-import { ObserverSlot, type SlotObserver } from "@lurkloot/core/background/observerSlot";
+import type { EngineEvent } from "@moonly-farm/shared/events";
+import { ObserverSlot, type SlotObserver } from "@moonly-farm/core/background/observerSlot";
 
 class FakeObserver implements SlotObserver {
   stops = 0;

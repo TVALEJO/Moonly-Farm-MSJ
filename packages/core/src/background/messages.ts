@@ -3,8 +3,8 @@ import type {
   CoreRuntimeMessage,
   PlaybackControl,
   RuntimeSnapshot,
-} from "@lurkloot/shared/messages";
-import type { EngineSettings } from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/messages";
+import type { EngineSettings } from "@moonly-farm/shared/models";
 import { lateBound } from "./context";
 import type { ControllerCalls } from "./types";
 

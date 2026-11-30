@@ -1,6 +1,6 @@
-import type { EventEmitter } from "@lurkloot/shared/events";
-import type { KickAccountProgress } from "@lurkloot/shared/models";
-import { errorMessage } from "@lurkloot/shared/errors";
+import type { EventEmitter } from "@moonly-farm/shared/events";
+import type { KickAccountProgress } from "@moonly-farm/shared/models";
+import { errorMessage } from "@moonly-farm/shared/errors";
 import { diagnostic, type PageFetcher } from "../adapter";
 
 // Kick's global viewer level and daily watch streak. Both are internal web

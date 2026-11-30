@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type {
   TwitchHeartbeatContext,
   TwitchHeartbeatExchange,
-} from "@lurkloot/core/twitch/heartbeat";
+} from "@moonly-farm/core/twitch/heartbeat";
 import {
   HLS_POLL_BUDGET_MS,
   HLS_POLL_INTERVAL_MS,
@@ -13,8 +13,8 @@ import {
   createHlsHeartbeat,
   createTwitchHeartbeat,
   playlistUrls,
-} from "@lurkloot/core/twitch/heartbeat";
-import type { ChannelCandidate } from "@lurkloot/shared/models";
+} from "@moonly-farm/core/twitch/heartbeat";
+import type { ChannelCandidate } from "@moonly-farm/shared/models";
 import { twitchAdapter } from "./helpers/adapters";
 
 const MASTER_URL = "https://usher.ttvnw.net/api/channel/hls/creator.m3u8";

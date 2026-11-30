@@ -1,10 +1,10 @@
-# Building Lurkloot from source
+# Building Moonly Farm from source
 
 These steps rebuild the Firefox add-on from the sources archive
-(`lurkloot-X.Y.Z-firefox-sources.zip`) attached to every
-[GitHub release](https://github.com/jamezrin/lurkloot/releases) and uploaded to
+(`moonly-farm-X.Y.Z-firefox-sources.zip`) attached to every
+[GitHub release](https://github.com/TVAlejo20/Moonly-Farm-MSJ/releases) and uploaded to
 Firefox Add-ons. They produce the same files as the published
-`lurkloot-X.Y.Z-firefox.zip`.
+`moonly-farm-X.Y.Z-firefox.zip`.
 
 ## Requirements
 

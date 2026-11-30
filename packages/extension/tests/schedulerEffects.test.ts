@@ -5,9 +5,9 @@ import type {
   DropReward,
   ExtensionSettings,
   SchedulerState,
-} from "@lurkloot/shared/models";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
-import { EffectExecutor, driveEffects, perform } from "@lurkloot/core/effectExecutor";
+} from "@moonly-farm/shared/models";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
+import { EffectExecutor, driveEffects, perform } from "@moonly-farm/core/effectExecutor";
 import {
   decidePlatformTick,
   startSchedulerTick,
@@ -15,25 +15,25 @@ import {
   type SchedulerEffectType,
   type SchedulerEffects,
   type SchedulerTickInput,
-} from "@lurkloot/core/scheduler";
+} from "@moonly-farm/core/scheduler";
 import {
   selectionAdapterFromDiscoverySnapshot,
   type DiscoverySnapshot,
-} from "@lurkloot/core/discoverySnapshot";
+} from "@moonly-farm/core/discoverySnapshot";
 import {
   ChannelPointsClaimGate,
   registerChannelPointsClaimEffect,
-} from "@lurkloot/core/background/channelPoints";
-import { registerRewardClaimEffect } from "@lurkloot/core/background/claimService";
+} from "@moonly-farm/core/background/channelPoints";
+import { registerRewardClaimEffect } from "@moonly-farm/core/background/claimService";
 import {
   KickChallengeClaimGate,
   registerKickRuntimeEffects,
-} from "@lurkloot/core/background/kickRuntime";
-import { createTickEffectExecutor } from "@lurkloot/core/background/tickEffects";
-import { registerWatchTabEffects } from "@lurkloot/core/background/manualWatch";
-import { registerSupplementalTargetEffect } from "@lurkloot/core/background/supplementalSources";
-import { createTabRegistry } from "@lurkloot/core/tabRegistry";
-import { UnusableWatchTabError } from "@lurkloot/core/watchTabError";
+} from "@moonly-farm/core/background/kickRuntime";
+import { createTickEffectExecutor } from "@moonly-farm/core/background/tickEffects";
+import { registerWatchTabEffects } from "@moonly-farm/core/background/manualWatch";
+import { registerSupplementalTargetEffect } from "@moonly-farm/core/background/supplementalSources";
+import { createTabRegistry } from "@moonly-farm/core/tabRegistry";
+import { UnusableWatchTabError } from "@moonly-farm/core/watchTabError";
 import { DEFAULT_STATE } from "../src/core/storage";
 
 // The scheduler tick decides from plain inputs and names its side effects

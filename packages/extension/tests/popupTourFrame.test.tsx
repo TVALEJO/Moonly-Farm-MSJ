@@ -2,13 +2,13 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { parseHTML } from "linkedom";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createDemoPopupAdapter, Popup } from "@lurkloot/popup-ui";
+import { createDemoPopupAdapter, Popup } from "@moonly-farm/popup-ui";
 import { PopupFrame, type PopupTourFrame } from "../../popup-ui/src/Popup";
 import { TOUR_STEPS } from "../../popup-ui/src/onboardingTour.logic";
 import type { PopupAdapter } from "../../popup-ui/src/types";
 import { resetCatalogTracking, waitForCatalog } from "./helpers/popupCatalog";
 
-vi.mock("@lurkloot/locales", async (importOriginal) =>
+vi.mock("@moonly-farm/locales", async (importOriginal) =>
   (await import("./helpers/popupCatalog")).delayedLocales(importOriginal),
 );
 

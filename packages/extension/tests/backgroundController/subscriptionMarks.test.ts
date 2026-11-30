@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import type { DropCampaign, DropReward, ExtensionSettings } from "@lurkloot/shared/models";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
-import { subscriptionMarkKey } from "@lurkloot/shared/rewards";
+import type { DropCampaign, DropReward, ExtensionSettings } from "@moonly-farm/shared/models";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
+import { subscriptionMarkKey } from "@moonly-farm/shared/rewards";
 import { farming, harness } from "../helpers/backgroundController";
 
 // Subscription marks enter the engine wherever adapter output does: the

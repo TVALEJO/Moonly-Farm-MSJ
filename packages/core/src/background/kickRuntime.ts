@@ -1,6 +1,6 @@
 import { challengeRewardData } from "../core/rewardClaims";
-import type { EngineSettings, Platform, SchedulerState } from "@lurkloot/shared/models";
-import { autoClaimChallengesFor } from "@lurkloot/shared/settings";
+import type { EngineSettings, Platform, SchedulerState } from "@moonly-farm/shared/models";
+import { autoClaimChallengesFor } from "@moonly-farm/shared/settings";
 import {
   CHALLENGE_POLL_INTERVAL_MS,
   challengePollDue,
@@ -17,7 +17,7 @@ import type { BackgroundJob } from "./jobs";
 import type { StateTransaction } from "./stateTransaction";
 import type { TickEffectExecutor } from "./tickEffects";
 import type { ControllerCalls, TickCycleOutcome, TickDiagnosticContext } from "./types";
-import { errorMessage } from "@lurkloot/shared/errors";
+import { errorMessage } from "@moonly-farm/shared/errors";
 
 // One Kick challenge claim request at a time, whether the tick or the job asks
 // for it. The tick no longer holds a lock while it claims (#599), so the two

@@ -1,4 +1,4 @@
-import type { EventEmitter } from "@lurkloot/shared/events";
+import type { EventEmitter } from "@moonly-farm/shared/events";
 
 type KickRouteHost = "kick.com" | "web.kick.com" | "websockets.kick.com" | "unknown-host";
 type KickRoute = "background" | "page";

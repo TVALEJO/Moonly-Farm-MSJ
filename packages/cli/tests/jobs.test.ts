@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createNodeJobScheduler } from "../src/runtime/jobs";
 
 // Job-timing tests for the CLI's Node-timer job scheduler against the job
-// scheduler semantics in @lurkloot/core's jobs.ts (#593). The extension's
+// scheduler semantics in @moonly-farm/core's jobs.ts (#593). The extension's
 // browser.alarms scheduler has its own in packages/extension/tests.
 
 describe("Node job scheduler", () => {

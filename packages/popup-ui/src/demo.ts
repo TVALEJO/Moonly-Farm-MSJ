@@ -6,22 +6,22 @@ import type {
   PlaybackControl,
   RuntimeMessage,
   RuntimeSnapshot,
-} from "@lurkloot/shared/messages";
-import type { FarmingSessionSummary } from "@lurkloot/shared/farmingSessions";
-import type { ActivityEvent, StoredEngineEvent } from "@lurkloot/shared/events";
+} from "@moonly-farm/shared/messages";
+import type { FarmingSessionSummary } from "@moonly-farm/shared/farmingSessions";
+import type { ActivityEvent, StoredEngineEvent } from "@moonly-farm/shared/events";
 import type {
   DropCampaign,
   Platform,
   SupportedLocale,
   TwitchExtensionSummary,
-} from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/models";
 import {
   applySettingsPatch,
   DEFAULT_SETTINGS,
   DEFAULT_WATCH_STREAK_TUNING,
   mergeSettings,
-} from "@lurkloot/shared/settings";
-import { defaultRewardFilter } from "@lurkloot/shared/rewardFilter";
+} from "@moonly-farm/shared/settings";
+import { defaultRewardFilter } from "@moonly-farm/shared/rewardFilter";
 import type { PopupAdapter } from "./types";
 import { openHttpsLink } from "./links";
 

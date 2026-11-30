@@ -5,9 +5,9 @@ import {
   UnsupportedSettingsVersionError,
   migrateSettings,
   withSchemaVersion,
-} from "@lurkloot/shared/settingsSchema";
-import { defaultRewardFilter } from "@lurkloot/shared/rewardFilter";
-import { mergeSettings } from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/settingsSchema";
+import { defaultRewardFilter } from "@moonly-farm/shared/rewardFilter";
+import { mergeSettings } from "@moonly-farm/shared/settings";
 
 const defaultSourceSettings = {
   twitch: {

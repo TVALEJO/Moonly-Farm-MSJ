@@ -1,11 +1,11 @@
-import type { ExtensionSettings } from "@lurkloot/shared/models";
-import { mergeSettings } from "@lurkloot/shared/settings";
+import type { ExtensionSettings } from "@moonly-farm/shared/models";
+import { mergeSettings } from "@moonly-farm/shared/settings";
 import {
   SETTINGS_SCHEMA_VERSION_KEY,
   UnsupportedSettingsVersionError,
   migrateSettings,
-} from "@lurkloot/shared/settingsSchema";
-import { isRecord } from "@lurkloot/shared/records";
+} from "@moonly-farm/shared/settingsSchema";
+import { isRecord } from "@moonly-farm/shared/records";
 
 export interface StoredSettingsRead {
   settings: ExtensionSettings;

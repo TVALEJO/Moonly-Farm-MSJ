@@ -1,6 +1,6 @@
-import type { EngineSettings, Platform, SchedulerState } from "@lurkloot/shared/models";
-import type { EngineEvent } from "@lurkloot/shared/events";
-import type { CategorySearchResult, CoreRuntimeMessage } from "@lurkloot/shared/messages";
+import type { EngineSettings, Platform, SchedulerState } from "@moonly-farm/shared/models";
+import type { EngineEvent } from "@moonly-farm/shared/events";
+import type { CategorySearchResult, CoreRuntimeMessage } from "@moonly-farm/shared/messages";
 import type { PlatformAdapter } from "../platforms/adapter";
 import {
   campaignSearchBackoffApplies,
@@ -25,8 +25,8 @@ import type {
   TickAdapterHandle,
   TickTrigger,
 } from "./types";
-import { errorMessage } from "@lurkloot/shared/errors";
-import { watchStreakChannelsFor } from "@lurkloot/shared/settings";
+import { errorMessage } from "@moonly-farm/shared/errors";
+import { watchStreakChannelsFor } from "@moonly-farm/shared/settings";
 import { orderIdleWatchlist, watchStreakAttemptKey, watchStreakPlan } from "../core/watchStreaks";
 
 // Discovery lanes and snapshot selection.

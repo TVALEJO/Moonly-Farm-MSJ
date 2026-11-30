@@ -6,8 +6,8 @@ import {
   TWITCH_IRC_JOIN_TIMEOUT_MS,
   TWITCH_IRC_PONG_TIMEOUT_MS,
   TWITCH_IRC_URL,
-} from "@lurkloot/core/twitch/chatPresence";
-import type { WebSocketLike, WebSocketMessageEventLike } from "@lurkloot/core/webSocket";
+} from "@moonly-farm/core/twitch/chatPresence";
+import type { WebSocketLike, WebSocketMessageEventLike } from "@moonly-farm/core/webSocket";
 import { twitchAdapter } from "./helpers/adapters";
 
 class FakeSocket implements WebSocketLike {

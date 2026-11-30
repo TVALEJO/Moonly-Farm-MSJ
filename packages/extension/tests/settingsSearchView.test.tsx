@@ -3,7 +3,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { parseHTML } from "linkedom";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
 import { I18nContext, PopupRuntimeContext } from "../../popup-ui/src/context";
 import { SettingsView } from "../../popup-ui/src/settings";
 import type { PopupAdapter } from "../../popup-ui/src/types";
@@ -20,7 +20,7 @@ const labels: Record<string, string> = {
   settingsPlatformSettings: "$1",
   settingsShowAdvancedTitle: "Show advanced settings",
   settingsSectionAdvancedActions: "Advanced actions",
-  settingsSectionAdvancedActionsDescription: "Import, export, or reset Lurkloot settings.",
+  settingsSectionAdvancedActionsDescription: "Import, export, or reset Moonly Farm settings.",
   settingsExportTitle: "Import and export",
   settingsExportHint: "Save or restore your settings.",
   settingsExportButton: "Export settings",
@@ -42,8 +42,8 @@ const labels: Record<string, string> = {
     "Channel points, category filter, excluded channels, and Twitch compatibility.",
   kickSectionDescription:
     "Daily challenges, category filter, excluded channels, and Kick compatibility.",
-  twitchAdvancedDescription: "Campaign availability and the transports Lurkloot uses.",
-  kickAdvancedDescription: "How Lurkloot opens Kick claim links.",
+  twitchAdvancedDescription: "Campaign availability and the transports Moonly Farm uses.",
+  kickAdvancedDescription: "How Moonly Farm opens Kick claim links.",
   settingsGroupCategories: "Categories",
   settingsGroupExcludedChannels: "Excluded channels",
   settingsLanguageTitle: "Language",
@@ -83,7 +83,7 @@ const labels: Record<string, string> = {
   unlinkedModeIncludeHint: "Farmed with the rest. Link the account to claim their rewards.",
   rewardFilterTitle: "Rewards to farm",
   rewardFilterDescription:
-    "What Lurkloot farms on $1. The filter menu in the Queue changes the same setting.",
+    "What Moonly Farm farms on $1. The filter menu in the Queue changes the same setting.",
   rewardKindsTitle: "Reward types",
   rewardKindsDescription: "A reward is farmed if any part of it matches.",
   subscriptionRewardsTitle: "Subscription rewards",

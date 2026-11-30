@@ -26,7 +26,7 @@ test("creates a repository-scoped contents-write installation token", async () =
   const calls = [];
   const fetchImpl = async (url, init = {}) => {
     calls.push({ url, init });
-    if (url.endsWith("/repos/jamezrin/lurkloot/installation")) {
+    if (url.endsWith("/repos/TVAlejo20/Moonly-Farm-MSJ/installation")) {
       return {
         ok: true,
         status: 200,
@@ -44,13 +44,13 @@ test("creates a repository-scoped contents-write installation token", async () =
   const result = await createRepositoryToken({
     appId: "12345",
     privateKey: pem,
-    repository: "jamezrin/lurkloot",
+    repository: "TVAlejo20/Moonly-Farm-MSJ",
     fetchImpl,
     now: 1_700_000_000,
   });
   assert.equal(result.token, "ghs_short");
   assert.deepEqual(JSON.parse(calls[1].init.body), {
-    repositories: ["lurkloot"],
+    repositories: ["moonly-farm"],
     permissions: { contents: "write" },
   });
   assert.match(calls[0].init.headers.authorization, /^Bearer /);
@@ -60,7 +60,7 @@ test("rejects missing or invalid App configuration", async () => {
   assert.throws(() => createAppJwt({ appId: "", privateKey: pem }), /App ID/);
   assert.throws(() => createAppJwt({ appId: "0", privateKey: pem }), /positive integer/);
   await assert.rejects(
-    createRepositoryToken({ appId: "12345", privateKey: "", repository: "jamezrin/lurkloot" }),
+    createRepositoryToken({ appId: "12345", privateKey: "", repository: "TVAlejo20/Moonly-Farm-MSJ" }),
     /private key/,
   );
 });

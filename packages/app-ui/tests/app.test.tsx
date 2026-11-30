@@ -1,8 +1,8 @@
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { RuntimeSnapshot } from "@lurkloot/shared/messages";
-import en from "@lurkloot/locales/messages/en.json";
+import type { RuntimeSnapshot } from "@moonly-farm/shared/messages";
+import en from "@moonly-farm/locales/messages/en.json";
 import {
   CLI_HOST_CAPABILITIES,
   createHttpPopupAdapter,

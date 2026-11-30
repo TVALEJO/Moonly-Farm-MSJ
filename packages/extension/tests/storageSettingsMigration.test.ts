@@ -23,8 +23,8 @@ import { loadSettings, resetStorage, saveSettings } from "../src/core/storage";
 import {
   CURRENT_SETTINGS_SCHEMA_VERSION,
   withSchemaVersion,
-} from "@lurkloot/shared/settingsSchema";
-import { DEFAULT_SETTINGS, mergeSettings } from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/settingsSchema";
+import { DEFAULT_SETTINGS, mergeSettings } from "@moonly-farm/shared/settings";
 
 describe("settings storage migration", () => {
   beforeEach(() => {

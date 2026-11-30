@@ -8,36 +8,36 @@ import type {
   WatchSession,
   WatchSourceId,
   WatchTabOptions,
-} from "@lurkloot/shared/models";
-import type { EventEmitter } from "@lurkloot/shared/events";
-import type { PlatformAdapter } from "@lurkloot/core/adapter";
-import type { WatchTabPort } from "@lurkloot/core/controller";
+} from "@moonly-farm/shared/models";
+import type { EventEmitter } from "@moonly-farm/shared/events";
+import type { PlatformAdapter } from "@moonly-farm/core/adapter";
+import type { WatchTabPort } from "@moonly-farm/core/controller";
 import type {
   SchedulerTickDiscovery,
   SchedulerTickResult,
   SnapshotSelectionResult,
   StopPageContextTabs,
-} from "@lurkloot/core/scheduler";
-import { MANUAL_WATCH_TTL_MS } from "@lurkloot/core/scheduler";
+} from "@moonly-farm/core/scheduler";
+import { MANUAL_WATCH_TTL_MS } from "@moonly-farm/core/scheduler";
 import {
   ChannelPointsClaimGate,
   registerChannelPointsClaimEffect,
-} from "@lurkloot/core/background/channelPoints";
-import { registerRewardClaimEffect } from "@lurkloot/core/background/claimService";
+} from "@moonly-farm/core/background/channelPoints";
+import { registerRewardClaimEffect } from "@moonly-farm/core/background/claimService";
 import {
   KickChallengeClaimGate,
   registerKickRuntimeEffects,
-} from "@lurkloot/core/background/kickRuntime";
+} from "@moonly-farm/core/background/kickRuntime";
 import {
   createTickEffectExecutor,
   runSchedulerTickEffects,
   tickCapabilities,
-} from "@lurkloot/core/background/tickEffects";
-import { registerWatchTabEffects } from "@lurkloot/core/background/manualWatch";
-import { registerSupplementalTargetEffect } from "@lurkloot/core/background/supplementalSources";
-import { authHealthFromError } from "@lurkloot/core/fetchError";
-import { isTimestampStale } from "@lurkloot/core/timestamps";
-import { createTabRegistry, type TabRegistry } from "@lurkloot/core/tabRegistry";
+} from "@moonly-farm/core/background/tickEffects";
+import { registerWatchTabEffects } from "@moonly-farm/core/background/manualWatch";
+import { registerSupplementalTargetEffect } from "@moonly-farm/core/background/supplementalSources";
+import { authHealthFromError } from "@moonly-farm/core/fetchError";
+import { isTimestampStale } from "@moonly-farm/core/timestamps";
+import { createTabRegistry, type TabRegistry } from "@moonly-farm/core/tabRegistry";
 
 // The scheduler tick never discovers campaigns and never calls an adapter
 // (#599): the controller hands it a committed discovery snapshot and runs its

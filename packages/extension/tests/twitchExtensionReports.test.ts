@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateTwitchExtensionReport } from "@lurkloot/core/extensions/reports";
+import { validateTwitchExtensionReport } from "@moonly-farm/core/extensions/reports";
 
 describe("direct provider report boundary", () => {
   it("copies only the declared summary fields", () => {

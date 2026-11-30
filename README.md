@@ -1,156 +1,79 @@
-<h1 align="center">Moonly Farm MSJ</h1>
-
-<p align="center">
-  Farmea drops y recompensas de Twitch y Kick, y comenta en el chat de Kick con IA según lo que pasa en el live.<br>
-  Basado en <a href="https://github.com/jamezrin/lurkloot">Lurkloot</a> (Apache-2.0), con el módulo <b>Chat IA</b> agregado.
-</p>
-
-## Chat IA (nuevo)
-
-- Escucha el audio del live de Kick, lee el chat y comenta 1 vez cada 3 minutos como mínimo, en español latino neutro.
-- Un revisor de IA descarta mensajes raros, repetidos o que no encajan; ignora música, bots, mods y comandos.
-- Detecta quién transmite cuando varias personas comparten un canal.
-- **Bitácora:** guarda lo que se dice y escribe la historia de cada streamer; puedes preguntarle "¿qué sabes de X?". Todo queda en tu PC.
-- Usa **Groq** (gratis): cada persona pone su propia key en *Chat IA → Ajustes del bot*.
-
-Úsalo con responsabilidad: comentar de forma automática puede ir contra las reglas de algunos canales o de Kick.
-
----
-
 <p align="center">
   <img src="docs/assets/readme/logo.png" width="96" height="96" alt="">
 </p>
 
-<h1 align="center">Lurkloot</h1>
+<h1 align="center">Moonly Farm MSJ</h1>
 
 <p align="center">
-  Farm Twitch and Kick rewards automatically.<br>
-  It finds a live target, stays on it, switches when that target stops counting, and claims what you earn.
+  Farmea drops y recompensas de Twitch y Kick solo, y comenta en el chat de Kick con IA según lo que pasa en el live.<br>
+  Creado por <a href="https://github.com/TVAlejo20">TVAlejo20</a> · parte de la familia <b>Moonly</b>.
 </p>
 
 <p align="center">
-  <a href="https://lurkloot.jamezrin.com">Website</a>
+  <a href="https://github.com/TVAlejo20/Moonly-Farm-MSJ/releases/latest">Descargar</a>
   ·
-  <a href="https://chromewebstore.google.com/detail/lurkloot/aobaackpofkghaejdnnmpmeaiaoibhdn">Chrome Web Store</a>
+  <a href="https://github.com/TVAlejo20/Moonly-Farm-MSJ/releases">Novedades</a>
   ·
-  <a href="https://lurkloot.jamezrin.com/changelog">Changelog</a>
+  <a href="privacy-policy.md">Privacidad</a>
 </p>
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/popup-dark.png">
-    <img src="docs/assets/readme/popup-light.png" width="720" alt="Lurkloot popup showing the queue while a drop is in progress, with reward cards and a watch timer">
+    <img src="docs/assets/readme/popup-light.png" width="720" alt="Popup de Moonly Farm con la cola de drops">
   </picture>
 </p>
 
-It is free, fully open source, and runs as a browser extension or, in beta, as a headless CLI with Docker.
+## Versiones
 
-## What it farms
+- **v2 — Moonly Farm MSJ** (actual): farmeo de Twitch y Kick + Chat IA en una sola extensión.
+- **v1 — Kick AI Chat**: el bot de chat para Kick. Su historial sigue en este mismo repo.
 
-**Twitch**
+## Qué farmea
 
-- Drops
-- Subscriber badges
-- Channel points
-- Watchlist
-- Fortnite and NoPixel, through their Twitch channel extensions
+**Twitch:** drops, insignias de suscriptor, puntos de canal, lista de canales, y Fortnite / NoPixel (opcional, en *Ajustes → Twitch*).
 
-**Kick**
+**Kick:** drops, recompensas diarias y lista de canales.
 
-- Drops
-- Daily rewards
-- Watchlist
+Cada plataforma tiene su propio interruptor, juegos y canales. Con **«Mismos juegos en Twitch y Kick»** eliges los juegos una sola vez para las dos.
 
-Each platform has its own switch, games, order, and channel list. Turn on one, or both.
+## Cómo funciona
 
-## How it works
+Inicias sesión en Twitch o Kick como siempre, activas la plataforma y lo dejas corriendo. Moonly Farm ve qué puedes ganar, elige un canal en vivo que cuente, cambia solo cuando el stream se apaga o el drop termina, y reclama lo que ganas.
 
-You sign in to Twitch or Kick as usual, enable the platform, and leave Lurkloot running. It detects what you can still earn, picks a live channel that counts toward it, and switches on its own when the stream goes offline, the reward finishes, or a better target becomes available.
+Casi todo pasa en segundo plano, sin video ni anuncios. Si hace falta, abre una pestaña silenciada de ese canal.
 
-Most watching happens in the background, with no stream video and no video ads. If a watch cannot continue that way, Lurkloot opens a muted tab for that channel. That tab plays the stream, so a platform ad can run there.
+## Chat IA
 
-The popup is one workspace for both platforms. The queue shows what is being farmed. Pin campaigns and drag them into order, rank favourite games, limit farming to chosen categories, block categories, exclude channels, and choose which reward Lurkloot prefers when several are available.
+- Escucha el audio del live de Kick, lee el chat y comenta como mínimo cada 3 minutos, en español latino neutro.
+- Un revisor de IA descarta mensajes raros, repetidos o fuera de contexto; ignora música, bots, mods y comandos.
+- **Bitácora:** guarda lo que se dice y arma la historia de cada streamer. Todo queda en tu PC.
+- Usa **Groq** (gratis): cada persona pone su propia key en *Chat IA → Ajustes del bot*.
 
-When no drop, extension, or other reward is eligible, the Watchlist takes over. Add the channels you want watched, and Lurkloot picks one that is live. On Kick, that watch time also counts toward your profile level and badges.
+Úsalo con responsabilidad: comentar de forma automática puede ir contra las reglas de algunos canales o de Kick.
 
-## Optional extras
+## Instalar
 
-Fortnite collects sprites and phase rewards. NoPixel earns daily packs and can join giveaways. Both stay off until you enable them in the popup, and enabling one asks the browser for access to that extension's site. Drop campaigns are still watched first unless you change the order.
+1. Descarga el `.zip` de la [última versión](https://github.com/TVAlejo20/Moonly-Farm-MSJ/releases/latest) y descomprímelo.
+2. Abre `chrome://extensions` y activa **Modo de desarrollador**.
+3. Pulsa **Cargar descomprimida** y elige la carpeta.
+4. Inicia sesión en Twitch, Kick o ambos, y activa las plataformas en el popup.
 
-## Compared with other miners
+Funciona en Chrome, Edge, Brave, Opera y Vivaldi.
 
-[TwitchDropsMiner](https://github.com/DevilXD/TwitchDropsMiner) is the usual desktop alternative. Around it are forks, rewrites in Go or Rust, command-line tools, and websites you host yourself with Docker. Starting those means a language runtime, a terminal, or a server.
-
-Lurkloot is easier to set up. It installs from the Chrome Web Store into the browser you already use, and it uses the session you are already signed in with. Twitch and Kick share one popup. A beta CLI and Docker image run the same engine on a server when you want that instead.
-
-## Install the extension
-
-1. [Install Lurkloot from the Chrome Web Store](https://chromewebstore.google.com/detail/lurkloot/aobaackpofkghaejdnnmpmeaiaoibhdn). The same listing works in Chrome, Edge, Brave, Opera, and Vivaldi.
-2. Sign in to Twitch, Kick, or both in that browser.
-3. Open the Lurkloot popup and enable the platforms you want.
-
-Farming starts on its own. Leave the browser running.
-
-Firefox builds on [GitHub Releases](https://github.com/jamezrin/lurkloot/releases) are best-effort and untested. Testers are welcome — please [report what you find](https://github.com/jamezrin/lurkloot/issues/new?template=bug_report.yml).
-
-To try a pre-release Chrome build, see [Installing a pre-release build](docs/install-prerelease.md).
-
-## Run it without a browser
-
-The CLI and Docker image are in beta. Twitch drop claiming from the CLI alone is not fully verified yet. They run the same farming engine on a server, a NAS, or any machine that can run a container. There is no browser window and no stream video. The published image is multi-architecture (`amd64` and `arm64`): [`ghcr.io/jamezrin/lurkloot-cli`](https://github.com/jamezrin/lurkloot/pkgs/container/lurkloot-cli).
-
-Sign in once, then leave the container running. For Twitch, sign in through a browser and paste back the address Twitch sends you to:
+## Compilar desde el código
 
 ```bash
-docker run --rm -it -v "$PWD/data:/data" \
-  ghcr.io/jamezrin/lurkloot-cli:latest auth twitch browser-login
+pnpm install
+cd packages/extension && pnpm build
 ```
 
-That login sees every drop campaign. `auth twitch device-login` needs no browser, but Twitch only lets it see campaigns you have already started, so it finds the rest only on live channels of your chosen games. Kick login on the same image is `auth kick device-login`. Authentication, configuration, and the command that keeps farming in the background are in the [CLI guide](packages/cli/README.md).
+La extensión queda en `packages/extension/.output/chrome-mv3`. Más detalles en [BUILDING.md](BUILDING.md).
 
-Fortnite and NoPixel run in the extension. The CLI farms Twitch and Kick.
+## Privacidad
 
-### The app
+No hay servidores de Moonly: tus sesiones, ajustes e historial se quedan en tu navegador. El Chat IA solo envía audio y texto a Groq con tu propia key. Ver [privacy-policy.md](privacy-policy.md).
 
-`lurkloot serve` farms like the CLI's `run` and also serves the Lurkloot app, at an address you open in your browser. It has the same views as the extension popup, in a full window, with a page to sign in to Twitch and Kick. With Docker, use the [compose file](packages/cli/compose.yaml):
+## Licencia
 
-```bash
-mkdir lurkloot && cd lurkloot
-curl -fsSLO https://raw.githubusercontent.com/jamezrin/lurkloot/main/packages/cli/compose.yaml
-echo "LURKLOOT_SERVE_TOKEN=$(openssl rand -hex 32)" > .env
-docker compose up -d
-```
-
-Open http://127.0.0.1:8420 and enter the token from `.env` once per tab. The port is reachable from this machine only. Running it locally, opening it from another machine, and the security model are in the [CLI guide](packages/cli/README.md#the-app).
-
-## Your account stays yours
-
-The extension uses the Twitch and Kick sessions already in your browser. It does not ask for your password, and it does not send your activity to a Lurkloot server. There is no Lurkloot account and no telemetry. The only way session data leaves the extension is Settings → Export credentials, which you run yourself to set up the CLI. That writes a file on your machine. Details are in the [privacy policy](https://lurkloot.jamezrin.com/privacy).
-
-## Help
-
-If something is wrong, [open a bug report](https://github.com/jamezrin/lurkloot/issues/new?template=bug_report.yml). Include your browser, the platform, and what you expected to happen. Leave out passwords, cookies, and session tokens.
-
-Ideas belong in a [feature request](https://github.com/jamezrin/lurkloot/issues/new?template=feature_request.yml).
-
-## AI
-
-Lurkloot is maintained by one person, using the best frontier models and workflows written for this repository. The models write most of the code. The maintainer owns the architecture, the design, and the product decisions. An issue or a pull request has to come from a person who has read it, checked it, and can discuss it. Low-effort and fully automated submissions are not welcome.
-
-## Contributing
-
-Bug reports, translations, documentation, and code are welcome. Pick the guide for the change you have in mind:
-
-| Guide | Use it for |
-| --- | --- |
-| [Contributing](CONTRIBUTING.md) | Repository setup, branch and commit conventions, and the checks a pull request should pass |
-| [Architecture](docs/architecture.md) | How the extension, farming engine, popup, and CLI fit together |
-| [Translations](docs/translations.md) | Correcting a locale catalog |
-| [CLI guide](packages/cli/README.md) | The headless runtime, auth, and Docker |
-| [Releasing](RELEASING.md) | How versions are cut and published |
-
-The source is licensed under the [Apache License 2.0](LICENSE).
-
-## Disclaimer
-
-Lurkloot is an independent project. It is not affiliated with, endorsed by, or sponsored by Twitch, Kick, Epic Games, or NoPixel. Platform behavior and terms can change, and automating viewing may be restricted by those terms. Use Lurkloot at your own discretion.
+Apache-2.0. Ver [LICENSE](LICENSE) y [NOTICE](NOTICE).

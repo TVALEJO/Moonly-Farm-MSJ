@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
-import type { ChannelCandidate, WatchSession } from "@lurkloot/shared/models";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
+import type { ChannelCandidate, WatchSession } from "@moonly-farm/shared/models";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
 import {
   createTabRegistry,
   currentManagedPageContextTabs,
@@ -14,7 +14,7 @@ import {
   registerManagedPageContextTabs,
   syncManagedTabBreakers,
   type TabRegistry,
-} from "@lurkloot/core/tabRegistry";
+} from "@moonly-farm/core/tabRegistry";
 import {
   applyAdFocusWithBrowser,
   ensureTwitchIntegrityWithBrowser,

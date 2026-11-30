@@ -1,8 +1,8 @@
-# Lurkloot Privacy Policy
+# Moonly Farm Privacy Policy
 
 Last updated: October 9, 2026
 
-Lurkloot does not send user data to the developer or analytics services, and does not sell user data. It contacts platforms and opt-in reward providers only to perform the requested farming actions.
+Moonly Farm does not send user data to the developer or analytics services, and does not sell user data. It contacts platforms and opt-in reward providers only to perform the requested farming actions.
 
 ## Local Storage
 
@@ -12,7 +12,7 @@ The diagnostic event log records the extension's own activity — campaign and r
 
 ## Platform Access
 
-Lurkloot accesses Twitch and Kick only to provide its core drops-farming functionality: detecting campaigns, checking progress, sending tabless watch heartbeats or managing visible muted watch tabs, and claiming eligible rewards. It also has access to Twitch's video CDN (`ttvnw.net`): when the HLS watch heartbeat is selected, tabless watching requests playlist and media-segment headers from that CDN so progress can advance; it does not download or play the video. It may also contact Twitch's static CDN (`jtvnw.net`) for campaign and channel artwork, Twitch CDN (`twitchcdn.net`, including Kasada) for related first-party services and an explicit CLI credential export, Amazon IVS (`live-video.net`) for Kick livestream and Twitch player media infrastructure, and Twitch Extensions hosts (`ext-twitch.tv`) for extension-adjacent farming surfaces. The extension acts entirely within the user's existing logged-in browser session.
+Moonly Farm accesses Twitch and Kick only to provide its core drops-farming functionality: detecting campaigns, checking progress, sending tabless watch heartbeats or managing visible muted watch tabs, and claiming eligible rewards. It also has access to Twitch's video CDN (`ttvnw.net`): when the HLS watch heartbeat is selected, tabless watching requests playlist and media-segment headers from that CDN so progress can advance; it does not download or play the video. It may also contact Twitch's static CDN (`jtvnw.net`) for campaign and channel artwork, Twitch CDN (`twitchcdn.net`, including Kasada) for related first-party services and an explicit CLI credential export, Amazon IVS (`live-video.net`) for Kick livestream and Twitch player media infrastructure, and Twitch Extensions hosts (`ext-twitch.tv`) for extension-adjacent farming surfaces. The extension acts entirely within the user's existing logged-in browser session.
 
 To authorize requests inside that session, the extension reads certain session values on the user's own device:
 
@@ -27,7 +27,7 @@ NoPixelV and Fortnite support are off by default. Enabling either requires an op
 
 Twitch issues an extension-scoped viewer authorization for the selected channel. The extension sends that authorization to the corresponding provider, as the provider's normal Twitch client does. Depending on account linkage, the provider can identify the viewer and update its reward records. Twitch/Kick login cookies are not sent to these providers. Provider authorizations and vendor device/session properties remain in memory; they are never persisted, exported, logged or included in popup messages. Disabling a provider, revoking access or losing the Twitch session stops its transport.
 
-Lurkloot does not operate a relay or collect provider activity remotely. Each platform/provider handles requests under its own privacy policy.
+Moonly Farm does not operate a relay or collect provider activity remotely. Each platform/provider handles requests under its own privacy policy.
 
 ## Remote Code
 
@@ -35,4 +35,4 @@ The extension does not use remote code. All extension code is included in the in
 
 ## Contact
 
-For privacy questions about Lurkloot, contact the developer at jaime@jamezrin.name.
+For privacy questions about Moonly Farm, contact the developer at jaime@TVAlejo20.name.

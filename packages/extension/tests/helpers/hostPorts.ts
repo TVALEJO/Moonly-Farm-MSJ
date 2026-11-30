@@ -4,16 +4,16 @@ import type {
   HostCapabilities,
   LockTracker,
   PageContextRecoveryOptions,
-} from "@lurkloot/core/controller";
-import type { PlatformAdapter } from "@lurkloot/core/adapter";
-import type { StopPageContextTabs } from "@lurkloot/core/scheduler";
-import type { TabRegistry, TwitchIntegrityRequest } from "@lurkloot/core/tabRegistry";
-import type { TwitchIntegrity } from "@lurkloot/core/twitchIntegrity";
+} from "@moonly-farm/core/controller";
+import type { PlatformAdapter } from "@moonly-farm/core/adapter";
+import type { StopPageContextTabs } from "@moonly-farm/core/scheduler";
+import type { TabRegistry, TwitchIntegrityRequest } from "@moonly-farm/core/tabRegistry";
+import type { TwitchIntegrity } from "@moonly-farm/core/twitchIntegrity";
 import type {
   CompatibilityResolution,
   ResolvedCompatibility,
-} from "@lurkloot/shared/compatibility";
-import type { EngineEvent, EventEmitter } from "@lurkloot/shared/events";
+} from "@moonly-farm/shared/compatibility";
+import type { EngineEvent, EventEmitter } from "@moonly-farm/shared/events";
 import type {
   ChannelCandidate,
   EngineSettings,
@@ -26,8 +26,8 @@ import type {
   WatchSession,
   WatchSourceId,
   WatchTabOptions,
-} from "@lurkloot/shared/models";
-import type { SettingsPatch } from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/models";
+import type { SettingsPatch } from "@moonly-farm/shared/settings";
 
 // The controller tests keep one flat object of mocks, so a test can replace or
 // inspect any host call by name (`env.deps.createAlarm`). hostPortsFromMocks

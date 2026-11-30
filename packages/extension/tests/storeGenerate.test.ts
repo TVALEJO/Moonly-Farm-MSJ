@@ -2,7 +2,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { readBundle, stampBundle } from "@lurkloot/store-sync";
+import { readBundle, stampBundle } from "@moonly-farm/store-sync";
 
 // The generators drive a real browser against a real build. Everything around
 // that is tested here with a page that only writes the file it was asked for.
@@ -59,7 +59,7 @@ import { STORY_READINESS } from "../scripts/store/generate/popup.mjs";
 // @ts-expect-error The generators are executable JavaScript modules.
 import { generateScreenshots, screenshotScope } from "../scripts/store/generate/screenshots.mjs";
 // @ts-expect-error The generators are executable JavaScript modules.
-import { DEFAULT_LOCALE, LOCALES, PATHS, SCREENSHOTS } from "../scripts/store/lurkloot.mjs";
+import { DEFAULT_LOCALE, LOCALES, PATHS, SCREENSHOTS } from "../scripts/store/moonly-farm.mjs";
 
 const directories: string[] = [];
 afterEach(() => {
@@ -68,7 +68,7 @@ afterEach(() => {
 });
 
 function bundleDirectory() {
-  const dir = mkdtempSync(join(tmpdir(), "lurkloot-store-"));
+  const dir = mkdtempSync(join(tmpdir(), "moonly-farm-store-"));
   directories.push(dir);
   return dir;
 }
@@ -76,7 +76,7 @@ function bundleDirectory() {
 const quiet = () => {};
 const pathsFor = (bundle: string) => ({ ...PATHS, bundle, build: "/not-built" });
 
-describe("the Lurkloot listing profile", () => {
+describe("the Moonly Farm listing profile", () => {
   it("has a readiness check for every story a screenshot renders", () => {
     for (const shot of SCREENSHOTS as { file: string; story: string }[]) {
       expect(STORY_READINESS[shot.story as keyof typeof STORY_READINESS], shot.file).toBeDefined();
@@ -162,7 +162,7 @@ describe("generating screenshots", () => {
     });
     await stampBundle({
       dir: bundle,
-      name: "lurkloot",
+      name: "moonly-farm",
       source: { version: "7.7.7" },
       sections: ["en/screenshots"],
     });
@@ -258,7 +258,7 @@ describe("the generate command", () => {
   });
 });
 
-describe("syncing through the Lurkloot entry point", () => {
+describe("syncing through the Moonly Farm entry point", () => {
   async function generated(version = "9.9.9") {
     const bundle = bundleDirectory();
     const root = bundleDirectory();
@@ -276,7 +276,7 @@ describe("syncing through the Lurkloot entry point", () => {
     writeFileSync(join(bundle, "ja", "description.txt"), "Japanese body\n");
     await stampBundle({
       dir: bundle,
-      name: "lurkloot",
+      name: "moonly-farm",
       source: { version },
       sections: ["ja/description"],
     });

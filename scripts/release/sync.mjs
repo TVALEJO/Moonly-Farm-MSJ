@@ -29,7 +29,7 @@ export async function defaultVerify(cwd, run = execPnpm) {
     // tests launch it; GitHub-hosted runners do not ship Playwright browsers.
     await run(cwd, [
       "--filter",
-      "@lurkloot/extension",
+      "@moonly-farm/extension",
       "exec",
       "playwright",
       "install",
@@ -86,8 +86,8 @@ export async function syncBranches({
   if (dirty) throw new Error(`refusing to synchronize with a dirty working tree:\n${dirty}`);
 
   await git(cwd, "switch", "--detach", develop);
-  await git(cwd, "config", "user.name", "Lurkloot Release Sync[bot]");
-  await git(cwd, "config", "user.email", "release-sync@lurkloot.invalid");
+  await git(cwd, "config", "user.name", "Moonly Farm Release Sync[bot]");
+  await git(cwd, "config", "user.email", "release-sync@moonly-farm.invalid");
 
   let mode;
   if (await isAncestor(cwd, develop, main)) {

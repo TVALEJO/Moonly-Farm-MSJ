@@ -8,9 +8,9 @@ import type {
   WatchStreakOutcome,
   WatchStreakRowStatus,
   WatchStreakState,
-} from "@lurkloot/shared/models";
-import { watchStreakChannelsFor, watchStreakTuningFor } from "@lurkloot/shared/settings";
-import { isRecord } from "@lurkloot/shared/records";
+} from "@moonly-farm/shared/models";
+import { watchStreakChannelsFor, watchStreakTuningFor } from "@moonly-farm/shared/settings";
+import { isRecord } from "@moonly-farm/shared/records";
 
 // Watch-streak maintenance (#897). The rules for one attempt per signed-in
 // account, channel and broadcast: how healthy watching accrues, when an attempt
@@ -168,7 +168,7 @@ export interface WatchStreakAccrualInput {
   // with no heartbeat yet) is not healthy yet, but not failing either: it
   // neither accrues nor counts towards the failure bound.
   settling?: boolean;
-  // A manual watch or another pause: LurkLoot is not the one watching.
+  // A manual watch or another pause: Moonly Farm is not the one watching.
   paused: boolean;
   now: number;
   policy: WatchStreakPolicy;

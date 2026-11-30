@@ -1,7 +1,7 @@
-import type { CoreRuntimeMessage, RuntimeSnapshot } from "@lurkloot/shared/messages";
-import type { EngineSettings, Platform } from "@lurkloot/shared/models";
-import type { SettingsPatch } from "@lurkloot/shared/settings";
-import { IDLE_WATCHLIST_LIMIT, isFarmingActive } from "@lurkloot/shared/settings";
+import type { CoreRuntimeMessage, RuntimeSnapshot } from "@moonly-farm/shared/messages";
+import type { EngineSettings, Platform } from "@moonly-farm/shared/models";
+import type { SettingsPatch } from "@moonly-farm/shared/settings";
+import { IDLE_WATCHLIST_LIMIT, isFarmingActive } from "@moonly-farm/shared/settings";
 import { PLATFORM_NAMES } from "./constants";
 import { settingsTickTrigger } from "./helpers";
 import { type ControllerSlices, lateBound } from "./context";

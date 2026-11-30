@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { preserveClaimedRewards } from "@lurkloot/core/scheduler";
+import { preserveClaimedRewards } from "@moonly-farm/core/scheduler";
 import {
   mergeTwitchCampaignProgress,
   parseTwitchCampaigns,
   parseTwitchInventory,
-} from "@lurkloot/core/twitch/parser";
+} from "@moonly-farm/core/twitch/parser";
 
 // A Twitch subscription reward is only ever shown as earned from campaign-scoped
 // evidence: its own self edge (campaign details or dropCampaignsInProgress) or a

@@ -1,4 +1,4 @@
-import type { Platform } from "@lurkloot/shared/models";
+import type { Platform } from "@moonly-farm/shared/models";
 import type { PlatformCredentials } from "../authStore";
 
 // The start/poll shape both device-style logins share (Twitch's device-code

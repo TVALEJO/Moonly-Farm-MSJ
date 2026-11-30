@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { popupNoticeSlot } from "@lurkloot/popup-ui/popupNoticeSlot";
+import { popupNoticeSlot } from "@moonly-farm/popup-ui/popupNoticeSlot";
 
 describe("popupNoticeSlot", () => {
   const bothNudges = { showRateNudge: true, showGithubStarNudge: true };

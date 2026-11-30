@@ -1,4 +1,4 @@
-import type { TablessHeartbeatCadence, WatchSession } from "@lurkloot/shared/models";
+import type { TablessHeartbeatCadence, WatchSession } from "@moonly-farm/shared/models";
 
 export const HEARTBEAT_INTERVAL_MS = 60_000;
 

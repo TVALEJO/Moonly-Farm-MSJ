@@ -5,7 +5,7 @@ import { extname, resolve, sep } from "node:path";
 import { pipeline } from "node:stream/promises";
 import { fileURLToPath } from "node:url";
 
-// The app UI's static bundle (@lurkloot/app-ui, #980), served by `lurkloot
+// The app UI's static bundle (@moonly-farm/app-ui, #980), served by `moonly-farm
 // serve` at `/` beside the control plane's `/v1/*`. The CLI build copies the
 // bundle next to dist/index.mjs, so the default root sits beside the bundle
 // that runs.

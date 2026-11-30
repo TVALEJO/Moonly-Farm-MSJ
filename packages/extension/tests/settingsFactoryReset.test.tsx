@@ -8,28 +8,28 @@ import {
   createDemoPopupAdapter,
   screenshotVariant,
   type PopupAdapter,
-} from "@lurkloot/popup-ui";
+} from "@moonly-farm/popup-ui";
 import { resetCatalogTracking, waitForCatalog } from "./helpers/popupCatalog";
 
-vi.mock("@lurkloot/locales", async (importOriginal) =>
+vi.mock("@moonly-farm/locales", async (importOriginal) =>
   (await import("./helpers/popupCatalog")).delayedLocales(importOriginal),
 );
-import type { RuntimeSnapshot } from "@lurkloot/shared/messages";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
+import type { RuntimeSnapshot } from "@moonly-farm/shared/messages";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
 
 const labels: Record<string, string> = {
   openSettings: "Open settings",
   back: "Back",
   settingsSearchPlaceholder: "Search settings…",
   settingsShowAdvancedTitle: "Show advanced settings",
-  factoryResetTitle: "Reset Lurkloot",
-  factoryResetHint: "Erase all Lurkloot data. Your accounts stay signed in.",
-  factoryResetButton: "Reset Lurkloot",
-  factoryResetConfirm: "This permanently erases all Lurkloot data.",
+  factoryResetTitle: "Reset Moonly Farm",
+  factoryResetHint: "Erase all Moonly Farm data. Your accounts stay signed in.",
+  factoryResetButton: "Reset Moonly Farm",
+  factoryResetConfirm: "This permanently erases all Moonly Farm data.",
   factoryResetCancel: "Cancel",
   factoryResetConfirmButton: "Reset everything",
   factoryResetProgress: "Resetting…",
-  factoryResetFailed: "Lurkloot couldn't reset completely. Try again.",
+  factoryResetFailed: "Moonly Farm couldn't reset completely. Try again.",
   factoryResetRetry: "Try reset again",
 };
 
@@ -84,7 +84,7 @@ describe("settings factory reset", () => {
   it("is hidden when the host does not expose reset capability", async () => {
     const { container } = await mount();
 
-    expect(container.textContent).not.toContain("Reset Lurkloot");
+    expect(container.textContent).not.toContain("Reset Moonly Farm");
   });
 
   it("requires confirmation and blocks duplicate reset requests", async () => {
@@ -97,7 +97,7 @@ describe("settings factory reset", () => {
     );
     const { container } = await mount(resetExtension);
 
-    act(() => byText(container, "Reset Lurkloot").click());
+    act(() => byText(container, "Reset Moonly Farm").click());
     expect(resetExtension).not.toHaveBeenCalled();
 
     await act(async () => {
@@ -122,7 +122,7 @@ describe("settings factory reset", () => {
       .mockResolvedValueOnce({ ...freshSnapshot, settings: DEFAULT_SETTINGS });
     const { container } = await mount(resetExtension);
 
-    act(() => byText(container, "Reset Lurkloot").click());
+    act(() => byText(container, "Reset Moonly Farm").click());
     await act(async () => byText(container, "Reset everything").click());
 
     expect(container.querySelector('[role="alert"]')?.textContent).toContain("couldn't reset");

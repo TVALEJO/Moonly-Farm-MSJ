@@ -4,9 +4,9 @@ import {
   createTwitchExtensionHost,
   type TwitchExtensionLaneMemoryPort,
 } from "../src/extensions/host";
-import { DEFAULT_SETTINGS, applySettingsPatch } from "@lurkloot/shared/settings";
-import { DEFAULT_STATE } from "@lurkloot/core/defaults";
-import type { SettingsPatch } from "@lurkloot/shared/settings";
+import { DEFAULT_SETTINGS, applySettingsPatch } from "@moonly-farm/shared/settings";
+import { DEFAULT_STATE } from "@moonly-farm/core/defaults";
+import type { SettingsPatch } from "@moonly-farm/shared/settings";
 function setup(
   memory?: TwitchExtensionLaneMemoryPort,
   viewerLogin: () => Promise<string | undefined> = async () => "viewer",

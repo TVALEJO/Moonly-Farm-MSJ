@@ -1,5 +1,5 @@
 import { Eye, Gift, Play, Radio } from "lucide-react";
-import type { Platform } from "@lurkloot/shared/models";
+import type { Platform } from "@moonly-farm/shared/models";
 import type { AutomationPresentation } from "./automationStatus";
 import { useContext } from "react";
 import { SignInActionContext, usePopupRuntime, useT } from "./context";

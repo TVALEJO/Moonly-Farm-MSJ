@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ALARM_NAME, KICK_ALARM_NAME, TWITCH_ALARM_NAME } from "@lurkloot/core/controller";
-import { DEFAULT_SETTINGS, isFarmingActive } from "@lurkloot/shared/settings";
+import { ALARM_NAME, KICK_ALARM_NAME, TWITCH_ALARM_NAME } from "@moonly-farm/core/controller";
+import { DEFAULT_SETTINGS, isFarmingActive } from "@moonly-farm/shared/settings";
 import { DEFAULT_STATE } from "../../src/core/storage";
 import {
   allDiagnostics,

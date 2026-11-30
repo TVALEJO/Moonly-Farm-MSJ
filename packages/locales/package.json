@@ -1,5 +1,5 @@
 {
-  "name": "@lurkloot/locales",
+  "name": "@moonly-farm/locales",
   "license": "Apache-2.0",
   "type": "module",
   "private": true,
@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@lurkloot/shared": "workspace:*"
+    "@moonly-farm/shared": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^7.0.0"

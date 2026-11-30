@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_SETTINGS, mergeEngineSettings, mergeSettings } from "@lurkloot/shared/settings";
-import { migrateSettings, withSchemaVersion } from "@lurkloot/shared/settingsSchema";
+import { DEFAULT_SETTINGS, mergeEngineSettings, mergeSettings } from "@moonly-farm/shared/settings";
+import { migrateSettings, withSchemaVersion } from "@moonly-farm/shared/settingsSchema";
 
 function platformList(settings: Record<string, unknown>, platform: string, key: string): unknown {
   const platforms = settings.platform as Record<string, Record<string, unknown>> | undefined;

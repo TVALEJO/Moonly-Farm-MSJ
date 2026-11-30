@@ -1,5 +1,5 @@
-import type { TwitchExtensionProviderId } from "@lurkloot/shared/models";
-export type { TwitchExtensionProviderId } from "@lurkloot/shared/models";
+import type { TwitchExtensionProviderId } from "@moonly-farm/shared/models";
+export type { TwitchExtensionProviderId } from "@moonly-farm/shared/models";
 
 export interface TwitchExtensionProviderDescriptor {
   readonly id: TwitchExtensionProviderId;

@@ -1,4 +1,4 @@
-import type { Platform, SchedulerState } from "@lurkloot/shared/models";
+import type { Platform, SchedulerState } from "@moonly-farm/shared/models";
 import { mergeWatchStreakState } from "../core/watchStreaks";
 
 function mergeOptionalEntry<T>(

@@ -1,4 +1,4 @@
-# @lurkloot/store-sync
+# @moonly-farm/store-sync
 
 Syncs a directory of store listing content to the Chrome Web Store Developer Dashboard. It knows
 nothing about what is in the directory: something else produces it, and this reads it, checks it, edits
@@ -49,7 +49,7 @@ which validates each section, records a hash of every file and records where the
 (`version`, `commit`, `dirty`, when):
 
 ```js
-import { gitProvenance, stampBundle } from "@lurkloot/store-sync";
+import { gitProvenance, stampBundle } from "@moonly-farm/store-sync";
 
 await stampBundle({
   dir: "artifacts/store",
@@ -170,7 +170,7 @@ is what the operator needs to see.
 
 ## Calling it from a wrapper
 
-`store-sync`'s `main(args, env, options)` is exported as `@lurkloot/store-sync/cli`. A wrapper adds
+`store-sync`'s `main(args, env, options)` is exported as `@moonly-farm/store-sync/cli`. A wrapper adds
 options and nothing else:
 
 | Option | Purpose |

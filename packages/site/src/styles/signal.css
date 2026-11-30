@@ -1,5 +1,5 @@
 /* ============================================================
-   Lurkloot site — "signal" theme.
+   Moonly Farm site — "signal" theme.
    Monochrome: a black canvas, Geist at a light weight with tight
    tracking, white-then-grey headlines, thin 1px borders, pill
    buttons and soft grey halos. Colour is kept for what carries
@@ -259,7 +259,7 @@ html.sg-pinned .sg-scene.is-current { opacity: 1; translate: 0 0; transition-del
 [data-tilt] { position: relative; transition: transform .3s var(--sg-ease); will-change: transform; }
 
 /* Meme face-off, as on the earlier homepage: two equal squares that lift,
-   zoom and glow on hover, red for the grind and lime for Lurkloot. */
+   zoom and glow on hover, red for the grind and lime for Moonly Farm. */
 .sg-meme { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: clamp(.8rem, 2vw, 1.4rem); width: min(100%, 480px); padding: clamp(1.4rem, 3vw, 2.2rem); border-radius: 16px; background: #0a0a0a; box-shadow: inset 0 0 0 1px var(--sg-line-strong), 0 40px 80px -50px rgb(0 0 0 / 90%); }
 .sg-meme__side { margin: 0; display: grid; gap: .7rem; text-align: center; }
 .sg-meme__pic { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-radius: 12px; border: 1px solid rgb(255 255 255 / 8%); transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }

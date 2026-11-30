@@ -1,4 +1,4 @@
-import { isRecord } from "@lurkloot/shared/records";
+import { isRecord } from "@moonly-farm/shared/records";
 import { mergeTwitchCampaignProgress, parseTwitchInventory } from "../parser";
 import type { TwitchInventoryCapability } from "./types";
 

@@ -1,16 +1,16 @@
 import { vi } from "vitest";
-import type { PlatformAdapter } from "@lurkloot/core/adapter";
-import type { HeartbeatResult, TablessWatchController } from "@lurkloot/core/tablessWatch";
+import type { PlatformAdapter } from "@moonly-farm/core/adapter";
+import type { HeartbeatResult, TablessWatchController } from "@moonly-farm/core/tablessWatch";
 import {
   createBackgroundAlarmListener,
   createBackgroundController,
   KICK_ALARM_NAME,
   TWITCH_ALARM_NAME,
   WATCH_ALARM_NAME,
-} from "@lurkloot/core/controller";
-import { heartbeatContextKey } from "@lurkloot/core/heartbeatCadence";
-import { resolveCompatibility } from "@lurkloot/core";
-import type { EngineEvent, EventEmitter } from "@lurkloot/shared/events";
+} from "@moonly-farm/core/controller";
+import { heartbeatContextKey } from "@moonly-farm/core/heartbeatCadence";
+import { resolveCompatibility } from "@moonly-farm/core";
+import type { EngineEvent, EventEmitter } from "@moonly-farm/shared/events";
 import type {
   ChannelCandidate,
   DropCampaign,
@@ -18,10 +18,10 @@ import type {
   Platform,
   SchedulerState,
   WatchSession,
-} from "@lurkloot/shared/models";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/models";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
 import { DEFAULT_STATE } from "../../src/core/storage";
-import { createTabRegistry, forgetManagedPageContextTabs } from "@lurkloot/core/tabRegistry";
+import { createTabRegistry, forgetManagedPageContextTabs } from "@moonly-farm/core/tabRegistry";
 import { hostPortsFromMocks } from "./hostPorts";
 
 // The extension declares browser tabs. Opening the watch tab is the tab-mode

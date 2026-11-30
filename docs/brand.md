@@ -1,11 +1,11 @@
 # Brand
 
-Where Lurkloot's colours live, what each one is allowed to mean, and what is
+Where Moonly Farm's colours live, what each one is allowed to mean, and what is
 still open.
 
 ## The rule
 
-**Lurkloot is flat and monochrome.** Black ink is the only accent — primary
+**Moonly Farm is flat and monochrome.** Black ink is the only accent — primary
 buttons, selections, switches, links, progress and the farming state — and it
 inverts to off-white on a dark ground. Surfaces are solid fills separated by
 hairlines: no gradients, no glows, no drop shadows.
@@ -50,7 +50,7 @@ platform to belong to:
 The brand colour chosen for those surfaces does not replace the in-popup
 accent; it sits beside it, the way the platform switch already does.
 
-## Black: Lurkloot's own look
+## Black: Moonly Farm's own look
 
 It replaces Ember, a red-orange that — with the warm beige neutrals it came
 with — read as one more generic AI-product palette, and then a glass pass that
@@ -83,7 +83,7 @@ Still to do under #566:
 The popup uses the prototype's pairing: `--font-display` (Archivo) for names and
 headings, `--font-sans` (Geist) for everything else, `--font-mono` (Geist Mono)
 for numbers that line up — ranks, counts, timestamps. All three are bundled
-through `@lurkloot/popup-ui/fonts.css`, which the extension's popup and in-page
+through `@moonly-farm/popup-ui/fonts.css`, which the extension's popup and in-page
 panel import; before that, the extension named Geist but never shipped it and
 fell back to the system font. The site demo declares the same families in the
 site's global stylesheet, because `@font-face` inside its shadow root is

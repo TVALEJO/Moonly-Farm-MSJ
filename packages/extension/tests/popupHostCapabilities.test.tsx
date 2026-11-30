@@ -10,8 +10,8 @@ import {
   screenshotVariant,
   type PopupAdapter,
   type PopupHostCapabilities,
-} from "@lurkloot/popup-ui";
-import type { WatchSourceId } from "@lurkloot/shared/models";
+} from "@moonly-farm/popup-ui";
+import type { WatchSourceId } from "@moonly-farm/shared/models";
 import { HostCapabilitiesContext } from "../../popup-ui/src/hostCapabilities";
 import { WatchSourcePriority } from "../../popup-ui/src/watchSourcePriority";
 

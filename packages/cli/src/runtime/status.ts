@@ -1,11 +1,11 @@
-import type { DropCampaign, DropReward } from "@lurkloot/shared/models";
+import type { DropCampaign, DropReward } from "@moonly-farm/shared/models";
 import {
   applySubscriptionMarks,
   campaignHasWatchRewards,
   isRewardObtained,
   isWaitingSubscriptionReward,
   rewardRequirementType,
-} from "@lurkloot/shared/rewards";
+} from "@moonly-farm/shared/rewards";
 
 function subscriptionRequirement(required: number): string {
   return `${required} qualifying ${required === 1 ? "subscription" : "subscriptions"}`;

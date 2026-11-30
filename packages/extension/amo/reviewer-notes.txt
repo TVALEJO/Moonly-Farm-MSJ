@@ -1,4 +1,4 @@
-Lurkloot collects Twitch and Kick viewer drops in the user's own signed-in browser session. It opens visible, pinned, muted watch tabs on channels that earn drops, or optionally sends the platforms' own watch heartbeats without a tab, and claims rewards. It is open source (Apache-2.0): https://github.com/jamezrin/lurkloot
+Moonly Farm collects Twitch and Kick viewer drops in the user's own signed-in browser session. It opens visible, pinned, muted watch tabs on channels that earn drops, or optionally sends the platforms' own watch heartbeats without a tab, and claims rewards. It is open source (Apache-2.0): https://github.com/TVAlejo20/Moonly-Farm-MSJ
 
 BUILDING
 The source archive is the pnpm workspace. BUILDING.md at its root has the steps: Node 24, pnpm 12.16.1, then `pnpm install --frozen-lockfile` and `pnpm build:firefox`. The output in packages/extension/.output/firefox-mv2/ matches the uploaded package file for file; the release pipeline checks this on every build.
@@ -15,9 +15,9 @@ PERMISSIONS
 - Host permissions: Twitch and Kick, their CDNs (ttvnw.net video, jtvnw.net images, twitchcdn.net, live-video.net) and ext-twitch.tv. Two Twitch Extension reward providers are optional permissions, requested only when the user turns them on.
 
 CREDENTIAL EXPORT
-Settings > Export credentials, after a confirmation, downloads a local JSON file holding the Twitch and Kick session cookies and Twitch's Kasada session cookie (KP_UIDz-ssn, read from k.twitchcdn.net), for the user's own Lurkloot command-line runtime. It is never sent anywhere and the extension itself never uses the Kasada cookie.
+Settings > Export credentials, after a confirmation, downloads a local JSON file holding the Twitch and Kick session cookies and Twitch's Kasada session cookie (KP_UIDz-ssn, read from k.twitchcdn.net), for the user's own Moonly Farm command-line runtime. It is never sent anywhere and the extension itself never uses the Kasada cookie.
 
 REMOTE CODE AND DATA
-No remote code, no analytics, no Lurkloot server. Settings and logs stay on the device.
+No remote code, no analytics, no Moonly Farm server. Settings and logs stay on the device.
 
 The bundled innerHTML warnings come from React DOM.

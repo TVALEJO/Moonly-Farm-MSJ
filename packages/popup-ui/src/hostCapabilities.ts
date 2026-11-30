@@ -1,5 +1,5 @@
 import React from "react";
-import type { WatchSourceId } from "@lurkloot/shared/models";
+import type { WatchSourceId } from "@moonly-farm/shared/models";
 
 /** What the host behind a PopupAdapter supports. Each flag guards a group of
  * settings and actions; a control whose capability is false is left out of

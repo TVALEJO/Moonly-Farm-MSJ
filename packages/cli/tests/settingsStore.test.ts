@@ -14,9 +14,9 @@ import { writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parse as parseJsonc } from "jsonc-parser";
-import type { EngineSettings } from "@lurkloot/shared/models";
-import { mergeEngineSettings } from "@lurkloot/shared/settings";
-import { CURRENT_SETTINGS_SCHEMA_VERSION } from "@lurkloot/shared/settingsSchema";
+import type { EngineSettings } from "@moonly-farm/shared/models";
+import { mergeEngineSettings } from "@moonly-farm/shared/settings";
+import { CURRENT_SETTINGS_SCHEMA_VERSION } from "@moonly-farm/shared/settingsSchema";
 import { defaultConfigJsonc, loadConfig } from "../src/config";
 import {
   CliSettingsStoreError,
@@ -142,7 +142,7 @@ let dir: string;
 let configPath: string;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), "lurkloot-settings-store-"));
+  dir = mkdtempSync(join(tmpdir(), "moonly-farm-settings-store-"));
   configPath = join(dir, "config.json");
   writeFileSync(configPath, BASE_CONFIG, "utf8");
 });

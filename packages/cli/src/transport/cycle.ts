@@ -4,10 +4,10 @@ import {
   KickWafBlockedError,
   needsKickSessionBearer,
   safeKickFailure,
-} from "@lurkloot/core/transport";
-import { SafeFetchError } from "@lurkloot/core/fetchError";
-import type { PageFetcher } from "@lurkloot/core/adapter";
-import type { WebSocketFactory, WebSocketLike } from "@lurkloot/core/webSocket";
+} from "@moonly-farm/core/transport";
+import { SafeFetchError } from "@moonly-farm/core/fetchError";
+import type { PageFetcher } from "@moonly-farm/core/adapter";
+import type { WebSocketFactory, WebSocketLike } from "@moonly-farm/core/webSocket";
 import type { PlatformCredentials } from "../authStore";
 import { CHROME_HTTP2, CHROME_JA3, CHROME_UA, hasHeader, headersToObject } from "./common";
 

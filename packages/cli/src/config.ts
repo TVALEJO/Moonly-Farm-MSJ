@@ -1,16 +1,16 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 import { parse as parseJsonc, printParseErrorCode, type ParseError } from "jsonc-parser";
-import { resolveCompatibility } from "@lurkloot/core";
-import type { CompatibilityWarning } from "@lurkloot/shared/compatibility";
-import { CURRENT_SETTINGS_SCHEMA_VERSION } from "@lurkloot/shared/settingsSchema";
+import { resolveCompatibility } from "@moonly-farm/core";
+import type { CompatibilityWarning } from "@moonly-farm/shared/compatibility";
+import { CURRENT_SETTINGS_SCHEMA_VERSION } from "@moonly-farm/shared/settingsSchema";
 import {
   DEFAULT_CLI_SETTINGS,
   parseCliSettingsWithDiagnostics,
   type CliSettings,
   type CliSettingsDiagnostic,
 } from "./settings";
-import { errorMessage } from "@lurkloot/shared/errors";
+import { errorMessage } from "@moonly-farm/shared/errors";
 
 export const TRANSPORTS = ["http", "impersonate"] as const;
 export type Transport = (typeof TRANSPORTS)[number];
@@ -51,7 +51,7 @@ export function defaultConfigJsonc(): string {
 
   "settings": {
     // Schema version of this settings block. Leave it alone unless a release
-    // note tells you otherwise; it lets LurkLoot skip replaying old migrations.
+    // note tells you otherwise; it lets Moonly Farm skip replaying old migrations.
     "schemaVersion": ${CURRENT_SETTINGS_SCHEMA_VERSION},
 
     // Automatically claim completed drops.
@@ -85,7 +85,7 @@ export function defaultConfigJsonc(): string {
     "notifyRewardEarned": ${json(defaults.notifyRewardEarned)},
     "notifyNoDropsLeft": ${json(defaults.notifyNoDropsLeft)},
 
-    // Compatibility identifiers are bundled with this LurkLoot release.
+    // Compatibility identifiers are bundled with this Moonly Farm release.
     // "auto" is recommended. Raw destinations and hashes cannot be supplied.
     "compatibility": {
       "twitch": {
@@ -145,7 +145,7 @@ export function defaultConfigJsonc(): string {
         // Never farmed, in either mode.
         "blockedCategories": ${json(twitch.blockedCategories)},
         // Subscription rewards you have subscribed for, as "<campaignId>:<rewardId>".
-        // Lurkloot treats their subscription as made, like the popup's
+        // Moonly Farm treats their subscription as made, like the popup's
         // "Mark as subscribed".
         "subscribedRewardMarks": ${json(twitch.subscribedRewardMarks ?? [])},
         // Join each watched channel's chat while farming. It never sends a
@@ -185,7 +185,7 @@ export function defaultConfigJsonc(): string {
         // Never farmed, in either mode.
         "blockedCategories": ${json(kick.blockedCategories)},
         // Subscription rewards you have subscribed for, as "<campaignId>:<rewardId>".
-        // Lurkloot treats their subscription as made, like the popup's
+        // Moonly Farm treats their subscription as made, like the popup's
         // "Mark as subscribed".
         "subscribedRewardMarks": ${json(kick.subscribedRewardMarks ?? [])},
         // Join each watched channel's chat. Not supported by the CLI yet: it

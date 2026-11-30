@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { createTwitchExtensionRuntime } from "../src/extensions/runtime";
-import { twitchExtensionProviders } from "@lurkloot/core/extensions/registry";
+import { twitchExtensionProviders } from "@moonly-farm/core/extensions/registry";
 import type { DriverSession } from "../src/extensions/session";
-import type { EngineEvent } from "@lurkloot/shared/events";
+import type { EngineEvent } from "@moonly-farm/shared/events";
 
 const provider = twitchExtensionProviders[0];
 function setup() {

@@ -1,5 +1,5 @@
-import type { Platform } from "@lurkloot/shared/models";
-import { errorMessage } from "@lurkloot/shared/errors";
+import type { Platform } from "@moonly-farm/shared/models";
+import { errorMessage } from "@moonly-farm/shared/errors";
 import { describeCredentialHealth, forgetCredentials, saveCredentials } from "../authStore";
 import {
   DeviceLoginExpiredError,

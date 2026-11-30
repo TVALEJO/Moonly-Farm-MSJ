@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import type { ChannelCandidate, DropCampaign, ExtensionSettings } from "@lurkloot/shared/models";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
-import type { TablessWatchController } from "@lurkloot/core/tablessWatch";
+import type { ChannelCandidate, DropCampaign, ExtensionSettings } from "@moonly-farm/shared/models";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
+import type { TablessWatchController } from "@moonly-farm/core/tablessWatch";
 import {
   allDiagnostics,
   campaign,

@@ -1,5 +1,5 @@
 import React from "react";
-import type { Platform } from "@lurkloot/shared/models";
+import type { Platform } from "@moonly-farm/shared/models";
 import type { PopupAdapter, TFunction } from "./types";
 
 export const I18nContext = React.createContext<{

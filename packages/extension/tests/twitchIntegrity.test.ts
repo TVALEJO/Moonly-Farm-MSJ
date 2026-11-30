@@ -3,7 +3,7 @@ import {
   integrityExpiry,
   integrityFromHeaders,
   OPAQUE_INTEGRITY_CEILING_MS,
-} from "@lurkloot/core/twitchIntegrity";
+} from "@moonly-farm/core/twitchIntegrity";
 
 function jwt(payload: Record<string, unknown>): string {
   const segment = (value: unknown) => Buffer.from(JSON.stringify(value)).toString("base64url");

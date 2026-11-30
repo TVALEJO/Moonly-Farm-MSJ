@@ -1,10 +1,10 @@
 import type React from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { UserRound, X } from "lucide-react";
-import { openHttpsLink, Popup, type PopupAdapter, type PopupWindowFrame } from "@lurkloot/popup-ui";
-import { COMPATIBILITY_REGISTRY } from "@lurkloot/core/compatibility/registry";
-import { resolveCompatibility } from "@lurkloot/core/compatibility/resolve";
-import type { LanguageOverride } from "@lurkloot/shared/models";
+import { openHttpsLink, Popup, type PopupAdapter, type PopupWindowFrame } from "@moonly-farm/popup-ui";
+import { COMPATIBILITY_REGISTRY } from "@moonly-farm/core/compatibility/registry";
+import { resolveCompatibility } from "@moonly-farm/core/compatibility/resolve";
+import type { LanguageOverride } from "@moonly-farm/shared/models";
 import { AccountsView } from "./accounts";
 import { createHttpPopupAdapter } from "./adapter";
 import type { ControlPlaneClient } from "./api";

@@ -8,7 +8,7 @@ import {
   createDemoPopupAdapter,
   screenshotVariant,
   type PopupAdapter,
-} from "@lurkloot/popup-ui";
+} from "@moonly-farm/popup-ui";
 import { resetCatalogTracking, waitForCatalog } from "./helpers/popupCatalog";
 
 // The rail is the popup's navigation: every destination is a button carrying
@@ -19,7 +19,7 @@ function byView(container: Element, view: string): HTMLButtonElement {
   return button as HTMLButtonElement;
 }
 
-vi.mock("@lurkloot/locales", async (importOriginal) =>
+vi.mock("@moonly-farm/locales", async (importOriginal) =>
   (await import("./helpers/popupCatalog")).delayedLocales(importOriginal),
 );
 

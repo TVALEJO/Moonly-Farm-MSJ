@@ -1,4 +1,4 @@
-import type { JobSchedulerPort } from "@lurkloot/core/controller";
+import type { JobSchedulerPort } from "@moonly-farm/core/controller";
 
 // The subset of browser.alarms the job scheduler uses.
 export interface AlarmsApi {

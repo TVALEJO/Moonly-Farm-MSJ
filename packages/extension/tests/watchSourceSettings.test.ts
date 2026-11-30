@@ -4,20 +4,20 @@ import {
   applySettingsPatch,
   mergeEngineSettings,
   mergeSettings,
-} from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/settings";
 import {
   buildSettingsExportPayload,
   parseSettingsImportPayload,
-} from "@lurkloot/shared/settingsExport";
+} from "@moonly-farm/shared/settingsExport";
 import {
   CURRENT_SETTINGS_SCHEMA_VERSION,
   migrateSettings,
   withSchemaVersion,
-} from "@lurkloot/shared/settingsSchema";
+} from "@moonly-farm/shared/settingsSchema";
 import {
   DEFAULT_WATCH_SOURCE_PRIORITY,
   normalizeWatchSourcePriority,
-} from "@lurkloot/shared/watchSources";
+} from "@moonly-farm/shared/watchSources";
 
 const twitchDefaults = ["watch_streaks", "drops", "nopixel", "fortnite", "watchlist"];
 const kickDefaults = ["drops", "watchlist"];

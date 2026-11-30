@@ -1,6 +1,6 @@
-import type { DropCampaign, DropReward } from "@lurkloot/shared/models";
+import type { DropCampaign, DropReward } from "@moonly-farm/shared/models";
 import type { KickClaimCapability, KickClaimOutcome } from "./types";
-import { isRecord } from "@lurkloot/shared/records";
+import { isRecord } from "@moonly-farm/shared/records";
 import { isKickClaimSuccess, safeHttpsUrl } from "./types";
 import { kickClaimV1 } from "./v1";
 

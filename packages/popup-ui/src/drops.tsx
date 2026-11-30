@@ -20,7 +20,7 @@ import {
   Star,
   Users,
 } from "lucide-react";
-import type { CategorySelection, RewardFilter, RewardKind } from "@lurkloot/shared/models";
+import type { CategorySelection, RewardFilter, RewardKind } from "@moonly-farm/shared/models";
 import {
   I18nContext,
   PopupRuntimeContext,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { DropCampaign, DropReward, RewardFilter } from "@lurkloot/shared/models";
+import type { DropCampaign, DropReward, RewardFilter } from "@moonly-farm/shared/models";
 import {
   campaignFilterMiss,
   campaignRewardFilter,
@@ -12,8 +12,8 @@ import {
   rewardMatchesFilter,
   toggleRewardGroup,
   toggleRewardKind,
-} from "@lurkloot/shared/rewardFilter";
-import { mergeEngineSettings } from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/rewardFilter";
+import { mergeEngineSettings } from "@moonly-farm/shared/settings";
 
 function reward(patch: Partial<DropReward> = {}): DropReward {
   return {

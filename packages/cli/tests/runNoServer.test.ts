@@ -18,11 +18,11 @@ vi.mock("node:http", async (importOriginal) => {
   return { ...actual, default: { ...actual, createServer }, createServer };
 });
 
-describe("lurkloot run", () => {
+describe("moonly-farm run", () => {
   it("starts no server in a single tick", async () => {
     await runLoop({
       settings: DEFAULT_CLI_SETTINGS,
-      statePath: "/nonexistent-lurkloot-state.json",
+      statePath: "/nonexistent-moonly-farm-state.json",
       stateStore: memoryStateStore(),
       transport: idleTransport(),
       logger: createLogger("error"),
@@ -35,7 +35,7 @@ describe("lurkloot run", () => {
     const transport = idleTransport();
     const running = runLoop({
       settings: DEFAULT_CLI_SETTINGS,
-      statePath: "/nonexistent-lurkloot-state.json",
+      statePath: "/nonexistent-moonly-farm-state.json",
       stateStore: memoryStateStore(),
       transport,
       logger: createLogger("error"),

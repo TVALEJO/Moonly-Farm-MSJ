@@ -1,4 +1,4 @@
-import type { TwitchExtensionReport } from "@lurkloot/shared/models";
+import type { TwitchExtensionReport } from "@moonly-farm/shared/models";
 
 interface Phase {
   phaseId: string;

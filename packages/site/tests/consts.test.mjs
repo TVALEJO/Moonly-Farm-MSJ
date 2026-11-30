@@ -8,7 +8,7 @@ test("attributes Chrome Web Store website referrals", () => {
 
   assert.equal(url.origin + url.pathname, EXTERNAL_URLS.chrome);
   assert.deepEqual(Object.fromEntries(url.searchParams), {
-    utm_source: "lurkloot_website",
+    utm_source: "moonly_farm_website",
     utm_medium: "referral",
     utm_campaign: "extension_install",
   });
@@ -19,7 +19,7 @@ test("attributes every GitHub-owned website destination", () => {
     const url = new URL(LINKS[key]);
 
     assert.equal(`${url.origin}${url.pathname}`, EXTERNAL_URLS[key]);
-    assert.equal(url.searchParams.get("utm_source"), "lurkloot_website");
+    assert.equal(url.searchParams.get("utm_source"), "moonly_farm_website");
     assert.equal(url.searchParams.get("utm_medium"), "referral");
     assert.equal(url.searchParams.get("utm_campaign"), "open_source");
   }

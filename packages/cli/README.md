@@ -1,7 +1,7 @@
-# @lurkloot/cli
+# @moonly-farm/cli
 
-A headless command-line / Docker runtime for Lurkloot. It reuses the browser
-extension's farming engine (`@lurkloot/core`) through clean port/adapter seams —
+A headless command-line / Docker runtime for Moonly Farm. It reuses the browser
+extension's farming engine (`@moonly-farm/core`) through clean port/adapter seams —
 there is **no faking of `chrome`/`browser` globals**, and **no browser at all**:
 both platforms farm over pure HTTP.
 
@@ -9,7 +9,7 @@ both platforms farm over pure HTTP.
 
 ```bash
 pnpm install
-pnpm --filter @lurkloot/cli build          # bundles dist/index.mjs
+pnpm --filter @moonly-farm/cli build          # bundles dist/index.mjs
 node packages/cli/dist/index.mjs validate-config --config ./config.json
 # or, from the repo root:
 pnpm cli validate-config --config ./config.json
@@ -149,7 +149,7 @@ still needs an account-level live test.
 
 Kick's Cloudflare WAF inspects the TLS/JA3 + HTTP-2 fingerprint, so a plain Node
 request is rejected (HTTP 403). The `impersonate` transport sends a real Chrome
-fingerprint via [cycletls](https://github.com/Danny-Dasilva/CycleTLS) and reaches
+fingerprint via cycletls and reaches
 Kick's API without a browser. The viewer socket uses Node's WebSocket client
 with the same Kick session bearer.
 
@@ -234,7 +234,7 @@ pnpm cli completion >> ~/.bashrc   # or ~/.zshrc, then restart your shell
 
 ## The app
 
-`lurkloot serve` also serves the Lurkloot app: the extension popup's views in a
+`moonly-farm serve` also serves the Moonly Farm app: the extension popup's views in a
 full window, plus an Accounts page that signs in to Twitch and Kick through the
 same flows as `auth`. Start it and open the address it prints:
 
@@ -244,19 +244,19 @@ pnpm cli serve                # App and control plane at http://127.0.0.1:8420/
 ```
 
 The app talks to the [control plane](#control-plane-serve) on the same origin.
-If `LURKLOOT_SERVE_TOKEN` is set, it asks for the token once and keeps it for
+If `MOONLY_FARM_SERVE_TOKEN` is set, it asks for the token once and keeps it for
 that browser tab only. Settings changed in the app are saved to `config.json`.
 
 With Docker, [`compose.yaml`](compose.yaml) runs `serve` from the published image:
 
 ```bash
-mkdir lurkloot && cd lurkloot
-curl -fsSLO https://raw.githubusercontent.com/jamezrin/lurkloot/main/packages/cli/compose.yaml
-echo "LURKLOOT_SERVE_TOKEN=$(openssl rand -hex 32)" > .env
+mkdir moonly-farm && cd moonly-farm
+curl -fsSLO https://raw.githubusercontent.com/TVAlejo20/Moonly-Farm-MSJ/main/packages/cli/compose.yaml
+echo "MOONLY_FARM_SERVE_TOKEN=$(openssl rand -hex 32)" > .env
 docker compose up -d          # http://127.0.0.1:8420
 ```
 
-Sign in from the app's Accounts page, or with `docker compose run --rm lurkloot auth …`.
+Sign in from the app's Accounts page, or with `docker compose run --rm moonly-farm auth …`.
 Config, state and credentials live in `./data`.
 
 Inside the container `serve` binds `0.0.0.0`, which requires the token, and the
@@ -272,7 +272,7 @@ for farming with no app.
 
 ## Control plane (`serve`)
 
-`lurkloot serve` farms exactly like `lurkloot run` (one shared loop) and also
+`moonly-farm serve` farms exactly like `moonly-farm run` (one shared loop) and also
 answers a small HTTP API, so an app UI can operate the CLI. `run` never starts a
 server. On SIGINT/SIGTERM the server closes first, then the loop shuts down as
 `run` does.
@@ -281,7 +281,7 @@ server. On SIGINT/SIGTERM the server closes first, then the loop shuts down as
 | --- | --- |
 | `GET /v1/health` | `{ "status": "ok" }`, for liveness checks. |
 | `GET /v1/session` | `{ id, version, platforms }`. `id` is `"default"` (one process serves one account; the id exists so more can follow). Each platform has `enabled` and `auth`: the engine's last live `status` with its `reasonCode`/`checkedAt`, plus `credential: { present, source, status }`, the same network-free reading as `auth status`. Never a token, cookie or account id. |
-| `POST /v1/session/messages` | Body: one `RuntimeMessage` (`@lurkloot/shared/messages`), the popup's own contract, with `Content-Type: application/json`. Answers `{ "result": … }`: the controller's `handleMessage` result (a snapshot for most messages), or `null`. |
+| `POST /v1/session/messages` | Body: one `RuntimeMessage` (`@moonly-farm/shared/messages`), the popup's own contract, with `Content-Type: application/json`. Answers `{ "result": … }`: the controller's `handleMessage` result (a snapshot for most messages), or `null`. |
 
 ### Signing in over the control plane
 
@@ -349,7 +349,7 @@ also carries `paths`, the dotted settings paths it is about (for example
 | 401 | `unauthorized` | A token is configured and the request lacks `Authorization: Bearer <token>`. |
 | 403 | `forbidden_host`, `forbidden_origin` | See the security model below. |
 | 404 / 405 | `not_found`, `method_not_allowed` | Unknown endpoint or method. |
-| 409 | `settings_read_only` | A settings message to a host started without a settings store that saves (not `lurkloot serve`). |
+| 409 | `settings_read_only` | A settings message to a host started without a settings store that saves (not `moonly-farm serve`). |
 | 413 | `payload_too_large` | Body over 64 KiB. |
 | 415 | `unsupported_media_type` | A POST that is not `application/json`. |
 | 422 | `unsupported_message` | A message type the CLI host does not support, including the extension-only ones (`getTabId`, `playbackTelemetry`, `getPlaybackControl`, `exportCliCredentials`, `resumeAfterManualClose`, activity and reset messages). |
@@ -361,7 +361,7 @@ also carries `paths`, the dotted settings paths it is about (for example
 
 - **Loopback by default.** `serve` binds `127.0.0.1`. Any other `--host`
   (`0.0.0.0`, a LAN address) refuses to start unless an access token is set in
-  `LURKLOOT_SERVE_TOKEN` (at least 16 characters). The token is read from the
+  `MOONLY_FARM_SERVE_TOKEN` (at least 16 characters). The token is read from the
   environment only, never from a flag (it would show in `ps`) or the config
   file. For a remote Docker host, terminate HTTPS in front of it.
 - **Bearer token.** With a token set, every request, loopback included, needs
@@ -388,12 +388,12 @@ also carries `paths`, the dotted settings paths it is about (for example
   content-security policy that keeps it to its own origin, and it cannot be
   framed.
 - **Sign-in needs the same access as everything else.** On a non-loopback bind
-  only a holder of `LURKLOOT_SERVE_TOKEN` can start a sign-in or log out, and the
+  only a holder of `MOONLY_FARM_SERVE_TOKEN` can start a sign-in or log out, and the
   token must travel over HTTPS.
 
 ```bash
 # local
-lurkloot serve
+moonly-farm serve
 curl -s http://127.0.0.1:8420/v1/session
 curl -s -H 'content-type: application/json' -d '{"type":"getSnapshot"}' \
   http://127.0.0.1:8420/v1/session/messages
@@ -403,7 +403,7 @@ curl -s -H 'content-type: application/json' \
   http://127.0.0.1:8420/v1/session/messages
 
 # reachable from other machines: a token is required
-LURKLOOT_SERVE_TOKEN="$(openssl rand -hex 32)" lurkloot serve --host 0.0.0.0
+MOONLY_FARM_SERVE_TOKEN="$(openssl rand -hex 32)" moonly-farm serve --host 0.0.0.0
 ```
 
 ## Event logging
@@ -431,25 +431,25 @@ No browser means a slim Node image:
 
 ```bash
 # build from the repo root
-docker build -f packages/cli/Dockerfile -t lurkloot-cli .
+docker build -f packages/cli/Dockerfile -t moonly-farm-cli .
 
 # Or use the published image. The first command creates a documented config.json.
 # Authenticate Twitch and/or Kick before starting the farming loop.
 docker run --rm -it -v "$PWD/data:/data" \
-  ghcr.io/jamezrin/lurkloot-cli:latest auth twitch browser-login
+  ghcr.io/tvalejo20/moonly-farm-cli:latest auth twitch browser-login
 docker run --rm -it -v "$PWD/data:/data" \
-  ghcr.io/jamezrin/lurkloot-cli:latest auth kick device-login
+  ghcr.io/tvalejo20/moonly-farm-cli:latest auth kick device-login
 
 # Leave the farming loop running in the background.
-docker run -d --name lurkloot --restart unless-stopped \
-  -v "$PWD/data:/data" ghcr.io/jamezrin/lurkloot-cli:latest
+docker run -d --name moonly-farm --restart unless-stopped \
+  -v "$PWD/data:/data" ghcr.io/tvalejo20/moonly-farm-cli:latest
 
 # Or run serve with the app from compose.yaml: see "The app" above.
 
 # The same flow with an image built locally:
-docker run --rm -v "$PWD/data:/data" lurkloot-cli
+docker run --rm -v "$PWD/data:/data" moonly-farm-cli
 # one-off discovery
-docker run --rm -v "$PWD/data:/data" lurkloot-cli discover --config /data/config.json
+docker run --rm -v "$PWD/data:/data" moonly-farm-cli discover --config /data/config.json
 ```
 
 Authenticate first — `auth twitch browser-login` (paste the address from any

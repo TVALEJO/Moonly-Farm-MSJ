@@ -3,9 +3,9 @@ import type {
   Platform,
   SchedulerManagedPageContexts,
   TabClosureOrigin,
-} from "@lurkloot/shared/models";
-import type { EventEmitter, PageContextCloseReason } from "@lurkloot/shared/events";
-import type { LogLevel } from "@lurkloot/shared/logging";
+} from "@moonly-farm/shared/models";
+import type { EventEmitter, PageContextCloseReason } from "@moonly-farm/shared/events";
+import type { LogLevel } from "@moonly-farm/shared/logging";
 import type { TwitchIntegrity, TwitchIntegrityRequest } from "./twitchIntegrity";
 export type { TwitchIntegrityRequest } from "./twitchIntegrity";
 import type { KickPageContextCycleObservation } from "../platforms/adapter";

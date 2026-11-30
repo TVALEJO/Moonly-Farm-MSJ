@@ -3,7 +3,7 @@ import type React from "react";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { AccountProgressPoll } from "@lurkloot/shared/models";
+import type { AccountProgressPoll } from "@moonly-farm/shared/models";
 import { AccountProgressSlot } from "../../popup-ui/src/accountProgress";
 import { kickLevelPercent } from "../../popup-ui/src/kickAccountProgress";
 import { StatusStrip } from "../../popup-ui/src/statusStrip";

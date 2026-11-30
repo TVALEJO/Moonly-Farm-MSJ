@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { KickWafBlockedError } from "@lurkloot/core/transport";
-import { isSafeFetchError } from "@lurkloot/core/fetchError";
+import { KickWafBlockedError } from "@moonly-farm/core/transport";
+import { isSafeFetchError } from "@moonly-farm/core/fetchError";
 import { createImpersonateTransport } from "../src/transport/impersonate";
 import { createTvLinkAuthenticator } from "../src/transport/cycle";
 import { CHROME_JA3 } from "../src/transport/common";
-import { DEFAULT_ENGINE_SETTINGS } from "@lurkloot/shared/settings";
-import type { DropCampaign, DropReward } from "@lurkloot/shared/models";
+import { DEFAULT_ENGINE_SETTINGS } from "@moonly-farm/shared/settings";
+import type { DropCampaign, DropReward } from "@moonly-farm/shared/models";
 
 const ENABLED = { twitch: true, kick: true };
 

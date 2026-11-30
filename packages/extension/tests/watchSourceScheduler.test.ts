@@ -1,15 +1,15 @@
 import { describe, expect, it, vi } from "vitest";
-import { selectWatchTargetFromSnapshot } from "@lurkloot/core/scheduler";
+import { selectWatchTargetFromSnapshot } from "@moonly-farm/core/scheduler";
 import { runSchedulerTick, type SchedulerTestAdapter } from "./helpers/schedulerTick";
-import { DEFAULT_STATE } from "@lurkloot/core/defaults";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
-import type { PlatformAdapter } from "@lurkloot/core/adapter";
+import { DEFAULT_STATE } from "@moonly-farm/core/defaults";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
+import type { PlatformAdapter } from "@moonly-farm/core/adapter";
 import type {
   DropCampaign,
   Platform,
   SchedulerState,
   SupplementalWatchTarget,
-} from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/models";
 
 function setup(platform: Platform = "twitch") {
   const settings = structuredClone(DEFAULT_SETTINGS);

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
 import { TwitchExtensionDrops } from "../../popup-ui/src/twitchExtensions";
 
 describe("Twitch extension drops view", () => {

@@ -13,7 +13,7 @@
 import {
   twitchExtensionFrameOrigin,
   twitchExtensionProviders,
-} from "@lurkloot/core/extensions/registry";
+} from "@moonly-farm/core/extensions/registry";
 
 // Granted GET and HEAD requests carry no Origin, so the HTTP rules leave them
 // alone. That keeps the HLS playlist and segment requests exactly as they

@@ -2,7 +2,7 @@ import {
   MIN_JOB_PERIOD_MINUTES,
   type JobSchedule,
   type JobSchedulerPort,
-} from "@lurkloot/core/controller";
+} from "@moonly-farm/core/controller";
 
 export interface TimerApi {
   setTimeout(callback: () => void, ms: number): unknown;
@@ -28,7 +28,7 @@ interface NodeJob {
 }
 
 // The CLI's job scheduler port (#593), backed by Node timers, with the
-// semantics documented in @lurkloot/core's jobs.ts:
+// semantics documented in @moonly-farm/core's jobs.ts:
 // - periods shorter than MIN_JOB_PERIOD_MINUTES are clamped, as browser alarms are;
 // - ensure replaces a job of the same name and restarts its period;
 // - a one-shot job is removed before it fires; a past `when` fires at once;

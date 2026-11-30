@@ -20,7 +20,7 @@ const sections = [
 const steps = [
   {
     title: "Sign in to Kick as usual",
-    body: "Install the extension and log in to kick.com normally. Lurkloot uses that session directly — it never asks for your Kick password and never copies your cookies anywhere.",
+    body: "Install the extension and log in to kick.com normally. Moonly Farm uses that session directly — it never asks for your Kick password and never copies your cookies anywhere.",
   },
   {
     title: "Turn Kick on in the popup",
@@ -35,11 +35,11 @@ const steps = [
 
 <Base
   sections={sections}
-  title="Farm Kick Drops Automatically — Free Kick Drops Farmer | Lurkloot"
-  description="Lurkloot is a free, open-source Kick Drops farmer. It picks up new Kick campaigns in realtime, holds the watch session for you without a video tab, and auto-claims Kick drops and daily challenge cards — in your browser or headless in Docker."
+  title="Farm Kick Drops Automatically — Free Kick Drops Farmer | Moonly Farm"
+  description="Moonly Farm is a free, open-source Kick Drops farmer. It picks up new Kick campaigns in realtime, holds the watch session for you without a video tab, and auto-claims Kick drops and daily challenge cards — in your browser or headless in Docker."
   faq={kickFaqItems}
   breadcrumbs={[
-    { name: "Lurkloot", href: "/" },
+    { name: "Moonly Farm", href: "/" },
     { name: "Kick Drops farmer", href: LINKS.kickFarmer },
   ]}
 >
@@ -50,13 +50,13 @@ const steps = [
         <p class="eyebrow">Kick Drops</p>
         <h1>Farm Kick Drops Automatically</h1>
         <p class="lp-hero__lede">
-          Lurkloot is a free, open-source Kick Drops farmer. It hears about new campaigns the
+          Moonly Farm is a free, open-source Kick Drops farmer. It hears about new campaigns the
           moment they start, holds a watch session on a channel that counts, and claims your
           drops and daily challenge cards without you opening Kick at all.
         </p>
         <div class="lp-hero__cta">
           <a class="sg-pill sg-pill--lg" href={LINKS.chrome} target="_blank" rel="noopener">
-            Get Lurkloot — free
+            Get Moonly Farm — free
           </a>
           <a class="sg-pill sg-pill--lg sg-pill--ghost" href="#headless">Run it headless</a>
         </div>
@@ -93,7 +93,7 @@ const steps = [
         <p class="eyebrow">Kick-specific</p>
         <h2>It hears a campaign start, instead of waiting to find it</h2></div><div class="guide-section-body">
         <p>
-          Kick broadcasts campaign events on a realtime channel, and Lurkloot subscribes to
+          Kick broadcasts campaign events on a realtime channel, and Moonly Farm subscribes to
           it for every category you farm. When a campaign opens, the extension is pushed a
           signal within seconds and starts farming on the next tick rather than on the next
           poll.
@@ -127,14 +127,14 @@ const steps = [
         <p class="eyebrow">AFK</p>
         <h2>Farm Kick Drops while AFK</h2></div><div class="guide-section-body">
         <p>
-          Lurkloot opens Kick's viewer connection straight from the extension's background
+          Moonly Farm opens Kick's viewer connection straight from the extension's background
           worker, so the watch timer advances with no player, no video decoding and no tab
           taking up space in your window.
         </p>
         <p>
           Worth stating plainly, because it is a real difference from the Twitch side: that
           connection is opened by the extension rather than by kick.com, and Kick can refuse
-          it on that basis. When it does, Lurkloot sees the watch go unhealthy and falls back
+          it on that basis. When it does, Moonly Farm sees the watch go unhealthy and falls back
           to a pinned, muted kick.com tab within a tick or two. You keep farming either way —
           it just is not tabless in that session.
         </p>
@@ -201,7 +201,7 @@ const steps = [
           Kick farms headlessly too, and the interesting part is how. Kick sits behind
           Cloudflare protection that inspects the TLS and HTTP/2 fingerprint of every
           request, so an ordinary server-side HTTP client is rejected outright before it
-          reaches the API. Lurkloot's CLI sends a genuine Chrome fingerprint instead, which
+          reaches the API. Moonly Farm's CLI sends a genuine Chrome fingerprint instead, which
           reaches both Kick's API and its viewer socket with no browser running.
         </p>
         <p>
@@ -224,7 +224,7 @@ const steps = [
         <p class="eyebrow">Trust</p>
         <h2>Open source, no account, no telemetry</h2></div><div class="guide-section-body">
         <p>
-          Lurkloot has no server, so there is nowhere for your Kick session to be sent. It
+          Moonly Farm has no server, so there is nowhere for your Kick session to be sent. It
           runs locally, uses the login you already have, and stores what it needs on your own
           machine. Every line of it is on
           <a href={LINKS.github} target="_blank" rel="noopener">GitHub</a> under Apache 2.0 —

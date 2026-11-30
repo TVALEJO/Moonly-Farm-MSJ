@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import type { ActivityEvent } from "@lurkloot/shared/events";
-import { safeHttpsUrl } from "@lurkloot/shared/rewardEvents";
+import type { ActivityEvent } from "@moonly-farm/shared/events";
+import { safeHttpsUrl } from "@moonly-farm/shared/rewardEvents";
 import {
   isActivityTimelineEvent,
   rewardCountKey,
   tallyKey,
-} from "@lurkloot/shared/farmingSessions";
+} from "@moonly-farm/shared/farmingSessions";
 
 function pointsEvent(channelId: string): ActivityEvent {
   return {

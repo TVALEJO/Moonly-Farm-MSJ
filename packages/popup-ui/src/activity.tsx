@@ -1,10 +1,10 @@
-import { isActivityTimelineEvent } from "@lurkloot/shared/farmingSessions";
+import { isActivityTimelineEvent } from "@moonly-farm/shared/farmingSessions";
 import type React from "react";
 import { useEffect, useMemo, useState } from "react";
 import { Check, Clipboard, Clock3, Download } from "lucide-react";
-import type { ActivityHistoryRecord } from "@lurkloot/shared/events";
-import type { FarmingSessionSummary } from "@lurkloot/shared/farmingSessions";
-import type { Platform } from "@lurkloot/shared/models";
+import type { ActivityHistoryRecord } from "@moonly-farm/shared/events";
+import type { FarmingSessionSummary } from "@moonly-farm/shared/farmingSessions";
+import type { Platform } from "@moonly-farm/shared/models";
 import { EVENT_LEVEL_COLOR, PLATFORMS } from "./constants";
 import { useT } from "./context";
 import { formatEventTime } from "./format";

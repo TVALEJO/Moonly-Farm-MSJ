@@ -1,6 +1,6 @@
 // Star count for the nav. The build does not fetch it. The page script
 // (scripts/github-stars.ts) asks GitHub from the visitor's browser.
-export const GITHUB_REPO = "jamezrin/lurkloot";
+export const GITHUB_REPO = "TVAlejo20/Moonly-Farm-MSJ";
 export const GITHUB_REPO_API = `https://api.github.com/repos/${GITHUB_REPO}`;
 
 /** 1234 -> "1.2k", the way GitHub abbreviates its own counters. */

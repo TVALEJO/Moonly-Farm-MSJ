@@ -1,23 +1,23 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { resolveCompatibility } from "@lurkloot/core";
-import { heartbeatContextKey } from "@lurkloot/core/heartbeatCadence";
-import type { DropCampaign, SchedulerState, WatchSession } from "@lurkloot/shared/models";
-import type { DiagnosticEvent, EngineEvent } from "@lurkloot/shared/events";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
-import { createKickFetcher } from "@lurkloot/core/kick";
-import { KickWatcher } from "@lurkloot/core/kick/watch";
+import { resolveCompatibility } from "@moonly-farm/core";
+import { heartbeatContextKey } from "@moonly-farm/core/heartbeatCadence";
+import type { DropCampaign, SchedulerState, WatchSession } from "@moonly-farm/shared/models";
+import type { DiagnosticEvent, EngineEvent } from "@moonly-farm/shared/events";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
+import { createKickFetcher } from "@moonly-farm/core/kick";
+import { KickWatcher } from "@moonly-farm/core/kick/watch";
 import { kickAdapter } from "../helpers/adapters";
-import type { TablessWatchController } from "@lurkloot/core/tablessWatch";
-import { selectWatchTargetFromSnapshot } from "@lurkloot/core/scheduler";
+import type { TablessWatchController } from "@moonly-farm/core/tablessWatch";
+import { selectWatchTargetFromSnapshot } from "@moonly-farm/core/scheduler";
 import {
   recordManagedPageContextFallback,
   registerManagedPageContextTabs,
-} from "@lurkloot/core/tabRegistry";
+} from "@moonly-farm/core/tabRegistry";
 import {
   WATCH_ALARM_NAME,
   WATCH_ALARM_PERIOD_MINUTES,
   WATCH_ALARM_SUSTAIN_PERIOD_MINUTES,
-} from "@lurkloot/core/controller";
+} from "@moonly-farm/core/controller";
 import {
   adapter,
   advanceToNextHeartbeatDue,

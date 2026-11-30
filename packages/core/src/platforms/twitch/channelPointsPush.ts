@@ -1,8 +1,8 @@
-import type { DiagnosticEvent } from "@lurkloot/shared/events";
+import type { DiagnosticEvent } from "@moonly-farm/shared/events";
 import { PendingDiscoverySignalDiagnostics } from "../../core/discoverySignals";
 import type { WebSocketFactory, WebSocketLike } from "../../core/webSocket";
-import { errorMessage } from "@lurkloot/shared/errors";
-import { isRecord } from "@lurkloot/shared/records";
+import { errorMessage } from "@moonly-farm/shared/errors";
+import { isRecord } from "@moonly-farm/shared/records";
 
 export const TWITCH_HERMES_KEEPALIVE_DEFAULT_SEC = 15;
 export const TWITCH_CHANNEL_POINTS_TOPIC_PREFIX = "community-points-user-v1.";

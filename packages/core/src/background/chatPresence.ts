@@ -1,10 +1,10 @@
-import type { EventEmitter } from "@lurkloot/shared/events";
+import type { EventEmitter } from "@moonly-farm/shared/events";
 import type {
   ChatPresenceStatus,
   EngineSettings,
   Platform,
   SchedulerState,
-} from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/models";
 import {
   chatPresenceDecision,
   type ChatPresenceClient,
@@ -19,7 +19,7 @@ import type { BackgroundHostPorts } from "./hostPorts";
 import { ObserverSlot } from "./observerSlot";
 import type { StateTransaction } from "./stateTransaction";
 import type { ControllerCalls } from "./types";
-import { errorMessage } from "@lurkloot/shared/errors";
+import { errorMessage } from "@moonly-farm/shared/errors";
 
 // Chat presence (docs/superpowers/specs/2026-10-05-chat-presence-design.md):
 // one client per platform following the committed watch, reconciled like the

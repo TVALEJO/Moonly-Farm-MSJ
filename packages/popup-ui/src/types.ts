@@ -1,4 +1,4 @@
-import type { CliCredentialBlob, RuntimeMessage, RuntimeSnapshot } from "@lurkloot/shared/messages";
+import type { CliCredentialBlob, RuntimeMessage, RuntimeSnapshot } from "@moonly-farm/shared/messages";
 import type {
   CampaignLaneChoice,
   CategorySelection,
@@ -11,11 +11,11 @@ import type {
   RewardStatus,
   SupportedLocale,
   TwitchExtensionProviderId,
-} from "@lurkloot/shared/models";
-import type { SettingsExportPayload } from "@lurkloot/shared/settingsExport";
-import type { CampaignFarmingEvaluation } from "@lurkloot/shared/campaignFarming";
-import type { CampaignSection } from "@lurkloot/shared/campaignFilters";
-import type { CampaignRankTier } from "@lurkloot/shared/ranking";
+} from "@moonly-farm/shared/models";
+import type { SettingsExportPayload } from "@moonly-farm/shared/settingsExport";
+import type { CampaignFarmingEvaluation } from "@moonly-farm/shared/campaignFarming";
+import type { CampaignSection } from "@moonly-farm/shared/campaignFilters";
+import type { CampaignRankTier } from "@moonly-farm/shared/ranking";
 import type { PopupView } from "./shell";
 import type { PopupHostCapabilities } from "./hostCapabilities";
 
@@ -196,11 +196,11 @@ export type CampaignView = {
   hasSubscriptionRewards: boolean;
   farmingRejection?: Extract<CampaignFarmingEvaluation, { farmable: false }>;
   // What will still block the campaign once the rejection above is fixed in
-  // Lurkloot, in the order the user would meet it (#677). Empty when fixing it
+  // Moonly Farm, in the order the user would meet it (#677). Empty when fixing it
   // is enough, or there is nothing to fix.
   laterBlockers?: Array<Extract<CampaignFarmingEvaluation, { farmable: false }>>;
   // Nothing in the user's settings holds it back any more: what does is a
-  // blocker only they can clear outside Lurkloot (a subscription, an account
+  // blocker only they can clear outside Moonly Farm (a subscription, an account
   // link, another action), so the Queue lists it under "Action required", not
   // "Skipped". A campaign their own settings skip stays in Skipped, with
   // `laterBlockers` saying what would still be needed.
@@ -266,7 +266,7 @@ export interface PopupAdapter {
   exportSettings?(payload: SettingsExportPayload): void;
   // Optional: prompt the user for a settings file and resolve its raw parsed
   // JSON contents (or null if they cancel the picker). Validation/migration of
-  // the result happens in Popup.tsx via @lurkloot/shared/settingsExport, not
+  // the result happens in Popup.tsx via @moonly-farm/shared/settingsExport, not
   // here, so this stays a thin file-read.
   importSettings?(): Promise<unknown | null>;
   // Optional: write text to the system clipboard, resolving to whether it

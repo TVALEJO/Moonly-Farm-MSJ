@@ -1,6 +1,6 @@
-import { TWITCH_HLS_HEARTBEAT_ID } from "@lurkloot/shared/compatibility";
-import type { EventEmitter } from "@lurkloot/shared/events";
-import type { LogLevel } from "@lurkloot/shared/logging";
+import { TWITCH_HLS_HEARTBEAT_ID } from "@moonly-farm/shared/compatibility";
+import type { EventEmitter } from "@moonly-farm/shared/events";
+import type { LogLevel } from "@moonly-farm/shared/logging";
 import type { HeartbeatResult } from "../../../core/tablessWatch";
 import { buildSpadeInput, SEND_SPADE_EVENTS_MUTATION } from "./gql-v1";
 import { isAllowedHlsUrl } from "./hosts";

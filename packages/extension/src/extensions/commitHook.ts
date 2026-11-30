@@ -1,5 +1,5 @@
-import type { CommittedChange } from "@lurkloot/core/controller";
-import type { ExtensionSettings, SchedulerState } from "@lurkloot/shared/models";
+import type { CommittedChange } from "@moonly-farm/core/controller";
+import type { ExtensionSettings, SchedulerState } from "@moonly-farm/shared/models";
 
 // What a committed change means for the Twitch Extensions lane (#594). It
 // replaces the storage.onChanged diff and the reconcile on every alarm: the lane

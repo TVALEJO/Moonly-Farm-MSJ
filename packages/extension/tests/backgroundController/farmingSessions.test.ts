@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { ActivityEvent, EngineEvent } from "@lurkloot/shared/events";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
+import type { ActivityEvent, EngineEvent } from "@moonly-farm/shared/events";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
 import { farming, harness } from "../helpers/backgroundController";
 
 // Farming sessions: one per platform from enable to disable, stamped on every

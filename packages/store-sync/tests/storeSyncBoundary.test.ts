@@ -27,7 +27,7 @@ describe("store-sync is self-contained", () => {
   it("names no product", () => {
     for (const file of files) {
       expect(readFileSync(join(sourceDir, file), "utf8"), `src/${file}`).not.toMatch(
-        /lurkloot|twitch|kick\b/i,
+        /moonly-farm|twitch|kick\b/i,
       );
     }
   });

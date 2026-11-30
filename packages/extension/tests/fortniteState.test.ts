@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createFortniteState } from "@lurkloot/core/extensions/fortnite/state";
+import { createFortniteState } from "@moonly-farm/core/extensions/fortnite/state";
 const state = (type: string, key: string, version: number, value: unknown) => ({
   type,
   key,

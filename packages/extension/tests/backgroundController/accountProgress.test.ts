@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { KickAccountProgress, SchedulerState } from "@lurkloot/shared/models";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
-import { SafeFetchError } from "@lurkloot/core/fetchError";
-import { ACCOUNT_PROGRESS_ALARM_NAME } from "@lurkloot/core/controller";
+import type { KickAccountProgress, SchedulerState } from "@moonly-farm/shared/models";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
+import { SafeFetchError } from "@moonly-farm/core/fetchError";
+import { ACCOUNT_PROGRESS_ALARM_NAME } from "@moonly-farm/core/controller";
 import { DEFAULT_STATE } from "../../src/core/storage";
 import {
   allDiagnostics,

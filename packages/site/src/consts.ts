@@ -2,12 +2,12 @@
 import rootPackage from "../../../package.json" with { type: "json" };
 
 export const SITE = {
-  name: "Lurkloot",
+  name: "Moonly Farm",
   tagline: "Farm Twitch & Kick drops on autopilot.",
   // Used for canonical/OG absolute URLs. Mirrors astro.config `site`.
-  url: "https://lurkloot.jamezrin.com",
+  url: "https://tvalejo20.github.io",
   description:
-    "Lurkloot is a free, open-source farmer for Twitch and Kick drops that runs through your own logged-in session. Use it as a browser extension, or run it headless with the prebuilt Docker image — lightweight tabless mode, auto-claim, smart channel switching, and a private, no-password design. Works with Rust, Valorant, and any drops campaign.",
+    "Moonly Farm is a free, open-source farmer for Twitch and Kick drops that runs through your own logged-in session. Use it as a browser extension, or run it headless with the prebuilt Docker image — lightweight tabless mode, auto-claim, smart channel switching, and a private, no-password design. Works with Rust, Valorant, and any drops campaign.",
   // Released application version. The root package.json is the only manifest
   // that declares it (scripts/release.mjs guards that), and the browser
   // manifests are built from it. Surfaced in the SoftwareApplication structured
@@ -17,18 +17,18 @@ export const SITE = {
 
 // Published headless image — built multi-arch (amd64 + arm64) on GHCR by the
 // unified release workflow. Used verbatim in the CLI section's snippet.
-export const DOCKER_IMAGE = "ghcr.io/jamezrin/lurkloot-cli:latest";
+export const DOCKER_IMAGE = "ghcr.io/tvalejo20/moonly-farm-cli:latest";
 
 export const EXTERNAL_URLS = {
-  chrome: "https://chromewebstore.google.com/detail/lurkloot/aobaackpofkghaejdnnmpmeaiaoibhdn",
-  github: "https://github.com/jamezrin/lurkloot",
-  cli: "https://github.com/jamezrin/lurkloot/tree/main/packages/cli",
-  ghcr: "https://github.com/jamezrin/lurkloot/pkgs/container/lurkloot-cli",
+  chrome: "https://github.com/TVAlejo20/Moonly-Farm-MSJ/releases/latest",
+  github: "https://github.com/TVAlejo20/Moonly-Farm-MSJ",
+  cli: "https://github.com/TVAlejo20/Moonly-Farm-MSJ/tree/main/packages/cli",
+  ghcr: "https://github.com/TVAlejo20/Moonly-Farm-MSJ/pkgs/container/moonly-farm-cli",
 } as const;
 
 function withCampaign(url: string, campaign: "extension_install" | "open_source"): string {
   const attributed = new URL(url);
-  attributed.searchParams.set("utm_source", "lurkloot_website");
+  attributed.searchParams.set("utm_source", "moonly_farm_website");
   attributed.searchParams.set("utm_medium", "referral");
   attributed.searchParams.set("utm_campaign", campaign);
   return attributed.href;
@@ -41,7 +41,7 @@ export const LINKS = {
   changelog: "/changelog",
   twitchFarmer: "/twitch-drops-farmer",
   kickFarmer: "/kick-drops-farmer",
-  x: "https://x.com/jamezrin",
+  x: "https://x.com/TVAlejo20",
   // The open-source repo (not the profile) — surfaced across hero/CLI/footer.
   github: withCampaign(EXTERNAL_URLS.github, "open_source"),
   cli: withCampaign(`${EXTERNAL_URLS.cli}#readme`, "open_source"),

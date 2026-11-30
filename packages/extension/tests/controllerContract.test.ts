@@ -11,12 +11,12 @@ import {
   TWITCH_INTEGRITY_ALARM_NAME,
   WATCH_ALARM_NAME,
   WATCH_ALARM_PERIOD_MINUTES,
-} from "@lurkloot/core/controller";
+} from "@moonly-farm/core/controller";
 import { integrityBundle, integrityHeaders } from "./helpers/backgroundController";
-import type { PlatformAdapter } from "@lurkloot/core/adapter";
-import type { TablessWatchController } from "@lurkloot/core/tablessWatch";
-import type { DropCampaign, SchedulerState, WatchSession } from "@lurkloot/shared/models";
-import type { RuntimeSnapshot } from "@lurkloot/shared/messages";
+import type { PlatformAdapter } from "@moonly-farm/core/adapter";
+import type { TablessWatchController } from "@moonly-farm/core/tablessWatch";
+import type { DropCampaign, SchedulerState, WatchSession } from "@moonly-farm/shared/models";
+import type { RuntimeSnapshot } from "@moonly-farm/shared/messages";
 import {
   CAPABILITY_SETS,
   contractCampaign,

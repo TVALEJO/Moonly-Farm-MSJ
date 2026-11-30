@@ -1,5 +1,5 @@
-import type { MessageCatalog } from "@lurkloot/shared/i18n";
-import type { SupportedLocale } from "@lurkloot/shared/models";
+import type { MessageCatalog } from "@moonly-farm/shared/i18n";
+import type { SupportedLocale } from "@moonly-farm/shared/models";
 
 // Per-locale dynamic imports. Explicit (not a template literal) so every
 // bundler can statically analyse the specifiers and emit a chunk per locale —

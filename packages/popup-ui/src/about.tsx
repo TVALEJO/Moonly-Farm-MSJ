@@ -5,7 +5,7 @@ import { GITHUB_REPO_URL, SITE_URL } from "./constants";
 import { SettingsSection } from "./settingsControls";
 import { Tip } from "./tooltip";
 
-// Where Lurkloot lives, as the last section of Settings: the version and the
+// Where Moonly Farm lives, as the last section of Settings: the version and the
 // links that used to sit in a footer under the page.
 export function AboutSection({ version }: { version: string }): React.ReactElement {
   const t = useT();
@@ -13,7 +13,7 @@ export function AboutSection({ version }: { version: string }): React.ReactEleme
     <SettingsSection
       id="about"
       title="Moonly Farm MSJ"
-      description={`v${version} · basado en Lurkloot (Apache-2.0)`}
+      description={`v${version} · basado en Moonly Farm (Apache-2.0)`}
       collapsible={false}
     >
       <nav aria-label={t("attributionLinks")} className="flex flex-wrap items-center gap-1.5 py-1">
@@ -24,7 +24,7 @@ export function AboutSection({ version }: { version: string }): React.ReactEleme
         >
           <GithubIcon />
         </AboutLink>
-        <AboutLink href={GITHUB_REPO_URL} label="Lurkloot, el proyecto original, en GitHub" text="Lurkloot">
+        <AboutLink href={GITHUB_REPO_URL} label="Moonly Farm, el proyecto original, en GitHub" text="Moonly Farm">
           <GithubIcon />
         </AboutLink>
         <AboutLink href={SITE_URL} label={t("siteAttribution")} text={t("siteAttributionShort")}>

@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { AppWindow, Box, SquareTerminal, type LucideIcon } from "lucide-react";
-import type { SupportedLocale } from "@lurkloot/shared/models";
+import type { SupportedLocale } from "@moonly-farm/shared/models";
 import {
   DEFAULT_LOCALE,
   isRtlLocale,
   translateFromCatalogs,
   type MessageCatalog,
-} from "@lurkloot/shared/i18n";
-import { loadCatalog } from "@lurkloot/locales";
+} from "@moonly-farm/shared/i18n";
+import { loadCatalog } from "@moonly-farm/locales";
 import { PROMO_GRADIENT } from "./constants";
 import type { ScreenshotVariant } from "./types";
 import { variantShowsPopup } from "./types";

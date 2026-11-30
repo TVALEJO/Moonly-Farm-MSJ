@@ -3,7 +3,7 @@
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { Platform, PlatformAuthHealth } from "@lurkloot/shared/models";
+import type { Platform, PlatformAuthHealth } from "@moonly-farm/shared/models";
 import { automationPresentation } from "../../popup-ui/src/automationStatus";
 import { I18nContext } from "../../popup-ui/src/context";
 import { WorkspaceRail } from "../../popup-ui/src/shell";

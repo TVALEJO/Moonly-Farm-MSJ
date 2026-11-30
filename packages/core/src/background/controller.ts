@@ -1,4 +1,4 @@
-import type { EngineSettings } from "@lurkloot/shared/models";
+import type { EngineSettings } from "@moonly-farm/shared/models";
 import { createAuthHealth } from "./authHealth";
 import { createChannelPoints } from "./channelPoints";
 import { createChatPresence } from "./chatPresence";

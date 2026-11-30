@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { StaleWhileRevalidateCache } from "@lurkloot/core/staleCache";
+import { StaleWhileRevalidateCache } from "@moonly-farm/core/staleCache";
 
 afterEach(() => vi.useRealTimers());
 
