@@ -1,0 +1,7 @@
+# datos locales del monitor de desarrollo (pueden tener transcripciones y mensajes)
+monitor/events.log
+monitor/control.json
+monitor/decisions.json
+monitor/__pycache__/
+dist/
+.DS_Store
