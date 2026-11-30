@@ -1744,6 +1744,7 @@ export function PopupFrame({
                         version={adapter.version}
                         onViewChange={changeView}
                         onPlatformChange={selectPlatform}
+                        showExtensions={false}
                         onOpenInventory={() =>
                           openHttpsLink(PLATFORM_INVENTORY_URLS[platform], adapter.openLink)
                         }
@@ -1910,6 +1911,10 @@ export function PopupFrame({
                                     onOpenGames={(gamesPlatform) => {
                                       if (gamesPlatform !== platform) selectPlatform(gamesPlatform);
                                       changeView("games");
+                                    }}
+                                    onOpenExtensionView={(extView) => {
+                                      if (platform !== "twitch") selectPlatform("twitch");
+                                      changeView(extView);
                                     }}
                                     version={adapter.version}
                                     focusGroupId={
