@@ -48,7 +48,7 @@ async function start(c, l) {
   // registro continuo: transcribe cada 60 s para la bitácora
   recordTimer = setInterval(recordChunk, 60000);
   heard = []; hostCandidate = null;
-  hostTimer = setInterval(detectHost, 4 * 60000);
+  hostTimer = setInterval(detectHost, 10 * 60000);   // cada 10 min: ahorra cuota
   setTimeout(detectHost, 2.5 * 60000);
   // vigilante: si el video no avanza en 20 s, reconecta el audio con un enlace nuevo
   audioWatch = setInterval(() => {
@@ -325,13 +325,30 @@ const WHISPER_MODELS = ['whisper-large-v3', 'whisper-large-v3-turbo'];   // v3 c
 const LANGS = { spanish: 'es', english: 'en', portuguese: 'pt', french: 'fr', italian: 'it' };
 const HALLUCINATION = /amara\.org|subt[ií]tulos (realizados|por)|gracias por ver|suscr[ií]bete|thanks for watching|♪/i;
 
-function groqFetch(path, body, isForm) {
-  bg({ type: 'apiCall' });
-  return fetch(GROQ + path, {
-    method: 'POST',
-    headers: isForm ? { Authorization: `Bearer ${cfg.groqKey}` } : { Authorization: `Bearer ${cfg.groqKey}`, 'Content-Type': 'application/json' },
-    body: isForm ? body : JSON.stringify(body)
-  });
+// Varias keys (separadas por coma): si una se queda sin cuota en un modelo, usa la siguiente
+const keyDead = {};              // "key|modelo" -> hasta cuándo no usarla
+const groqKeys = () => String(cfg?.groqKey || '').split(/[\s,;]+/).filter((k) => /^gsk_/.test(k));
+async function groqFetch(path, body, isForm) {
+  const model = isForm ? body.get('model') : body.model;
+  const keys = groqKeys();
+  let last = null;
+  for (let i = 0; i < keys.length; i++) {
+    const key = keys[i], id = key + '|' + model;
+    if (keyDead[id] > Date.now()) continue;
+    bg({ type: 'apiCall' });
+    const r = await fetch(GROQ + path, {
+      method: 'POST',
+      headers: isForm ? { Authorization: `Bearer ${key}` } : { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: isForm ? body : JSON.stringify(body)
+    });
+    if (r.status !== 429 && !(r.status === 401 && i < keys.length - 1)) return r;
+    if (r.status === 401) { keyDead[id] = Date.now() + 12 * 3600000; log(`Groq: la key ${i + 1} no es válida, uso la siguiente`); last = r; continue; }
+    const daily = /per.?day|\bRPD\b|\bTPD\b|\bASD\b/i.test(await r.clone().text());
+    keyDead[id] = Date.now() + (daily ? 60 : 1) * 60000;
+    if (daily && keys.length > 1) log(`Groq: key ${i + 1} sin cuota en ${model}, paso a la siguiente`);
+    last = r;
+  }
+  return last || new Response('{"error":{"message":"all keys limited per day"}}', { status: 429 });
 }
 
 async function groqLimit(r, what) {
@@ -361,8 +378,9 @@ function whisperPrompt() {
 async function groqTranscribe(samples) {
   const bytes = wavBytes(normalize(samples));
   const lang = LANGS[String(live.language || '').toLowerCase()];
-  let r;
+  let r = null, limited = null;
   for (const m of WHISPER_MODELS) {
+    if (exhausted[m] > Date.now()) continue;
     const fd = new FormData();
     fd.append('file', new Blob([bytes], { type: 'audio/wav' }), 'audio.wav');
     fd.append('model', m);
@@ -371,9 +389,18 @@ async function groqTranscribe(samples) {
     if (lang) fd.append('language', lang);
     fd.append('prompt', whisperPrompt());
     r = await groqFetch('/audio/transcriptions', fd, true);
+    if (r.status === 429) {                                   // cada modelo de audio tiene su propia cuota
+      const daily = /per.?day|\bRPD\b|\bASD\b|\bASH\b/i.test(await r.clone().text());
+      exhausted[m] = Date.now() + (daily ? 60 : 1) * 60000;
+      limited = r; continue;
+    }
     if (r.status !== 404 && r.status !== 400) break;
   }
-  if (r.status === 429) await groqLimit(r, 'Whisper');
+  if (!r) {
+    backoffUntil = Math.max(backoffUntil, Math.min(...WHISPER_MODELS.map((m) => exhausted[m] || 0)));
+    throw new Error('Groq sin cuota de audio: pausa');
+  }
+  if (r.status === 429 || (!r.ok && limited)) await groqLimit(limited || r, 'Whisper');
   if (r.status === 401) throw new Error('API key de Groq inválida');
   if (!r.ok) throw new Error(`Groq Whisper ${r.status}: ${(await r.text()).slice(0, 120)}`);
   const text = String((await r.json()).text || '').trim();
@@ -390,7 +417,8 @@ async function groqTranscribe(samples) {
 }
 
 async function callGroq(samples) {
-  let transcripcion = await groqTranscribe(samples);
+  const fresh = lastRecord && Date.now() - lastRecord.t < 40000;
+  let transcripcion = fresh ? lastRecord.text.slice(-500) : await groqTranscribe(samples);
   if (!transcripcion && lastRecord && Date.now() - lastRecord.t < 50000) transcripcion = lastRecord.text.slice(-500);
   if (!transcripcion) {
     const longer = lastSamples(55);                       // a veces 30 s no alcanzan para una frase clara
@@ -405,7 +433,11 @@ async function callGroq(samples) {
   const user = `TRANSCRIPCIÓN de los últimos segundos:\n"${transcripcion}"\n\nUsuarios del chat: ${chatUsers.join(', ') || '-'}\n\nLo que ha pasado antes en el stream:\n${memTxt}\n\nChat reciente (solo ambiente, no copiar):\n${chatTxt}\n\nTus últimos mensajes (no repetir): ${mine.join(' | ') || '-'}`;
 
   const models = [cfg.groqModel, ...GROQ_CHAT_FALLBACK.filter((m) => m !== cfg.groqModel)].filter((m) => m && !(exhausted[m] > Date.now()));
-  if (!models.length) throw new Error('Todos los modelos de Groq están en su límite, reintento luego');
+  if (!models.length) {
+    const until = Math.min(...GROQ_CHAT_FALLBACK.map((m) => exhausted[m] || 0).filter((t) => t > Date.now()), Date.now() + 30 * 60000);
+    backoffUntil = Math.max(backoffUntil, until);
+    throw new Error(`Groq sin cuota en todos los modelos: pausa ${Math.ceil((until - Date.now()) / 60000)} min`);
+  }
   let r, limited = null;
   for (const m of models) {
     const body = {
@@ -443,7 +475,7 @@ let heard = [];                              // últimas transcripciones (para s
 const addHeard = (text) => { heard.push({ t: Date.now(), text }); heard = heard.slice(-8); };
 let recording = false, lastRecord = null;   // última transcripción del registro continuo
 async function recordChunk() {
-  if (recording || !live || !cfg.groqKey) return;
+  if (recording || !live || !groqKeys().length) return;
   if (Date.now() < backoffUntil) return;
   const samples = lastSamples(60);
   if (samples.length < SR * 20 || rms(samples) < 0.004) return;
@@ -458,7 +490,7 @@ async function recordChunk() {
 // ---------- ¿Quién está transmitiendo? (canales que comparten varias personas) ----------
 let hostTimer = null, hostCandidate = null, detecting = false;
 async function detectHost() {
-  if (detecting || !live || !cfg.groqKey || Date.now() < backoffUntil) return;
+  if (detecting || !live || !groqKeys().length || Date.now() < backoffUntil) return;
   const recent = heard.filter((h) => Date.now() - h.t < 8 * 60000);
   if (recent.map((h) => h.text).join(' ').split(/\s+/).length < 40) return;   // poco material todavía
   detecting = true;
@@ -549,7 +581,11 @@ Responde SOLO JSON: {"decision":"ok|editar|no","texto":"...","motivo":"máx 10 p
 async function tick(manual) {
   if (busy && Date.now() - busySince > 120000) busy = false;   // trabado: liberar
   if (busy) { if (!manual) schedule(20); return; }
-  if (!manual && Date.now() < backoffUntil) return schedule(15);
+  if (!manual && Date.now() < backoffUntil) {
+    const left = backoffUntil - Date.now();
+    setStatus(`Groq sin cuota por ahora: pausa, vuelvo en ${Math.ceil(left / 60000)} min`);
+    return schedule(left / 1000 + 1);
+  }
   if (!manual && Date.now() < cooldownUntil) return schedule((cooldownUntil - Date.now()) / 1000 + 1);
   if (manual && Date.now() - lastSentAt < MIN_GAP) { setStatus(`Espera ${Math.ceil((MIN_GAP - (Date.now() - lastSentAt)) / 1000)} s: mínimo 3 min entre mensajes`); return; }
   if (!manual && Date.now() - lastSentAt < MIN_GAP) return schedule((MIN_GAP - (Date.now() - lastSentAt)) / 1000 + 1);
