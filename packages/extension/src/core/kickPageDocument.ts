@@ -1,4 +1,4 @@
-import type { SafeFetchFailure } from "@lurkloot/core/fetchError";
+import type { SafeFetchFailure } from "@moonly-farm/core/fetchError";
 
 // Kick's PageDocumentInspector: Kick can answer a page request with its
 // security-policy JSON instead of the page (#794). browserTabs injects it into

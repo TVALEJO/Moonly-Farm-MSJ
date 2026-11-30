@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { ActivityEvent, EngineEvent } from "@lurkloot/shared/events";
-import { activityDiagnostic, withActivityDiagnostics } from "@lurkloot/core/activityDiagnostics";
+import type { ActivityEvent, EngineEvent } from "@moonly-farm/shared/events";
+import { activityDiagnostic, withActivityDiagnostics } from "@moonly-farm/core/activityDiagnostics";
 
 const TARGET = {
   campaignId: "campaign-1",

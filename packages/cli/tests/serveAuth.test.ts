@@ -3,8 +3,8 @@ import { request as httpRequest } from "node:http";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { DEFAULT_STATE } from "@lurkloot/core/defaults";
-import type { EngineSettings, Platform } from "@lurkloot/shared/models";
+import { DEFAULT_STATE } from "@moonly-farm/core/defaults";
+import type { EngineSettings, Platform } from "@moonly-farm/shared/models";
 import { loadCredentials, saveCredentials, describeCredentialHealth } from "../src/authStore";
 import type { Sleep } from "../src/auth/deviceLogin";
 import { startKickDeviceLogin, type TvLinkAuthenticator } from "../src/auth/kickDeviceFlow";
@@ -39,7 +39,7 @@ const logger: Logger = {
 };
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), "lurkloot-serve-auth-"));
+  dir = await mkdtemp(join(tmpdir(), "moonly-farm-serve-auth-"));
 });
 
 afterEach(async () => {

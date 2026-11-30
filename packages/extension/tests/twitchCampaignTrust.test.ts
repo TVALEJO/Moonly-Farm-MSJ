@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
-import type { PageFetcher } from "@lurkloot/core/adapter";
-import type { DropCampaign, EngineSettings } from "@lurkloot/shared/models";
-import type { EngineEvent } from "@lurkloot/shared/events";
+import type { PageFetcher } from "@moonly-farm/core/adapter";
+import type { DropCampaign, EngineSettings } from "@moonly-farm/shared/models";
+import type { EngineEvent } from "@moonly-farm/shared/events";
 import {
   applySettingsPatch,
   DEFAULT_ENGINE_SETTINGS,
   DEFAULT_SETTINGS,
   mergeEngineSettings,
-} from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/settings";
 import { jsonFetcher, twitchAdapter } from "./helpers/adapters";
 
 // Regression coverage for #400: Twitch's own discovery sources (the

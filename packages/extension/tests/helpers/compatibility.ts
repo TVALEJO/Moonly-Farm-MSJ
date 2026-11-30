@@ -2,8 +2,8 @@ import {
   resolveCompatibility,
   type CompatibilityHostFacts,
   type ResolvedCompatibility,
-} from "@lurkloot/core";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
+} from "@moonly-farm/core";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
 
 // TwitchAdapterOptions/KickAdapterOptions require a resolved compatibility —
 // no construction site may restate a capability id by hand. Fixtures build

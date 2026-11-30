@@ -1,10 +1,10 @@
 import {
   twitchExtensionProviderOrigins,
   twitchExtensionProviders,
-} from "@lurkloot/core/extensions/registry";
-import { validateTwitchExtensionReport } from "@lurkloot/core/extensions/reports";
-import type { EngineEvent } from "@lurkloot/shared/events";
-import type { TwitchExtensionProviderId, TwitchExtensionReport } from "@lurkloot/shared/models";
+} from "@moonly-farm/core/extensions/registry";
+import { validateTwitchExtensionReport } from "@moonly-farm/core/extensions/reports";
+import type { EngineEvent } from "@moonly-farm/shared/events";
+import type { TwitchExtensionProviderId, TwitchExtensionReport } from "@moonly-farm/shared/models";
 import {
   withTwitchExtensionSession,
   type DriverSession,

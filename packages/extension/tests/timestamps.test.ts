@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isTimestampStale } from "@lurkloot/core/timestamps";
+import { isTimestampStale } from "@moonly-farm/core/timestamps";
 
 describe("isTimestampStale", () => {
   it("is stale when the timestamp cannot be parsed", () => {

@@ -1,6 +1,6 @@
 import React from "react";
 import { Flame } from "lucide-react";
-import type { KickAccountProgress } from "@lurkloot/shared/models";
+import type { KickAccountProgress } from "@moonly-farm/shared/models";
 import { I18nContext, useT } from "./context";
 import { Tip } from "./tooltip";
 

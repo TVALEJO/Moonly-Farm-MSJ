@@ -10,10 +10,10 @@ import type {
   ExtensionSettings,
   RewardFilter,
   WatchSession,
-} from "@lurkloot/shared/models";
-import { defaultRewardFilter } from "@lurkloot/shared/rewardFilter";
-import { mergeSettings } from "@lurkloot/shared/settings";
-import { rankCampaigns } from "@lurkloot/shared/ranking";
+} from "@moonly-farm/shared/models";
+import { defaultRewardFilter } from "@moonly-farm/shared/rewardFilter";
+import { mergeSettings } from "@moonly-farm/shared/settings";
+import { rankCampaigns } from "@moonly-farm/shared/ranking";
 import { I18nContext } from "../../popup-ui/src/context";
 import { QueuePanel } from "../../popup-ui/src/queue";
 import { CompletedPanel } from "../../popup-ui/src/completed";

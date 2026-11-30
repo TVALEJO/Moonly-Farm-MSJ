@@ -5,7 +5,7 @@ import {
   DiscoverySnapshotLane,
   type DiscoveryRefreshMetrics,
   type DiscoveryRefreshResult,
-} from "@lurkloot/core/discoverySnapshot";
+} from "@moonly-farm/core/discoverySnapshot";
 
 const metrics: DiscoveryRefreshMetrics = {
   campaigns: 0,

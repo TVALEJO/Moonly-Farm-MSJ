@@ -3,12 +3,12 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { parseHTML } from "linkedom";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createDemoPopupAdapter, Popup } from "@lurkloot/popup-ui";
+import { createDemoPopupAdapter, Popup } from "@moonly-farm/popup-ui";
 import { WorkspaceRail } from "../../popup-ui/src/shell";
 import type { AutomationPresentation } from "../../popup-ui/src/automationStatus";
 import { resetCatalogTracking, waitForCatalog } from "./helpers/popupCatalog";
 
-vi.mock("@lurkloot/locales", async (importOriginal) =>
+vi.mock("@moonly-farm/locales", async (importOriginal) =>
   (await import("./helpers/popupCatalog")).delayedLocales(importOriginal),
 );
 

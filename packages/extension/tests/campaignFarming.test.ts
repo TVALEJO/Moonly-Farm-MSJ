@@ -3,16 +3,16 @@ import {
   campaignFarmingBlockers,
   evaluateCampaignFarming,
   rewardsInFarmingScope,
-} from "@lurkloot/shared/campaignFarming";
+} from "@moonly-farm/shared/campaignFarming";
 import type {
   DropCampaign,
   ExtensionSettings,
   PlatformSettings,
   RewardFilter,
   RewardKind,
-} from "@lurkloot/shared/models";
-import { defaultRewardFilter } from "@lurkloot/shared/rewardFilter";
-import { mergeSettings } from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/models";
+import { defaultRewardFilter } from "@moonly-farm/shared/rewardFilter";
+import { mergeSettings } from "@moonly-farm/shared/settings";
 
 const NOW = Date.parse("2026-08-15T10:00:00.000Z");
 

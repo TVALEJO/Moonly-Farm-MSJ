@@ -1,4 +1,4 @@
-import type { CliCredentialBlob } from "@lurkloot/shared/messages";
+import type { CliCredentialBlob } from "@moonly-farm/shared/messages";
 
 // `partitionedUnder` names the top-level site whose partitioned cookie jar to
 // read. Omitted, browsers return only unpartitioned cookies.

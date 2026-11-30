@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
-import { DEFAULT_STATE, mergeSchedulerState } from "@lurkloot/core/defaults";
-import { formatActivityEvent } from "@lurkloot/popup-ui";
-import type { ActivityHistoryRecord } from "@lurkloot/shared/events";
-import type { SchedulerState } from "@lurkloot/shared/models";
-import { DEFAULT_SETTINGS, mergeSettings } from "@lurkloot/shared/settings";
-import { parseSettingsImportPayload } from "@lurkloot/shared/settingsExport";
-import { migrateSettings } from "@lurkloot/shared/settingsSchema";
+import { DEFAULT_STATE, mergeSchedulerState } from "@moonly-farm/core/defaults";
+import { formatActivityEvent } from "@moonly-farm/popup-ui";
+import type { ActivityHistoryRecord } from "@moonly-farm/shared/events";
+import type { SchedulerState } from "@moonly-farm/shared/models";
+import { DEFAULT_SETTINGS, mergeSettings } from "@moonly-farm/shared/settings";
+import { parseSettingsImportPayload } from "@moonly-farm/shared/settingsExport";
+import { migrateSettings } from "@moonly-farm/shared/settingsSchema";
 
 // Everything a build before schema 10 could have stored under the Idle
 // Watchlist names: channel lists, streak opt-ins and the source id.
@@ -63,7 +63,7 @@ describe("Idle Watchlist → Watchlist rename (schema 10)", () => {
 
   it("imports an export written before the rename", () => {
     const { settings } = parseSettingsImportPayload({
-      kind: "lurkloot-settings",
+      kind: "moonly-farm-settings",
       schemaVersion: 9,
       exportedAt: "2026-10-01T00:00:00.000Z",
       settings: { ...structuredClone(DEFAULT_SETTINGS), platform: structuredClone(OLD_PLATFORM) },

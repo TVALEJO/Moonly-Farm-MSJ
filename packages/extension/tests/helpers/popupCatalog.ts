@@ -10,7 +10,7 @@ import { act } from "react";
 // Mount helpers should await waitForCatalog() instead of flushing a set number
 // of microtasks. Install the loader wrapper it depends on with:
 //
-//   vi.mock("@lurkloot/locales", async (importOriginal) =>
+//   vi.mock("@moonly-farm/locales", async (importOriginal) =>
 //     (await import("./helpers/popupCatalog")).delayedLocales(importOriginal));
 //
 // The factory imports this module dynamically because vi.mock is hoisted above
@@ -28,7 +28,7 @@ export function resetCatalogTracking(): void {
   loads.settled = 0;
 }
 
-type LocalesModule = typeof import("@lurkloot/locales");
+type LocalesModule = typeof import("@moonly-farm/locales");
 
 export async function delayedLocales(
   importOriginal: <T = LocalesModule>() => Promise<T>,

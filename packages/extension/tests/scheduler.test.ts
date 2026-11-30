@@ -9,29 +9,29 @@ import type {
   RewardFilter,
   SchedulerState,
   TwitchPlatformSettings,
-} from "@lurkloot/shared/models";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
-import type { EngineEvent } from "@lurkloot/shared/events";
-import { NO_CATEGORY_ID } from "@lurkloot/shared/categories";
+} from "@moonly-farm/shared/models";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
+import type { EngineEvent } from "@moonly-farm/shared/events";
+import { NO_CATEGORY_ID } from "@moonly-farm/shared/categories";
 import {
   campaignSearchFingerprint,
   chooseCampaignDecision,
   selectWatchTargetFromSnapshot,
   type StopPageContextTabs,
-} from "@lurkloot/core/scheduler";
-import { rankCampaigns } from "@lurkloot/shared/ranking";
+} from "@moonly-farm/core/scheduler";
+import { rankCampaigns } from "@moonly-farm/shared/ranking";
 import { runSchedulerTick, type SchedulerMockAdapter } from "./helpers/schedulerTick";
-import type { PlatformAdapter } from "@lurkloot/core/adapter";
+import type { PlatformAdapter } from "@moonly-farm/core/adapter";
 import {
   createTabRegistry,
   forgetManagedPageContextTabs,
   managedTabBreakerOpen,
   syncManagedTabBreakers,
   type TabRegistry,
-} from "@lurkloot/core/tabRegistry";
-import { SafeFetchError } from "@lurkloot/core/fetchError";
-import { DEFAULT_CRITICAL_HEALTH } from "@lurkloot/shared/criticalHealth";
-import { TAB_CHURN_LIMIT, TAB_CHURN_WINDOW_MS } from "@lurkloot/core/criticalHealth";
+} from "@moonly-farm/core/tabRegistry";
+import { SafeFetchError } from "@moonly-farm/core/fetchError";
+import { DEFAULT_CRITICAL_HEALTH } from "@moonly-farm/shared/criticalHealth";
+import { TAB_CHURN_LIMIT, TAB_CHURN_WINDOW_MS } from "@moonly-farm/core/criticalHealth";
 
 const reward = (status: DropReward["status"] = "in_progress"): DropReward => ({
   id: `reward-${status}`,
@@ -6748,8 +6748,8 @@ describe("scheduler managed tab circuit breaker", () => {
 describe("disabled platform diagnostics", () => {
   it("logs that a platform is disabled once, when it becomes disabled", async () => {
     const { runSchedulerTick } = await import("./helpers/schedulerTick");
-    const { DEFAULT_STATE } = await import("@lurkloot/core/defaults");
-    const { DEFAULT_SETTINGS } = await import("@lurkloot/shared/settings");
+    const { DEFAULT_STATE } = await import("@moonly-farm/core/defaults");
+    const { DEFAULT_SETTINGS } = await import("@moonly-farm/shared/settings");
     const settings = structuredClone(DEFAULT_SETTINGS);
     settings.platform.twitch.enabled = true;
     settings.platform.kick.enabled = false;

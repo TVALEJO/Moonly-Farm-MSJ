@@ -5,10 +5,10 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { DEFAULT_STATE } from "@lurkloot/core/defaults";
-import type { CoreRuntimeMessage, RuntimeMessage } from "@lurkloot/shared/messages";
-import type { EngineSettings } from "@lurkloot/shared/models";
-import { CURRENT_SETTINGS_SCHEMA_VERSION } from "@lurkloot/shared/settingsSchema";
+import { DEFAULT_STATE } from "@moonly-farm/core/defaults";
+import type { CoreRuntimeMessage, RuntimeMessage } from "@moonly-farm/shared/messages";
+import type { EngineSettings } from "@moonly-farm/shared/models";
+import { CURRENT_SETTINGS_SCHEMA_VERSION } from "@moonly-farm/shared/settingsSchema";
 import {
   type ControlPlane,
   type ControlPlaneMessage,
@@ -133,7 +133,7 @@ async function start(options: { token?: string; host?: string; settingsWritable?
       logger: quiet,
       settingsWritable: options.settingsWritable ?? false,
       describeCredentials: () =>
-        describeCredentialHealth("/nonexistent-lurkloot-auth", {
+        describeCredentialHealth("/nonexistent-moonly-farm-auth", {
           SA_TWITCH_AUTH_TOKEN: TWITCH_SECRET,
         }),
     },
@@ -507,7 +507,7 @@ describe("serveLoop", () => {
     const running = serveLoop({
       binding: { host: "127.0.0.1", port: 0 },
       settings: DEFAULT_CLI_SETTINGS,
-      statePath: "/nonexistent-lurkloot-state.json",
+      statePath: "/nonexistent-moonly-farm-state.json",
       stateStore: memoryStateStore(),
       settingsStore: {
         load: async () => stored,
@@ -516,7 +516,7 @@ describe("serveLoop", () => {
       },
       transport: idleTransport(),
       logger: quiet,
-      describeCredentials: () => describeCredentialHealth("/nonexistent-lurkloot-auth", {}),
+      describeCredentials: () => describeCredentialHealth("/nonexistent-moonly-farm-auth", {}),
       onListening: (address) => {
         port = address.port;
       },
@@ -548,11 +548,11 @@ describe("serveLoop", () => {
         serveLoop({
           binding: { host: "127.0.0.1", port: taken },
           settings: DEFAULT_CLI_SETTINGS,
-          statePath: "/nonexistent-lurkloot-state.json",
+          statePath: "/nonexistent-moonly-farm-state.json",
           stateStore: memoryStateStore(),
           transport,
           logger: quiet,
-          describeCredentials: () => describeCredentialHealth("/nonexistent-lurkloot-auth", {}),
+          describeCredentials: () => describeCredentialHealth("/nonexistent-moonly-farm-auth", {}),
         }),
       ).rejects.toThrow(/EADDRINUSE/);
       expect(transport.dispose).toHaveBeenCalledTimes(1);
@@ -588,7 +588,7 @@ interface ServingConfig {
   stop(): Promise<void>;
 }
 
-// serveLoop as `lurkloot serve` starts it: settings from the config file, and
+// serveLoop as `moonly-farm serve` starts it: settings from the config file, and
 // the config-file store built from its path unless a test injects one.
 async function serveConfig(
   options: { storeOptions?: CliSettingsStoreOptions } = {},
@@ -609,7 +609,7 @@ async function serveConfig(
     transport: idleTransport(),
     logger: quiet,
     checkCredentialAvailability: async () => ({ status: "available" }),
-    describeCredentials: () => describeCredentialHealth("/nonexistent-lurkloot-auth", {}),
+    describeCredentials: () => describeCredentialHealth("/nonexistent-moonly-farm-auth", {}),
     onListening: (address) => {
       port = address.port;
     },

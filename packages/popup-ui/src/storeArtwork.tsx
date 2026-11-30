@@ -1,9 +1,9 @@
 import type React from "react";
 import { useEffect, useRef } from "react";
 import { ArrowLeftRight, Check, Play, Star } from "lucide-react";
-import { LurklootMark } from "./mark";
-import { isRtlLocale } from "@lurkloot/shared/i18n";
-import type { SupportedLocale } from "@lurkloot/shared/models";
+import { MoonlyFarmMark } from "./mark";
+import { isRtlLocale } from "@moonly-farm/shared/i18n";
+import type { SupportedLocale } from "@moonly-farm/shared/models";
 import { STORE_ARTWORK_COPY, type StoreArtworkCopy } from "./storeArtworkCopy";
 
 export type StoreStory = keyof StoreArtworkCopy["stories"];
@@ -205,7 +205,7 @@ function ProgressRing(): React.ReactElement {
   );
 }
 
-// What Lurkloot supports: the features both platforms share once, then what
+// What Moonly Farm supports: the features both platforms share once, then what
 // each platform adds, so the lists do not repeat themselves.
 function PlatformFeatures({
   platforms,
@@ -283,8 +283,8 @@ export function StorePromo({
           letterSpacing: -0.8,
         }}
       >
-        <LurklootMark size={small ? 28 : 36} />
-        Lurkloot
+        <MoonlyFarmMark size={small ? 28 : 36} />
+        Moonly Farm
       </div>
       <h1
         data-artwork-heading
@@ -339,7 +339,7 @@ export function StorePromo({
           {text.promo.steps.map(([title, description], index) => (
             <div key={index} style={{ padding: "18px 0" }}>
               <div style={{ fontSize: 11, color: "#8c8c8c", letterSpacing: 2, marginBottom: 14 }}>
-                {String(index + 1).padStart(2, "0")} / LURKLOOT
+                {String(index + 1).padStart(2, "0")} / MOONLY_FARM
               </div>
               <h2
                 style={{

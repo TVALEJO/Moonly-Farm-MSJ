@@ -1,5 +1,5 @@
 import { browser } from "wxt/browser";
-import { openHttpsLink, type PopupAdapter } from "@lurkloot/popup-ui";
+import { openHttpsLink, type PopupAdapter } from "@moonly-farm/popup-ui";
 import { EXTENSION_REVIEW_STORE } from "./reviewStore";
 import { createRuntimeRequestSender } from "./runtimeRequests";
 
@@ -26,7 +26,7 @@ import { createRuntimeRequestSender } from "./runtimeRequests";
 //                      The first-run tour belongs to the toolbar popup.
 //   compatibilityRegistry / resolveCompatibility
 //                      Only the settings view needs these, and the panel is
-//                      read-mostly. Leaving them out keeps @lurkloot/core out
+//                      read-mostly. Leaving them out keeps @moonly-farm/core out
 //                      of the content-script bundle entirely.
 export function createInPagePanelAdapter(): PopupAdapter {
   return {

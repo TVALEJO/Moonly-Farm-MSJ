@@ -1,5 +1,5 @@
 import type React from "react";
-import type { AccountProgressPoll, PlatformAccountProgress } from "@lurkloot/shared/models";
+import type { AccountProgressPoll, PlatformAccountProgress } from "@moonly-farm/shared/models";
 import { KickAccountProgressView } from "./kickAccountProgress";
 
 // What each platform shows of its account progress beside its switch. A

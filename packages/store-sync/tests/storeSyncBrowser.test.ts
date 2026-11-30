@@ -30,8 +30,8 @@ function fakeChild() {
 
 describe("the signed-in profile", () => {
   it("is named for what is being synced, so one bundle keeps one session between runs", () => {
-    expect(defaultProfileDir("lurkloot", { XDG_STATE_HOME: "/state" })).toBe(
-      "/state/lurkloot/cws-chrome-profile",
+    expect(defaultProfileDir("moonly-farm", { XDG_STATE_HOME: "/state" })).toBe(
+      "/state/moonly-farm/cws-chrome-profile",
     );
     expect(defaultProfileDir("acme", { XDG_STATE_HOME: "/state" })).toBe(
       "/state/acme/cws-chrome-profile",
@@ -39,7 +39,7 @@ describe("the signed-in profile", () => {
   });
 
   it("falls back to the user's home when no state directory is set", () => {
-    expect(defaultProfileDir("lurkloot", {})).toMatch(/lurkloot[\\/]cws-chrome-profile$/);
+    expect(defaultProfileDir("moonly-farm", {})).toMatch(/moonly-farm[\\/]cws-chrome-profile$/);
   });
 });
 
@@ -155,7 +155,7 @@ describe("browser session lifecycle", () => {
       ownsBrowser: true,
       child,
       whenExited: Promise.resolve(),
-      profileDir: "/home/operator/.local/state/lurkloot/cws-chrome-profile",
+      profileDir: "/home/operator/.local/state/moonly-farm/cws-chrome-profile",
       browser: { close: async () => {} },
     };
 
@@ -163,7 +163,7 @@ describe("browser session lifecycle", () => {
 
     expect(child.killed).toBe(true);
     // The profile is what spares the operator another sign-in.
-    expect(session.profileDir).toBe("/home/operator/.local/state/lurkloot/cws-chrome-profile");
+    expect(session.profileDir).toBe("/home/operator/.local/state/moonly-farm/cws-chrome-profile");
   });
 
   it("gives up waiting for an exit that never arrives", async () => {
@@ -186,7 +186,7 @@ describe("browser session lifecycle", () => {
     const spawnArgs: string[][] = [];
     // The real default lands in the user's state directory; creating it is a
     // side effect a unit test must not have, so the resolver is injected.
-    const stateProfile = "/state/lurkloot/cws-chrome-profile";
+    const stateProfile = "/state/moonly-farm/cws-chrome-profile";
     for (let run = 0; run < 2; run += 1) {
       let probes = 0;
       const session = await startBrowserSession({
@@ -225,7 +225,7 @@ describe("browser session lifecycle", () => {
       connect: async () => ({ contexts: () => [{}] }),
       makeProfileDir: async () => {
         created.push("called");
-        return "/state/lurkloot/cws-chrome-profile";
+        return "/state/moonly-farm/cws-chrome-profile";
       },
     });
 

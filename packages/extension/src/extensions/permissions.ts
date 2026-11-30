@@ -1,9 +1,9 @@
 import {
   twitchExtensionProviderOrigins,
   twitchExtensionProviders,
-} from "@lurkloot/core/extensions/registry";
-import type { TwitchExtensionProviderId } from "@lurkloot/core/extensions/types";
-import type { TwitchExtensionProviderDescriptor } from "@lurkloot/core/extensions/types";
+} from "@moonly-farm/core/extensions/registry";
+import type { TwitchExtensionProviderId } from "@moonly-farm/core/extensions/types";
+import type { TwitchExtensionProviderDescriptor } from "@moonly-farm/core/extensions/types";
 
 export interface ProviderRuntimePort {
   start(provider: TwitchExtensionProviderDescriptor): Promise<void>;

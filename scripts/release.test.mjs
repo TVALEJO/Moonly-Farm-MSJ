@@ -26,17 +26,17 @@ async function readJson(path) {
 }
 
 async function fixture(t, { version = "1.4.0", date = "2026-07-15" } = {}) {
-  const root = await mkdtemp(join(tmpdir(), "lurkloot-release-"));
+  const root = await mkdtemp(join(tmpdir(), "moonly-farm-release-"));
   t.after(() => rm(root, { recursive: true, force: true }));
-  await writeJson(join(root, "package.json"), { name: "lurkloot", version, private: true });
+  await writeJson(join(root, "package.json"), { name: "moonly-farm", version, private: true });
   for (const path of workspaceManifests) {
     await writeJson(join(root, path), {
-      name: `@lurkloot/${dirname(path).split("/").at(-1)}`,
+      name: `@moonly-farm/${dirname(path).split("/").at(-1)}`,
       private: true,
     });
   }
   await writeJson(join(root, "packages/store-sync/package.json"), {
-    name: "@lurkloot/store-sync",
+    name: "@moonly-farm/store-sync",
     version: "0.1.0",
     private: true,
   });
@@ -89,7 +89,7 @@ test("check requires an independently versioned package to keep a valid version"
 test("check finds workspace packages it was never told about", async (t) => {
   const root = await fixture(t);
   await writeJson(join(root, "packages/new-package/package.json"), {
-    name: "@lurkloot/new-package",
+    name: "@moonly-farm/new-package",
     version: "0.0.1",
   });
   const result = run(root, "check");

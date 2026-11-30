@@ -3,9 +3,9 @@ import {
   createBackgroundController,
   type CredentialAvailability,
   type HostCapabilities,
-} from "@lurkloot/core/controller";
-import { resolveCompatibility } from "@lurkloot/core";
-import { heartbeatContextKey } from "@lurkloot/core/heartbeatCadence";
+} from "@moonly-farm/core/controller";
+import { resolveCompatibility } from "@moonly-farm/core";
+import { heartbeatContextKey } from "@moonly-farm/core/heartbeatCadence";
 import type {
   ChannelCandidate,
   DropCampaign,
@@ -16,39 +16,39 @@ import type {
   SchedulerState,
   WatchSession,
   WatchTabOptions,
-} from "@lurkloot/shared/models";
-import type { DiagnosticEvent, EngineEvent, EventEmitter } from "@lurkloot/shared/events";
-import type { RuntimeSnapshot } from "@lurkloot/shared/messages";
-import { applySettingsPatch, DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/models";
+import type { DiagnosticEvent, EngineEvent, EventEmitter } from "@moonly-farm/shared/events";
+import type { RuntimeSnapshot } from "@moonly-farm/shared/messages";
+import { applySettingsPatch, DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
 import { DEFAULT_STATE } from "../../src/core/storage";
-import type { PlatformAdapter } from "@lurkloot/core/adapter";
+import type { PlatformAdapter } from "@moonly-farm/core/adapter";
 import { withLockTracker } from "./lockTracker";
 import { hostPortsFromMocks, mockedCapabilities, type HostMocks } from "./hostPorts";
-import type { TablessWatchController } from "@lurkloot/core/tablessWatch";
-import type { StopPageContextTabs } from "@lurkloot/core/scheduler";
+import type { TablessWatchController } from "@moonly-farm/core/tablessWatch";
+import type { StopPageContextTabs } from "@moonly-farm/core/scheduler";
 import {
   createTabRegistry,
   forgetManagedPageContextTabs,
   noteTabClosure,
   type TabRegistry,
   type TwitchIntegrityRequest,
-} from "@lurkloot/core/tabRegistry";
+} from "@moonly-farm/core/tabRegistry";
 import {
   OPAQUE_INTEGRITY_CEILING_MS,
   type IntegrityHeader,
   type TwitchIntegrity,
-} from "@lurkloot/core/twitchIntegrity";
+} from "@moonly-farm/core/twitchIntegrity";
 import type {
   DiscoverySignalController,
   DiscoverySignalTarget,
-} from "@lurkloot/core/discoverySignals";
+} from "@moonly-farm/core/discoverySignals";
 import type {
   TwitchChannelPointsClaimNotice,
   TwitchHermesOwners,
   TwitchPlaybackNotice,
-} from "@lurkloot/core/twitch/channelPointsPush";
-import type { ChatPresenceClient, ChatPresenceTarget } from "@lurkloot/core/chatPresence";
-import type { ChatPresenceStatus } from "@lurkloot/shared/models";
+} from "@moonly-farm/core/twitch/channelPointsPush";
+import type { ChatPresenceClient, ChatPresenceTarget } from "@moonly-farm/core/chatPresence";
+import type { ChatPresenceStatus } from "@moonly-farm/shared/models";
 
 // Fixtures and fakes shared by the background controller tests in
 // tests/backgroundController/, which are split by the owner module each one

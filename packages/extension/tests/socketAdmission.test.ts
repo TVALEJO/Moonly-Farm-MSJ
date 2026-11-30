@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { WebSocketLike, WebSocketMessageEventLike } from "@lurkloot/core/webSocket";
+import type { WebSocketLike, WebSocketMessageEventLike } from "@moonly-farm/core/webSocket";
 import { createAdmittedWebSocketFactory, createSocketAdmission } from "../src/core/socketAdmission";
 import { installSocketOriginListener, rewriteSocketOrigin } from "../src/core/platformSocketOrigin";
 

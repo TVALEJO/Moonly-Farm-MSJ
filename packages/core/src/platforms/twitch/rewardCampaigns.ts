@@ -5,7 +5,7 @@ import type {
   DropReward,
   RewardBenefit,
   RewardRequirementType,
-} from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/models";
 import { withCampaignStatus } from "./parser";
 
 // Twitch reward campaigns (#904): sitewide campaigns, such as the Pokémon badge
@@ -186,7 +186,7 @@ export function isTwitchRewardGroupClaimAccepted(status: string | null | undefin
   );
 }
 
-// The listing entries LurkLoot can farm: sitewide campaigns earned by watching.
+// The listing entries Moonly Farm can farm: sitewide campaigns earned by watching.
 // Subscription-only ones (a month of a streaming service for a sub) stay out,
 // as subscription drops without watch time do.
 export function farmableRewardCampaignIds(

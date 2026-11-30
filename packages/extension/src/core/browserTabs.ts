@@ -9,22 +9,22 @@ import type {
   TabClosureOrigin,
   WatchSession,
   WatchTabOptions,
-} from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/models";
 import type {
   EventEmitter,
   PageContextCloseReason,
   PageContextOpenReason,
-} from "@lurkloot/shared/events";
-import type { LogLevel } from "@lurkloot/shared/logging";
-import type { KickPageContextCycleObservation } from "@lurkloot/core/adapter";
-import { SafeFetchError, safeFetchFailure, type SafeFetchFailure } from "@lurkloot/core/fetchError";
-import { isTimestampStale, PLAYBACK_TELEMETRY_MAX_AGE_MS } from "@lurkloot/core/timestamps";
-import { withAbortSignal } from "@lurkloot/core/abort";
-import { UnusableWatchTabError } from "@lurkloot/core/watchTabError";
+} from "@moonly-farm/shared/events";
+import type { LogLevel } from "@moonly-farm/shared/logging";
+import type { KickPageContextCycleObservation } from "@moonly-farm/core/adapter";
+import { SafeFetchError, safeFetchFailure, type SafeFetchFailure } from "@moonly-farm/core/fetchError";
+import { isTimestampStale, PLAYBACK_TELEMETRY_MAX_AGE_MS } from "@moonly-farm/core/timestamps";
+import { withAbortSignal } from "@moonly-farm/core/abort";
+import { UnusableWatchTabError } from "@moonly-farm/core/watchTabError";
 import {
   fetchTwitchInBackgroundWith as fetchTwitchInBackgroundWithIdentity,
   type CookieApi,
-} from "@lurkloot/core/transport";
+} from "@moonly-farm/core/transport";
 import {
   describeContextBoot,
   forgetManagedPageContextTabs,
@@ -49,15 +49,15 @@ import {
   type TabRegistry,
   type TwitchIntegrityAcquisitionResult,
   type TwitchIntegrityRequest,
-} from "@lurkloot/core/tabRegistry";
-import { errorMessage } from "@lurkloot/shared/errors";
+} from "@moonly-farm/core/tabRegistry";
+import { errorMessage } from "@moonly-farm/shared/errors";
 
 // The browser tab mechanics (#598): watch tabs, playback priming, ad focus,
 // page-context tabs and in-page fetches, and booting a twitch.tv page to mint an
 // integrity token. Only the extension has browser tabs, so this lives here. It
 // takes the browser API as an argument and never imports wxt, so tests drive it
 // with a fake. What a tab is for, and when one may be opened, closed or
-// recovered, is decided in core (@lurkloot/core/tabRegistry); this module only
+// recovered, is decided in core (@moonly-farm/core/tabRegistry); this module only
 // performs it and records the outcome in the registry it is given.
 
 const ignoreEvent: EventEmitter = () => {};
@@ -804,7 +804,7 @@ export async function ensureTwitchIntegrityWithBrowser(
     diagnostic(
       acquisitionEmit,
       "warn",
-      "Twitch keeps rejecting integrity tokens this browser has just minted, so Lurkloot stopped opening twitch.tv tabs to mint more; claims and the drops dashboard may fail until a twitch.tv tab you open yourself provides a token, or Twitch is turned off and on",
+      "Twitch keeps rejecting integrity tokens this browser has just minted, so Moonly Farm stopped opening twitch.tv tabs to mint more; claims and the drops dashboard may fail until a twitch.tv tab you open yourself provides a token, or Twitch is turned off and on",
       "twitch",
     );
   }
@@ -1136,7 +1136,7 @@ function pageFetchInitJson(init?: RequestInit): string | null {
 function unwrapPageFetchResult<T>(candidate: unknown): T {
   if (!candidate || typeof candidate !== "object") return candidate as T;
   const envelope = candidate as Record<string, unknown>;
-  if (envelope.__lurklootPageFetch !== true) return candidate as T;
+  if (envelope.__moonly_farmPageFetch !== true) return candidate as T;
   if (envelope.ok === true) return envelope.data as T;
   throw new SafeFetchError(safeFetchFailure(envelope.error));
 }
@@ -1851,7 +1851,7 @@ export async function pageFetchJson(targetUrl: string, initJson?: string): Promi
           : undefined;
       const blocked = /security policy|request blocked/i.test(reason ?? "");
       return {
-        __lurklootPageFetch: true,
+        __moonly_farmPageFetch: true,
         ok: false,
         error: {
           kind: blocked
@@ -1867,10 +1867,10 @@ export async function pageFetchJson(targetUrl: string, initJson?: string): Promi
     }
     const contentType = response.headers.get("content-type") ?? "";
     const data = contentType.includes("application/json") ? JSON.parse(text) : { html: text };
-    return { __lurklootPageFetch: true, ok: true, data };
+    return { __moonly_farmPageFetch: true, ok: true, data };
   } catch {
     return {
-      __lurklootPageFetch: true,
+      __moonly_farmPageFetch: true,
       ok: false,
       error: { kind: "network_error" },
     };

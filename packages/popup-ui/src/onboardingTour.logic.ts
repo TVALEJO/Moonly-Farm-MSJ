@@ -1,4 +1,4 @@
-import type { Platform } from "@lurkloot/shared/models";
+import type { Platform } from "@moonly-farm/shared/models";
 import type { PopupView } from "./shell";
 
 export interface TourStep {

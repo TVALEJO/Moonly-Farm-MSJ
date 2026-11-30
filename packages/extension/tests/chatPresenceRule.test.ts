@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { chatPresenceDecision } from "@lurkloot/core/chatPresence";
-import { twitchExtensionProvider } from "@lurkloot/core/extensions/registry";
-import type { EngineSettings, SchedulerState, WatchSession } from "@lurkloot/shared/models";
-import { DEFAULT_ENGINE_SETTINGS } from "@lurkloot/shared/settings";
+import { chatPresenceDecision } from "@moonly-farm/core/chatPresence";
+import { twitchExtensionProvider } from "@moonly-farm/core/extensions/registry";
+import type { EngineSettings, SchedulerState, WatchSession } from "@moonly-farm/shared/models";
+import { DEFAULT_ENGINE_SETTINGS } from "@moonly-farm/shared/settings";
 import { DEFAULT_STATE } from "../src/core/storage";
 
 function settingsWith(

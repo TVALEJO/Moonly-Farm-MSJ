@@ -1,26 +1,26 @@
-import type { EngineSettings, Platform } from "@lurkloot/shared/models";
-import type { EventEmitter } from "@lurkloot/shared/events";
-import { DEFAULT_ENGINE_SETTINGS } from "@lurkloot/shared/settings";
-import type { PageFetcher, PlatformAdapter } from "@lurkloot/core/adapter";
+import type { EngineSettings, Platform } from "@moonly-farm/shared/models";
+import type { EventEmitter } from "@moonly-farm/shared/events";
+import { DEFAULT_ENGINE_SETTINGS } from "@moonly-farm/shared/settings";
+import type { PageFetcher, PlatformAdapter } from "@moonly-farm/core/adapter";
 import WebSocket from "ws";
-import type { WebSocketFactory, WebSocketLike } from "@lurkloot/core/webSocket";
+import type { WebSocketFactory, WebSocketLike } from "@moonly-farm/core/webSocket";
 import {
   createKickFetcher,
   KickAdapter,
   KickClaimState,
   KickDiscoveryState,
-} from "@lurkloot/core/kick";
-import { TwitchAdapter, TwitchDiscoveryState } from "@lurkloot/core/twitch";
+} from "@moonly-farm/core/kick";
+import { TwitchAdapter, TwitchDiscoveryState } from "@moonly-farm/core/twitch";
 import {
   isHeartbeatTimeoutError,
   type TwitchHeartbeatExchange,
   type TwitchHeartbeatFetchText,
   type TwitchHeartbeatPost,
-} from "@lurkloot/core/twitch/heartbeat";
-import { resolveCompatibility, type CompatibilityResolution } from "@lurkloot/core";
+} from "@moonly-farm/core/twitch/heartbeat";
+import { resolveCompatibility, type CompatibilityResolution } from "@moonly-farm/core";
 import type { PlatformCredentials } from "../authStore";
 import { TWITCH_WEB_CLIENT_ID, twitchClientIdentity } from "../twitch";
-import type { TwitchIntegrity, TwitchIntegrityRequest } from "@lurkloot/core/twitchIntegrity";
+import type { TwitchIntegrity, TwitchIntegrityRequest } from "@moonly-farm/core/twitchIntegrity";
 
 export interface CliTwitchIntegrity {
   current(): TwitchIntegrity | undefined;
@@ -192,7 +192,7 @@ export {
   HeartbeatTimeoutError,
   isHeartbeatTimeoutError,
   withHeartbeatTimeout,
-} from "@lurkloot/core/twitch/heartbeat";
+} from "@moonly-farm/core/twitch/heartbeat";
 
 // Chrome 124 fingerprint for TLS/JA3 + HTTP/2 impersonation (what Cloudflare
 // inspects in front of Kick). Mirrors curl_cffi's impersonate="chrome124" used

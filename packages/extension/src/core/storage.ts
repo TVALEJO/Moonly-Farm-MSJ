@@ -1,10 +1,10 @@
 import { browser } from "wxt/browser";
-import type { ExtensionSettings, SchedulerState } from "@lurkloot/shared/models";
-import type { LegacyEventLogEntry, StoredLegacyEvent } from "@lurkloot/shared/events";
-import type { TwitchIntegrity } from "@lurkloot/core/twitchIntegrity";
-import { DEFAULT_STATE, mergeSchedulerState } from "@lurkloot/core/defaults";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
-import { withSchemaVersion } from "@lurkloot/shared/settingsSchema";
+import type { ExtensionSettings, SchedulerState } from "@moonly-farm/shared/models";
+import type { LegacyEventLogEntry, StoredLegacyEvent } from "@moonly-farm/shared/events";
+import type { TwitchIntegrity } from "@moonly-farm/core/twitchIntegrity";
+import { DEFAULT_STATE, mergeSchedulerState } from "@moonly-farm/core/defaults";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
+import { withSchemaVersion } from "@moonly-farm/shared/settingsSchema";
 import { ONBOARDING_OFFERED_KEY, PENDING_ONBOARDING_KEY } from "./onboarding";
 import { clearActivityEvents, importLegacyActivityEvents } from "./activityStorage";
 import { readStoredSettings } from "./storedSettings";

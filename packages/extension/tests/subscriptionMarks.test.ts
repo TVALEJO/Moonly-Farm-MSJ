@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { DropCampaign, DropReward } from "@lurkloot/shared/models";
+import type { DropCampaign, DropReward } from "@moonly-farm/shared/models";
 import {
   applySubscriptionMarks,
   canMarkSubscription,
@@ -10,10 +10,10 @@ import {
   reconcileCampaignAfterClaims,
   rewardRequirementType,
   subscriptionMarkKey,
-} from "@lurkloot/shared/rewards";
-import { evaluateCampaignFarming } from "@lurkloot/shared/campaignFarming";
-import { campaignSection, isCampaignFinished } from "@lurkloot/shared/campaignFilters";
-import { mergeEngineSettings } from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/rewards";
+import { evaluateCampaignFarming } from "@moonly-farm/shared/campaignFarming";
+import { campaignSection, isCampaignFinished } from "@moonly-farm/shared/campaignFilters";
+import { mergeEngineSettings } from "@moonly-farm/shared/settings";
 
 // Rewards as the Twitch parser reports them: a subscription reward, a watch
 // reward that needs it first, and a reward that needs a subscription plus

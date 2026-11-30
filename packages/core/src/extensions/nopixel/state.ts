@@ -1,4 +1,4 @@
-import type { TwitchExtensionReport } from "@lurkloot/shared/models";
+import type { TwitchExtensionReport } from "@moonly-farm/shared/models";
 
 export interface NoPixelSetup {
   giveaways: boolean;
@@ -72,7 +72,7 @@ export function parseNoPixelGiveaway(value: unknown): NoPixelGiveaway | null | u
   };
 }
 // `/channel/giveaway/eligibility`. The vendor client treats a missing answer as
-// eligible for neither, and so does LurkLoot.
+// eligible for neither, and so does Moonly Farm.
 export function parseNoPixelGiveawayEligibility(value: unknown): NoPixelGiveawayEligibility {
   const data = object(value);
   return {

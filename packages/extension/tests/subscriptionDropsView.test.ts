@@ -1,12 +1,12 @@
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { defaultRewardFilter } from "@lurkloot/shared/rewardFilter";
-import type { DropCampaign, DropReward, WatchSession } from "@lurkloot/shared/models";
-import { mergeSettings } from "@lurkloot/shared/settings";
+import { defaultRewardFilter } from "@moonly-farm/shared/rewardFilter";
+import type { DropCampaign, DropReward, WatchSession } from "@moonly-farm/shared/models";
+import { mergeSettings } from "@moonly-farm/shared/settings";
 import { I18nContext } from "../../popup-ui/src/context";
 import { QueuePanel } from "../../popup-ui/src/queue";
-import { evaluateCampaignFarming } from "@lurkloot/shared/campaignFarming";
+import { evaluateCampaignFarming } from "@moonly-farm/shared/campaignFarming";
 import {
   campaignFilterCategories,
   campaignSection,

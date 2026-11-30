@@ -3,9 +3,9 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import yargs, { type Argv, type ArgumentsCamelCase, type CommandModule } from "yargs";
 import { hideBin } from "yargs/helpers";
-import type { DropCampaign, Platform } from "@lurkloot/shared/models";
-import type { EngineEvent } from "@lurkloot/shared/events";
-import { KickWafBlockedError } from "@lurkloot/core/transport";
+import type { DropCampaign, Platform } from "@moonly-farm/shared/models";
+import type { EngineEvent } from "@moonly-farm/shared/events";
+import { KickWafBlockedError } from "@moonly-farm/core/transport";
 import {
   assertExportOutputPath,
   loadConfig,
@@ -44,8 +44,8 @@ import { kickDeviceLogin } from "./auth/kickDeviceFlow";
 import { createLogger } from "./logger";
 import { reportCliEvents } from "./events";
 import { toEngineSettings } from "./settings";
-import type { LogLevel } from "@lurkloot/shared/logging";
-import { errorMessage } from "@lurkloot/shared/errors";
+import type { LogLevel } from "@moonly-farm/shared/logging";
+import { errorMessage } from "@moonly-farm/shared/errors";
 
 // Global options carried by every command (yargs makes them inheritable), so the
 // handlers below read them straight off argv.
@@ -253,7 +253,7 @@ const serveCommand: CommandModule = {
       .option("host", {
         type: "string",
         default: DEFAULT_SERVE_HOST,
-        describe: "Address to bind; a non-loopback one requires LURKLOOT_SERVE_TOKEN",
+        describe: "Address to bind; a non-loopback one requires MOONLY_FARM_SERVE_TOKEN",
       })
       .option("port", { type: "number", default: DEFAULT_SERVE_PORT, describe: "Port to bind" })
       .option("transport", {
@@ -480,7 +480,7 @@ async function discoverPlatform(
 
 function buildCli(argv: string[]): Argv {
   return yargs(argv)
-    .scriptName("lurkloot")
+    .scriptName("moonly-farm")
     .usage("$0 <command> [options]")
     .option("config", {
       type: "string",

@@ -9,11 +9,11 @@ import {
   RotateCcw,
   Sparkles,
 } from "lucide-react";
-import type { Platform, WatchSourceId } from "@lurkloot/shared/models";
+import type { Platform, WatchSourceId } from "@moonly-farm/shared/models";
 import {
   DEFAULT_WATCH_SOURCE_PRIORITY,
   normalizeWatchSourcePriority,
-} from "@lurkloot/shared/watchSources";
+} from "@moonly-farm/shared/watchSources";
 import { useT } from "./context";
 import { useHostCapabilities, watchSourceShown } from "./hostCapabilities";
 

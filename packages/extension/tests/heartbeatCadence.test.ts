@@ -5,11 +5,11 @@ import type {
   ExtensionSettings,
   SchedulerState,
   WatchSession,
-} from "@lurkloot/shared/models";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
-import type { PlatformAdapter } from "@lurkloot/core/adapter";
+} from "@moonly-farm/shared/models";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
+import type { PlatformAdapter } from "@moonly-farm/core/adapter";
 import { runSchedulerTick, type SchedulerTestAdapter } from "./helpers/schedulerTick";
-import { heartbeatContextKey, nextHeartbeatDueAt } from "@lurkloot/core/heartbeatCadence";
+import { heartbeatContextKey, nextHeartbeatDueAt } from "@moonly-farm/core/heartbeatCadence";
 
 function tablessSession(patch: Partial<WatchSession> = {}): WatchSession {
   const channel: ChannelCandidate = {

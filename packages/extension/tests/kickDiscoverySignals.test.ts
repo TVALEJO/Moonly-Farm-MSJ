@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
-import type { ChannelCandidate } from "@lurkloot/shared/models";
-import { KickDiscoverySignalController } from "@lurkloot/core/kick/discoverySignals";
+import type { ChannelCandidate } from "@moonly-farm/shared/models";
+import { KickDiscoverySignalController } from "@moonly-farm/core/kick/discoverySignals";
 import {
   KICK_REALTIME_CONNECTION_URL,
   KickRealtimeConnection,
   kickRealtimeNegotiation,
-} from "@lurkloot/core/kick/realtime";
-import type { WebSocketLike, WebSocketMessageEventLike } from "@lurkloot/core/webSocket";
-import type { PageFetcher } from "@lurkloot/core/adapter";
+} from "@moonly-farm/core/kick/realtime";
+import type { WebSocketLike, WebSocketMessageEventLike } from "@moonly-farm/core/webSocket";
+import type { PageFetcher } from "@moonly-farm/core/adapter";
 import { kickAdapter } from "./helpers/adapters";
 
 if (false) {

@@ -1,5 +1,5 @@
-import type { EngineSettings, Platform } from "@lurkloot/shared/models";
-import type { EventEmitter } from "@lurkloot/shared/events";
+import type { EngineSettings, Platform } from "@moonly-farm/shared/models";
+import type { EventEmitter } from "@moonly-farm/shared/events";
 import { EffectExecutor, driveEffects } from "../core/effectExecutor";
 import {
   decidePlatformTick,

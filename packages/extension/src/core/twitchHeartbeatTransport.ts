@@ -2,7 +2,7 @@ import {
   isHeartbeatTimeoutError,
   withHeartbeatTimeout,
   type TwitchHeartbeatExchangeResult,
-} from "@lurkloot/core/twitch/heartbeat";
+} from "@moonly-farm/core/twitch/heartbeat";
 
 function safeHostname(url: string): string {
   try {

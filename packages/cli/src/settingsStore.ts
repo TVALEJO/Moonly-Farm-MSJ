@@ -3,10 +3,10 @@ import { chmod, open, readFile, realpath, rename, rm, stat } from "node:fs/promi
 import { basename, dirname, join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { applyEdits, modify, type FormattingOptions, type JSONPath } from "jsonc-parser";
-import type { EngineSettings, Platform } from "@lurkloot/shared/models";
-import { CURRENT_SETTINGS_SCHEMA_VERSION } from "@lurkloot/shared/settingsSchema";
-import { overlaySettingsPatch, type SettingsPatch } from "@lurkloot/shared/settings";
-import { errorMessage } from "@lurkloot/shared/errors";
+import type { EngineSettings, Platform } from "@moonly-farm/shared/models";
+import { CURRENT_SETTINGS_SCHEMA_VERSION } from "@moonly-farm/shared/settingsSchema";
+import { overlaySettingsPatch, type SettingsPatch } from "@moonly-farm/shared/settings";
+import { errorMessage } from "@moonly-farm/shared/errors";
 import { parseConfig, parseConfigJsonc, type CliConfig } from "./config";
 import {
   CliSettingsValidationError,
@@ -16,7 +16,7 @@ import {
   type CliSettings,
 } from "./settings";
 
-// The settings store `lurkloot serve` (#975) hands the controller as
+// The settings store `moonly-farm serve` (#975) hands the controller as
 // `storage.loadSettings`/`saveSettings` (#976). It maps engine settings back to
 // the CLI's own schema, validates them with the rules `validate-config` uses,
 // and edits config.json atomically. `run` never uses it: the run loop reads the

@@ -1,6 +1,6 @@
 # Store Readiness
 
-Lurkloot is designed as a normal-session WebExtension:
+Moonly Farm is designed as a normal-session WebExtension:
 
 - It opens or reuses normal browser watch tabs, pins them, and mutes them. Same-origin API helper tabs, when no suitable existing tab is available, are inactive and muted but not pinned watch tabs.
 - It can optionally farm in tabless low-resource mode by sending platform watch heartbeats; if those heartbeats stop earning, it falls back to visible muted tabs.
@@ -16,13 +16,13 @@ Lurkloot is designed as a normal-session WebExtension:
 
 ## Chrome Web Store listing
 
-- **Single purpose:** Lurkloot automates collecting Twitch and Kick viewer drops within the user's own logged-in browser session.
+- **Single purpose:** Moonly Farm automates collecting Twitch and Kick viewer drops within the user's own logged-in browser session.
 - **Summary (≤132 chars):** Farm Twitch and Kick drops through normal browser sessions, visible muted tabs, and optional low-resource mode.
 - **Category:** Productivity.
-- **Detailed description:** Lurkloot farms Twitch and Kick viewer drops for you using your normal, already-logged-in browser session. By default it opens a visible, pinned, muted watch tab on the channel that earns the drop you want, switches channels as campaigns complete, and claims eligible rewards automatically. An optional tabless low-resource mode sends platform watch heartbeats instead of keeping a tab open, and automatically falls back to a visible muted tab if progress stalls. It never asks for your password, never exports cookies or tokens, and keeps settings and logs on your device. Optional NoPixelV and Fortnite reward providers run without Twitch tabs and receive scoped viewer authorization directly only when enabled. The popup lets you enable each platform, prioritize campaigns and games, manage per-platform watchlists and excluded channels, and toggle auto-claim and notifications.
+- **Detailed description:** Moonly Farm farms Twitch and Kick viewer drops for you using your normal, already-logged-in browser session. By default it opens a visible, pinned, muted watch tab on the channel that earns the drop you want, switches channels as campaigns complete, and claims eligible rewards automatically. An optional tabless low-resource mode sends platform watch heartbeats instead of keeping a tab open, and automatically falls back to a visible muted tab if progress stalls. It never asks for your password, never exports cookies or tokens, and keeps settings and logs on your device. Optional NoPixelV and Fortnite reward providers run without Twitch tabs and receive scoped viewer authorization directly only when enabled. The popup lets you enable each platform, prioritize campaigns and games, manage per-platform watchlists and excluded channels, and toggle auto-claim and notifications.
 - **Privacy policy URL:** the policy in `privacy-policy.md` must be published at a public URL (e.g. GitHub Pages or a gist) and that URL entered in the dashboard. A file in the repository is not sufficient.
 - **Remote code:** No. All code ships inside the installed package.
-- **Data usage:** No user data is sold, used for purposes unrelated to the single purpose, or used to determine creditworthiness/lending. Settings and logs stay local. Normal platform authorization goes directly to its platform, and optional provider-scoped viewer authorization goes directly to the enabled reward provider; LurkLoot operates no relay or analytics collection.
+- **Data usage:** No user data is sold, used for purposes unrelated to the single purpose, or used to determine creditworthiness/lending. Settings and logs stay local. Normal platform authorization goes directly to its platform, and optional provider-scoped viewer authorization goes directly to the enabled reward provider; Moonly Farm operates no relay or analytics collection.
 
 ## Permission justifications
 
@@ -56,7 +56,7 @@ Existing Chrome users may need to approve the expanded site access after updatin
 
 ## Firefox Add-ons
 
-Firefox builds as a Manifest V2 add-on with a persistent background page (`lurkloot@jamezrin.name`, Firefox 140 or newer, desktop only). Every release attaches `lurkloot-X.Y.Z-firefox.zip` and `lurkloot-X.Y.Z-firefox-sources.zip`.
+Firefox builds as a Manifest V2 add-on with a persistent background page (`moonly-farm@TVAlejo20.name`, Firefox 140 or newer, desktop only). Every release attaches `moonly-farm-X.Y.Z-firefox.zip` and `moonly-farm-X.Y.Z-firefox-sources.zip`.
 
 - **Sources archive.** Reviewers rebuild the add-on from it and reject a mismatch. It is an allowlist of build inputs from the workspace root (`zip.includeSources` in `wxt.config.ts`, pinned by `tests/sourcesArchive.test.ts`), with [BUILDING.md](../BUILDING.md) at its top. WXT does not read `.gitignore`, so globbing only named build inputs keeps untracked files such as CLI credentials out of a locally built archive. `scripts/check-firefox-sources.sh` extracts it into an empty directory, follows BUILDING.md and compares the result with the add-on zip file by file; the build workflow runs it on every release build. The popup stylesheet scans only the popup-ui sources (`source(none)` in `packages/popup-ui/src/styles.css`) because automatic detection made the stylesheet depend on files the archive leaves out.
 - **No markup injection.** Review flags any markup string written into the DOM by the add-on's own code. `tests/noMarkupInjection.test.ts` keeps it out of every bundled package; the remaining `innerHTML` lines `web-ext lint` reports are React DOM internals.
@@ -68,9 +68,9 @@ The listing has to exist before releases can upload to it.
 
 1. Decide the data-collection declaration before the upload; it is a manifest field (`browser_specific_settings.gecko.data_collection_permissions` in `wxt.config.ts`), not a listing setting. It says `required: ["none"]` today. Check it against Mozilla's categories for the user-confirmed credential export (a local file, never transmitted) and the opt-in Twitch Extension providers, whose backends receive a channel-scoped viewer authorization. Declare what applies under `optional` if anything does, and ship it in a release.
 2. Sign in to the [Add-on Developer Hub](https://addons.mozilla.org/developers/) with the account that will own the listing.
-3. **Submit a New Add-on** → **On this site** → upload `lurkloot-X.Y.Z-firefox.zip` from a release that includes the workspace sources archive and the Firefox review link in the popup; 1.24.0 and earlier ship a sources archive reviewers cannot build. Select **Firefox** only, not Firefox for Android.
-4. Answer **Yes** to source code and upload `lurkloot-X.Y.Z-firefox-sources.zip`.
-5. Listing: name **Lurkloot**, slug `lurkloot` (the site, README and popup link to it; it was free on 2026-11-03), the summary and description from the Chrome Web Store listing above without "never exports cookies or tokens", which the credential export contradicts, category **Games & Entertainment**, license **Apache License 2.0**, the privacy policy from `privacy-policy.md`, homepage `https://lurkloot.jamezrin.com`, support site `https://github.com/jamezrin/lurkloot/issues`.
+3. **Submit a New Add-on** → **On this site** → upload `moonly-farm-X.Y.Z-firefox.zip` from a release that includes the workspace sources archive and the Firefox review link in the popup; 1.24.0 and earlier ship a sources archive reviewers cannot build. Select **Firefox** only, not Firefox for Android.
+4. Answer **Yes** to source code and upload `moonly-farm-X.Y.Z-firefox-sources.zip`.
+5. Listing: name **Moonly Farm**, slug `moonly-farm` (the site, README and popup link to it; it was free on 2026-11-03), the summary and description from the Chrome Web Store listing above without "never exports cookies or tokens", which the credential export contradicts, category **Games & Entertainment**, license **Apache License 2.0**, the privacy policy from `privacy-policy.md`, homepage `https://github.com/TVAlejo20/Moonly-Farm-MSJ`, support site `https://github.com/TVAlejo20/Moonly-Farm-MSJ/issues`.
 6. Notes to reviewer: the approval notes kept beside the release publisher (see RELEASING.md).
 7. Screenshots: the Chrome Web Store screenshots are 1280×800 and are accepted as they are.
 

@@ -5,7 +5,7 @@ import {
   type CredentialCookieChange,
   type CredentialCookieChangeEvent,
 } from "../src/core/credentialObserver";
-import type { Platform } from "@lurkloot/shared/models";
+import type { Platform } from "@moonly-farm/shared/models";
 
 // The browser's cookie jar as the observer reads it: one effective credential
 // per platform.

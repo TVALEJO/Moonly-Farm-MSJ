@@ -3,7 +3,7 @@ import { useCallback, useState } from "react";
 import { Menu } from "@base-ui/react/menu";
 import { Tabs } from "@base-ui/react/tabs";
 import { ChevronDown, UserRound, UsersRound } from "lucide-react";
-import type { Platform, PlatformAuthStatus } from "@lurkloot/shared/models";
+import type { Platform, PlatformAuthStatus } from "@moonly-farm/shared/models";
 import { statusColor } from "./automation";
 import type { AutomationPresentation } from "./automationStatus";
 import { PLATFORMS } from "./constants";
@@ -140,7 +140,7 @@ export function AccountChip({
 }
 
 // Where a window frame remembers whether its sidebar is collapsed.
-export const SIDEBAR_STORAGE_KEY = "lurkloot.window.sidebar";
+export const SIDEBAR_STORAGE_KEY = "moonly-farm.window.sidebar";
 
 /** Whether the window's sidebar is collapsed to icons, and the toggle. The
  * user's choice is kept in the host's storage; until they make one the

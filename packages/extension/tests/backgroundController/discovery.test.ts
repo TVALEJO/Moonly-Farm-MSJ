@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { resolveCompatibility } from "@lurkloot/core";
-import type { DropCampaign, SchedulerState } from "@lurkloot/shared/models";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
+import { resolveCompatibility } from "@moonly-farm/core";
+import type { DropCampaign, SchedulerState } from "@moonly-farm/shared/models";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
 import { DEFAULT_STATE } from "../../src/core/storage";
-import type { PageFetcher } from "@lurkloot/core/adapter";
-import { TwitchDiscoveryState } from "@lurkloot/core/twitch";
+import type { PageFetcher } from "@moonly-farm/core/adapter";
+import { TwitchDiscoveryState } from "@moonly-farm/core/twitch";
 import { twitchAdapter } from "../helpers/adapters";
-import { selectWatchTargetFromSnapshot } from "@lurkloot/core/scheduler";
+import { selectWatchTargetFromSnapshot } from "@moonly-farm/core/scheduler";
 import {
   allDiagnostics,
   campaign,

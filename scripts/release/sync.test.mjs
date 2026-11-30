@@ -14,7 +14,7 @@ async function git(cwd, ...args) {
 }
 
 async function fixture() {
-  const root = await mkdtemp(join(tmpdir(), "lurkloot-sync-"));
+  const root = await mkdtemp(join(tmpdir(), "moonly-farm-sync-"));
   const remote = join(root, "remote.git");
   const seed = join(root, "seed");
   await exec("git", ["init", "--bare", remote]);
@@ -134,7 +134,7 @@ test("defaultVerify installs Playwright Chromium before pnpm verify", async () =
   });
   assert.deepEqual(commands, [
     ["/repo", "install", "--frozen-lockfile"],
-    ["/repo", "--filter", "@lurkloot/extension", "exec", "playwright", "install", "chromium"],
+    ["/repo", "--filter", "@moonly-farm/extension", "exec", "playwright", "install", "chromium"],
     ["/repo", "verify"],
   ]);
 });

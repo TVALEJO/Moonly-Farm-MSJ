@@ -1,4 +1,4 @@
-import type { RuntimeMessage } from "@lurkloot/shared/messages";
+import type { RuntimeMessage } from "@moonly-farm/shared/messages";
 import { isControlPlaneError } from "./api";
 import type { Translate } from "./i18n";
 

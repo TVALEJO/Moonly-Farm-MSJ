@@ -10,10 +10,10 @@ import type {
   PlatformAccountProgress,
   PlatformAuthHealth,
   WatchSession,
-} from "@lurkloot/shared/models";
-import type { EventEmitter } from "@lurkloot/shared/events";
+} from "@moonly-farm/shared/models";
+import type { EventEmitter } from "@moonly-farm/shared/events";
 import type { ResolvedCompatibility } from "../compatibility/types";
-import type { LogLevel } from "@lurkloot/shared/logging";
+import type { LogLevel } from "@moonly-farm/shared/logging";
 import type { TablessWatchController } from "../core/tablessWatch";
 import type { DiscoverySignalController } from "../core/discoverySignals";
 import type { TwitchChannelPointsPushController } from "./twitch/channelPointsPush";

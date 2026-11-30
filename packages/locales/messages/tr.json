@@ -1,9 +1,9 @@
 {
   "extensionName": {
-    "message": "Lurkloot"
+    "message": "Moonly Farm"
   },
   "extensionStoreName": {
-    "message": "Lurkloot - Twitch ve Kick İzlenme Süresi ve Drop Kasma Aracı"
+    "message": "Moonly Farm - Twitch ve Kick İzlenme Süresi ve Drop Kasma Aracı"
   },
   "extensionDescription": {
     "message": "Tarayıcı ile oturumu açın ve düşük kaynak modunu kullanarak Twitch ile Kick droplarını otomatik olarak toplayın."
@@ -153,7 +153,7 @@
     "message": "İşlem gerekli"
   },
   "queueActionRequiredHint": {
-    "message": "Abonelik veya Lurkloot dışında başka bir adım gerekir. Sabitleme ve favoriler yalnızca sırayı değiştirir."
+    "message": "Abonelik veya Moonly Farm dışında başka bir adım gerekir. Sabitleme ve favoriler yalnızca sırayı değiştirir."
   },
   "queueUpcoming": {
     "message": "Yaklaşan"
@@ -222,7 +222,7 @@
     "message": "Gelişmiş işlemler"
   },
   "settingsSectionAdvancedActionsDescription": {
-    "message": "Lurkloot ayarlarını içe aktarın, dışa aktarın veya sıfırlayın."
+    "message": "Moonly Farm ayarlarını içe aktarın, dışa aktarın veya sıfırlayın."
   },
   "activityTitle": {
     "message": "Geçmiş"
@@ -303,7 +303,7 @@
     "message": "Twitch ve Kick'te paneli göster"
   },
   "inPagePanelDescription": {
-    "message": "twitch.tv ve kick.com sitelerine, bu açılır pencereyi sayfa üzerinde bir panel olarak açan bir Lurkloot düğmesi ekler."
+    "message": "twitch.tv ve kick.com sitelerine, bu açılır pencereyi sayfa üzerinde bir panel olarak açan bir Moonly Farm düğmesi ekler."
   },
   "tipCampaignPriority": {
     "message": "Bir kampanyayı sürükleyerek başa sabitle ya da bir oyuna yıldız vererek kampanyalarının hep üstte olmasını sağla. Kalanı Sıra'da seçtiğin düzeni izler."
@@ -342,13 +342,13 @@
     "message": "Çeviri rehberini okuyun"
   },
   "tourWelcomeTitle": {
-    "message": "Lurkloot'a hoş geldin"
+    "message": "Moonly Farm'a hoş geldin"
   },
   "tourWelcomeBody": {
-    "message": "Lurkloot, Twitch ve Kick droplarını arka planda senin yerine farmlar. Nasıl çalıştığına kısaca bakmak ister misin? İpucu: turda ilerlemek için ok tuşlarını kullanabilirsin."
+    "message": "Moonly Farm, Twitch ve Kick droplarını arka planda senin yerine farmlar. Nasıl çalıştığına kısaca bakmak ister misin? İpucu: turda ilerlemek için ok tuşlarını kullanabilirsin."
   },
   "tourWelcomeReturningTitle": {
-    "message": "Lurkloot'ta yenilikler: hızlı bir tur"
+    "message": "Moonly Farm'ta yenilikler: hızlı bir tur"
   },
   "tourWelcomeReturningBody": {
     "message": "Bir dakikadan kısa sürede neler yeni olduğunu ve neleri kaçırmış olabileceğini gör. İpucu: turda ilerlemek için ok tuşlarını kullanabilirsin."
@@ -408,7 +408,7 @@
     "message": "İzleme listesi"
   },
   "tourWatchlistBody": {
-    "message": "Farmlanacak drop yokken Lurkloot bu kanalları izler; böylece Twitch'te kanal puanlarını, Kick'te ise günlük ödüllerini ve izleme serini kazanmaya devam edersin. Ayarlardaki izleme kaynağı önceliği, bunların ne zaman izleneceğini belirler."
+    "message": "Farmlanacak drop yokken Moonly Farm bu kanalları izler; böylece Twitch'te kanal puanlarını, Kick'te ise günlük ödüllerini ve izleme serini kazanmaya devam edersin. Ayarlardaki izleme kaynağı önceliği, bunların ne zaman izleneceğini belirler."
   },
   "tourExtensionsTitle": {
     "message": "Twitch Eklentileri"
@@ -426,10 +426,10 @@
     "message": "Günlük görevler"
   },
   "tourKickChallengesBody": {
-    "message": "Lurkloot, Kick'in günlük görev ödüllerini senin yerine alabilir. Bunu buradan açıp kapatabilirsin."
+    "message": "Moonly Farm, Kick'in günlük görev ödüllerini senin yerine alabilir. Bunu buradan açıp kapatabilirsin."
   },
   "tourActivityTitle": {
-    "message": "Lurkloot neler yaptı"
+    "message": "Moonly Farm neler yaptı"
   },
   "tourActivityBody": {
     "message": "Etkinlik; her ödül alımını, kanal değişikliğini ve biten kampanyayı listeler; böylece yokken neler olduğunu görebilirsin."
@@ -438,13 +438,13 @@
     "message": "Kullanışlı ayarlar"
   },
   "tourSettingsBody": {
-    "message": "Lurkloot oldukça yapılandırılabilir ve 17 dilde kullanılabilir. Belirli bir ayarı bulmak için arama çubuğunu kullan. Lurkloot'u sıfırlamak ya da ayarlarını dışa aktarıp içe aktararak bilgisayarlar ve tarayıcılar arasında paylaşmak için de burayı kullanabilirsin."
+    "message": "Moonly Farm oldukça yapılandırılabilir ve 17 dilde kullanılabilir. Belirli bir ayarı bulmak için arama çubuğunu kullan. Moonly Farm'u sıfırlamak ya da ayarlarını dışa aktarıp içe aktararak bilgisayarlar ve tarayıcılar arasında paylaşmak için de burayı kullanabilirsin."
   },
   "tourDoneTitle": {
     "message": "Hazırsın! Hadi bu dropları farmlayalım!"
   },
   "tourDoneBody": {
-    "message": "Bu tarayıcıda Twitch veya Kick'e resmi sitelerinden giriş yap. Lurkloot hiçbir zaman kimlik bilgilerini istemez. Ardından farmlamak istediğin platformu (veya ikisini) aç."
+    "message": "Bu tarayıcıda Twitch veya Kick'e resmi sitelerinden giriş yap. Moonly Farm hiçbir zaman kimlik bilgilerini istemez. Ardından farmlamak istediğin platformu (veya ikisini) aç."
   },
   "tourFinish": {
     "message": "Hadi gidelim!"
@@ -834,10 +834,10 @@
     "message": "Kaynak önceliği, günlük görevler, kategoriler, hariç tutulan kanallar ve Kick uyumluluğu."
   },
   "twitchAdvancedDescription": {
-    "message": "Kampanya uygunluğu ve Lurkloot'un kullandığı sinyal ile envanter aktarımları. Bunları yalnızca Twitch çalışmayı bıraktığında değiştirin."
+    "message": "Kampanya uygunluğu ve Moonly Farm'un kullandığı sinyal ile envanter aktarımları. Bunları yalnızca Twitch çalışmayı bıraktığında değiştirin."
   },
   "kickAdvancedDescription": {
-    "message": "Lurkloot'un Kick ödül bağlantılarını nasıl açtığı ve bunun ardındaki davranış profili. Bunları yalnızca Kick çalışmayı bıraktığında değiştirin."
+    "message": "Moonly Farm'un Kick ödül bağlantılarını nasıl açtığı ve bunun ardındaki davranış profili. Bunları yalnızca Kick çalışmayı bıraktığında değiştirin."
   },
   "schedulerIntervalTitle": {
     "message": "Yenileme sıklığı"
@@ -1011,7 +1011,7 @@
     "message": "İzleme serisi süresi"
   },
   "watchStreakBudgetDescription": {
-    "message": "Twitch seriyi onaylamadıysa, LurkLoot'un ilerlemeden önce seri satırını ne kadar izleyeceği."
+    "message": "Twitch seriyi onaylamadıysa, Moonly Farm'un ilerlemeden önce seri satırını ne kadar izleyeceği."
   },
   "watchStreakRetryCooldownTitle": {
     "message": "İzleme serisi yeniden deneme bekleme süresi"
@@ -1107,7 +1107,7 @@
     "message": "$1 için tümünün işaretini kaldır"
   },
   "rewardFilterDescription": {
-    "message": "Lurkloot $1 üzerinde neyi farmlar. Sıra'daki filtre menüsü aynı ayarı değiştirir."
+    "message": "Moonly Farm $1 üzerinde neyi farmlar. Sıra'daki filtre menüsü aynı ayarı değiştirir."
   },
   "rewardKindsTitle": {
     "message": "Ödül türleri"
@@ -1362,25 +1362,25 @@
     "message": "Bağlantılar"
   },
   "githubAttribution": {
-    "message": "GitHub'da Lurkloot"
+    "message": "GitHub'da Moonly Farm"
   },
   "githubAttributionShort": {
     "message": "GitHub"
   },
   "chromeWebStoreAttribution": {
-    "message": "Chrome Mağazası'nda Lurkloot"
+    "message": "Chrome Mağazası'nda Moonly Farm"
   },
   "chromeWebStoreAttributionShort": {
     "message": "Chrome Mağazası"
   },
   "siteAttribution": {
-    "message": "Lurkloot Web Sitesi"
+    "message": "Moonly Farm Web Sitesi"
   },
   "siteAttributionShort": {
     "message": "Web Sitesi"
   },
   "updateNoticeTitle": {
-    "message": "Lurkloot $1 sürümüne güncellendi"
+    "message": "Moonly Farm $1 sürümüne güncellendi"
   },
   "updateNoticeBody": {
     "message": "Yenilikleri ve değişiklikleri inceleyin."
@@ -1392,7 +1392,7 @@
     "message": "Kapat"
   },
   "rateNudgeTitle": {
-    "message": "Lurkloot'u sevdiniz mi?"
+    "message": "Moonly Farm'u sevdiniz mi?"
   },
   "rateNudgeBody": {
     "message": "Mağazada bize yorum ve değerlendirme bırakarak destek olabilirsiniz."
@@ -1407,7 +1407,7 @@
     "message": "Daha sonra"
   },
   "githubStarNudgeTitle": {
-    "message": "Lurkloot açık kaynaklıdır"
+    "message": "Moonly Farm açık kaynaklıdır"
   },
   "githubStarNudgeBody": {
     "message": "İşine yaradıysa GitHub yıldızı, başkalarının onu bulmasına yardımcı olur. Katkılarınız beklenir, özellikle özellikler ve çeviriler için."
@@ -1461,13 +1461,13 @@
     "message": "Dosya seç ve içe aktar"
   },
   "settingsImportFailed": {
-    "message": "Bu dosya geçerli bir Lurkloot ayar dışa aktarımı değil."
+    "message": "Bu dosya geçerli bir Moonly Farm ayar dışa aktarımı değil."
   },
   "settingsExportFailed": {
-    "message": "Lurkloot ayarlarınızı dışa aktaramadı. Tekrar deneyin."
+    "message": "Moonly Farm ayarlarınızı dışa aktaramadı. Tekrar deneyin."
   },
   "factoryResetTitle": {
-    "message": "Lurkloot'u Sıfırla"
+    "message": "Moonly Farm'u Sıfırla"
   },
   "factoryResetHint": {
     "message": "Tüm ayarları, toplama ilerlemesini ve geçmişi siler. Twitch/Kick oturumlarınız açık kalır."
@@ -1476,7 +1476,7 @@
     "message": "Sıfırla"
   },
   "factoryResetConfirm": {
-    "message": "Tüm Lurkloot verileri silinecek ve açık sekmeler kapatılacak. Hesabınızdan çıkış yapılmaz. Onaylıyor musunuz?"
+    "message": "Tüm Moonly Farm verileri silinecek ve açık sekmeler kapatılacak. Hesabınızdan çıkış yapılmaz. Onaylıyor musunuz?"
   },
   "factoryResetCancel": {
     "message": "İptal"
@@ -1629,7 +1629,7 @@
     "message": "bir sekme sürekli yeniden açılıyordu"
   },
   "criticalFailureTitle": {
-    "message": "Lurkloot çalışmayı durdurdu"
+    "message": "Moonly Farm çalışmayı durdurdu"
   },
   "criticalFailureBodyNoProgress": {
     "message": "Uzun süredir tekrarlanan hatalar ve drop ilerlemesi yok. Bu platformda bir şey değişmiş olabilir ve eklenti artık drop kazanamıyor."
@@ -1914,7 +1914,7 @@
     "message": "Duraklatıldı — sekme kapatıldı"
   },
   "watchTabClosedPauseDetail": {
-    "message": "Farm sekmesini kapattınız, bu yüzden Lurkloot burada farmı durdurdu."
+    "message": "Farm sekmesini kapattınız, bu yüzden Moonly Farm burada farmı durdurdu."
   },
   "resumeFarming": {
     "message": "Farmı sürdür"
@@ -2127,7 +2127,7 @@
     "message": "Şu anda etkin $1 kampanyası yok."
   },
   "inPageOpenPanel": {
-    "message": "Lurkloot'u aç"
+    "message": "Moonly Farm'u aç"
   },
   "inPageAddToWatchlist": {
     "message": "$1 kanalını izleme listesine ekle"
@@ -2412,7 +2412,7 @@
     "message": "Burada etkinlik geçmişi yok"
   },
   "activityNoHistoryBody": {
-    "message": "Lurkloot yaptıklarını burada göz atabileceğiniz bir geçmiş olarak değil, günlüğe yazar. Aşağıda şu anda ne yaptığı görünüyor."
+    "message": "Moonly Farm yaptıklarını burada göz atabileceğiniz bir geçmiş olarak değil, günlüğe yazar. Aşağıda şu anda ne yaptığı görünüyor."
   },
   "activityLastCheck": {
     "message": "Son kontrol"
@@ -2430,7 +2430,7 @@
     "message": "Hesapları yönet"
   },
   "appAccountsIntro": {
-    "message": "Lurkloot'u Twitch ve Kick'e giriş yaptırın. Oturum açma bilginiz, Lurkloot'un çalıştığı makinedeki kendi özel deposunda saklanır. Bu sayfa hiçbir zaman belirteç göstermez veya saklamaz."
+    "message": "Moonly Farm'u Twitch ve Kick'e giriş yaptırın. Oturum açma bilginiz, Moonly Farm'un çalıştığı makinedeki kendi özel deposunda saklanır. Bu sayfa hiçbir zaman belirteç göstermez veya saklamaz."
   },
   "appAccountSignedIn": {
     "message": "Oturum açıldı"
@@ -2448,13 +2448,13 @@
     "message": "Şu an kontrol edilemiyor"
   },
   "appAccountSourceStored": {
-    "message": "Lurkloot tarafından kaydedildi"
+    "message": "Moonly Farm tarafından kaydedildi"
   },
   "appAccountSourceEnvironment": {
     "message": "Bir ortam değişkeninden"
   },
   "appAccountEnvironmentNote": {
-    "message": "Bir SA_* ortam değişkeni bu oturum açmayı hâlâ sağlıyor; bu yüzden Lurkloot, burada oturum açsanız da kapatsanız da onu kullanmaya devam eder. Bu sayfadaki oturum açmayı kullanmak için değişkeni kaldırın ve Lurkloot'u yeniden başlatın."
+    "message": "Bir SA_* ortam değişkeni bu oturum açmayı hâlâ sağlıyor; bu yüzden Moonly Farm, burada oturum açsanız da kapatsanız da onu kullanmaya devam eder. Bu sayfadaki oturum açmayı kullanmak için değişkeni kaldırın ve Moonly Farm'u yeniden başlatın."
   },
   "appAccountSignOut": {
     "message": "Oturumu kapat"
@@ -2463,7 +2463,7 @@
     "message": "Oturum kapatıldı."
   },
   "appAccountSignedOutEnvironment": {
-    "message": "Oturum kapatıldı, ama bir SA_* ortam değişkeni Lurkloot'u hâlâ oturum açmış tutuyor."
+    "message": "Oturum kapatıldı, ama bir SA_* ortam değişkeni Moonly Farm'u hâlâ oturum açmış tutuyor."
   },
   "appAccountNothingToForget": {
     "message": "Unutulacak kayıtlı bir oturum açma yoktu."
@@ -2562,7 +2562,7 @@
     "message": "$1 hizmetine ulaşılamadı. Biraz sonra tekrar deneyin."
   },
   "appErrorNetwork": {
-    "message": "Lurkloot'a ulaşılamıyor. lurkloot serve hâlâ çalışıyor mu?"
+    "message": "Moonly Farm'a ulaşılamıyor. moonly-farm serve hâlâ çalışıyor mu?"
   },
   "appErrorUnauthorized": {
     "message": "Erişim belirteci reddedildi."
@@ -2571,31 +2571,31 @@
     "message": "İstek başarısız oldu ($1)."
   },
   "appErrorSettingsUnrepresentable": {
-    "message": "Lurkloot bu ayarı yapılandırma dosyasına kaydedemez: $1"
+    "message": "Moonly Farm bu ayarı yapılandırma dosyasına kaydedemez: $1"
   },
   "appErrorSettingsInvalid": {
-    "message": "Lurkloot bu değeri reddetti: $1"
+    "message": "Moonly Farm bu değeri reddetti: $1"
   },
   "appErrorSettingsNotSaved": {
-    "message": "Lurkloot yapılandırma dosyasını güncelleyemedi. Hiçbir şey değiştirilmedi."
+    "message": "Moonly Farm yapılandırma dosyasını güncelleyemedi. Hiçbir şey değiştirilmedi."
   },
   "appErrorUnsupported": {
-    "message": "Lurkloot bunu burada yapamaz."
+    "message": "Moonly Farm bunu burada yapamaz."
   },
   "appConnecting": {
-    "message": "Lurkloot'a bağlanılıyor…"
+    "message": "Moonly Farm'a bağlanılıyor…"
   },
   "appUnreachableTitle": {
-    "message": "Lurkloot'a ulaşılamıyor"
+    "message": "Moonly Farm'a ulaşılamıyor"
   },
   "appUnreachableBody": {
-    "message": "lurkloot serve komutuyla başlatın, sonra tekrar deneyin."
+    "message": "moonly-farm serve komutuyla başlatın, sonra tekrar deneyin."
   },
   "appRetry": {
     "message": "Tekrar dene"
   },
   "appConnectionLost": {
-    "message": "Lurkloot ile bağlantı koptu. Yeniden deneniyor…"
+    "message": "Moonly Farm ile bağlantı koptu. Yeniden deneniyor…"
   },
   "appDismiss": {
     "message": "Kapat"
@@ -2604,7 +2604,7 @@
     "message": "Erişim belirteci"
   },
   "appTokenBody": {
-    "message": "Bu Lurkloot, LURKLOOT_SERVE_TOKEN değeri olan erişim belirtecine ihtiyaç duyar. Yalnızca bu tarayıcı sekmesinde tutulur."
+    "message": "Bu Moonly Farm, MOONLY_FARM_SERVE_TOKEN değeri olan erişim belirtecine ihtiyaç duyar. Yalnızca bu tarayıcı sekmesinde tutulur."
   },
   "appTokenRejected": {
     "message": "Bu belirteç reddedildi. Kontrol edip tekrar deneyin."

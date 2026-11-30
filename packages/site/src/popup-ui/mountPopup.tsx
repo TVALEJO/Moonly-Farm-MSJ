@@ -7,8 +7,8 @@ import {
   createDemoPopupAdapter,
   screenshotVariant,
   type PopupView,
-} from "@lurkloot/popup-ui";
-import popupCss from "@lurkloot/popup-ui/styles.css?inline";
+} from "@moonly-farm/popup-ui";
+import popupCss from "@moonly-farm/popup-ui/styles.css?inline";
 import rootManifest from "../../../../package.json";
 
 // Tailwind v4 backs many utilities (border-style, shadows, rings, gradients,

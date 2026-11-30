@@ -1,8 +1,8 @@
-import type { DropCampaign, DropReward, Platform, WatchSession } from "@lurkloot/shared/models";
-import { canClaimReward, reconcileCampaignAfterClaims } from "@lurkloot/shared/rewards";
-import type { CampaignRewardData } from "@lurkloot/shared/events";
-import { safeHttpsUrl } from "@lurkloot/shared/rewardEvents";
-import type { RewardDetail, RewardObtainedData } from "@lurkloot/shared/rewardEvents";
+import type { DropCampaign, DropReward, Platform, WatchSession } from "@moonly-farm/shared/models";
+import { canClaimReward, reconcileCampaignAfterClaims } from "@moonly-farm/shared/rewards";
+import type { CampaignRewardData } from "@moonly-farm/shared/events";
+import { safeHttpsUrl } from "@moonly-farm/shared/rewardEvents";
+import type { RewardDetail, RewardObtainedData } from "@moonly-farm/shared/rewardEvents";
 import type { ClaimedChallenge, PlatformAdapter } from "../platforms/adapter";
 
 // One claim request per reward at a time within one process (#599). The

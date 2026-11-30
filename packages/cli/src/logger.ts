@@ -1,4 +1,4 @@
-import type { LogLevel } from "@lurkloot/shared/logging";
+import type { LogLevel } from "@moonly-farm/shared/logging";
 
 const ORDER: Record<LogLevel, number> = { debug: 0, info: 1, warn: 2, error: 3 };
 

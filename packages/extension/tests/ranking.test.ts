@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { DropCampaign, EngineSettings } from "@lurkloot/shared/models";
-import { mergeEngineSettings } from "@lurkloot/shared/settings";
+import type { DropCampaign, EngineSettings } from "@moonly-farm/shared/models";
+import { mergeEngineSettings } from "@moonly-farm/shared/settings";
 import {
   campaignRankTier,
   pinCampaignAt,
@@ -8,7 +8,7 @@ import {
   rankCampaigns,
   replacePlatformPins,
   unpinCampaign,
-} from "@lurkloot/shared/ranking";
+} from "@moonly-farm/shared/ranking";
 
 const hour = 60 * 60 * 1000;
 const now = Date.parse("2026-09-20T00:00:00.000Z");

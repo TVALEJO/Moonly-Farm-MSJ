@@ -1,7 +1,7 @@
 import { chmodSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Platform, PlatformAuthReasonCode, PlatformAuthStatus } from "@lurkloot/shared/models";
-import type { CredentialAvailability } from "@lurkloot/core/controller";
+import type { Platform, PlatformAuthReasonCode, PlatformAuthStatus } from "@moonly-farm/shared/models";
+import type { CredentialAvailability } from "@moonly-farm/core/controller";
 
 export interface TwitchCredentials {
   authToken?: string;

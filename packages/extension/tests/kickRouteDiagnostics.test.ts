@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { createKickFetcher, KickDiscoveryState } from "@lurkloot/core/kick";
-import { KickWafBlockedError } from "@lurkloot/core/transport";
-import type { DiagnosticEvent, EngineEvent } from "@lurkloot/shared/events";
+import { createKickFetcher, KickDiscoveryState } from "@moonly-farm/core/kick";
+import { KickWafBlockedError } from "@moonly-farm/core/transport";
+import type { DiagnosticEvent, EngineEvent } from "@moonly-farm/shared/events";
 
 function diagnostics(events: EngineEvent[]): DiagnosticEvent[] {
   return events.filter((event): event is DiagnosticEvent => event.category === "diagnostic");

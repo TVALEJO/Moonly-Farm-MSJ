@@ -17,13 +17,13 @@ import {
   Sparkles,
   Trophy,
 } from "lucide-react";
-import type { Platform, WatchSourceId } from "@lurkloot/shared/models";
+import type { Platform, WatchSourceId } from "@moonly-farm/shared/models";
 import type { AutomationPresentation } from "./automationStatus";
 import { PLATFORMS } from "./constants";
 import { useT } from "./context";
 import { type PopupHostCapabilities, useHostCapabilities } from "./hostCapabilities";
 import { statusColor } from "./automation";
-import { LurklootMark } from "./mark";
+import { MoonlyFarmMark } from "./mark";
 import { cn } from "./primitives";
 import { Tabs } from "@base-ui/react/tabs";
 import { Tip } from "./tooltip";
@@ -266,7 +266,7 @@ export function WorkspaceRail({
             mode === "collapsed" && "justify-center px-0",
           )}
         >
-          <LurklootMark size={26} className="shrink-0" />
+          <MoonlyFarmMark size={26} className="shrink-0" />
           <span
             className={cn(
               "font-display truncate text-[15px] font-bold tracking-[-0.02em] text-white",

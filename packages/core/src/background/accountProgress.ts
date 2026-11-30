@@ -3,8 +3,8 @@ import type {
   EngineSettings,
   Platform,
   SchedulerState,
-} from "@lurkloot/shared/models";
-import { errorMessage } from "@lurkloot/shared/errors";
+} from "@moonly-farm/shared/models";
+import { errorMessage } from "@moonly-farm/shared/errors";
 import type { PlatformAdapter } from "../platforms/adapter";
 import { ACCOUNT_PROGRESS_ALARM_NAME, PLATFORMS } from "./constants";
 import { type ControllerSlices, lateBound } from "./context";

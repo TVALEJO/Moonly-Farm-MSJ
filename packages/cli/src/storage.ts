@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
-import type { SchedulerState } from "@lurkloot/shared/models";
-import { mergeSchedulerState } from "@lurkloot/core/defaults";
+import type { SchedulerState } from "@moonly-farm/shared/models";
+import { mergeSchedulerState } from "@moonly-farm/core/defaults";
 
 // File-backed scheduler state, the headless analogue of the extension's
 // browser.storage layer. Reuses the engine's mergeSchedulerState so a new or

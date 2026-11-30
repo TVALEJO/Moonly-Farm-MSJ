@@ -1,11 +1,11 @@
 name: Bug report
-description: Tell us about a reproducible problem with Lurkloot
+description: Tell us about a reproducible problem with Moonly Farm
 title: "[Bug]: "
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping improve Lurkloot! Please search existing issues before filing a new one.
+        Thanks for helping improve Moonly Farm! Please search existing issues before filing a new one.
 
         **Do not include passwords, cookies, authorization headers, session tokens, or other credentials.**
 
@@ -14,7 +14,7 @@ body:
     attributes:
       label: What happened?
       description: Describe what went wrong and what you expected to happen instead.
-      placeholder: Lurkloot did X, but I expected Y.
+      placeholder: Moonly Farm did X, but I expected Y.
     validations:
       required: true
 
@@ -24,7 +24,7 @@ body:
       label: Steps to reproduce
       description: List the smallest set of steps that reliably causes the problem.
       placeholder: |
-        1. Open the Lurkloot popup
+        1. Open the Moonly Farm popup
         2. Enable Twitch
         3. Select ...
         4. See ...
@@ -34,7 +34,7 @@ body:
   - type: dropdown
     id: runtime
     attributes:
-      label: Where are you running Lurkloot?
+      label: Where are you running Moonly Farm?
       options:
         - Chrome or Chromium extension
         - Firefox extension
@@ -45,7 +45,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Lurkloot version
+      label: Moonly Farm version
       description: Find this in the popup footer, extension manager, CLI output, or Docker image tag.
       placeholder: "1.4.0"
     validations:

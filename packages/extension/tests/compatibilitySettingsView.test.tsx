@@ -4,15 +4,15 @@ import React, { useState } from "react";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { COMPATIBILITY_REGISTRY, resolveCompatibility } from "@lurkloot/core";
+import { COMPATIBILITY_REGISTRY, resolveCompatibility } from "@moonly-farm/core";
 import {
   applySettingsPatch,
   DEFAULT_SETTINGS,
   type SettingsPatch,
-} from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/settings";
 import { I18nContext } from "../../popup-ui/src/context";
 import { PlatformCompatibilitySettings } from "../../popup-ui/src/compatibilitySettings";
-import type { Platform } from "@lurkloot/shared/models";
+import type { Platform } from "@moonly-farm/shared/models";
 
 const labels: Record<string, string> = {
   compatibilityAutomatic: "Automatic",

@@ -1,7 +1,7 @@
-import type { FarmingSessionSummary } from "@lurkloot/shared/farmingSessions";
-import { isActivityTimelineEvent } from "@lurkloot/shared/farmingSessions";
-import type { ActivityHistoryRecord, EngineEvent } from "@lurkloot/shared/events";
-import type { Platform } from "@lurkloot/shared/models";
+import type { FarmingSessionSummary } from "@moonly-farm/shared/farmingSessions";
+import { isActivityTimelineEvent } from "@moonly-farm/shared/farmingSessions";
+import type { ActivityHistoryRecord, EngineEvent } from "@moonly-farm/shared/events";
+import type { Platform } from "@moonly-farm/shared/models";
 import type {
   ActivityPage,
   ActivitySessionsPage,
@@ -9,7 +9,7 @@ import type {
   CoreRuntimeMessage,
   DiagnosticsExport,
   RuntimeMessage,
-} from "@lurkloot/shared/messages";
+} from "@moonly-farm/shared/messages";
 
 interface ActivityMessageRepository {
   load(query: ActivityQuery): Promise<ActivityPage>;

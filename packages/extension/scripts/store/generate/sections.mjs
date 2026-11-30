@@ -1,7 +1,7 @@
 import { mkdir, rename, rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { gitProvenance, stampBundle } from "@lurkloot/store-sync";
-import { NAME, PATHS } from "../lurkloot.mjs";
+import { gitProvenance, stampBundle } from "@moonly-farm/store-sync";
+import { NAME, PATHS } from "../moonly-farm.mjs";
 
 // A generator writes a section into a hidden staging directory and moves it into
 // place once it is complete, so a failure halfway never leaves a half-written

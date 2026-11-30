@@ -5,11 +5,11 @@ import {
   KICK_CHALLENGES_ALARM_NAME,
   KICK_DROP_CLAIMS_ALARM_NAME,
   TWITCH_DROP_CLAIMS_ALARM_NAME,
-} from "@lurkloot/core/controller";
-import type { DropCampaign, DropReward, ExtensionSettings } from "@lurkloot/shared/models";
-import type { EngineEvent } from "@lurkloot/shared/events";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
-import type { TablessWatchController } from "@lurkloot/core/tablessWatch";
+} from "@moonly-farm/core/controller";
+import type { DropCampaign, DropReward, ExtensionSettings } from "@moonly-farm/shared/models";
+import type { EngineEvent } from "@moonly-farm/shared/events";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
+import type { TablessWatchController } from "@moonly-farm/core/tablessWatch";
 import {
   aggregateHeartbeatDiagnostics,
   allDiagnostics,

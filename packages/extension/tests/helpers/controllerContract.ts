@@ -5,21 +5,21 @@ import {
   EXTENSION_CAPABILITIES,
   type HostCapabilities,
   type JobSchedule,
-} from "@lurkloot/core/controller";
-import { resolveCompatibility } from "@lurkloot/core";
-import type { PlatformAdapter } from "@lurkloot/core/adapter";
-import { KickPageContextRecoveryTracker } from "@lurkloot/core/kick";
-import type { TablessWatchController } from "@lurkloot/core/tablessWatch";
-import { createTabRegistry } from "@lurkloot/core/tabRegistry";
+} from "@moonly-farm/core/controller";
+import { resolveCompatibility } from "@moonly-farm/core";
+import type { PlatformAdapter } from "@moonly-farm/core/adapter";
+import { KickPageContextRecoveryTracker } from "@moonly-farm/core/kick";
+import type { TablessWatchController } from "@moonly-farm/core/tablessWatch";
+import { createTabRegistry } from "@moonly-farm/core/tabRegistry";
 import type {
   ChannelCandidate,
   DropCampaign,
   ExtensionSettings,
   Platform,
   SchedulerState,
-} from "@lurkloot/shared/models";
-import type { EngineEvent } from "@lurkloot/shared/events";
-import { applySettingsPatch, DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/models";
+import type { EngineEvent } from "@moonly-farm/shared/events";
+import { applySettingsPatch, DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
 import { DEFAULT_STATE } from "../../src/core/storage";
 import { createExtensionTabPorts } from "../../src/core/tabPorts";
 import { FakeBrowser } from "./fakeBrowser";

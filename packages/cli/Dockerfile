@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 #
-# Headless Lurkloot CLI image. Both transports (http, impersonate) use
+# Headless Moonly Farm CLI image. Both transports (http, impersonate) use
 # Node + cycletls; Kick's viewer connection uses ws. No browser is needed.
 # `serve` also serves the app UI, built here and shipped as static files.
 
@@ -25,7 +25,7 @@ COPY packages/cli/package.json packages/cli/
 # --ignore-scripts: cycletls and esbuild both ship working prebuilt binaries in
 # their tarballs, so no install scripts are needed — and skipping them avoids
 # pnpm 10's interactive build-approval gate in a non-interactive build.
-RUN pnpm install --frozen-lockfile --ignore-scripts --filter @lurkloot/cli...
+RUN pnpm install --frozen-lockfile --ignore-scripts --filter @moonly-farm/cli...
 
 # Then the sources: the CLI's three packages, and the app UI with the two it
 # builds from. The CLI build puts the app UI in dist/app.
@@ -35,11 +35,11 @@ COPY packages/locales/ packages/locales/
 COPY packages/popup-ui/ packages/popup-ui/
 COPY packages/app-ui/ packages/app-ui/
 COPY packages/cli/ packages/cli/
-RUN pnpm --filter @lurkloot/cli build
+RUN pnpm --filter @moonly-farm/cli build
 
 # Produce a self-contained /app: the bundle plus the production node_modules for
 # the externalized runtime deps (cycletls and ws).
-RUN pnpm --filter @lurkloot/cli deploy --legacy --prod /app
+RUN pnpm --filter @moonly-farm/cli deploy --legacy --prod /app
 
 # --- Runtime stage ---
 FROM node:24-slim

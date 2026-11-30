@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import type { DropCampaign } from "@lurkloot/shared/models";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
+import type { DropCampaign } from "@moonly-farm/shared/models";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
 import {
   campaign,
   channel,
@@ -9,7 +9,7 @@ import {
   harness,
   reward,
 } from "../helpers/backgroundController";
-import type { PreparedWatchTab, SchedulerState } from "@lurkloot/shared/models";
+import type { PreparedWatchTab, SchedulerState } from "@moonly-farm/shared/models";
 
 // The claim service (#597): the drop-claim job and manual claims send their
 // requests with no lock held and commit only their result, onto the latest

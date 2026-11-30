@@ -3,8 +3,8 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { parseHTML } from "linkedom";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { ActivityPage, RuntimeMessage } from "@lurkloot/shared/messages";
-import { createDemoPopupAdapter, Popup, type PopupAdapter } from "@lurkloot/popup-ui";
+import type { ActivityPage, RuntimeMessage } from "@moonly-farm/shared/messages";
+import { createDemoPopupAdapter, Popup, type PopupAdapter } from "@moonly-farm/popup-ui";
 import { resetCatalogTracking, waitForCatalog } from "./helpers/popupCatalog";
 
 vi.mock("motion/react", async (importOriginal) => ({
@@ -12,7 +12,7 @@ vi.mock("motion/react", async (importOriginal) => ({
   AnimatePresence: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
 
-vi.mock("@lurkloot/locales", async (importOriginal) =>
+vi.mock("@moonly-farm/locales", async (importOriginal) =>
   (await import("./helpers/popupCatalog")).delayedLocales(importOriginal),
 );
 

@@ -1,5 +1,5 @@
-import type { ExtensionSettings, Platform } from "@lurkloot/shared/models";
-import type { LogLevel } from "@lurkloot/shared/logging";
+import type { ExtensionSettings, Platform } from "@moonly-farm/shared/models";
+import type { LogLevel } from "@moonly-farm/shared/logging";
 import type { ScreenshotVariant } from "./types";
 
 export const PLATFORMS: Record<Platform, { label: string; mark: string; color: string }> = {
@@ -22,22 +22,23 @@ export const SHOW_ADVANCED_SETTINGS_KEY = "popup:showAdvancedSettings";
 // the store id so the reviews URL stays correct if the listing slug changes.
 export const CHROME_WEB_STORE_ID = "aobaackpofkghaejdnnmpmeaiaoibhdn";
 export const CHROME_WEB_STORE_URL = `https://chromewebstore.google.com/detail/${CHROME_WEB_STORE_ID}`;
-export const CHROME_WEB_STORE_REVIEW_URL = `${CHROME_WEB_STORE_URL}/reviews`;
+// Moonly Farm: aún sin ficha en la tienda; las reseñas van al GitHub.
+export const CHROME_WEB_STORE_REVIEW_URL = "https://github.com/TVAlejo20/Moonly-Farm-MSJ";
 // Firefox Add-ons listing for the same nudge in the Firefox build. The slug is
 // the one the listing is created with (docs/store-readiness.md).
-export const FIREFOX_ADD_ONS_SLUG = "lurkloot";
+export const FIREFOX_ADD_ONS_SLUG = "moonly-farm";
 export const FIREFOX_ADD_ONS_URL = `https://addons.mozilla.org/firefox/addon/${FIREFOX_ADD_ONS_SLUG}/`;
 export const FIREFOX_ADD_ONS_REVIEW_URL = `${FIREFOX_ADD_ONS_URL}reviews/`;
 // Canonical marketing/landing site for the extension.
-export const SITE_URL = "https://lurkloot.jamezrin.com";
-export const GITHUB_REPO_URL = "https://github.com/jamezrin/lurkloot";
-export const CLI_DOCS_URL = "https://github.com/jamezrin/lurkloot/tree/main/packages/cli#readme";
-export const GITHUB_NEW_ISSUE_URL = "https://github.com/jamezrin/lurkloot/issues/new/choose";
+export const SITE_URL = "https://github.com/TVAlejo20/Moonly-Farm-MSJ";
+export const GITHUB_REPO_URL = "https://github.com/TVAlejo20/Moonly-Farm-MSJ";
+export const CLI_DOCS_URL = "https://github.com/TVAlejo20/Moonly-Farm-MSJ/tree/main/packages/cli#readme";
+export const GITHUB_NEW_ISSUE_URL = "https://github.com/TVAlejo20/Moonly-Farm-MSJ/issues/new/choose";
 export const GITHUB_TRANSLATION_GUIDE_URL =
-  "https://github.com/jamezrin/lurkloot/blob/main/docs/translations.md";
+  "https://github.com/TVAlejo20/Moonly-Farm-MSJ/blob/main/docs/translations.md";
 // The chooser URL cannot carry a prefilled title/body, so the critical-failure
 // prompt targets the raw new-issue form instead.
-export const GITHUB_NEW_ISSUE_URL_BASE = "https://github.com/jamezrin/lurkloot/issues/new";
+export const GITHUB_NEW_ISSUE_URL_BASE = "https://github.com/TVAlejo20/Moonly-Farm-MSJ/issues/new";
 // How long after install before the one-time "rate it" nudge appears.
 export const RATE_NUDGE_MIN_DAYS = 3;
 // How long after install before the one-time GitHub star nudge appears.

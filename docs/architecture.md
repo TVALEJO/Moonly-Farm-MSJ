@@ -1,30 +1,30 @@
 # Architecture
 
-Lurkloot is a WXT browser extension that farms Twitch and Kick drops through normal logged-in browser sessions. Tabless watching is the default (`tablessMode: true`): Twitch requests HLS media-segment headers, with the older minute-watched beacons still selectable, and Kick uses a viewer connection, with no stream video. After repeated unhealthy heartbeats, a browser host falls back to a visible muted tab, and that tab plays the stream, so platform ads can run there. The CLI cannot open tabs, so it always watches tabless and retries failed heartbeats in place. The extension does not ask for a password or bypass platform page detection. Session cookies leave the browser only through Settings → Export credentials, a user-confirmed action that writes a local file for the CLI.
+Moonly Farm is a WXT browser extension that farms Twitch and Kick drops through normal logged-in browser sessions. Tabless watching is the default (`tablessMode: true`): Twitch requests HLS media-segment headers, with the older minute-watched beacons still selectable, and Kick uses a viewer connection, with no stream video. After repeated unhealthy heartbeats, a browser host falls back to a visible muted tab, and that tab plays the stream, so platform ads can run there. The CLI cannot open tabs, so it always watches tabless and retries failed heartbeats in place. The extension does not ask for a password or bypass platform page detection. Session cookies leave the browser only through Settings → Export credentials, a user-confirmed action that writes a local file for the CLI.
 
 ## Repository Layout
 
 The repository is a pnpm workspace whose root `package.json` is a pure orchestrator (delegating `dev`/`build`/`test`/`typecheck`/`verify` scripts to packages via `pnpm --filter`). All code lives under `packages/`:
 
 - `packages/extension` — the WXT extension shell (`entrypoints/`, browser-specific `src/`, `wxt.config.ts`, `public/`, `tests/`). Builds to `packages/extension/.output/{chrome-mv3,firefox-mv2}`.
-- `packages/core` — the browser-free farming engine (`@lurkloot/core`): scheduler, background controller, platform adapters/parsers, tab/watch abstractions, tabless watch logic, and Twitch integrity helpers. It is consumed by both the extension and CLI.
-- `packages/cli` — the headless Node/Docker runtime (`@lurkloot/cli`) with auth, config, storage, and HTTP/impersonation transports around `@lurkloot/core`.
-- `packages/locales` — the localized message catalogs and async catalog loader (`@lurkloot/locales`), used by extension code and shared UI.
-- `packages/popup-ui` — the shared React popup UI (`@lurkloot/popup-ui`), consumed by the extension, the site and the app UI.
-- `packages/app-ui` — the full-window app UI for `lurkloot serve` (`@lurkloot/app-ui`): popup-ui's views in a window frame, over an HTTP `PopupAdapter`. Builds a static bundle to `packages/app-ui/dist`.
-- `packages/shared` — framework-agnostic models, messages, settings, i18n, and logging (`@lurkloot/shared`).
+- `packages/core` — the browser-free farming engine (`@moonly-farm/core`): scheduler, background controller, platform adapters/parsers, tab/watch abstractions, tabless watch logic, and Twitch integrity helpers. It is consumed by both the extension and CLI.
+- `packages/cli` — the headless Node/Docker runtime (`@moonly-farm/cli`) with auth, config, storage, and HTTP/impersonation transports around `@moonly-farm/core`.
+- `packages/locales` — the localized message catalogs and async catalog loader (`@moonly-farm/locales`), used by extension code and shared UI.
+- `packages/popup-ui` — the shared React popup UI (`@moonly-farm/popup-ui`), consumed by the extension, the site and the app UI.
+- `packages/app-ui` — the full-window app UI for `moonly-farm serve` (`@moonly-farm/app-ui`): popup-ui's views in a window frame, over an HTTP `PopupAdapter`. Builds a static bundle to `packages/app-ui/dist`.
+- `packages/shared` — framework-agnostic models, messages, settings, i18n, and logging (`@moonly-farm/shared`).
 - `packages/site` — the Astro marketing/landing page, which imports the real popup UI for its demo.
 
 Package-qualified paths below are written as `packages/<package>/...` when ownership matters. Bare extension paths such as `entrypoints/...` are relative to `packages/extension/`.
 
 ## Runtime Components
 
-- `entrypoints/background.ts` registers extension lifecycle hooks, alarms, tab-removal handling, runtime message handling, and browser-specific adapters around `@lurkloot/core`.
+- `entrypoints/background.ts` registers extension lifecycle hooks, alarms, tab-removal handling, runtime message handling, and browser-specific adapters around `@moonly-farm/core`.
 - `packages/core/src/background/controller.ts` assembles the controller from its owner modules in the same directory, which coordinate settings/state persistence, scheduler ticks, popup messages, notifications, manual reward claims, and playback-control authorization.
 - `packages/core/src/core/scheduler.ts` owns platform-independent campaign selection, Watchlist fallback selection, auto-claiming, retry/backoff, session state, manual-watch pauses, and watch-mode lifecycle decisions.
 - `packages/core/src/platforms/adapter.ts` defines the `PlatformAdapter` contract. `packages/core/src/platforms/twitch/index.ts` and `packages/core/src/platforms/kick/index.ts` implement platform-specific discovery, progress, candidate, validation, claim, and tab preparation behavior. A claim refusal that sets `reward.claimGuidance` (Kick's account-link prompt) has been explained by the adapter, so the shared claim loop does not warn about it again on each tick (#779).
-- Browser tabs are an extension-only capability (#598). `packages/core/src/core/tabRegistry.ts` (`@lurkloot/core/tabRegistry`) is the engine's side: the tab state and the rules for it (the managed-tab breaker, page-context snapshots and the recovery threshold, integrity captures and waits), with no browser code. `packages/extension/src/core/browserTabs.ts` holds the mechanics (watch tabs, playback priming, ad focus, page-context tabs and in-page fetches, the twitch.tv boot that mints an integrity token) against an injected `BrowserTabApi`, `packages/extension/src/core/tabPorts.ts` (`createExtensionTabPorts`) builds the controller's `tabs` ports from them and the user's tab settings, and `packages/extension/src/core/tabs.ts` binds the rest to the live WXT/browser APIs. `coreBoundary.test.ts` keeps tab mechanics out of core. Tab state (page contexts, the managed-tab breaker, playback priming, ad focus, integrity captures and waiters) lives in a `TabRegistry`, one per controller, never at module level. The extension creates it, binds its tab functions to it with `createBrowserTabs`, and passes it to the controller as `tabRegistry`; a host without tabs gets an empty one from the controller. `tests/tabRegistry.test.ts` checks that two controllers share no tab state (#598). Every tab the engine closes goes through `closeTab` in `browserTabs.ts`, which records a closure origin (`extension-cleanup`, `extension-recovery` or `host-restart`) in the registry before the browser call; `browserTabs.test.ts` fails if any other extension source calls `tabs.remove`. A close can fail while the tab stays open ("Tabs cannot be edited right now"), so code that forgets a managed tab or replaces it goes through `closeOwnedTab`, which tells closed, gone and still-open apart. A still-open tab stays owned, and nothing opens a replacement beside it (#794). New platform behavior reaches these mechanics as an injected function wired per platform in `background.ts`, such as a `PageDocumentInspector`, rather than as a platform or origin branch inside `browserTabs.ts`, `tabPorts.ts` or `tabs.ts`. The Kick bearer in `pageFetchJson` and the twitch.tv integrity boot are older exceptions. `handleTabRemoved` takes that origin, defaulting to `user`, and only a `user` close of the managed watch tab creates a manual-close pause. The tick closes its tab with no lock held, so the removal event can land before it commits. The record outlives the removal event (bounded, since browsers do not reuse tab ids), so a playback report still in flight from a tab the engine closed is dropped as a late result instead of reading as the user watching. The host forwards tab events through `TabEventsPort` (`handleTabRemoved`, `handleTabUpdated`).
-- `packages/core/src/core/transport.ts` (`@lurkloot/core/transport`) holds the cookie-backed background fetchers for Twitch GQL and Kick's API, with no tab state. The Twitch fetcher takes an injected request identity (integrity token and client session id), so the extension replays the page-captured token and tabless hosts send none. The CLI imports only this module and no tab code; `packages/cli/tests/tabBoundary.test.ts` guards that (#598).
+- Browser tabs are an extension-only capability (#598). `packages/core/src/core/tabRegistry.ts` (`@moonly-farm/core/tabRegistry`) is the engine's side: the tab state and the rules for it (the managed-tab breaker, page-context snapshots and the recovery threshold, integrity captures and waits), with no browser code. `packages/extension/src/core/browserTabs.ts` holds the mechanics (watch tabs, playback priming, ad focus, page-context tabs and in-page fetches, the twitch.tv boot that mints an integrity token) against an injected `BrowserTabApi`, `packages/extension/src/core/tabPorts.ts` (`createExtensionTabPorts`) builds the controller's `tabs` ports from them and the user's tab settings, and `packages/extension/src/core/tabs.ts` binds the rest to the live WXT/browser APIs. `coreBoundary.test.ts` keeps tab mechanics out of core. Tab state (page contexts, the managed-tab breaker, playback priming, ad focus, integrity captures and waiters) lives in a `TabRegistry`, one per controller, never at module level. The extension creates it, binds its tab functions to it with `createBrowserTabs`, and passes it to the controller as `tabRegistry`; a host without tabs gets an empty one from the controller. `tests/tabRegistry.test.ts` checks that two controllers share no tab state (#598). Every tab the engine closes goes through `closeTab` in `browserTabs.ts`, which records a closure origin (`extension-cleanup`, `extension-recovery` or `host-restart`) in the registry before the browser call; `browserTabs.test.ts` fails if any other extension source calls `tabs.remove`. A close can fail while the tab stays open ("Tabs cannot be edited right now"), so code that forgets a managed tab or replaces it goes through `closeOwnedTab`, which tells closed, gone and still-open apart. A still-open tab stays owned, and nothing opens a replacement beside it (#794). New platform behavior reaches these mechanics as an injected function wired per platform in `background.ts`, such as a `PageDocumentInspector`, rather than as a platform or origin branch inside `browserTabs.ts`, `tabPorts.ts` or `tabs.ts`. The Kick bearer in `pageFetchJson` and the twitch.tv integrity boot are older exceptions. `handleTabRemoved` takes that origin, defaulting to `user`, and only a `user` close of the managed watch tab creates a manual-close pause. The tick closes its tab with no lock held, so the removal event can land before it commits. The record outlives the removal event (bounded, since browsers do not reuse tab ids), so a playback report still in flight from a tab the engine closed is dropped as a late result instead of reading as the user watching. The host forwards tab events through `TabEventsPort` (`handleTabRemoved`, `handleTabUpdated`).
+- `packages/core/src/core/transport.ts` (`@moonly-farm/core/transport`) holds the cookie-backed background fetchers for Twitch GQL and Kick's API, with no tab state. The Twitch fetcher takes an injected request identity (integrity token and client session id), so the extension replays the page-captured token and tabless hosts send none. The CLI imports only this module and no tab code; `packages/cli/tests/tabBoundary.test.ts` guards that (#598).
 - `entrypoints/twitch.content.ts` and `entrypoints/kick.content.ts` start shared playback telemetry/control on platform pages.
 - `entrypoints/popup/` adapts WXT/browser APIs to the shared React popup UI in `packages/popup-ui`, which talks only to the background controller through runtime messages.
 
@@ -617,7 +617,7 @@ let heartbeat recovery resume the previous watch from its persisted cadence.
 
 ### CLI control plane (#975)
 
-`lurkloot run` and `lurkloot serve` share one loop, `runLoop` (`packages/cli/src/runtime/run.ts`).
+`moonly-farm run` and `moonly-farm serve` share one loop, `runLoop` (`packages/cli/src/runtime/run.ts`).
 `serve` passes a `startHost` hook that starts the HTTP control plane
 (`packages/cli/src/runtime/controlPlane.ts`) once the controller exists, before startup
 reconciliation, and the loop closes it first on shutdown; `run` passes none and starts no server
@@ -659,7 +659,7 @@ integrity manager belongs to the web session the process started with. Adapters 
 the current Twitch client is the web client, so switching *to* an imported web session still needs a
 restart. `packages/cli/tests/credentialRefresh.test.ts` guards the reload at the request level.
 
-The bind is loopback unless `LURKLOOT_SERVE_TOKEN` is set; a token, when set, is required on
+The bind is loopback unless `MOONLY_FARM_SERVE_TOKEN` is set; a token, when set, is required on
 every request; a loopback bind refuses non-loopback `Host` headers (DNS rebinding) and foreign
 `Origin`s; there are no CORS headers. No response carries a credential value: the controller
 never reads one, the sign-in routes answer with presence, source and the Twitch login name only, and `GET /v1/session` is assembled from named fields of the snapshot's auth
@@ -709,7 +709,7 @@ tested too (#598).
 
 ## Runtime Messages
 
-The popup and content scripts do not call adapters directly. They send typed runtime messages from `@lurkloot/shared/messages`:
+The popup and content scripts do not call adapters directly. They send typed runtime messages from `@moonly-farm/shared/messages`:
 
 - Popup messages: `getSnapshot`, `saveSettings`, `setRunning`, `setPlatformEnabled`, `setAutomation`, `tickNow`, and `claimReward`.
 - Content-script messages: `getPlaybackControl` and `playbackTelemetry`.
@@ -718,7 +718,7 @@ The popup and content scripts do not call adapters directly. They send typed run
 
 ## Settings Model
 
-`mergeSettings` in `@lurkloot/shared/settings` is the source of truth for defaults and persisted-setting normalization. It fills missing keys from `DEFAULT_SETTINGS`, clamps numeric values, normalizes channel/category/campaign lists, and removes duplicate list entries. Legacy shapes are handled beforehand by the migration registry (see [Settings Migrations](#settings-migrations)); the legacy inputs it still reads are `idleWatchlistFallbackOnly`, which decides `watchSourcePriority` for a platform block without one, and the pre-schema-10 watchlist keys it falls back to.
+`mergeSettings` in `@moonly-farm/shared/settings` is the source of truth for defaults and persisted-setting normalization. It fills missing keys from `DEFAULT_SETTINGS`, clamps numeric values, normalizes channel/category/campaign lists, and removes duplicate list entries. Legacy shapes are handled beforehand by the migration registry (see [Settings Migrations](#settings-migrations)); the legacy inputs it still reads are `idleWatchlistFallbackOnly`, which decides `watchSourcePriority` for a platform block without one, and the pre-schema-10 watchlist keys it falls back to.
 
 Important setting groups:
 
@@ -734,13 +734,13 @@ rewrites the array, so returning to `include` restores the selection the user
 had. `blockedCategories` is the single denylist and applies in both modes;
 `favouriteCategories` is the only way a category affects order, and it ranks
 rather than filters. `campaignPassesCategoryFilter`, `isCampaignCategoryBlocked`
-and `favouriteCategoryIndex` in `@lurkloot/shared/categories` answer all three
+and `favouriteCategoryIndex` in `@moonly-farm/shared/categories` answer all three
 questions, so farming eligibility, the popup's sections, scheduler rejection
 reasons and ranking cannot disagree.
 
 ### Engine ownership at a glance
 
-The background engine (`@lurkloot/core`, `background/`) is a set of owned services behind a thin
+The background engine (`@moonly-farm/core`, `background/`) is a set of owned services behind a thin
 facade (#583, #591). "Background controller ownership and concurrency" above has the detail.
 
 - **Ownership.** `controller.ts` only composes the services and routes host entry points. Each
@@ -764,7 +764,7 @@ facade (#583, #591). "Background controller ownership and concurrency" above has
 
 ### Campaign ranking
 
-`rankCampaigns` in `@lurkloot/shared/ranking` is the only campaign order in the
+`rankCampaigns` in `@moonly-farm/shared/ranking` is the only campaign order in the
 product. The scheduler picks from it, the keep-watching comparison reads it, and
 the popup's Queue renders it, so the rank on a card is the position the engine
 acts on. Four tiers, in order:
@@ -996,7 +996,7 @@ that reaches normalization unmigrated keeps its data too: `mergeSettings` falls
 back to the old channel keys and `normalizeWatchSourcePriority` reads the old
 source id. Sessions and activity history stored before the rename may still
 carry `idle_watchlist_selected`, `higher_priority_idle_watchlist` or
-`keeping_idle_watchlist`; `currentReasonCode` (`@lurkloot/shared/events`) maps
+`keeping_idle_watchlist`; `currentReasonCode` (`@moonly-farm/shared/events`) maps
 them, applied by `mergeSchedulerState` and the popup's stop-reason labels. The
 tabless heartbeat cadence key keeps `idle_watchlist`, so a persisted cadence
 still matches.
@@ -1102,7 +1102,7 @@ Core is unchanged by any of this: it asks a `WebSocketFactory` for a URL. The CL
   - Categories: a campaign with `categories` matches a stream in any of them. It is blocked only when every one of them is blocked. The scheduler and the discovery lane pass `campaignForWatching` (the allowed categories only) to every channel lookup and check. The per-channel `AvailableDrops` confirmation is skipped, because a sitewide campaign is never listed there.
   - Claims and lanes: a reward group is claimed with `dropInstanceID = user#campaign#group`, and success follows the drops tray's statuses. Groups on a track's lanes earn only on the equipped lane (`trackSelections`). The popup's lane picker sends `selectRewardLane`, which calls `setTrackSelection`. Like Twitch's own Swap list, the picker offers only lanes with a group the drops tray reports `IN_PROGRESS`, and a campaign with none waits on nothing. An account with no badge to evolve gets no progress on any evolution group, so it is offered no lane. Lane ids are opaque and nothing names the badge a lane evolves, so the picker also says a line needs that badge.
 - Channel points claiming uses live Hermes `claim-available` when the advanced setting is on; `ChannelPointsContext` remains the alarm fallback.
-- The same Hermes connection follows the watched channel's `video-playback-by-id.<channelId>` topic while LurkLoot watches a Twitch channel, whether or not live-event claiming is on (#759). Only `stream-down` and `stream-up` are read. A `stream-down` schedules a Twitch tick 60 s later, because Twitch's stream query still reports a just-ended stream as live for several seconds. Its offline check then carries `offlineConfirmed`, and the watch ends without waiting for `offlineRetryLimit`. A `stream-up` cancels both the scheduled tick and the confirmation.
+- The same Hermes connection follows the watched channel's `video-playback-by-id.<channelId>` topic while Moonly Farm watches a Twitch channel, whether or not live-event claiming is on (#759). Only `stream-down` and `stream-up` are read. A `stream-down` schedules a Twitch tick 60 s later, because Twitch's stream query still reports a just-ended stream as live for several seconds. Its offline check then carries `offlineConfirmed`, and the watch ends without waiting for `offlineRetryLimit`. A `stream-up` cancels both the scheduled tick and the confirmation.
 - While a Twitch Extension provider with `broadcastRefreshEvents` is the tabless watch source (NoPixelV), the same connection follows that extension's `channel-ext-v1.<channelId>-<extensionId>-broadcast` topic (#757). It subscribes as an `extension` subscription carrying the provider session's JWT (`supplementalSources.broadcastToken`), because Hermes refuses the topic as plain `pubsub`. Only message event names are read. One of the provider's refresh events (`cards.giveaway.started`, `cards.giveaway.ended`) calls the host's `supplementalSources.refreshNow`, which refreshes the provider's live session on that channel at once. A refused broadcast topic, like a refused playback topic, leaves the connection and the claims topic up.
 - Tabless watching requests Twitch HLS playlist and media-segment headers while the selected stream is live. The watch alarm records health once a minute. Between those checks the watcher polls every 10 seconds with the broadcast and viewer the last check resolved, so the polls add no `StreamInfo` lookups. A failed `PlaybackAccessToken` request is retried after a minute, doubling up to ten minutes while it keeps failing, so neither the polls nor an integrity rejection can loop. Once a minute the watcher also sends a `minute-watched` event through GraphQL `sendSpadeEvents`, as twitch.tv does. That event earns passive channel points, but it does not credit drops; only the segment requests do (`docs/spikes/twitch-watch-crediting.md`). The July 2026 profile and the Spade or GraphQL heartbeat remain selectable and send only their own minute-watched beacon.
 - The video CDN (`https://*.ttvnw.net/*`) is a required host permission, granted at install like Twitch and Kick, so turning Twitch on never prompts for it.
@@ -1133,7 +1133,7 @@ Watch-tab preparation:
 - Briefly activates newly created, retargeted, missing-telemetry, stale-telemetry, or unhealthy-playback tabs when `keepFarmingVideosUnmuted` is enabled, then restores the previously active tab. This primes players that defer loading until foregrounded.
 - Stores extension-managed tab ids in scheduler state so stale managed tabs can be cleaned up without closing arbitrary matching user tabs.
 - Does not open a replacement while a stale managed tab it could not close is still open; the tick fails into the platform backoff instead.
-- Checks what the tab rendered when the platform supplies a `PageDocumentInspector` (Kick's `inspectKickDocument` in `src/core/kickPageDocument.ts`, wired per platform in `background.ts`; #794). Kick can serve its security-policy JSON in place of the channel page. A new tab that fails the check is closed at once. Either way the port throws `UnusableWatchTabError` (`@lurkloot/core/watchTabError`).
+- Checks what the tab rendered when the platform supplies a `PageDocumentInspector` (Kick's `inspectKickDocument` in `src/core/kickPageDocument.ts`, wired per platform in `background.ts`; #794). Kick can serve its security-policy JSON in place of the channel page. A new tab that fails the check is closed at once. Either way the port throws `UnusableWatchTabError` (`@moonly-farm/core/watchTabError`).
 
 The scheduler treats `UnusableWatchTabError` as a platform error, not an authentication failure: the auth probe takes a different route and would report healthy on the next tick, reopening the tab every minute. It stops the rejected tab under the host's close policy, so the retry loads a fresh page, takes the exponential platform backoff, and counts a tab it opened only to reject toward the managed-tab breaker. The backoff spaces those opens too far apart to reach the churn limit, so a rejection that never lifts would reopen a tab every 30 minutes forever. Once the sustained failure flags the platform (`no_progress`, about 45 minutes in), the next rejected open calls `holdManagedTabBreaker`. The platform then stays parked until the user dismisses the prompt. With the critical-failure prompt turned off there is no breaker, and the platform keeps retrying at the backoff cap.
 
@@ -1148,7 +1148,7 @@ Stopping behavior depends on ownership and settings:
 
 A Twitch Watchlist row can be opted in to **Maintain watch streak**
 (`platform.twitch.watchlistStreakChannels`, always a subset of the watchlist: removing a
-row clears its opt-in, reordering keeps it, Kick has none). It is best effort. LurkLoot never
+row clears its opt-in, reordering keeps it, Kick has none). It is best effort. Moonly Farm never
 claims to know the user's streak count.
 
 - **One attempt per account, channel and broadcast.** `packages/core/src/core/watchStreaks.ts`
@@ -1240,7 +1240,7 @@ streak). The shared abstraction is only "this platform has account progress to s
 switch"; it says nothing about levels or streaks, so a platform that adds something with other
 semantics adds its own shape instead of bending a common one.
 
-- **Model** (`@lurkloot/shared/models`): `PlatformAccountProgress` is a union tagged by `platform`,
+- **Model** (`@moonly-farm/shared/models`): `PlatformAccountProgress` is a union tagged by `platform`,
   one member per platform that has progress (today only `KickAccountProgress`). `state.accountProgress`
   holds one `AccountProgressPoll` per platform: the attempt stamp `lastCheckedAt`, and the last good
   read `progress` with its `fetchedAt`. It is persisted, merged as `optionalPlatform`.
@@ -1248,7 +1248,7 @@ semantics adds its own shape instead of bending a common one.
   reads `web.kick.com/api/v1/gamification/user/level`, then
   `/gamification/users/{user_id}/streak` for the user the level belongs to. A failed streak read
   keeps the level; an unreadable level reads nothing.
-- **Job, never the tick** (`background/accountProgress.ts`): `lurkloot.account-progress` wakes every
+- **Job, never the tick** (`background/accountProgress.ts`): `moonly-farm.account-progress` wakes every
   minute on every host, so no tick waits on a platform's progress endpoint. A wake only compares
   the stored stamp; a platform is read when it is enabled, signed in and its 10-minute stamp is due
   (`accountProgressPollDue`), independent of `autoClaimChallenges` and of manual watching. One read
@@ -1322,7 +1322,7 @@ Activity, Settings — with the now-farming strip above all of them. Platform an
 destination are independent axes; a destination that exists on one platform only
 falls back to the Queue when the platform changes under it.
 
-`campaignSection` in `@lurkloot/shared/campaignFilters` puts every campaign in
+`campaignSection` in `@moonly-farm/shared/campaignFilters` puts every campaign in
 exactly one list — queue, skipped, upcoming, completed or expired — so a campaign
 is never missing from the popup and never in two places. The Queue groups its
 rows by ranking tier, and Skipped rows carry the reason the engine gave plus the
@@ -1343,7 +1343,7 @@ pins the mapping. popup-ui never inspects the browser itself.
 
 ### Host capabilities (#977)
 
-A host of `@lurkloot/popup-ui` says what it supports through the optional
+A host of `@moonly-farm/popup-ui` says what it supports through the optional
 `PopupAdapter.hostCapabilities`, a `PopupHostCapabilities` from
 `packages/popup-ui/src/hostCapabilities.ts`. Omitting it means
 `DEFAULT_HOST_CAPABILITIES`, every flag true, which is the extension; the
@@ -1431,7 +1431,7 @@ counting requests so asking again while on the page focuses it again. Each card 
 header's toolbar slot (`ViewToolbarSlotContext`), so their controls sit in their card rather than
 the page's title row. `tests/popupWindowFrame.test.tsx` covers both frames.
 
-`packages/app-ui` is that host for `lurkloot serve`. One client (`src/api.ts`) makes every request,
+`packages/app-ui` is that host for `moonly-farm serve`. One client (`src/api.ts`) makes every request,
 same-origin and relative (`/v1/...`): the popup adapter (`src/adapter.ts`) posts each
 `RuntimeMessage` to `/v1/session/messages` and returns its `result`, and the Accounts view
 (`src/accounts.tsx`) drives the sign-in routes. On a 401 the client asks for the access token once,
@@ -1465,7 +1465,7 @@ token split.
 A fresh install, and a first update for someone who was never offered it, shows
 a guided tour over the toolbar popup. Whether it is still owed is one
 `pendingOnboarding` value in `storage.local` (`"new"` or `"returning"`, the
-`OnboardingAudience` type from `@lurkloot/popup-ui`; anything else reads as
+`OnboardingAudience` type from `@moonly-farm/popup-ui`; anything else reads as
 none), owned by `packages/extension/src/core/onboarding.ts`. A second key,
 `onboardingOffered`, records that the tour has been armed for this profile.
 `armOnboardingForLifecycle(reason)` runs first in the `onInstalled` handler in
@@ -1530,7 +1530,7 @@ Activity is a summary of what each farming session obtained, not an append-only 
 
 `reportBestEffort`, the one choke point every reported event passes, stamps each activity event that has a platform with `sessionId`: the open session's id, or the last closed session's when the event was emitted before a disable and reported after it, or `null` when the platform had none. Events with no platform are left unstamped. Twitch Extension driver events are published through `controller.reportEvents` for the same reason.
 
-Rewards come in two shapes, declared in `@lurkloot/shared/rewardEvents` and `farmingSessions`:
+Rewards come in two shapes, declared in `@moonly-farm/shared/rewardEvents` and `farmingSessions`:
 
 - **Listed** rewards are one row each. Drops keep `reward_claimed`, whose consumers drive state and notifications. Everything else uses `reward_obtained` with a `kind` (`ListedRewardKind`) and general fields: `source`, `name`, `imageUrl` (https only, `safeHttpsUrl`), `amount`, `rarity`, `channel`, `itemId`, `details`.
 - **Tallied** rewards are summed per key per session and never stored as rows. Today that is `points_earned` (Twitch channel points, keyed by channel, with a per-reason breakdown); it skips the diagnostic mirror because the push already logs each gain at debug.
@@ -1579,25 +1579,25 @@ NoPixelV uses its normal REST watchtime/giveaway protocol. Fortnite uses its nor
 Two halves keep the Chrome Web Store listing in step with the repository. It is operator tooling,
 never shipped in the extension and never run in CI, because it needs a person signed in to Google.
 
-- **Generators** (`packages/extension/scripts/store/`) are specific to Lurkloot: they photograph the
+- **Generators** (`packages/extension/scripts/store/`) are specific to Moonly Farm: they photograph the
   built popup, copy `store-descriptions/*.txt` and make the promo tiles, and write the results into a
   **bundle** directory (`artifacts/store/`, ignored by git). `store:generate` builds once and runs
   every generator in one process. They are the only code that knows the listing languages
-  (`lurkloot.mjs`) or what a screenshot shows.
-- **`@lurkloot/store-sync`** (`packages/store-sync/`) is generic: it reads a bundle and drives the
-  Developer Dashboard to match it, then reads the dashboard back. It knows nothing about Lurkloot.
+  (`moonly-farm.mjs`) or what a screenshot shows.
+- **`@moonly-farm/store-sync`** (`packages/store-sync/`) is generic: it reads a bundle and drives the
+  Developer Dashboard to match it, then reads the dashboard back. It knows nothing about Moonly Farm.
 
 The bundle layout is the contract between them
 ([packages/store-sync/README.md](../packages/store-sync/README.md)). The rules that keep it a contract:
 
 - **The sync side stays liftable.** `store-sync` imports only itself, `node:` and `playwright`, names
   no product and depends on no workspace package. The generators use only its public entry points
-  (`@lurkloot/store-sync`, `@lurkloot/store-sync/cli`), never its files. `storeSyncBoundary.test.ts`
+  (`@moonly-farm/store-sync`, `@moonly-farm/store-sync/cli`), never its files. `storeSyncBoundary.test.ts`
   and `storeGenerateBoundary.test.ts` enforce both directions, and the second also pins the exact
   public API.
 - **A wrapper supplies options, not behaviour.** `scripts/store/cli.mjs` gives `store-sync` the bundle
   directory, the command to rerun, the version the checkout is at and the Chrome profile name. The
-  one Lurkloot-specific guard, that `store-descriptions/` still matches the bundle's copies, is a
+  one Moonly Farm-specific guard, that `store-descriptions/` still matches the bundle's copies, is a
   `checks` hook the sync calls, not code in it.
 - **A state belongs to the code that writes it.** `bundle.json` is written only by `stampBundle`,
   and producers never hand-write it, so a file nobody stamped is never uploaded. `sync-state.json` is
@@ -1623,7 +1623,7 @@ and rejects overflowing copy, clipped subjects or an out-of-canvas focus region.
 
 ## Firefox Add-ons sources
 
-Firefox Add-ons reviewers rebuild the add-on from `lurkloot-X.Y.Z-firefox-sources.zip` and reject
+Firefox Add-ons reviewers rebuild the add-on from `moonly-farm-X.Y.Z-firefox-sources.zip` and reject
 it when the result differs from the uploaded add-on. The rules that keep the rebuild exact:
 
 - **The archive is the workspace.** `zip` in `packages/extension/wxt.config.ts` roots it at the

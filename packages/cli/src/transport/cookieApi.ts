@@ -1,4 +1,4 @@
-import type { CookieApi } from "@lurkloot/core/transport";
+import type { CookieApi } from "@moonly-farm/core/transport";
 import type { PlatformCredentials } from "../authStore";
 
 // Backs the engine's cookie-reading fetchers (fetchTwitchInBackgroundWith /

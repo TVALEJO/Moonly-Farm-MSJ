@@ -11,8 +11,8 @@ import {
   type PopupHostCapabilities,
   type PopupWindowFrame,
   COMBINED_DROPS_MEDIA_QUERY,
-} from "@lurkloot/popup-ui";
-import type { RuntimeMessage, RuntimeSnapshot } from "@lurkloot/shared/messages";
+} from "@moonly-farm/popup-ui";
+import type { RuntimeMessage, RuntimeSnapshot } from "@moonly-farm/shared/messages";
 
 // The full-window frame the CLI app uses (#979), and the guarantee that the
 // extension popup, which never passes one, keeps its own frame unchanged.
@@ -465,7 +465,7 @@ describe("window shell", () => {
     });
     await click(first.container.querySelector("[data-sidebar-toggle]"));
     expect(first.container.querySelector("nav")?.getAttribute("data-sidebar")).toBe("collapsed");
-    expect(storage.setItem).toHaveBeenCalledWith("lurkloot.window.sidebar", "collapsed");
+    expect(storage.setItem).toHaveBeenCalledWith("moonly-farm.window.sidebar", "collapsed");
     act(() => root?.unmount());
 
     // Wide as before, the stored choice wins over the window's default.

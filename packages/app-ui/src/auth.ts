@@ -1,7 +1,7 @@
-import type { Platform, PlatformAuthReasonCode, PlatformAuthStatus } from "@lurkloot/shared/models";
+import type { Platform, PlatformAuthReasonCode, PlatformAuthStatus } from "@moonly-farm/shared/models";
 import type { ControlPlaneClient } from "./api";
 
-// The sign-in routes of `lurkloot serve` (#978), typed as the server answers
+// The sign-in routes of `moonly-farm serve` (#978), typed as the server answers
 // them (packages/cli/src/runtime/controlPlaneAuth.ts). The answers carry no
 // token, cookie or account id; nothing here stores one either.
 

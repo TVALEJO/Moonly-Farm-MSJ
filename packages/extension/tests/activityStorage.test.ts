@@ -1,5 +1,5 @@
 import "fake-indexeddb/auto";
-import type { EngineEvent, StoredLegacyEvent } from "@lurkloot/shared/events";
+import type { EngineEvent, StoredLegacyEvent } from "@moonly-farm/shared/events";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   createActivityRepositoryForTest,

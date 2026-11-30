@@ -1,6 +1,6 @@
-import type { FarmingSessionSummary } from "@lurkloot/shared/farmingSessions";
+import type { FarmingSessionSummary } from "@moonly-farm/shared/farmingSessions";
 import { describe, expect, it, vi } from "vitest";
-import type { ActivityHistoryRecord, EngineEvent } from "@lurkloot/shared/events";
+import type { ActivityHistoryRecord, EngineEvent } from "@moonly-farm/shared/events";
 import {
   createActivityEventReporter,
   createActivityMessageHandler,

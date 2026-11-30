@@ -1,10 +1,10 @@
-import type { ActivityEvent } from "@lurkloot/shared/events";
+import type { ActivityEvent } from "@moonly-farm/shared/events";
 import type {
   Platform,
   PlatformAuthHealth,
   PlatformAuthStatus,
   SchedulerState,
-} from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/models";
 import { normalizePlatformAuthHealth } from "./defaults";
 
 export interface PlatformAuthHealthTransition {

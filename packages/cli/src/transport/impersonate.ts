@@ -1,4 +1,4 @@
-import { fetchTwitchInBackgroundWith } from "@lurkloot/core/transport";
+import { fetchTwitchInBackgroundWith } from "@moonly-farm/core/transport";
 import type { PlatformCredentials } from "../authStore";
 import { twitchCookieApi } from "./cookieApi";
 import {

@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
-import type { CommittedChange } from "@lurkloot/core/controller";
-import { twitchExtensionProviders } from "@lurkloot/core/extensions/registry";
-import { DEFAULT_STATE } from "@lurkloot/core/defaults";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
-import type { ExtensionSettings, SchedulerState } from "@lurkloot/shared/models";
+import type { CommittedChange } from "@moonly-farm/core/controller";
+import { twitchExtensionProviders } from "@moonly-farm/core/extensions/registry";
+import { DEFAULT_STATE } from "@moonly-farm/core/defaults";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
+import type { ExtensionSettings, SchedulerState } from "@moonly-farm/shared/models";
 import {
   createTwitchExtensionCommitHook,
   twitchExtensionCommitEffect,

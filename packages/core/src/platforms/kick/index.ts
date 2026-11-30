@@ -7,8 +7,8 @@ import type {
   KickAccountProgress,
   PlatformAuthHealth,
   WatchSession,
-} from "@lurkloot/shared/models";
-import type { EventEmitter } from "@lurkloot/shared/events";
+} from "@moonly-farm/shared/models";
+import type { EventEmitter } from "@moonly-farm/shared/events";
 import type { TablessWatchController } from "../../core/tablessWatch";
 import type { DiscoverySignalController } from "../../core/discoverySignals";
 import { KickWafBlockedError } from "../../core/transport";
@@ -45,7 +45,7 @@ import { safeHttpsUrl } from "./claim/types";
 import type { KickClaimState } from "./claim/v2";
 import { isSafeFetchError } from "../../core/fetchError";
 import { KickRouteCounts, KickRouteState, safeKickRouteHost } from "./routeDiagnostics";
-import { errorMessage } from "@lurkloot/shared/errors";
+import { errorMessage } from "@moonly-farm/shared/errors";
 
 export { createKickClaimCapability } from "./claim/factory";
 export type { KickClaimCapability, KickClaimOutcome } from "./claim/types";

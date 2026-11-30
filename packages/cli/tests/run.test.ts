@@ -2,9 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { CredentialAvailability } from "@lurkloot/core/controller";
-import { resolveCompatibility } from "@lurkloot/core";
-import { heartbeatContextKey } from "@lurkloot/core/heartbeatCadence";
+import type { CredentialAvailability } from "@moonly-farm/core/controller";
+import { resolveCompatibility } from "@moonly-farm/core";
+import { heartbeatContextKey } from "@moonly-farm/core/heartbeatCadence";
 import type {
   ChannelCandidate,
   ChannelCheck,
@@ -14,10 +14,10 @@ import type {
   PlatformAuthHealth,
   SchedulerState,
   WatchSession,
-} from "@lurkloot/shared/models";
-import type { PlatformAdapter } from "@lurkloot/core/adapter";
-import type { HeartbeatResult, TablessWatchController } from "@lurkloot/core/tablessWatch";
-import type { EventEmitter } from "@lurkloot/shared/events";
+} from "@moonly-farm/shared/models";
+import type { PlatformAdapter } from "@moonly-farm/core/adapter";
+import type { HeartbeatResult, TablessWatchController } from "@moonly-farm/core/tablessWatch";
+import type { EventEmitter } from "@moonly-farm/shared/events";
 import { createTransport } from "../src/transport";
 import type { TransportHandle } from "../src/transport";
 import { DEFAULT_CLI_SETTINGS } from "../src/settings";
@@ -25,11 +25,11 @@ import { createSubscriptionWaitReporter, runLoop } from "../src/runtime/run";
 import { createLogger } from "../src/logger";
 import type { Logger } from "../src/logger";
 import { runCliBaselineCell } from "./helpers/tickBaseline";
-import { DEFAULT_STATE } from "@lurkloot/core/defaults";
+import { DEFAULT_STATE } from "@moonly-farm/core/defaults";
 import { saveState } from "../src/storage";
 
 function reportBaseline(result: unknown): void {
-  if (process.env.LURKLOOT_TICK_BASELINE === "1") {
+  if (process.env.MOONLY_FARM_TICK_BASELINE === "1") {
     console.log(`TICK_BASELINE ${JSON.stringify(result)}`);
   }
 }
@@ -58,7 +58,7 @@ function fakeAdapter(platform: Platform, health: PlatformAuthHealth): PlatformAd
 async function fakeTransport(
   health: Record<Platform, PlatformAuthHealth>,
 ): Promise<TransportHandle> {
-  const real = await createTransport("http", {}, "/tmp/lurkloot-run-compat", {
+  const real = await createTransport("http", {}, "/tmp/moonly-farm-run-compat", {
     twitch: true,
     kick: true,
   });
@@ -105,7 +105,7 @@ async function readAuthHealth(statePath: string): Promise<SchedulerState["authHe
 
 let dir: string;
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), "lurkloot-run-"));
+  dir = await mkdtemp(join(tmpdir(), "moonly-farm-run-"));
 });
 afterEach(async () => {
   vi.useRealTimers();

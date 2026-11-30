@@ -2,8 +2,8 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { DEFAULT_STATE } from "@lurkloot/core/defaults";
-import type { Platform, SchedulerState } from "@lurkloot/shared/models";
+import { DEFAULT_STATE } from "@moonly-farm/core/defaults";
+import type { Platform, SchedulerState } from "@moonly-farm/shared/models";
 import { describe, expect, it, vi } from "vitest";
 import {
   createToolbarStatusApplier,
@@ -16,7 +16,7 @@ import {
 const PUBLIC_DIR = join(dirname(fileURLToPath(import.meta.url)), "../public");
 const EN = JSON.parse(
   readFileSync(
-    createRequire(import.meta.url).resolve("@lurkloot/locales/messages/en.json"),
+    createRequire(import.meta.url).resolve("@moonly-farm/locales/messages/en.json"),
     "utf8",
   ),
 ) as Record<string, { message: string }>;
@@ -160,13 +160,13 @@ describe("toolbarTitle", () => {
       }),
     );
     expect(await toolbarTitle(view, englishTranslate)).toBe(
-      "Lurkloot\nTwitch: farming\nKick: signed out",
+      "Moonly Farm\nTwitch: farming\nKick: signed out",
     );
   });
 
   it("says farming is off when nothing is enabled", async () => {
     expect(await toolbarTitle(deriveToolbarView(settings({}), state()), englishTranslate)).toBe(
-      "Lurkloot\nFarming is off",
+      "Moonly Farm\nFarming is off",
     );
   });
 });
@@ -227,7 +227,7 @@ describe("createToolbarStatusApplier", () => {
     release();
     await Promise.all([older, newer]);
     expect(action.setIcon.mock.calls.at(-1)).toEqual([{ path: toolbarIconPaths("off") }]);
-    expect(action.setTitle.mock.calls.at(-1)).toEqual([{ title: "Lurkloot\nFarming is off" }]);
+    expect(action.setTitle.mock.calls.at(-1)).toEqual([{ title: "Moonly Farm\nFarming is off" }]);
   });
 
   it("swallows browser failures and tolerates a missing action API", async () => {

@@ -1,7 +1,7 @@
-# Lurkloot in Docker with the app UI: `lurkloot serve` farms like `run` and
+# Moonly Farm in Docker with the app UI: `moonly-farm serve` farms like `run` and
 # serves the app at http://127.0.0.1:8420.
 #
-#   echo "LURKLOOT_SERVE_TOKEN=$(openssl rand -hex 32)" > .env
+#   echo "MOONLY_FARM_SERVE_TOKEN=$(openssl rand -hex 32)" > .env
 #   docker compose up -d
 #
 # Inside the container serve binds 0.0.0.0, so it needs the access token; the
@@ -10,11 +10,11 @@
 # that terminates HTTPS in front, passing the original Host header through
 # (see the CLI README, "The app").
 services:
-  lurkloot:
-    image: ghcr.io/jamezrin/lurkloot-cli:latest
+  moonly-farm:
+    image: ghcr.io/tvalejo20/moonly-farm-cli:latest
     command: ["serve", "--host", "0.0.0.0", "--config", "/data/config.json"]
     environment:
-      LURKLOOT_SERVE_TOKEN: ${LURKLOOT_SERVE_TOKEN:?set LURKLOOT_SERVE_TOKEN in .env (openssl rand -hex 32)}
+      MOONLY_FARM_SERVE_TOKEN: ${MOONLY_FARM_SERVE_TOKEN:?set MOONLY_FARM_SERVE_TOKEN in .env (openssl rand -hex 32)}
     ports:
       - "127.0.0.1:8420:8420"
     volumes:

@@ -98,20 +98,20 @@ function fakeAmo(routes) {
   const client = new AddonsClient({
     issuer: "user:1:2",
     secret: "s3cret",
-    addonId: "lurkloot@jamezrin.name",
+    addonId: "moonly-farm@TVAlejo20.name",
     fetchImpl,
   });
   return { client, calls };
 }
 
-const addon = "/api/v5/addons/addon/lurkloot%40jamezrin.name";
+const addon = "/api/v5/addons/addon/moonly-farm%40TVAlejo20.name";
 const publishArgs = (client) => ({
   client,
   version: "1.25.0",
   packageBytes: Buffer.from("pkg"),
-  packageName: "lurkloot-1.25.0-firefox.zip",
+  packageName: "moonly-farm-1.25.0-firefox.zip",
   sourceBytes: Buffer.from("src"),
-  sourceName: "lurkloot-1.25.0-firefox-sources.zip",
+  sourceName: "moonly-farm-1.25.0-firefox-sources.zip",
   approvalNotes: "notes for reviewers",
   releaseNotes: "New\n- One",
   delay: async () => undefined,
@@ -139,12 +139,12 @@ test("publishes a new version with its source, notes and desktop compatibility",
     assert.match(call.init.headers.authorization, /^JWT [^.]+\.[^.]+\.[^.]+$/);
   const upload = calls.find((call) => call.pathname === "/api/v5/addons/upload/");
   assert.equal(upload.init.body.get("channel"), "listed");
-  assert.equal(upload.init.body.get("upload").name, "lurkloot-1.25.0-firefox.zip");
+  assert.equal(upload.init.body.get("upload").name, "moonly-farm-1.25.0-firefox.zip");
   const created = calls.find(
     (call) => call.method === "POST" && call.pathname === `${addon}/versions/`,
   );
   assert.equal(created.init.body.get("upload"), "u-1");
-  assert.equal(created.init.body.get("source").name, "lurkloot-1.25.0-firefox-sources.zip");
+  assert.equal(created.init.body.get("source").name, "moonly-farm-1.25.0-firefox-sources.zip");
   const patch = calls.find((call) => call.method === "PATCH");
   assert.deepEqual(JSON.parse(patch.init.body), {
     approval_notes: "notes for reviewers",

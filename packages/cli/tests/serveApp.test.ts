@@ -65,7 +65,7 @@ let plane: ControlPlane | undefined;
 
 beforeAll(async () => {
   // base/secret.txt and base/app.txt sit beside the root, base/app/.
-  base = await mkdtemp(join(tmpdir(), "lurkloot-app-"));
+  base = await mkdtemp(join(tmpdir(), "moonly-farm-app-"));
   root = join(base, "app");
   mkdirSync(join(root, "assets"), { recursive: true });
   writeFileSync(join(root, "index.html"), INDEX);
@@ -272,7 +272,7 @@ describe("serve's app UI", () => {
             path: "/v1/session/messages",
             headers: {
               host,
-              origin: "https://lurkloot.example",
+              origin: "https://moonly-farm.example",
               authorization: `Bearer ${TOKEN}`,
               "content-type": "application/json",
             },
@@ -286,9 +286,9 @@ describe("serve's app UI", () => {
         req.on("error", rejectStatus);
         req.end(JSON.stringify({ type: "getSnapshot" }));
       });
-    expect(await post("lurkloot.example")).toBe(200);
+    expect(await post("moonly-farm.example")).toBe(200);
     expect(await post(`127.0.0.1:${plane.port}`)).toBe(403);
-    expect((await send(plane.port, "/", { headers: { host: "lurkloot.example" } })).status).toBe(
+    expect((await send(plane.port, "/", { headers: { host: "moonly-farm.example" } })).status).toBe(
       200,
     );
   });

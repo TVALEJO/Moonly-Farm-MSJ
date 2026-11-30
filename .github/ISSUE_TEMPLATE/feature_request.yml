@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an improvement or new idea for Lurkloot
+description: Suggest an improvement or new idea for Moonly Farm
 title: "[Feature]: "
 body:
   - type: markdown
@@ -19,7 +19,7 @@ body:
   - type: textarea
     id: solution
     attributes:
-      label: What would you like Lurkloot to do?
+      label: What would you like Moonly Farm to do?
       description: Describe the outcome you want. Mockups or examples are welcome.
     validations:
       required: true
@@ -27,7 +27,7 @@ body:
   - type: dropdown
     id: area
     attributes:
-      label: Which part of Lurkloot does this affect?
+      label: Which part of Moonly Farm does this affect?
       options:
         - Browser extension
         - Popup interface

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { TwitchDiscoveryState } from "@lurkloot/core/twitch";
+import { TwitchDiscoveryState } from "@moonly-farm/core/twitch";
 import {
   farmableRewardCampaignIds,
   parseTwitchRewardCampaign,
@@ -7,19 +7,19 @@ import {
   type TwitchDropsCampaign,
   type TwitchRewardGroup,
   type TwitchRewardGroupSelf,
-} from "@lurkloot/core/twitch/rewardCampaigns";
-import { twitchStreamCategoryMatches } from "@lurkloot/core/twitch/parser";
-import { preserveClaimedRewards } from "@lurkloot/core/scheduler";
-import { evaluateCampaignFarming } from "@lurkloot/shared/campaignFarming";
+} from "@moonly-farm/core/twitch/rewardCampaigns";
+import { twitchStreamCategoryMatches } from "@moonly-farm/core/twitch/parser";
+import { preserveClaimedRewards } from "@moonly-farm/core/scheduler";
+import { evaluateCampaignFarming } from "@moonly-farm/shared/campaignFarming";
 import {
   campaignForWatching,
   campaignPassesCategoryFilter,
   categoryListIndex,
   isCampaignCategoryBlocked,
-} from "@lurkloot/shared/categories";
-import { isBadgeReward } from "@lurkloot/shared/rewards";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
-import type { DropCampaign, ExtensionSettings } from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/categories";
+import { isBadgeReward } from "@moonly-farm/shared/rewards";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
+import type { DropCampaign, ExtensionSettings } from "@moonly-farm/shared/models";
 import { jsonFetcher, twitchAdapter } from "./helpers/adapters";
 
 // Twitch reward campaigns (#904). The shapes below follow a HAR of Twitch's

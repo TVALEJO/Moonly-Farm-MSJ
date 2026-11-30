@@ -1,5 +1,5 @@
-import type { ChannelCandidate, Platform } from "@lurkloot/shared/models";
-import type { DiagnosticEvent, EventEmitter } from "@lurkloot/shared/events";
+import type { ChannelCandidate, Platform } from "@moonly-farm/shared/models";
+import type { DiagnosticEvent, EventEmitter } from "@moonly-farm/shared/events";
 
 // Persistent sockets/timers can produce diagnostics between controller
 // operations. Keep a small bounded FIFO so those events are reported by the

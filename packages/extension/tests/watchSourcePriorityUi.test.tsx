@@ -6,8 +6,8 @@ import {
   DEFAULT_SETTINGS,
   applySettingsPatch,
   type SettingsPatch,
-} from "@lurkloot/shared/settings";
-import { translateFromCatalogs } from "@lurkloot/shared/i18n";
+} from "@moonly-farm/shared/settings";
+import { translateFromCatalogs } from "@moonly-farm/shared/i18n";
 import english from "../../locales/messages/en.json";
 import { I18nContext } from "../../popup-ui/src/context";
 import {
@@ -15,7 +15,7 @@ import {
   type SettingsChangeOptions,
 } from "../../popup-ui/src/settingsRegistry";
 import { filterSettingsTree } from "../../popup-ui/src/settingsSearch";
-import type { Platform } from "@lurkloot/shared/models";
+import type { Platform } from "@moonly-farm/shared/models";
 
 let root: Root | undefined;
 afterEach(() => {

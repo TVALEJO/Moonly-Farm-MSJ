@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { ChevronDown, ChevronRight, Coins, ExternalLink, Gift } from "lucide-react";
-import type { ActivityHistoryRecord } from "@lurkloot/shared/events";
-import type { FarmingSessionSummary, TallyEntry } from "@lurkloot/shared/farmingSessions";
-import type { Platform } from "@lurkloot/shared/models";
+import type { ActivityHistoryRecord } from "@moonly-farm/shared/events";
+import type { FarmingSessionSummary, TallyEntry } from "@moonly-farm/shared/farmingSessions";
+import type { Platform } from "@moonly-farm/shared/models";
 import { EVENT_LEVEL_COLOR } from "./constants";
 import { I18nContext, PopupRuntimeContext, useT } from "./context";
 import { formatEventTime } from "./format";

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createDemoPopupAdapter } from "@lurkloot/popup-ui";
-import type { ActivityPage, RuntimeSnapshot } from "@lurkloot/shared/messages";
+import { createDemoPopupAdapter } from "@moonly-farm/popup-ui";
+import type { ActivityPage, RuntimeSnapshot } from "@moonly-farm/shared/messages";
 
 const snapshot = (scenario?: "default" | "tour") =>
   createDemoPopupAdapter({ scenario }).send<RuntimeSnapshot>({ type: "getSnapshot" });

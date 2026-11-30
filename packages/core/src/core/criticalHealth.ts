@@ -1,14 +1,14 @@
-import type { ActivityEvent, PageContextOpenReason } from "@lurkloot/shared/events";
+import type { ActivityEvent, PageContextOpenReason } from "@moonly-farm/shared/events";
 import type {
   CriticalFailureReason,
   CriticalHealthState,
   FailureRecord,
-} from "@lurkloot/shared/criticalHealth";
+} from "@moonly-farm/shared/criticalHealth";
 import {
   CRITICAL_HEALTH_RECORD_LIMIT,
   DEFAULT_CRITICAL_HEALTH,
-} from "@lurkloot/shared/criticalHealth";
-import type { Platform, SchedulerState } from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/criticalHealth";
+import type { Platform, SchedulerState } from "@moonly-farm/shared/models";
 
 // Deliberately conservative constants, not settings. The prompt tells the user
 // the extension is broken; a false positive is worse than a late one.

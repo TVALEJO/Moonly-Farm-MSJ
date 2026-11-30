@@ -1,14 +1,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { SchedulerState } from "@lurkloot/shared/models";
-import type { ClaimedChallenge } from "@lurkloot/core/adapter";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
+import type { SchedulerState } from "@moonly-farm/shared/models";
+import type { ClaimedChallenge } from "@moonly-farm/core/adapter";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
 import { DEFAULT_STATE } from "../../src/core/storage";
 import {
   createTabRegistry,
   currentManagedPageContextTabs,
   noteTabClosure,
   registerManagedPageContextTabs,
-} from "@lurkloot/core/tabRegistry";
+} from "@moonly-farm/core/tabRegistry";
 import { channel, deferred, farming, harness, tablessEnv } from "../helpers/backgroundController";
 
 // The Kick runtime (#588): page-context recovery and the challenge job.

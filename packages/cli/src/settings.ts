@@ -15,27 +15,27 @@ import {
   POLL_INTERVAL_MAX_MINUTES,
   POLL_INTERVAL_MIN_MINUTES,
   IDLE_WATCHLIST_LIMIT,
-} from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/settings";
 import {
   normalizeRewardFilter,
   REWARD_KINDS,
   SUBSCRIPTION_REWARD_MODES,
-} from "@lurkloot/shared/rewardFilter";
+} from "@moonly-farm/shared/rewardFilter";
 import {
   CURRENT_SETTINGS_SCHEMA_VERSION,
   migrateSettings,
   type SettingsMigrationDiagnostic,
-} from "@lurkloot/shared/settingsSchema";
+} from "@moonly-farm/shared/settingsSchema";
 import {
   UNLINKED_CAMPAIGN_MODES,
   normalizeUnlinkedCampaignMode,
-} from "@lurkloot/shared/unlinkedCampaigns";
+} from "@moonly-farm/shared/unlinkedCampaigns";
 import {
   SETTINGS_EXPORT_KIND,
   settingsWithEnvelopeVersion,
   type SettingsExportEnvelope,
-} from "@lurkloot/shared/settingsExport";
-import { normalizePlatformWatchSourcePriority } from "@lurkloot/shared/watchSources";
+} from "@moonly-farm/shared/settingsExport";
+import { normalizePlatformWatchSourcePriority } from "@moonly-farm/shared/watchSources";
 import type {
   CompatibilitySettings,
   EngineSettings,
@@ -44,7 +44,7 @@ import type {
   PlatformSettingsByPlatform,
   PriorityMode,
   TwitchPlatformSettings,
-} from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/models";
 
 // The CLI's own settings surface — intentionally decoupled from the extension's
 // ExtensionSettings. It only exposes settings that actually do something in the
@@ -320,18 +320,18 @@ export function buildCliSettingsExportPayload(settings: CliSettings): CliSetting
 
 export function parseCliSettingsImportPayload(raw: unknown): CliSettingsParseResult {
   if (raw === null || typeof raw !== "object" || Array.isArray(raw)) {
-    throw new Error("Not a lurkloot settings file: expected a JSON object");
+    throw new Error("Not a moonly-farm settings file: expected a JSON object");
   }
   const envelope = raw as Record<string, unknown>;
   if (envelope.kind !== SETTINGS_EXPORT_KIND) {
-    throw new Error('Not a lurkloot settings file: unrecognized "kind"');
+    throw new Error('Not a moonly-farm settings file: unrecognized "kind"');
   }
   if (
     envelope.settings === null
     || typeof envelope.settings !== "object"
     || Array.isArray(envelope.settings)
   ) {
-    throw new Error('Not a lurkloot settings file: missing "settings"');
+    throw new Error('Not a moonly-farm settings file: missing "settings"');
   }
   return parseCliSettingsWithDiagnostics(settingsWithEnvelopeVersion(envelope));
 }

@@ -1,5 +1,5 @@
-import type { RuntimeSnapshot } from "@lurkloot/shared/messages";
-import type { EngineSettings, Platform, SchedulerState } from "@lurkloot/shared/models";
+import type { RuntimeSnapshot } from "@moonly-farm/shared/messages";
+import type { EngineSettings, Platform, SchedulerState } from "@moonly-farm/shared/models";
 import { PLATFORMS } from "./constants";
 import { type ControllerSlices, lateBound } from "./context";
 import { hasRecentManualWatch } from "../core/manualWatch";
@@ -14,7 +14,7 @@ import type {
   TickRequest,
   TickTrigger,
 } from "./types";
-import { errorMessage } from "@lurkloot/shared/errors";
+import { errorMessage } from "@moonly-farm/shared/errors";
 
 // Tick admission: one active tick and one shared follow-up per platform, batches and hand-offs.
 export function createTickAdmission<S extends EngineSettings>(

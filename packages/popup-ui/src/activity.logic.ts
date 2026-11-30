@@ -4,12 +4,12 @@ import type {
   PageContextOpenReason,
   FarmingStopReason,
   StoredEngineEvent,
-} from "@lurkloot/shared/events";
-import { currentReasonCode } from "@lurkloot/shared/events";
-import type { ActivityPage } from "@lurkloot/shared/messages";
-import type { Platform } from "@lurkloot/shared/models";
-import type { CriticalFailureReason } from "@lurkloot/shared/criticalHealth";
-import type { FarmingSessionSummary } from "@lurkloot/shared/farmingSessions";
+} from "@moonly-farm/shared/events";
+import { currentReasonCode } from "@moonly-farm/shared/events";
+import type { ActivityPage } from "@moonly-farm/shared/messages";
+import type { Platform } from "@moonly-farm/shared/models";
+import type { CriticalFailureReason } from "@moonly-farm/shared/criticalHealth";
+import type { FarmingSessionSummary } from "@moonly-farm/shared/farmingSessions";
 import { isRewardEvent, rewardTitle } from "./activityRewards";
 import type { TFunction } from "./types";
 
@@ -491,7 +491,7 @@ export interface ActivityExportInput {
 // no identity, account or channel information of its own.
 export function buildActivityExport(input: ActivityExportInput, t: TFunction): string {
   const header = [
-    `Lurkloot ${input.diagnostics ? "diagnostics" : "activity"} log`,
+    `Moonly Farm ${input.diagnostics ? "diagnostics" : "activity"} log`,
     `version: ${input.version}`,
     `platform: ${input.platform}`,
     `locale: ${input.locale}`,
@@ -520,7 +520,7 @@ export function buildDiagnosticsExportFilename(platform: Platform, at: Date): st
     .replaceAll("-", "")
     .replaceAll(":", "")
     .replace(/\.\d{3}Z$/, "Z");
-  return `lurkloot-diagnostics-${platform}-${stamp}.log`;
+  return `moonly-farm-diagnostics-${platform}-${stamp}.log`;
 }
 
 export function mergeActivityPages(

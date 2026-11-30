@@ -5,8 +5,8 @@ import type {
   ExtensionSettings,
   Platform,
   TwitchExtensionProviderId,
-} from "@lurkloot/shared/models";
-import type { SettingsPatch } from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/models";
+import type { SettingsPatch } from "@moonly-farm/shared/settings";
 import { PLATFORMS } from "./constants";
 import { SettingsGroup, SettingsSearchBox, SettingsSection, SettingRow } from "./settingsControls";
 import { buildSettingsRegistry, type SettingsChangeOptions } from "./settingsRegistry";

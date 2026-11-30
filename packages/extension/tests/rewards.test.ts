@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { DropCampaign, DropReward } from "@lurkloot/shared/models";
+import type { DropCampaign, DropReward } from "@moonly-farm/shared/models";
 import {
   applySubscriptionMarks,
   campaignHasSubscriptionRewards,
@@ -9,7 +9,7 @@ import {
   rewardBadgeBenefit,
   rewardRequirementType,
   subscriptionMarkKey,
-} from "@lurkloot/shared/rewards";
+} from "@moonly-farm/shared/rewards";
 
 const reward = (patch: Partial<DropReward>): DropReward => ({
   id: "reward",

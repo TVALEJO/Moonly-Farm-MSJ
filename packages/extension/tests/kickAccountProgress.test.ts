@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
-import type { EngineEvent } from "@lurkloot/shared/events";
+import type { EngineEvent } from "@moonly-farm/shared/events";
 import {
   fetchKickAccountProgress,
   KICK_LEVEL_URL,
   kickStreakUrl,
   parseKickLevel,
   parseKickStreak,
-} from "@lurkloot/core/kick/accountProgress";
+} from "@moonly-farm/core/kick/accountProgress";
 
 // Kick's level and streak, as kick.com returned them (values from a live HAR).
 const LEVEL = {

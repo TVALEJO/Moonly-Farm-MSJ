@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import type { Platform, SchedulerState } from "@lurkloot/shared/models";
+import type { Platform, SchedulerState } from "@moonly-farm/shared/models";
 import {
   mergePlatformState,
   SCHEDULER_STATE_MERGE,
   schedulerStateEquivalent,
-} from "@lurkloot/core/background/platformState";
+} from "@moonly-farm/core/background/platformState";
 
 function state(label: string, lastTickAt: string): SchedulerState {
   const session = (platform: Platform) => ({

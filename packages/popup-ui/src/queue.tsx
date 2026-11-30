@@ -9,8 +9,8 @@ import type {
   PriorityMode,
   RewardFilter,
   UnlinkedCampaignMode,
-} from "@lurkloot/shared/models";
-import { defaultRewardFilter, isRewardFilterNarrowed } from "@lurkloot/shared/rewardFilter";
+} from "@moonly-farm/shared/models";
+import { defaultRewardFilter, isRewardFilterNarrowed } from "@moonly-farm/shared/rewardFilter";
 import { I18nContext, useT } from "./context";
 import { filterCampaigns } from "./campaignSearch";
 import {
@@ -135,7 +135,7 @@ export function QueuePanel({
     () => campaigns.filter((campaign) => campaign.section === "queue"),
     [campaigns],
   );
-  // Skipped splits by who can fix it (#677): a setting in Lurkloot, or only the
+  // Skipped splits by who can fix it (#677): a setting in Moonly Farm, or only the
   // user, outside it.
   const skipped = useMemo(
     () =>

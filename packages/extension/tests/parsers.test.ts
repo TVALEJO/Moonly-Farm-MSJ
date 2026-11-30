@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { isBadgeReward } from "@lurkloot/shared/rewards";
+import { isBadgeReward } from "@moonly-farm/shared/rewards";
 import { readFileSync } from "node:fs";
 import {
   findKickUnitMismatches,
   mergeKickProgress,
   parseKickCampaigns,
-} from "@lurkloot/core/kick/parser";
+} from "@moonly-farm/core/kick/parser";
 import {
   campaignHasClaimableReward,
   mergeTwitchCampaignProgress,
@@ -13,8 +13,8 @@ import {
   parseTwitchInventory,
   twitchStreamCategoryMatches,
   withCampaignStatus,
-} from "@lurkloot/core/twitch/parser";
-import { createTwitchInventory } from "@lurkloot/core/twitch";
+} from "@moonly-farm/core/twitch/parser";
+import { createTwitchInventory } from "@moonly-farm/core/twitch";
 
 describe("Kick parsers", () => {
   it("normalizes campaigns and merges progress", () => {

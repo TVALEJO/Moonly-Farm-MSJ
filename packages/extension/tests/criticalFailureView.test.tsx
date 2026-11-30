@@ -2,8 +2,8 @@ import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { parseHTML } from "linkedom";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { CriticalFailurePanel } from "@lurkloot/popup-ui";
-import type { CriticalFailureReason } from "@lurkloot/shared/criticalHealth";
+import { CriticalFailurePanel } from "@moonly-farm/popup-ui";
+import type { CriticalFailureReason } from "@moonly-farm/shared/criticalHealth";
 
 let root: Root | undefined;
 
@@ -13,7 +13,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const REPORT = "# Lurkloot critical failure report\n\nREPORT BODY";
+const REPORT = "# Moonly Farm critical failure report\n\nREPORT BODY";
 
 async function mountPanel(overrides?: {
   reason?: CriticalFailureReason;
@@ -56,7 +56,7 @@ describe("critical failure panel", () => {
     expect(props.writeClipboard).toHaveBeenCalledWith(REPORT);
     expect(props.openLink).toHaveBeenCalledTimes(1);
     const opened = props.openLink.mock.calls[0][0] as string;
-    expect(opened).toContain("https://github.com/jamezrin/lurkloot/issues/new");
+    expect(opened).toContain("https://github.com/TVAlejo20/Moonly-Farm-MSJ/issues/new");
     expect(opened).toContain("title=");
     expect(decodeURIComponent(opened)).toContain("page_context_churn");
   });

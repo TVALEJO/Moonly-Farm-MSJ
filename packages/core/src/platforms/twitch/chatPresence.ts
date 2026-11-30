@@ -1,9 +1,9 @@
-import type { DiagnosticEvent } from "@lurkloot/shared/events";
+import type { DiagnosticEvent } from "@moonly-farm/shared/events";
 import type {
   ChatPresenceBlockReason,
   ChatPresenceState,
   ChatPresenceStatus,
-} from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/models";
 import type { ChatPresenceClient, ChatPresenceTarget } from "../../core/chatPresence";
 import { PendingDiscoverySignalDiagnostics } from "../../core/discoverySignals";
 import type {
@@ -11,7 +11,7 @@ import type {
   WebSocketLike,
   WebSocketMessageEventLike,
 } from "../../core/webSocket";
-import { errorMessage } from "@lurkloot/shared/errors";
+import { errorMessage } from "@moonly-farm/shared/errors";
 
 // Twitch chat presence over IRC, as the web client connects it
 // (docs/superpowers/specs/2026-10-05-chat-presence-design.md). It only joins

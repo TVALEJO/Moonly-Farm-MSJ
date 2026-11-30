@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { discoverTwitchExtensionChannels } from "@lurkloot/core/extensions/discovery";
-import { twitchExtensionProvider } from "@lurkloot/core/extensions/registry";
+import { discoverTwitchExtensionChannels } from "@moonly-farm/core/extensions/discovery";
+import { twitchExtensionProvider } from "@moonly-farm/core/extensions/registry";
 const provider = twitchExtensionProvider("nopixel")!;
 describe("tabless extension directory discovery", () => {
   it("uses one bounded directory and one installation query, without acquiring viewer tokens", async () => {

@@ -1,4 +1,4 @@
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createTransport } from "../src/transport";
 import { createCliAdapters } from "../src/transport/common";
@@ -6,12 +6,12 @@ import { withHeartbeatTimeout } from "../src/transport/common";
 import {
   createTickEffectExecutor as createEmptyTickEffectExecutor,
   tickCapabilities,
-} from "@lurkloot/core/background/tickEffects";
-import { registerWatchTabEffects } from "@lurkloot/core/background/manualWatch";
-import { createTabRegistry } from "@lurkloot/core/tabRegistry";
-import { DEFAULT_ENGINE_SETTINGS } from "@lurkloot/shared/settings";
-import type { DropCampaign, DropReward } from "@lurkloot/shared/models";
-import type { DiagnosticEvent, EngineEvent } from "@lurkloot/shared/events";
+} from "@moonly-farm/core/background/tickEffects";
+import { registerWatchTabEffects } from "@moonly-farm/core/background/manualWatch";
+import { createTabRegistry } from "@moonly-farm/core/tabRegistry";
+import { DEFAULT_ENGINE_SETTINGS } from "@moonly-farm/shared/settings";
+import type { DropCampaign, DropReward } from "@moonly-farm/shared/models";
+import type { DiagnosticEvent, EngineEvent } from "@moonly-farm/shared/events";
 import { reportCliEvents } from "../src/events";
 import { createLogger } from "../src/logger";
 

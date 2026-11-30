@@ -3,7 +3,7 @@ import {
   createTwitchExtensionGrantCompletion,
   requestTwitchExtensionGrant,
 } from "../src/extensions/grantCompletion";
-import { twitchExtensionProviders } from "@lurkloot/core/extensions/registry";
+import { twitchExtensionProviders } from "@moonly-farm/core/extensions/registry";
 
 function setup() {
   const values: Record<string, unknown> = {};

@@ -2,8 +2,8 @@ import type {
   WebSocketFactory,
   WebSocketLike,
   WebSocketMessageEventLike,
-} from "@lurkloot/core/webSocket";
-import type { Platform } from "@lurkloot/shared/models";
+} from "@moonly-farm/core/webSocket";
+import type { Platform } from "@moonly-farm/shared/models";
 import { socketProfileFor, type SocketProfileName } from "./socketProfiles";
 
 // A platform socket opens only once its Origin can be rewritten (#792). It

@@ -5,17 +5,17 @@ Issue #452 is measured with credential-free, deterministic controller fixtures. 
 Run the focused extension and CLI matrices from the repository root:
 
 ```bash
-LURKLOOT_TICK_BASELINE=1 pnpm --filter @lurkloot/extension test -- tickBaseline.test.ts
-LURKLOOT_TICK_BASELINE=1 pnpm --filter @lurkloot/cli test -- run.test.ts -t "baseline"
-pnpm --filter @lurkloot/extension exec vitest run tests/twitchCampaignDetailsReuse.test.ts --reporter=dot
-pnpm --filter @lurkloot/extension exec vitest run tests/adapters.test.ts --reporter=dot
+MOONLY_FARM_TICK_BASELINE=1 pnpm --filter @moonly-farm/extension test -- tickBaseline.test.ts
+MOONLY_FARM_TICK_BASELINE=1 pnpm --filter @moonly-farm/cli test -- run.test.ts -t "baseline"
+pnpm --filter @moonly-farm/extension exec vitest run tests/twitchCampaignDetailsReuse.test.ts --reporter=dot
+pnpm --filter @moonly-farm/extension exec vitest run tests/adapters.test.ts --reporter=dot
 ```
 
 To stream every opted-in JSON record even when its test passes, run the focused files directly:
 
 ```bash
-LURKLOOT_TICK_BASELINE=1 pnpm --filter @lurkloot/extension exec vitest run tests/tickBaseline.test.ts --disableConsoleIntercept --reporter=dot
-LURKLOOT_TICK_BASELINE=1 pnpm --filter @lurkloot/cli exec vitest run tests/run.test.ts -t "baseline" --disableConsoleIntercept --reporter=dot
+MOONLY_FARM_TICK_BASELINE=1 pnpm --filter @moonly-farm/extension exec vitest run tests/tickBaseline.test.ts --disableConsoleIntercept --reporter=dot
+MOONLY_FARM_TICK_BASELINE=1 pnpm --filter @moonly-farm/cli exec vitest run tests/run.test.ts -t "baseline" --disableConsoleIntercept --reporter=dot
 ```
 
 Each `TICK_BASELINE` line is JSON containing the host, provider, scenario, aggregate work counts, and controlled-clock durations. Normal test runs do not print these records.

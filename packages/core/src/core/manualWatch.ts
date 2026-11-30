@@ -3,7 +3,7 @@ import type {
   ManualWatchState,
   Platform,
   SchedulerState,
-} from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/models";
 import { isTimestampStale } from "./timestamps";
 
 // How long a manual-watch report counts after it was checked.

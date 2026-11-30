@@ -1,4 +1,4 @@
-// The one HTTP client the app UI talks to `lurkloot serve` through. The popup
+// The one HTTP client the app UI talks to `moonly-farm serve` through. The popup
 // adapter and the Accounts view both use it, so the access token is asked for,
 // kept and sent in one place.
 //
@@ -34,7 +34,7 @@ export interface TokenStore {
   clear(): void;
 }
 
-export const TOKEN_STORAGE_KEY = "lurkloot.app.serveToken";
+export const TOKEN_STORAGE_KEY = "moonly-farm.app.serveToken";
 
 export function sessionTokenStore(storage: Storage = sessionStorage): TokenStore {
   // The token in memory as well: if storage refuses it (quota, a locked-down

@@ -1,5 +1,5 @@
-import type { EngineSettings, Platform, SchedulerState } from "@lurkloot/shared/models";
-import type { EventEmitter } from "@lurkloot/shared/events";
+import type { EngineSettings, Platform, SchedulerState } from "@moonly-farm/shared/models";
+import type { EventEmitter } from "@moonly-farm/shared/events";
 import type { PlatformAdapter } from "../platforms/adapter";
 import type { DiscoverySignalController } from "../core/discoverySignals";
 import { PLATFORMS } from "./constants";
@@ -7,7 +7,7 @@ import { type ControllerSlices, lateBound } from "./context";
 import type { BackgroundHostPorts } from "./hostPorts";
 import type { StateTransaction } from "./stateTransaction";
 import type { ControllerCalls, DiscoverySignalRefreshRequest } from "./types";
-import { errorMessage } from "@lurkloot/shared/errors";
+import { errorMessage } from "@moonly-farm/shared/errors";
 
 // Discovery-signal controllers and the refreshes they request.
 export function createDiscoverySignals<S extends EngineSettings>(

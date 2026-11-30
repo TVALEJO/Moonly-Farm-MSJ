@@ -8,12 +8,12 @@ import {
   createDemoPopupAdapter,
   screenshotVariant,
   type PopupAdapter,
-} from "@lurkloot/popup-ui";
-import { buildSettingsExportPayload } from "@lurkloot/shared/settingsExport";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
+} from "@moonly-farm/popup-ui";
+import { buildSettingsExportPayload } from "@moonly-farm/shared/settingsExport";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
 import { resetCatalogTracking, waitForCatalog } from "./helpers/popupCatalog";
 
-vi.mock("@lurkloot/locales", async (importOriginal) =>
+vi.mock("@moonly-farm/locales", async (importOriginal) =>
   (await import("./helpers/popupCatalog")).delayedLocales(importOriginal),
 );
 
@@ -28,7 +28,7 @@ const labels: Record<string, string> = {
   settingsImportConfirm: "This replaces your current settings.",
   settingsImportCancel: "Cancel",
   settingsImportConfirmButton: "Choose file and import",
-  settingsImportFailed: "That file isn't a valid Lurkloot settings export.",
+  settingsImportFailed: "That file isn't a valid Moonly Farm settings export.",
 };
 
 let root: Root | undefined;
@@ -139,7 +139,7 @@ describe("settings export/import", () => {
     expect(importSettings).toHaveBeenCalledTimes(1);
     expect(container.textContent).not.toContain("This replaces your current settings.");
     expect(container.textContent).not.toContain(
-      "That file isn't a valid Lurkloot settings export.",
+      "That file isn't a valid Moonly Farm settings export.",
     );
 
     // Confirms the imported settings were actually applied through the normal
@@ -161,7 +161,7 @@ describe("settings export/import", () => {
     act(() => byText(container, "Import settings").click());
     await act(async () => byText(container, "Choose file and import").click());
 
-    expect(container.textContent).toContain("That file isn't a valid Lurkloot settings export.");
+    expect(container.textContent).toContain("That file isn't a valid Moonly Farm settings export.");
   });
 
   it("opens the file picker but does not save settings when the user cancels it", async () => {
@@ -179,7 +179,7 @@ describe("settings export/import", () => {
     expect(saveSettingsCalls(sentMessages)).toHaveLength(0);
     expect(container.textContent).toContain("This replaces your current settings.");
     expect(container.textContent).not.toContain(
-      "That file isn't a valid Lurkloot settings export.",
+      "That file isn't a valid Moonly Farm settings export.",
     );
   });
 });

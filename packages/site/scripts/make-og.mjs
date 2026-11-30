@@ -1,5 +1,5 @@
 // Render the social card with local assets: no external fonts or network.
-// From repo root: pnpm --filter @lurkloot/site exec node scripts/make-og.mjs
+// From repo root: pnpm --filter @moonly-farm/site exec node scripts/make-og.mjs
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
@@ -26,7 +26,7 @@ h1 span { color: #a6a6a6; }
 p { color: #aaa; font-size: 23px; margin-top: 27px; }
 footer { display: flex; justify-content: space-between; border-top: 1px solid #383838; margin-top: 42px; padding-top: 22px; font-size: 16px; }
 footer span:last-child { color: #aaa; }
-</style></head><body><header>${logo}Lurkloot</header>
+</style></head><body><header>${logo}Moonly Farm</header>
 <h1>Your drops.<br><span>On autopilot.</span></h1>
 <p>Automatic rewards on Twitch + Kick. Supports selected Twitch extensions.</p>
 <footer><span>Less watching. More rewards.</span><span>Free &amp; open source.</span></footer>

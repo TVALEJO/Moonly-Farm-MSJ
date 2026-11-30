@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   twitchExtensionProviders,
   twitchExtensionProvider,
-} from "@lurkloot/core/extensions/registry";
+} from "@moonly-farm/core/extensions/registry";
 
 describe("tabless Twitch Extension registry", () => {
   it("resolves only supported provider IDs", () => {

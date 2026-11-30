@@ -7,13 +7,13 @@ import {
   mergeSettings,
   overlaySettingsPatch,
   type SettingsPatch,
-} from "@lurkloot/shared/settings";
-import { migrateSettings } from "@lurkloot/shared/settingsSchema";
-import { defaultRewardFilter } from "@lurkloot/shared/rewardFilter";
+} from "@moonly-farm/shared/settings";
+import { migrateSettings } from "@moonly-farm/shared/settingsSchema";
+import { defaultRewardFilter } from "@moonly-farm/shared/rewardFilter";
 import {
   buildSettingsExportPayload,
   parseSettingsImportPayload,
-} from "@lurkloot/shared/settingsExport";
+} from "@moonly-farm/shared/settingsExport";
 
 describe("engine settings", () => {
   // The tab-policy fields (mute / keep-unmuted / auto-close / ad focus) and the

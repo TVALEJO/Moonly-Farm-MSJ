@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createRequire } from "node:module";
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { loadCatalog } from "@lurkloot/locales";
+import { loadCatalog } from "@moonly-farm/locales";
 import {
   effectiveLocale,
   isRtlLocale,
@@ -10,16 +10,16 @@ import {
   normalizeBrowserLocale,
   translateFromCatalogs,
   type MessageCatalog,
-} from "@lurkloot/shared/i18n";
+} from "@moonly-farm/shared/i18n";
 import {
   LOCALES as STORE_LOCALES,
   SCREENSHOTS as STORE_SCREENSHOTS,
   // @ts-expect-error The store profile is an executable JavaScript module.
-} from "../scripts/store/lurkloot.mjs";
+} from "../scripts/store/moonly-farm.mjs";
 
-// Catalogs live in the single-source @lurkloot/locales package as <locale>.json.
+// Catalogs live in the single-source @moonly-farm/locales package as <locale>.json.
 const messagesDir = dirname(
-  createRequire(import.meta.url).resolve("@lurkloot/locales/messages/en.json"),
+  createRequire(import.meta.url).resolve("@moonly-farm/locales/messages/en.json"),
 );
 const localeCodes = () =>
   readdirSync(messagesDir)
@@ -163,11 +163,11 @@ describe("i18n", () => {
       authBrowserProfileBlocked:
         "Kick rejected this browser profile. Signing in alone may not resolve it.",
       authCredentialCheckUnavailable:
-        "Your browser session could not be checked. Lurkloot will retry automatically.",
+        "Your browser session could not be checked. Moonly Farm will retry automatically.",
       authNetworkTemporarilyUnavailable:
-        "The network is temporarily unavailable. Lurkloot will retry automatically.",
+        "The network is temporarily unavailable. Moonly Farm will retry automatically.",
       authPlatformTemporarilyUnavailable:
-        "The platform is temporarily unavailable. Lurkloot will retry automatically.",
+        "The platform is temporarily unavailable. Moonly Farm will retry automatically.",
     };
     const english = readCatalog("en");
 
@@ -451,7 +451,7 @@ describe("i18n", () => {
   it("localizes the manual watch-tab close pause in every catalog", () => {
     const englishMessages: Record<string, string> = {
       automationPausedTabClosed: "Paused — tab closed",
-      watchTabClosedPauseDetail: "You closed the farming tab, so Lurkloot stopped farming here.",
+      watchTabClosedPauseDetail: "You closed the farming tab, so Moonly Farm stopped farming here.",
       resumeFarming: "Resume farming",
       activityReasonManualTabClose: "farming tab closed",
     };

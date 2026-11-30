@@ -5,7 +5,7 @@ import type {
   CategorySelection,
   ExtensionSettings,
   Platform,
-} from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/models";
 import { GAME_ACCENTS, PLATFORMS } from "./constants";
 import { useT } from "./context";
 import { initials } from "./format";

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import type { DropCampaign } from "@lurkloot/shared/models";
-import { mergeSettings } from "@lurkloot/shared/settings";
+import type { DropCampaign } from "@moonly-farm/shared/models";
+import { mergeSettings } from "@moonly-farm/shared/settings";
 import { PlatformCategorySettings } from "../../popup-ui/src/settingsPlatform";
 import { gameItemsFromCampaigns } from "../../popup-ui/src/viewModels";
 

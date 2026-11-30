@@ -1,5 +1,5 @@
 import { createTwitchExtensionGrantCompletion } from "../src/extensions/grantCompletion";
-import { KickRealtimeConnection, kickRealtimePost } from "@lurkloot/core/kick/realtime";
+import { KickRealtimeConnection, kickRealtimePost } from "@moonly-farm/core/kick/realtime";
 import { createSocketHostFactory } from "../src/core/socketHostFactory";
 import { SOCKET_HOST_PATH } from "../src/core/socketHost";
 import { installChatBot } from "../src/chatbot/bot";
@@ -18,34 +18,34 @@ import {
   saveState,
   saveTwitchIntegrity,
 } from "../src/core/storage";
-import type { RuntimeMessage, RuntimeSnapshot } from "@lurkloot/shared/messages";
+import type { RuntimeMessage, RuntimeSnapshot } from "@moonly-farm/shared/messages";
 import { createBrowserTabs, liveBrowserTabApi } from "../src/core/tabs";
 import { createExtensionTabPorts } from "../src/core/tabPorts";
 import { inspectKickDocument } from "../src/core/kickPageDocument";
-import { createTabRegistry } from "@lurkloot/core/tabRegistry";
+import { createTabRegistry } from "@moonly-farm/core/tabRegistry";
 import {
   createBackgroundAlarmListener,
   createBackgroundController,
   EXTENSION_CAPABILITIES,
-} from "@lurkloot/core/controller";
+} from "@moonly-farm/core/controller";
 import { createAlarmJobScheduler } from "../src/core/jobs";
-import { resolveCompatibility } from "@lurkloot/core";
-import { applySettingsPatch } from "@lurkloot/shared/settings";
-import { effectiveLocale, translateFromCatalogs, type MessageCatalog } from "@lurkloot/shared/i18n";
-import { loadCatalog } from "@lurkloot/locales";
-import type { ExtensionSettings, Platform, SupportedLocale } from "@lurkloot/shared/models";
+import { resolveCompatibility } from "@moonly-farm/core";
+import { applySettingsPatch } from "@moonly-farm/shared/settings";
+import { effectiveLocale, translateFromCatalogs, type MessageCatalog } from "@moonly-farm/shared/i18n";
+import { loadCatalog } from "@moonly-farm/locales";
+import type { ExtensionSettings, Platform, SupportedLocale } from "@moonly-farm/shared/models";
 import { driverRewardEvent, type DriverReward } from "../src/extensions/rewardEvents";
-import { withActivityDiagnostics } from "@lurkloot/core/activityDiagnostics";
-import type { EventEmitter, EngineEvent } from "@lurkloot/shared/events";
-import type { WebSocketFactory, WebSocketLike } from "@lurkloot/core/webSocket";
+import { withActivityDiagnostics } from "@moonly-farm/core/activityDiagnostics";
+import type { EventEmitter, EngineEvent } from "@moonly-farm/shared/events";
+import type { WebSocketFactory, WebSocketLike } from "@moonly-farm/core/webSocket";
 import {
   createKickFetcher,
   KickAdapter,
   KickClaimState,
   KickDiscoveryState,
   KickPageContextRecoveryTracker,
-} from "@lurkloot/core/kick";
-import { TwitchAdapter, TwitchDiscoveryState } from "@lurkloot/core/twitch";
+} from "@moonly-farm/core/kick";
+import { TwitchAdapter, TwitchDiscoveryState } from "@moonly-farm/core/twitch";
 import { isMinorOrMajorBump } from "../src/core/version";
 import { armOnboardingForLifecycle } from "../src/core/onboarding";
 import { savePendingChangelogVersion } from "../src/core/updateNotice";
@@ -194,7 +194,7 @@ let platformWebSocket: WebSocketFactory = createAdmittedWebSocketFactory(
 );
 
 // Moonly Farm: el documento offscreen es uno solo y lo comparten el socket host
-// de Lurkloot y el audio del Chat IA. Mientras el bot está conectado a un live
+// de Moonly Farm y el audio del Chat IA. Mientras el bot está conectado a un live
 // no se cierra; en su lugar se le pide al documento que rehaga su Worker.
 async function sharedDocumentOpen(): Promise<boolean> {
   return (
@@ -666,7 +666,7 @@ export default defineBackground(() => {
     await reconcileExtensions();
   });
 
-  // Las alarmas del Chat IA (kac-*) no son trabajos de Lurkloot: runBackgroundJob las ignora.
+  // Las alarmas del Chat IA (kac-*) no son trabajos de Moonly Farm: runBackgroundJob las ignora.
   browser.alarms.onAlarm.addListener(createBackgroundAlarmListener(controller));
 
   async function reconsiderTab(tabId: number, url: string | undefined): Promise<void> {

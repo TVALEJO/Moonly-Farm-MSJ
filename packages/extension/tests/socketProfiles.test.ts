@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { TWITCH_IRC_CLIENT_COMMANDS, TWITCH_IRC_URL } from "@lurkloot/core/twitch/chatPresence";
+import { TWITCH_IRC_CLIENT_COMMANDS, TWITCH_IRC_URL } from "@moonly-farm/core/twitch/chatPresence";
 import { forwardedFrame, socketProfileFor } from "../src/core/socketProfiles";
 
 const CENTRIFUGO_URL = "wss://realtime.us-west-2.platform.kick.com/connection/websocket";

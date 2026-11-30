@@ -1,29 +1,29 @@
 {
-  "name": "@lurkloot/cli",
+  "name": "@moonly-farm/cli",
   "license": "Apache-2.0",
   "type": "module",
   "private": true,
   "bin": {
-    "lurkloot": "./dist/index.mjs"
+    "moonly-farm": "./dist/index.mjs"
   },
   "scripts": {
     "build": "pnpm run build:bundle && pnpm run build:app",
     "build:bundle": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node22 --main-fields=module,main --outfile=dist/index.mjs --external:cycletls --external:ws",
-    "build:app": "pnpm --filter @lurkloot/app-ui build && node scripts/copyAppUi.mjs",
+    "build:app": "pnpm --filter @moonly-farm/app-ui build && node scripts/copyAppUi.mjs",
     "cli": "pnpm build && node dist/index.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
   "dependencies": {
-    "@lurkloot/core": "workspace:*",
-    "@lurkloot/shared": "workspace:*",
+    "@moonly-farm/core": "workspace:*",
+    "@moonly-farm/shared": "workspace:*",
     "cycletls": "^2.0.5",
     "jsonc-parser": "^3.3.1",
     "ws": "8.22.2",
     "yargs": "^18.0.0"
   },
   "devDependencies": {
-    "@lurkloot/app-ui": "workspace:*",
+    "@moonly-farm/app-ui": "workspace:*",
     "@types/node": "^24.0.0",
     "@types/ws": "8.18.2",
     "@types/yargs": "^17.0.33",

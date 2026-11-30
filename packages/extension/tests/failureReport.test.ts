@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { buildFailureReport } from "@lurkloot/shared/failureReport";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
-import { DEFAULT_CRITICAL_HEALTH } from "@lurkloot/shared/criticalHealth";
-import type { CriticalHealthState } from "@lurkloot/shared/criticalHealth";
-import type { ActivityHistoryRecord } from "@lurkloot/shared/events";
-import type { SchedulerState } from "@lurkloot/shared/models";
-import { DEFAULT_STATE } from "@lurkloot/core/defaults";
+import { buildFailureReport } from "@moonly-farm/shared/failureReport";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
+import { DEFAULT_CRITICAL_HEALTH } from "@moonly-farm/shared/criticalHealth";
+import type { CriticalHealthState } from "@moonly-farm/shared/criticalHealth";
+import type { ActivityHistoryRecord } from "@moonly-farm/shared/events";
+import type { SchedulerState } from "@moonly-farm/shared/models";
+import { DEFAULT_STATE } from "@moonly-farm/core/defaults";
 
 const FLAGGED: CriticalHealthState = {
   ...DEFAULT_CRITICAL_HEALTH,

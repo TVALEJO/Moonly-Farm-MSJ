@@ -449,7 +449,7 @@ describe("snapshot and stamp", () => {
     const dir = temporaryDirectory();
     await main(["snapshot", "--locales", "en", "--out", dir], env, {
       output: () => {},
-      profileApp: "lurkloot",
+      profileApp: "moonly-farm",
       openBrowser: async (options: { profileApp: string }) => {
         profileApp = options.profileApp;
         return fakeSession();
@@ -462,7 +462,7 @@ describe("snapshot and stamp", () => {
       finishBrowser: async () => {},
     });
 
-    expect(profileApp).toBe("lurkloot");
+    expect(profileApp).toBe("moonly-farm");
   });
 
   it("will not snapshot without being told which languages", async () => {

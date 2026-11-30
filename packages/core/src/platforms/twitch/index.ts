@@ -7,10 +7,10 @@ import type {
   DropReward,
   PlatformAuthHealth,
   WatchSession,
-} from "@lurkloot/shared/models";
-import type { EventEmitter } from "@lurkloot/shared/events";
-import { safeHttpsUrl } from "@lurkloot/shared/rewardEvents";
-import type { LogLevel } from "@lurkloot/shared/logging";
+} from "@moonly-farm/shared/models";
+import type { EventEmitter } from "@moonly-farm/shared/events";
+import { safeHttpsUrl } from "@moonly-farm/shared/rewardEvents";
+import type { LogLevel } from "@moonly-farm/shared/logging";
 import { authHealthFromError, SafeFetchError } from "../../core/fetchError";
 import type { TwitchIntegrityRequest } from "../../core/tabRegistry";
 import type { TwitchIntegrity } from "../../core/twitchIntegrity";
@@ -77,7 +77,7 @@ import {
   type TwitchRewardGroupSelf,
 } from "./rewardCampaigns";
 import type { TwitchInventoryCapability } from "./inventory/types";
-import { errorMessage } from "@lurkloot/shared/errors";
+import { errorMessage } from "@moonly-farm/shared/errors";
 
 export { createTwitchInventory } from "./inventory/factory";
 export type { TwitchInventoryCapability } from "./inventory/types";
@@ -1449,7 +1449,7 @@ export class TwitchAdapter implements PlatformAdapter {
         diagnostic(
           this.emit,
           "warn",
-          `Twitch reported reward group status ${self.status}, which LurkLoot does not know; groups in it are not farmed`,
+          `Twitch reported reward group status ${self.status}, which Moonly Farm does not know; groups in it are not farmed`,
           "twitch",
         );
       }
@@ -3546,7 +3546,7 @@ export class TwitchAdapter implements PlatformAdapter {
     diagnostic(
       this.emit,
       "warn",
-      `Cannot claim "${reward.name}" yet — Twitch granted nothing because ${campaign.name}'s game account is not linked. Link it at ${url} and LurkLoot will claim it.`,
+      `Cannot claim "${reward.name}" yet — Twitch granted nothing because ${campaign.name}'s game account is not linked. Link it at ${url} and Moonly Farm will claim it.`,
       "twitch",
     );
   }

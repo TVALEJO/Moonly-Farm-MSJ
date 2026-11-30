@@ -2,8 +2,8 @@ import {
   twitchExtensionProviderOrigins,
   twitchExtensionProviders,
   twitchExtensionProvider,
-} from "@lurkloot/core/extensions/registry";
-import type { TwitchExtensionProviderId } from "@lurkloot/shared/models";
+} from "@moonly-farm/core/extensions/registry";
+import type { TwitchExtensionProviderId } from "@moonly-farm/shared/models";
 
 interface IntentStorage {
   get(key: string): Promise<Record<string, unknown>>;

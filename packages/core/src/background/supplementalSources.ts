@@ -1,4 +1,4 @@
-import type { EngineSettings } from "@lurkloot/shared/models";
+import type { EngineSettings } from "@moonly-farm/shared/models";
 import type { BackgroundHostPorts, SupplementalSourcesPort } from "./hostPorts";
 import type { TickEffectExecutor } from "./tickEffects";
 import type { ControllerCalls } from "./types";

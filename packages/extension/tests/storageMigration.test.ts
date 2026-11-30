@@ -1,4 +1,4 @@
-import type { LegacyEventLogEntry } from "@lurkloot/shared/events";
+import type { LegacyEventLogEntry } from "@moonly-farm/shared/events";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => {
@@ -26,8 +26,8 @@ vi.mock("../src/core/activityStorage", () => ({
 }));
 
 import { DEFAULT_STATE, loadState, resetStorage, saveState } from "../src/core/storage";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
-import { withSchemaVersion } from "@lurkloot/shared/settingsSchema";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
+import { withSchemaVersion } from "@moonly-farm/shared/settingsSchema";
 
 const legacyEvents: LegacyEventLogEntry[] = [
   {

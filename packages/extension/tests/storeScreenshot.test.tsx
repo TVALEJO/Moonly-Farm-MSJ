@@ -10,10 +10,10 @@ import {
   StoreScreenshot,
   screenshotVariant,
   variantShowsPopup,
-} from "@lurkloot/popup-ui";
+} from "@moonly-farm/popup-ui";
 import { resetCatalogTracking, waitForCatalog } from "./helpers/popupCatalog";
 
-vi.mock("@lurkloot/locales", async (importOriginal) =>
+vi.mock("@moonly-farm/locales", async (importOriginal) =>
   (await import("./helpers/popupCatalog")).delayedLocales(importOriginal),
 );
 

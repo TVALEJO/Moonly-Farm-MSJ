@@ -5,15 +5,15 @@ import type {
   LanguageOverride,
   Platform,
   PriorityMode,
-} from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/models";
 import {
   POLL_INTERVAL_MAX_MINUTES,
   POLL_INTERVAL_MIN_MINUTES,
   type SettingsPatch,
   WATCH_STREAK_TUNING_BOUNDS,
   type WatchStreakTuning,
-} from "@lurkloot/shared/settings";
-import { LOCALE_OPTIONS } from "@lurkloot/shared/i18n";
+} from "@moonly-farm/shared/settings";
+import { LOCALE_OPTIONS } from "@moonly-farm/shared/i18n";
 import { PLATFORMS } from "./constants";
 import { Pill } from "./primitives";
 import {
@@ -27,7 +27,7 @@ import { PlatformExcludedChannels } from "./settingsPlatform";
 import { RewardFilterFields, UnlinkedCampaignsField } from "./rewardFilterMenu";
 import { PlatformCompatibilitySettings } from "./compatibilitySettings";
 import { WatchSourcePriority, WATCH_SOURCE_NAME_KEYS } from "./watchSourcePriority";
-import { DEFAULT_WATCH_SOURCE_PRIORITY } from "@lurkloot/shared/watchSources";
+import { DEFAULT_WATCH_SOURCE_PRIORITY } from "@moonly-farm/shared/watchSources";
 import type {
   SettingsEntryNode,
   SettingsGroupNode,

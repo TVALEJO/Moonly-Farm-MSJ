@@ -20,9 +20,9 @@ import { applyProviderOptionalPermissions } from "./src/extensions/manifest";
 
 // Native `_locales` are required by the manifest's localized store listing
 // (default_locale + __MSG__). They are not committed; we materialize them from
-// the single source of truth, the @lurkloot/locales package, at build time.
+// the single source of truth, the @moonly-farm/locales package, at build time.
 const messagesDir = dirname(
-  createRequire(import.meta.url).resolve("@lurkloot/locales/messages/en.json"),
+  createRequire(import.meta.url).resolve("@moonly-farm/locales/messages/en.json"),
 );
 
 // The application version is declared only in the repository root manifest
@@ -125,7 +125,7 @@ export default defineConfig({
     },
     browser_specific_settings: {
       gecko: {
-        id: "lurkloot@jamezrin.name",
+        id: "moonly-farm@TVAlejo20.name",
         strict_min_version: "140.0",
         data_collection_permissions: {
           required: ["none"],
@@ -134,7 +134,7 @@ export default defineConfig({
     },
   }),
   // The sources zip is what Firefox Add-ons reviewers rebuild the add-on from,
-  // so it is rooted at the workspace: the extension bundles @lurkloot/core,
+  // so it is rooted at the workspace: the extension bundles @moonly-farm/core,
   // shared, locales and popup-ui, and the lockfile pins every dependency.
   // BUILDING.md carries the rebuild commands. includeSources is the allowlist
   // of build inputs WXT globs, so a local zip can never pick up untracked files

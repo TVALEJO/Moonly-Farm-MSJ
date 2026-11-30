@@ -94,4 +94,4 @@ export function authHealthFromError(
   }
   return undefined;
 }
-import type { PlatformAuthHealth } from "@lurkloot/shared/models";
+import type { PlatformAuthHealth } from "@moonly-farm/shared/models";

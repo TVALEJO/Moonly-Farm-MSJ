@@ -1,4 +1,4 @@
-import type { ChannelCandidate, DropCampaign, DropReward } from "@lurkloot/shared/models";
+import type { ChannelCandidate, DropCampaign, DropReward } from "@moonly-farm/shared/models";
 
 interface KickCampaignResponse {
   data?: KickCampaign[] | KickCampaignBuckets;

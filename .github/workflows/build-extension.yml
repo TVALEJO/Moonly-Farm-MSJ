@@ -50,7 +50,7 @@ jobs:
       - name: Prepare signer from the trusted integrity-pinned lockfile
         run: |
           pnpm install --frozen-lockfile --ignore-scripts
-          pnpm --filter lurkloot deploy --legacy --dev signer
+          pnpm --filter moonly-farm deploy --legacy --dev signer
           test "$(node -p "require('$GITHUB_WORKSPACE/signer/node_modules/crx3/package.json').version")" = 2.0.0
           tar -czf signer.tar.gz signer
           sha256sum signer.tar.gz > SIGNER_SHA256
@@ -104,20 +104,20 @@ jobs:
             (cd "$directory" && find . -type f -print0 | sort -z | xargs -0 zip -X -q "$GITHUB_WORKSPACE/$destination")
             rm -rf "$directory"
           }
-          normalize_zip "$chrome_zip" "release-assets/lurkloot-$version-chrome.zip"
-          normalize_zip "$firefox_zip" "release-assets/lurkloot-$version-firefox.zip"
-          normalize_zip "$sources_zip" "release-assets/lurkloot-$version-firefox-sources.zip"
+          normalize_zip "$chrome_zip" "release-assets/moonly-farm-$version-chrome.zip"
+          normalize_zip "$firefox_zip" "release-assets/moonly-farm-$version-firefox.zip"
+          normalize_zip "$sources_zip" "release-assets/moonly-farm-$version-firefox-sources.zip"
       - name: Rebuild the Firefox add-on from its sources archive
         # Firefox Add-ons reviewers rebuild the add-on from this archive and reject a mismatch.
         shell: bash
         run: |
           version=$(node -p "require('./package.json').version")
           scripts/check-firefox-sources.sh \
-            "release-assets/lurkloot-$version-firefox-sources.zip" \
-            "release-assets/lurkloot-$version-firefox.zip"
+            "release-assets/moonly-farm-$version-firefox-sources.zip" \
+            "release-assets/moonly-farm-$version-firefox.zip"
       - name: Checksum unsigned build output
         working-directory: release-assets
-        run: sha256sum lurkloot-* > UNSIGNED_SHA256SUMS
+        run: sha256sum moonly-farm-* > UNSIGNED_SHA256SUMS
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ inputs.artifact_name }}-unsigned
@@ -169,25 +169,25 @@ jobs:
           CRX_PRIVATE_KEY: ${{ secrets.CRX_PRIVATE_KEY }}
         run: |
           test -n "$CRX_PRIVATE_KEY" || { echo "CRX_PRIVATE_KEY is not configured" >&2; exit 1; }
-          key="$RUNNER_TEMP/lurkloot.pem"
-          trap 'rm -f "$RUNNER_TEMP/lurkloot.pem"' EXIT
+          key="$RUNNER_TEMP/moonly-farm.pem"
+          trap 'rm -f "$RUNNER_TEMP/moonly-farm.pem"' EXIT
           printf '%s' "$CRX_PRIVATE_KEY" > "$key"
           unset CRX_PRIVATE_KEY
-          chrome_zip=$(find release-assets -maxdepth 1 -name 'lurkloot-*-chrome.zip' -print -quit)
+          chrome_zip=$(find release-assets -maxdepth 1 -name 'moonly-farm-*-chrome.zip' -print -quit)
           test -n "$chrome_zip"
-          version=${chrome_zip#release-assets/lurkloot-}
+          version=${chrome_zip#release-assets/moonly-farm-}
           version=${version%-chrome.zip}
           mkdir chrome-mv3
           unzip -q "$chrome_zip" -d chrome-mv3
           # GitHub's Ubuntu runner permits a root network namespace. The signer and
           # key exist before entry, so this performs no image/package acquisition.
           sudo unshare --net --mount-proc -- \
-            node signer/node_modules/crx3/bin/crx3.js -p "$key" -o "release-assets/lurkloot-$version-chrome.crx" -- chrome-mv3
+            node signer/node_modules/crx3/bin/crx3.js -p "$key" -o "release-assets/moonly-farm-$version-chrome.crx" -- chrome-mv3
       - name: Generate checksums
         working-directory: release-assets
         run: |
           rm UNSIGNED_SHA256SUMS
-          sha256sum lurkloot-* > SHA256SUMS
+          sha256sum moonly-farm-* > SHA256SUMS
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ inputs.artifact_name }}
@@ -199,4 +199,4 @@ jobs:
           ARTIFACT_NAME: ${{ inputs.artifact_name }}
           SIGN_CRX: ${{ inputs.sign_crx }}
         run: |
-          printf '## Extension artifacts\n\n- Artifact: `%s`\n- Signed CRX: `%s`\n- Chrome ZIP: `%s`\n' "$ARTIFACT_NAME" "$SIGN_CRX" "$(find release-assets -maxdepth 1 -name 'lurkloot-*-chrome.zip' -printf '%f' -quit)" >> "$GITHUB_STEP_SUMMARY"
+          printf '## Extension artifacts\n\n- Artifact: `%s`\n- Signed CRX: `%s`\n- Chrome ZIP: `%s`\n' "$ARTIFACT_NAME" "$SIGN_CRX" "$(find release-assets -maxdepth 1 -name 'moonly-farm-*-chrome.zip' -printf '%f' -quit)" >> "$GITHUB_STEP_SUMMARY"

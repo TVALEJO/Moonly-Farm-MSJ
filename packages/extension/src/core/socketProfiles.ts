@@ -1,6 +1,6 @@
-import { TWITCH_IRC_CLIENT_COMMANDS } from "@lurkloot/core/twitch/chatPresence";
-import { twitchExtensionProvider } from "@lurkloot/core/extensions/registry";
-import type { Platform } from "@lurkloot/shared/models";
+import { TWITCH_IRC_CLIENT_COMMANDS } from "@moonly-farm/core/twitch/chatPresence";
+import { twitchExtensionProvider } from "@moonly-farm/core/extensions/registry";
+import type { Platform } from "@moonly-farm/shared/models";
 import { KICK_SOCKET_ORIGIN, PUSHER_SOCKET_ORIGIN, TWITCH_SOCKET_ORIGIN } from "./platformHosts";
 
 // The platform sockets the extension may open, each with the host permission

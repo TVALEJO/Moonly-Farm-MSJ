@@ -1,17 +1,17 @@
 import { describe, expect, it, vi } from "vitest";
-import type { DiagnosticEvent } from "@lurkloot/shared/events";
-import type { ChannelCandidate } from "@lurkloot/shared/models";
-import { PendingDiscoverySignalDiagnostics } from "@lurkloot/core/discoverySignals";
+import type { DiagnosticEvent } from "@moonly-farm/shared/events";
+import type { ChannelCandidate } from "@moonly-farm/shared/models";
+import { PendingDiscoverySignalDiagnostics } from "@moonly-farm/core/discoverySignals";
 import type {
   DiscoverySignalController,
   DiscoverySignalTarget,
-} from "@lurkloot/core/discoverySignals";
-import type { WebSocketLike, WebSocketMessageEventLike } from "@lurkloot/core/webSocket";
-import { buildMinuteWatchedEvent, buildSpadeInput, gzipBase64 } from "@lurkloot/core/twitch/watch";
-import { createTwitchGqlTransport } from "@lurkloot/core/twitch";
-import { createKickFetcher } from "@lurkloot/core/kick";
-import { KICK_GLOBAL_SETTINGS_URL, KickWatcher } from "@lurkloot/core/kick/watch";
-import { PendingWatcherDiagnostics } from "@lurkloot/core/tablessWatch";
+} from "@moonly-farm/core/discoverySignals";
+import type { WebSocketLike, WebSocketMessageEventLike } from "@moonly-farm/core/webSocket";
+import { buildMinuteWatchedEvent, buildSpadeInput, gzipBase64 } from "@moonly-farm/core/twitch/watch";
+import { createTwitchGqlTransport } from "@moonly-farm/core/twitch";
+import { createKickFetcher } from "@moonly-farm/core/kick";
+import { KICK_GLOBAL_SETTINGS_URL, KickWatcher } from "@moonly-farm/core/kick/watch";
+import { PendingWatcherDiagnostics } from "@moonly-farm/core/tablessWatch";
 import { kickAdapter, twitchAdapter } from "./helpers/adapters";
 import { testCompatibility } from "./helpers/compatibility";
 
@@ -1078,7 +1078,7 @@ describe("adapter-created twitch watcher diagnostics", () => {
 
 describe("pending watcher diagnostics", () => {
   it("stamps each event when it is pushed, not when it is drained", async () => {
-    const { PendingWatcherDiagnostics } = await import("@lurkloot/core/tablessWatch");
+    const { PendingWatcherDiagnostics } = await import("@moonly-farm/core/tablessWatch");
     vi.useFakeTimers();
     try {
       vi.setSystemTime(new Date("2026-10-09T12:00:00.000Z"));

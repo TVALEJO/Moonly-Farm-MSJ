@@ -1,5 +1,5 @@
-import { translateFromCatalogs, type MessageCatalog } from "@lurkloot/shared/i18n";
-import type { LanguageOverride } from "@lurkloot/shared/models";
+import { translateFromCatalogs, type MessageCatalog } from "@moonly-farm/shared/i18n";
+import type { LanguageOverride } from "@moonly-farm/shared/models";
 import type { TFunction } from "./types";
 
 export interface TranslatorOptions {

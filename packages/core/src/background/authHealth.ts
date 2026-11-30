@@ -1,5 +1,5 @@
-import type { EngineSettings, Platform, PlatformAuthHealth } from "@lurkloot/shared/models";
-import type { EngineEvent } from "@lurkloot/shared/events";
+import type { EngineSettings, Platform, PlatformAuthHealth } from "@moonly-farm/shared/models";
+import type { EngineEvent } from "@moonly-farm/shared/events";
 import { INTEGRITY_REFRESH_TIMEOUT_MS } from "../core/tabRegistry";
 import type { PlatformAdapter } from "../platforms/adapter";
 import { applyPlatformAuthHealth } from "../core/authHealth";

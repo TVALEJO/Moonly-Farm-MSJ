@@ -5,9 +5,9 @@ import {
   KickRealtimeConnection,
   kickRealtimeNegotiation,
   parseKickRealtimeEndpoint,
-} from "@lurkloot/core/kick/realtime";
-import { SafeFetchError } from "@lurkloot/core/fetchError";
-import type { WebSocketLike, WebSocketMessageEventLike } from "@lurkloot/core/webSocket";
+} from "@moonly-farm/core/kick/realtime";
+import { SafeFetchError } from "@moonly-farm/core/fetchError";
+import type { WebSocketLike, WebSocketMessageEventLike } from "@moonly-farm/core/webSocket";
 
 class FakeSocket implements WebSocketLike {
   readyState = 0;

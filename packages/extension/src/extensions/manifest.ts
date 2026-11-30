@@ -1,7 +1,7 @@
 import {
   twitchExtensionProviderOrigins,
   twitchExtensionProviders,
-} from "@lurkloot/core/extensions/registry";
+} from "@moonly-farm/core/extensions/registry";
 
 interface ProviderManifest {
   manifest_version?: number;

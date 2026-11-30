@@ -1,25 +1,25 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { isIPv4, isIPv6, type AddressInfo } from "node:net";
-import type { CoreRuntimeMessage, RuntimeSnapshot } from "@lurkloot/shared/messages";
+import type { CoreRuntimeMessage, RuntimeSnapshot } from "@moonly-farm/shared/messages";
 import type {
   EngineSettings,
   Platform,
   PlatformAuthReasonCode,
   PlatformAuthStatus,
-} from "@lurkloot/shared/models";
-import { errorMessage } from "@lurkloot/shared/errors";
+} from "@moonly-farm/shared/models";
+import { errorMessage } from "@moonly-farm/shared/errors";
 import type { CredentialSource, LocalCredentialHealth } from "../authStore";
 import type { Logger } from "../logger";
 import { CliSettingsStoreError } from "../settingsStore";
 import { serveAppAsset } from "./appAssets";
 
-// `lurkloot serve`'s local HTTP control plane (#975). It carries the popup's
+// `moonly-farm serve`'s local HTTP control plane (#975). It carries the popup's
 // own RuntimeMessage contract to the farming controller, behind a loopback
 // bind, an optional bearer token and a Host check. It never reads credentials:
 // the session view is built from safe health fields only.
 
-export const SERVE_TOKEN_ENV = "LURKLOOT_SERVE_TOKEN";
+export const SERVE_TOKEN_ENV = "MOONLY_FARM_SERVE_TOKEN";
 export const DEFAULT_SERVE_HOST = "127.0.0.1";
 export const DEFAULT_SERVE_PORT = 8420;
 // A token guarding a non-loopback bind must not be guessable.

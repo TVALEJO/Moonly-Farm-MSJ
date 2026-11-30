@@ -1,6 +1,6 @@
-# Contributing to Lurkloot
+# Contributing to Moonly Farm
 
-Thanks for your interest in Lurkloot. Bug reports, translation fixes, documentation, and code changes
+Thanks for your interest in Moonly Farm. Bug reports, translation fixes, documentation, and code changes
 are all welcome.
 
 This guide covers the whole contributor path: reporting an issue, setting up the repository, the
@@ -8,11 +8,11 @@ conventions a pull request has to follow, and the rules that are specific to thi
 
 ## Ways to contribute
 
-- **Report a bug** — [open a bug report](https://github.com/jamezrin/lurkloot/issues/new?template=bug_report.yml)
+- **Report a bug** — [open a bug report](https://github.com/TVAlejo20/Moonly-Farm-MSJ/issues/new?template=bug_report.yml)
   with your browser, platform, and reproduction steps. Never paste passwords, cookies, session
   tokens, or a Twitch `auth-token` into an issue, a pull request, or a log excerpt; redact them
   first.
-- **Suggest a feature** — [open a feature request](https://github.com/jamezrin/lurkloot/issues/new?template=feature_request.yml).
+- **Suggest a feature** — [open a feature request](https://github.com/TVAlejo20/Moonly-Farm-MSJ/issues/new?template=feature_request.yml).
   For anything large, please open the issue before writing code so the approach can be agreed on.
 - **Improve a translation** — see [docs/translations.md](docs/translations.md). Translations are
   generated with AI and native speakers are very welcome to correct them.
@@ -22,17 +22,17 @@ conventions a pull request has to follow, and the rules that are specific to thi
 
 ## Project layout
 
-Lurkloot is a TypeScript pnpm monorepo. The packages under `packages/`:
+Moonly Farm is a TypeScript pnpm monorepo. The packages under `packages/`:
 
 | Package | Import name | What it is |
 | --- | --- | --- |
-| `packages/extension` | `@lurkloot/extension` | The WXT WebExtension shell: entrypoints, browser adapters, and the test suite. |
-| `packages/core` | `@lurkloot/core` | The browser-free farming engine: scheduler, controller, platform adapters and parsers. |
-| `packages/cli` | `@lurkloot/cli` | The headless/Docker runtime built on the same engine. |
-| `packages/popup-ui` | `@lurkloot/popup-ui` | The shared React popup UI, used by the extension and the site demo. |
-| `packages/locales` | `@lurkloot/locales` | Localized message catalogs and the catalog loader. |
-| `packages/shared` | `@lurkloot/shared` | Framework-agnostic contracts: models, settings, messages, logging. |
-| `packages/site` | `@lurkloot/site` | The Astro marketing site. |
+| `packages/extension` | `@moonly-farm/extension` | The WXT WebExtension shell: entrypoints, browser adapters, and the test suite. |
+| `packages/core` | `@moonly-farm/core` | The browser-free farming engine: scheduler, controller, platform adapters and parsers. |
+| `packages/cli` | `@moonly-farm/cli` | The headless/Docker runtime built on the same engine. |
+| `packages/popup-ui` | `@moonly-farm/popup-ui` | The shared React popup UI, used by the extension and the site demo. |
+| `packages/locales` | `@moonly-farm/locales` | Localized message catalogs and the catalog loader. |
+| `packages/shared` | `@moonly-farm/shared` | Framework-agnostic contracts: models, settings, messages, logging. |
+| `packages/site` | `@moonly-farm/site` | The Astro marketing site. |
 
 For how these fit together at runtime — scheduler flow, watch tabs, tabless watching, the Twitch and
 Kick integrations — read [docs/architecture.md](docs/architecture.md) before changing farming
@@ -47,9 +47,9 @@ Fork the repository on GitHub, then clone your fork and add this repository as `
 keep `develop` current:
 
 ```bash
-git clone https://github.com/<your-username>/lurkloot.git
-cd lurkloot
-git remote add upstream https://github.com/jamezrin/lurkloot.git
+git clone https://github.com/<your-username>/moonly-farm.git
+cd moonly-farm
+git remote add upstream https://github.com/TVAlejo20/Moonly-Farm-MSJ.git
 pnpm install
 ```
 
@@ -62,7 +62,7 @@ pnpm dev:site      # Astro site dev server
 ```
 
 WXT launches a browser profile with the extension loaded. Sign in to Twitch or Kick normally in that
-profile — Lurkloot only ever uses an existing signed-in browser session.
+profile — Moonly Farm only ever uses an existing signed-in browser session.
 
 Production builds:
 
@@ -90,7 +90,7 @@ For a change confined to one package, `pnpm test` and `pnpm typecheck` are usual
 tests drive a real browser against local HTML fixtures, so install it once:
 
 ```bash
-pnpm --filter @lurkloot/extension exec playwright install chromium
+pnpm --filter @moonly-farm/extension exec playwright install chromium
 ```
 
 Do not add `--with-deps`: on CI the runner already carries the required system libraries, and it only
@@ -106,7 +106,7 @@ Add focused `*.test.ts` files named after the module under test, such as `schedu
   that make live Twitch or Kick calls.
 - Never assert on the contents of `.github/workflows/**`. Those snapshots break on every unrelated
   workflow edit. Tests for the scripts under `scripts/` are fine and already exist.
-- `packages/extension/tests/coreBoundary.test.ts` fails if `@lurkloot/core` imports WXT or a browser
+- `packages/extension/tests/coreBoundary.test.ts` fails if `@moonly-farm/core` imports WXT or a browser
   global. That boundary is what lets the CLI reuse the engine — keep it intact.
 
 ## Coding conventions
@@ -117,8 +117,8 @@ camelCase for functions and variables, PascalCase for React components and TypeS
 
 Project-specific rules that will otherwise send a pull request back:
 
-- **`@lurkloot/core` stays browser-free.** No WXT imports, no `chrome`/`browser` globals, no DOM.
-- **Cross-package types go in `@lurkloot/shared`** rather than being duplicated per package.
+- **`@moonly-farm/core` stays browser-free.** No WXT imports, no `chrome`/`browser` globals, no DOM.
+- **Cross-package types go in `@moonly-farm/shared`** rather than being duplicated per package.
 - **Platform behavior stays behind `PlatformAdapter`.** Do not put Twitch or Kick parsing logic into
   the scheduler or the UI.
 - **Diagnostics are always English literals.** Never add `diagnostic*` keys to a locale catalog and
@@ -131,17 +131,17 @@ Project-specific rules that will otherwise send a pull request back:
 
 These are product constraints, not just style preferences:
 
-- Do not add features that store credentials, export cookies, or bypass platform detection. Lurkloot
+- Do not add features that store credentials, export cookies, or bypass platform detection. Moonly Farm
   relies on a normal logged-in browser session and visible muted tabs. The headless CLI is the one
   narrow exception (#653): its private auth store, the user-confirmed Export credentials action
   (including Twitch's Kasada session cookie through the optional `k.twitchcdn.net` permission), and
   the CLI minting Twitch web integrity from that cookie. See the security section of `AGENTS.md`.
 - Keep `permissions` and `host_permissions` in `packages/extension/wxt.config.ts` scoped to the
   services already declared, and document any new permission in the pull request description.
-- No telemetry, no Lurkloot account, and no routing of user activity through a Lurkloot server.
+- No telemetry, no Moonly Farm account, and no routing of user activity through a Moonly Farm server.
 
 If you believe you have found a security vulnerability, please report it privately by email to
-[jaime@jamezrin.name](mailto:jaime@jamezrin.name) rather than opening a public issue, and give the maintainer a chance to ship a
+[jaime@TVAlejo20.name](mailto:jaime@TVAlejo20.name) rather than opening a public issue, and give the maintainer a chance to ship a
 fix before disclosing it.
 
 ## Branches and commits
@@ -209,7 +209,7 @@ above.
 
 ## Reference implementations and licensing
 
-Lurkloot is licensed under the [Apache License 2.0](LICENSE), and your contributions are covered by
+Moonly Farm is licensed under the [Apache License 2.0](LICENSE), and your contributions are covered by
 the same license.
 
 The optional, untracked `references/` directory is used locally for snapshots of similar open-source

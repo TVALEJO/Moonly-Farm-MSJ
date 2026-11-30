@@ -29,7 +29,7 @@ const MATCH_STEP = 0.14;
 const FASTEST_STEP = 0.085;
 const BITE_PAUSE_MS = 900;
 const FADE_MS = 500;
-const BEST_KEY = "lurkloot:drop-snake-best";
+const BEST_KEY = "moonly-farm:drop-snake-best";
 const KEYS: Record<string, Direction> = {
   ArrowUp: "up",
   KeyW: "up",

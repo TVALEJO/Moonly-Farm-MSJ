@@ -1,9 +1,9 @@
 {
   "extensionName": {
-    "message": "Lurkloot"
+    "message": "Moonly Farm"
   },
   "extensionStoreName": {
-    "message": "Lurkloot - Farming di drop Twitch e Kick"
+    "message": "Moonly Farm - Farming di drop Twitch e Kick"
   },
   "extensionDescription": {
     "message": "Farma drop di Twitch e Kick tramite normali sessioni del browser, schede visibili e silenziate e una modalità opzionale a basso consumo."
@@ -153,7 +153,7 @@
     "message": "Azione richiesta"
   },
   "queueActionRequiredHint": {
-    "message": "Richiede un abbonamento o un altro passaggio fuori da Lurkloot. Fissare e preferire cambiano solo l’ordine."
+    "message": "Richiede un abbonamento o un altro passaggio fuori da Moonly Farm. Fissare e preferire cambiano solo l’ordine."
   },
   "queueUpcoming": {
     "message": "In arrivo"
@@ -222,7 +222,7 @@
     "message": "Azioni avanzate"
   },
   "settingsSectionAdvancedActionsDescription": {
-    "message": "Importa, esporta o reimposta le impostazioni di Lurkloot."
+    "message": "Importa, esporta o reimposta le impostazioni di Moonly Farm."
   },
   "activityTitle": {
     "message": "Attività"
@@ -303,7 +303,7 @@
     "message": "Mostra il pannello su Twitch e Kick"
   },
   "inPagePanelDescription": {
-    "message": "Aggiunge un pulsante Lurkloot su twitch.tv e kick.com che apre questo popup in un pannello nella pagina."
+    "message": "Aggiunge un pulsante Moonly Farm su twitch.tv e kick.com che apre questo popup in un pannello nella pagina."
   },
   "tipCampaignPriority": {
     "message": "Trascina una campagna per fissarla in cima, o metti una stella a un gioco perché le sue campagne stiano sempre in alto. Il resto segue l'ordine scelto nella Coda."
@@ -321,7 +321,7 @@
     "message": "La modalità senza schede usa meno risorse e apre una scheda silenziata quando serve."
   },
   "tipCli": {
-    "message": "Preferisci non usare un’estensione? Lurkloot è disponibile anche come CLI Docker."
+    "message": "Preferisci non usare un’estensione? Moonly Farm è disponibile anche come CLI Docker."
   },
   "tipCliAction": {
     "message": "Leggi la guida CLI"
@@ -342,13 +342,13 @@
     "message": "Leggi la guida alle traduzioni"
   },
   "tourWelcomeTitle": {
-    "message": "Benvenuto in Lurkloot"
+    "message": "Benvenuto in Moonly Farm"
   },
   "tourWelcomeBody": {
-    "message": "Lurkloot farma i drop di Twitch e Kick per te in background. Vuoi una rapida panoramica su come funziona? Suggerimento: usa i tasti freccia per muoverti nel tour."
+    "message": "Moonly Farm farma i drop di Twitch e Kick per te in background. Vuoi una rapida panoramica su come funziona? Suggerimento: usa i tasti freccia per muoverti nel tour."
   },
   "tourWelcomeReturningTitle": {
-    "message": "Novità in Lurkloot: un rapido tour"
+    "message": "Novità in Moonly Farm: un rapido tour"
   },
   "tourWelcomeReturningBody": {
     "message": "Scopri in meno di un minuto cosa c'è di nuovo e cosa potresti esserti perso. Suggerimento: usa i tasti freccia per muoverti nel tour."
@@ -408,7 +408,7 @@
     "message": "Lista di visione"
   },
   "tourWatchlistBody": {
-    "message": "Quando non ci sono drop da farmare, Lurkloot guarda questi canali così continui a guadagnare punti canale su Twitch e ricompense giornaliere e serie di visione su Kick. La priorità delle fonti nelle Impostazioni decide quando vengono guardati."
+    "message": "Quando non ci sono drop da farmare, Moonly Farm guarda questi canali così continui a guadagnare punti canale su Twitch e ricompense giornaliere e serie di visione su Kick. La priorità delle fonti nelle Impostazioni decide quando vengono guardati."
   },
   "tourExtensionsTitle": {
     "message": "Estensioni Twitch"
@@ -426,10 +426,10 @@
     "message": "Sfide giornaliere"
   },
   "tourKickChallengesBody": {
-    "message": "Lurkloot può riscuotere per te le ricompense delle sfide giornaliere di Kick. Attivale o disattivale qui."
+    "message": "Moonly Farm può riscuotere per te le ricompense delle sfide giornaliere di Kick. Attivale o disattivale qui."
   },
   "tourActivityTitle": {
-    "message": "Cosa ha fatto Lurkloot"
+    "message": "Cosa ha fatto Moonly Farm"
   },
   "tourActivityBody": {
     "message": "Attività elenca ogni riscossione, cambio di canale e campagna completata, così puoi vedere cosa è successo mentre eri via."
@@ -438,13 +438,13 @@
     "message": "Impostazioni utili"
   },
   "tourSettingsBody": {
-    "message": "Lurkloot è molto configurabile ed è disponibile in 17 lingue. Usa la barra di ricerca per trovare una specifica impostazione. Qui puoi anche reimpostare Lurkloot oppure esportare e importare le tue impostazioni per condividerle tra computer e browser."
+    "message": "Moonly Farm è molto configurabile ed è disponibile in 17 lingue. Usa la barra di ricerca per trovare una specifica impostazione. Qui puoi anche reimpostare Moonly Farm oppure esportare e importare le tue impostazioni per condividerle tra computer e browser."
   },
   "tourDoneTitle": {
     "message": "Sei pronto! Farmiamo questi drop!"
   },
   "tourDoneBody": {
-    "message": "Accedi a Twitch o Kick sui loro siti ufficiali in questo browser. Lurkloot non ti chiede mai le credenziali. Poi attiva la piattaforma su cui vuoi farmare (o entrambe)."
+    "message": "Accedi a Twitch o Kick sui loro siti ufficiali in questo browser. Moonly Farm non ti chiede mai le credenziali. Poi attiva la piattaforma su cui vuoi farmare (o entrambe)."
   },
   "tourFinish": {
     "message": "Andiamo!"
@@ -834,10 +834,10 @@
     "message": "Priorità delle fonti, sfide giornaliere, categorie, canali esclusi e compatibilità Kick."
   },
   "twitchAdvancedDescription": {
-    "message": "Disponibilità delle campagne e i trasporti di heartbeat e inventario usati da Lurkloot. Modificali solo se Twitch smette di funzionare."
+    "message": "Disponibilità delle campagne e i trasporti di heartbeat e inventario usati da Moonly Farm. Modificali solo se Twitch smette di funzionare."
   },
   "kickAdvancedDescription": {
-    "message": "Come Lurkloot apre i link di riscatto di Kick e il profilo di comportamento associato. Modificali solo se Kick smette di funzionare."
+    "message": "Come Moonly Farm apre i link di riscatto di Kick e il profilo di comportamento associato. Modificali solo se Kick smette di funzionare."
   },
   "schedulerIntervalTitle": {
     "message": "Intervallo scheduler"
@@ -1011,7 +1011,7 @@
     "message": "Budget della serie di visualizzazioni"
   },
   "watchStreakBudgetDescription": {
-    "message": "Per quanto tempo una riga di serie viene guardata prima che LurkLoot passi oltre, se Twitch non ha confermato la serie."
+    "message": "Per quanto tempo una riga di serie viene guardata prima che Moonly Farm passi oltre, se Twitch non ha confermato la serie."
   },
   "watchStreakRetryCooldownTitle": {
     "message": "Ritardo di nuovo tentativo della serie di visualizzazioni"
@@ -1107,7 +1107,7 @@
     "message": "Deseleziona tutto per $1"
   },
   "rewardFilterDescription": {
-    "message": "Cosa farma Lurkloot su $1. Il menu filtri nella Coda modifica la stessa impostazione."
+    "message": "Cosa farma Moonly Farm su $1. Il menu filtri nella Coda modifica la stessa impostazione."
   },
   "rewardKindsTitle": {
     "message": "Tipi di ricompensa"
@@ -1362,25 +1362,25 @@
     "message": "Link di attribuzione"
   },
   "githubAttribution": {
-    "message": "Lurkloot su GitHub"
+    "message": "Moonly Farm su GitHub"
   },
   "githubAttributionShort": {
     "message": "GitHub"
   },
   "chromeWebStoreAttribution": {
-    "message": "Lurkloot su Chrome Web Store"
+    "message": "Moonly Farm su Chrome Web Store"
   },
   "chromeWebStoreAttributionShort": {
     "message": "Chrome"
   },
   "siteAttribution": {
-    "message": "Sito web di Lurkloot"
+    "message": "Sito web di Moonly Farm"
   },
   "siteAttributionShort": {
     "message": "Sito web"
   },
   "updateNoticeTitle": {
-    "message": "Lurkloot è stato aggiornato alla versione $1"
+    "message": "Moonly Farm è stato aggiornato alla versione $1"
   },
   "updateNoticeBody": {
     "message": "Scopri le novità e le modifiche."
@@ -1392,7 +1392,7 @@
     "message": "Chiudi l’avviso di aggiornamento"
   },
   "rateNudgeTitle": {
-    "message": "Ti piace Lurkloot?"
+    "message": "Ti piace Moonly Farm?"
   },
   "rateNudgeBody": {
     "message": "Una breve recensione sul Chrome Web Store aiuta molto."
@@ -1407,7 +1407,7 @@
     "message": "Non ora"
   },
   "githubStarNudgeTitle": {
-    "message": "Lurkloot è open source"
+    "message": "Moonly Farm è open source"
   },
   "githubStarNudgeBody": {
     "message": "Se ti è stato utile, una stella su GitHub aiuta gli altri a trovarlo. I contributi sono i benvenuti, in particolare per funzionalità e traduzioni."
@@ -1422,7 +1422,7 @@
     "message": "CLI senza browser"
   },
   "cliExportDescription": {
-    "message": "Esegui il farming dei drop su un server o in Docker con la CLI di Lurkloot, usando la sessione connessa di questo browser."
+    "message": "Esegui il farming dei drop su un server o in Docker con la CLI di Moonly Farm, usando la sessione connessa di questo browser."
   },
   "cliExportHint": {
     "message": "Esporta i token di sessione di Twitch e Kick così che «login --import» della CLI possa riutilizzarli. Tieni privato il file: chiunque lo possieda può usare le tue sessioni."
@@ -1461,22 +1461,22 @@
     "message": "Scegli file e importa"
   },
   "settingsImportFailed": {
-    "message": "Quel file non è un'esportazione di impostazioni Lurkloot valida."
+    "message": "Quel file non è un'esportazione di impostazioni Moonly Farm valida."
   },
   "settingsExportFailed": {
-    "message": "Lurkloot non è riuscito a esportare le tue impostazioni. Riprova."
+    "message": "Moonly Farm non è riuscito a esportare le tue impostazioni. Riprova."
   },
   "factoryResetTitle": {
-    "message": "Reimposta Lurkloot"
+    "message": "Reimposta Moonly Farm"
   },
   "factoryResetHint": {
-    "message": "Cancella tutte le impostazioni, i progressi di farming e la cronologia attività di Lurkloot. Gli account Twitch e Kick rimarranno connessi."
+    "message": "Cancella tutte le impostazioni, i progressi di farming e la cronologia attività di Moonly Farm. Gli account Twitch e Kick rimarranno connessi."
   },
   "factoryResetButton": {
-    "message": "Reimposta Lurkloot"
+    "message": "Reimposta Moonly Farm"
   },
   "factoryResetConfirm": {
-    "message": "Interrompe il farming, chiude le schede aperte da Lurkloot e cancella definitivamente tutti i dati di Lurkloot. Twitch e Kick rimarranno connessi."
+    "message": "Interrompe il farming, chiude le schede aperte da Moonly Farm e cancella definitivamente tutti i dati di Moonly Farm. Twitch e Kick rimarranno connessi."
   },
   "factoryResetCancel": {
     "message": "Annulla"
@@ -1488,7 +1488,7 @@
     "message": "Reimpostazione…"
   },
   "factoryResetFailed": {
-    "message": "Non è stato possibile reimpostare completamente Lurkloot. Riprova."
+    "message": "Non è stato possibile reimpostare completamente Moonly Farm. Riprova."
   },
   "factoryResetRetry": {
     "message": "Riprova"
@@ -1629,7 +1629,7 @@
     "message": "una scheda continuava a riaprirsi"
   },
   "criticalFailureTitle": {
-    "message": "Lurkloot ha smesso di funzionare"
+    "message": "Moonly Farm ha smesso di funzionare"
   },
   "criticalFailureBodyNoProgress": {
     "message": "Errori ripetuti e nessun progresso nei drop per molto tempo. Probabilmente qualcosa è cambiato su questa piattaforma e l'estensione non riesce più a ottenere drop."
@@ -1770,13 +1770,13 @@
     "message": "Profilo di compatibilità Twitch"
   },
   "compatibilityTwitchProfileDescription": {
-    "message": "Scegli un profilo Twitch incluso o lascia che Lurkloot lo selezioni automaticamente."
+    "message": "Scegli un profilo Twitch incluso o lascia che Moonly Farm lo selezioni automaticamente."
   },
   "compatibilityKickProfileTitle": {
     "message": "Profilo di compatibilità Kick"
   },
   "compatibilityKickProfileDescription": {
-    "message": "Scegli un profilo Kick incluso o lascia che Lurkloot lo selezioni automaticamente."
+    "message": "Scegli un profilo Kick incluso o lascia che Moonly Farm lo selezioni automaticamente."
   },
   "compatibilitySectionTitle": {
     "message": "Compatibilità"
@@ -1902,19 +1902,19 @@
     "message": "Kick ha rifiutato questo profilo del browser. Il solo accesso potrebbe non risolvere il problema."
   },
   "authCredentialCheckUnavailable": {
-    "message": "Non è stato possibile verificare la sessione del browser. Lurkloot riproverà automaticamente."
+    "message": "Non è stato possibile verificare la sessione del browser. Moonly Farm riproverà automaticamente."
   },
   "authNetworkTemporarilyUnavailable": {
-    "message": "La rete è temporaneamente non disponibile. Lurkloot riproverà automaticamente."
+    "message": "La rete è temporaneamente non disponibile. Moonly Farm riproverà automaticamente."
   },
   "authPlatformTemporarilyUnavailable": {
-    "message": "La piattaforma è temporaneamente non disponibile. Lurkloot riproverà automaticamente."
+    "message": "La piattaforma è temporaneamente non disponibile. Moonly Farm riproverà automaticamente."
   },
   "automationPausedTabClosed": {
     "message": "In pausa — scheda chiusa"
   },
   "watchTabClosedPauseDetail": {
-    "message": "Hai chiuso la scheda di farming, quindi Lurkloot ha smesso di farmare qui."
+    "message": "Hai chiuso la scheda di farming, quindi Moonly Farm ha smesso di farmare qui."
   },
   "resumeFarming": {
     "message": "Riprendi il farming"
@@ -2127,7 +2127,7 @@
     "message": "Nessuna campagna $1 attiva al momento."
   },
   "inPageOpenPanel": {
-    "message": "Apri Lurkloot"
+    "message": "Apri Moonly Farm"
   },
   "inPageAddToWatchlist": {
     "message": "Aggiungi $1 alla lista di visione"
@@ -2412,7 +2412,7 @@
     "message": "Nessuna cronologia delle attività qui"
   },
   "activityNoHistoryBody": {
-    "message": "Lurkloot scrive qui cosa fa nel suo log, non in una cronologia da sfogliare. Sotto c’è quello che sta facendo ora."
+    "message": "Moonly Farm scrive qui cosa fa nel suo log, non in una cronologia da sfogliare. Sotto c’è quello che sta facendo ora."
   },
   "activityLastCheck": {
     "message": "Ultimo controllo"
@@ -2430,7 +2430,7 @@
     "message": "Gestisci account"
   },
   "appAccountsIntro": {
-    "message": "Accedi a Lurkloot con Twitch e Kick. Il tuo accesso viene salvato nell’archivio privato di Lurkloot, sulla macchina su cui gira. Questa pagina non mostra né conserva mai un token."
+    "message": "Accedi a Moonly Farm con Twitch e Kick. Il tuo accesso viene salvato nell’archivio privato di Moonly Farm, sulla macchina su cui gira. Questa pagina non mostra né conserva mai un token."
   },
   "appAccountSignedIn": {
     "message": "Accesso effettuato"
@@ -2448,13 +2448,13 @@
     "message": "Impossibile verificare ora"
   },
   "appAccountSourceStored": {
-    "message": "Salvato da Lurkloot"
+    "message": "Salvato da Moonly Farm"
   },
   "appAccountSourceEnvironment": {
     "message": "Da una variabile d’ambiente"
   },
   "appAccountEnvironmentNote": {
-    "message": "Una variabile d’ambiente SA_* fornisce ancora questo accesso, quindi Lurkloot continuerà a usarla qualunque cosa tu acceda o esca qui. Rimuovi la variabile e riavvia Lurkloot per usare l’accesso di questa pagina."
+    "message": "Una variabile d’ambiente SA_* fornisce ancora questo accesso, quindi Moonly Farm continuerà a usarla qualunque cosa tu acceda o esca qui. Rimuovi la variabile e riavvia Moonly Farm per usare l’accesso di questa pagina."
   },
   "appAccountSignOut": {
     "message": "Esci"
@@ -2463,7 +2463,7 @@
     "message": "Disconnesso."
   },
   "appAccountSignedOutEnvironment": {
-    "message": "Disconnesso, ma una variabile d’ambiente SA_* accede ancora a Lurkloot."
+    "message": "Disconnesso, ma una variabile d’ambiente SA_* accede ancora a Moonly Farm."
   },
   "appAccountNothingToForget": {
     "message": "Non c’era nessun accesso salvato da dimenticare."
@@ -2562,7 +2562,7 @@
     "message": "Impossibile raggiungere $1. Riprova tra poco."
   },
   "appErrorNetwork": {
-    "message": "Impossibile raggiungere Lurkloot. lurkloot serve è ancora in esecuzione?"
+    "message": "Impossibile raggiungere Moonly Farm. moonly-farm serve è ancora in esecuzione?"
   },
   "appErrorUnauthorized": {
     "message": "Il token di accesso è stato rifiutato."
@@ -2571,31 +2571,31 @@
     "message": "La richiesta non è riuscita ($1)."
   },
   "appErrorSettingsUnrepresentable": {
-    "message": "Lurkloot non può salvare questa impostazione nel suo file di configurazione: $1"
+    "message": "Moonly Farm non può salvare questa impostazione nel suo file di configurazione: $1"
   },
   "appErrorSettingsInvalid": {
-    "message": "Lurkloot ha rifiutato questo valore: $1"
+    "message": "Moonly Farm ha rifiutato questo valore: $1"
   },
   "appErrorSettingsNotSaved": {
-    "message": "Lurkloot non ha potuto aggiornare il suo file di configurazione. Non è cambiato nulla."
+    "message": "Moonly Farm non ha potuto aggiornare il suo file di configurazione. Non è cambiato nulla."
   },
   "appErrorUnsupported": {
-    "message": "Lurkloot non può farlo qui."
+    "message": "Moonly Farm non può farlo qui."
   },
   "appConnecting": {
-    "message": "Connessione a Lurkloot…"
+    "message": "Connessione a Moonly Farm…"
   },
   "appUnreachableTitle": {
-    "message": "Impossibile raggiungere Lurkloot"
+    "message": "Impossibile raggiungere Moonly Farm"
   },
   "appUnreachableBody": {
-    "message": "Avvialo con lurkloot serve, poi riprova."
+    "message": "Avvialo con moonly-farm serve, poi riprova."
   },
   "appRetry": {
     "message": "Riprova"
   },
   "appConnectionLost": {
-    "message": "Connessione a Lurkloot persa. Nuovo tentativo…"
+    "message": "Connessione a Moonly Farm persa. Nuovo tentativo…"
   },
   "appDismiss": {
     "message": "Chiudi"
@@ -2604,7 +2604,7 @@
     "message": "Token di accesso"
   },
   "appTokenBody": {
-    "message": "Questo Lurkloot ha bisogno del suo token di accesso, il valore di LURKLOOT_SERVE_TOKEN. Viene conservato solo in questa scheda del browser."
+    "message": "Questo Moonly Farm ha bisogno del suo token di accesso, il valore di MOONLY_FARM_SERVE_TOKEN. Viene conservato solo in questa scheda del browser."
   },
   "appTokenRejected": {
     "message": "Quel token è stato rifiutato. Controllalo e riprova."

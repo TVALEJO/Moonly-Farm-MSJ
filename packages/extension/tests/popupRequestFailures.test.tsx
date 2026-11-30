@@ -3,10 +3,10 @@ import React from "react";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createDemoPopupAdapter, Popup, type PopupAdapter } from "@lurkloot/popup-ui";
-import type { RuntimeMessage, RuntimeSnapshot } from "@lurkloot/shared/messages";
-import type { ExtensionSettings } from "@lurkloot/shared/models";
-import { applySettingsPatch, mergeSettings } from "@lurkloot/shared/settings";
+import { createDemoPopupAdapter, Popup, type PopupAdapter } from "@moonly-farm/popup-ui";
+import type { RuntimeMessage, RuntimeSnapshot } from "@moonly-farm/shared/messages";
+import type { ExtensionSettings } from "@moonly-farm/shared/models";
+import { applySettingsPatch, mergeSettings } from "@moonly-farm/shared/settings";
 import {
   createRuntimeRequestSender,
   REQUEST_FAILED_RESPONSE,
