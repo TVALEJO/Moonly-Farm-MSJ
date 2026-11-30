@@ -3,7 +3,7 @@
 Bot que escucha el live de tu streamer favorito en Kick y comenta en el chat según lo que está pasando. Usa **Groq**, una IA gratuita.
 
 ## Instalar (2 minutos)
-1. Descarga y descomprime `kick-ai-chat-v1.0.0.zip`.
+1. Descarga `kick-ai-chat-v1.0.0.zip` desde [Releases](https://github.com/TVAlejo20/Moonly-Farm-MSJ/releases/latest) y descomprímelo.
 2. Abre Chrome → `chrome://extensions` → activa **Modo desarrollador** (arriba a la derecha).
 3. Pulsa **Cargar descomprimida** y elige la carpeta que descomprimiste.
 4. Inicia sesión en **kick.com** con la cuenta que va a comentar.
