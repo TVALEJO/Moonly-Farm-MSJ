@@ -1,6 +1,7 @@
 // Moonly Farm · Chat IA — vistas del bot de chat dentro del popup de Lurkloot.
 // El bot vive en el service worker (packages/extension/src/chatbot/bot.ts) y guarda
 // sus datos con el prefijo "kac." en chrome.storage; sus mensajes llevan ns: "kac".
+import { GlassTabs } from "./settings";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ArrowUpRight,
@@ -522,6 +523,7 @@ export function ChatSettingsView() {
   const bot = useChatBot();
   const { cfg } = bot;
   const [keyMsg, setKeyMsg] = useState<string>("");
+  const [tab, setTab] = useState<"bot" | "ai" | "behavior">("bot");
   if (!bot.available) return <Unavailable />;
   if (!bot.ready) return null;
   const num = (k: keyof ChatConfig, floor: number) => (v: string) => {
@@ -530,8 +532,23 @@ export function ChatSettingsView() {
   };
   return (
     <div className="space-y-2.5">
-      <StreamersSection bot={bot} />
-      <ActionsSection bot={bot} />
+      <GlassTabs
+        label="Secciones del bot"
+        tabs={[
+          { id: "bot", label: "Bot" },
+          { id: "ai", label: "IA" },
+          { id: "behavior", label: "Comportamiento" },
+        ]}
+        value={tab}
+        onChange={(next) => setTab(next as typeof tab)}
+      />
+      {tab === "bot" ? (
+        <>
+          <StreamersSection bot={bot} />
+          <ActionsSection bot={bot} />
+        </>
+      ) : null}
+      {tab === "ai" ? (
       <SettingsSection id="kac-ai" title="Inteligencia artificial" description="Groq transcribe el live y escribe los comentarios.">
         <FieldRow title="API key de Groq" description="Gratis. Cada persona usa la suya.">
           <div className="flex gap-2">
@@ -567,7 +584,10 @@ export function ChatSettingsView() {
           />
         </div>
       </SettingsSection>
+      ) : null}
 
+      {tab === "behavior" ? (
+      <>
       <SettingsSection id="kac-behavior" title="Comportamiento">
         <div className="flex items-center gap-4 py-2.5">
           <div className="min-w-0 flex-1">
@@ -612,6 +632,8 @@ export function ChatSettingsView() {
           <CommitInput value={cfg.banned} onCommit={(v) => void bot.save({ banned: v.trim() })} />
         </FieldRow>
       </SettingsSection>
+      </>
+      ) : null}
     </div>
   );
 }

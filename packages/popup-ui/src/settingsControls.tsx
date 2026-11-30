@@ -276,7 +276,7 @@ export function SettingRow({
           <div className="text-[12.5px] font-semibold text-zinc-800 dark:text-zinc-100">
             {title}
           </div>
-          <div className="mt-0.5 max-w-[46ch] text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">
+          <div title={typeof description === "string" ? description : undefined} className="line-clamp-1 mt-0.5 max-w-[46ch] text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">
             {description}
           </div>
         </div>
@@ -382,7 +382,7 @@ export function SelectSettingRow<T extends string>({
           <div className="text-[12.5px] font-semibold text-zinc-800 dark:text-zinc-100">
             {title}
           </div>
-          <div className="mt-0.5 text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">
+          <div title={typeof description === "string" ? description : undefined} className="line-clamp-1 mt-0.5 text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">
             {description}
           </div>
         </div>
@@ -438,7 +438,7 @@ export function NumberSettingRow({
           <div className="text-[12.5px] font-semibold text-zinc-800 dark:text-zinc-100">
             {title}
           </div>
-          <div className="mt-0.5 text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">
+          <div title={typeof description === "string" ? description : undefined} className="line-clamp-1 mt-0.5 text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">
             {description}
           </div>
         </div>
@@ -498,7 +498,7 @@ export function SettingsLinkRow({
     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 py-2.5">
       <div className="min-w-0">
         <div className="text-[12.5px] font-semibold text-zinc-800 dark:text-zinc-100">{title}</div>
-        <div className="mt-0.5 max-w-[46ch] text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">
+        <div title={typeof description === "string" ? description : undefined} className="line-clamp-1 mt-0.5 max-w-[46ch] text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">
           {description}
         </div>
       </div>
