@@ -40,18 +40,18 @@ function recordingFetch(routes) {
 
 test("creates a missing owned candidate prerelease", async () => {
   const routes = recordingFetch({
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/git/ref/tags/v1.6.0": response(404, { message: "Not Found" }),
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/releases/tags/v1.6.0": response(404, { message: "Not Found" }),
-    "POST /repos/TVALEJO/Moonly-Farm-MSJ/releases": response(201, {
+    "GET /repos/TVALEJO/Moonly-Stream/git/ref/tags/v1.6.0": response(404, { message: "Not Found" }),
+    "GET /repos/TVALEJO/Moonly-Stream/releases/tags/v1.6.0": response(404, { message: "Not Found" }),
+    "POST /repos/TVALEJO/Moonly-Stream/releases": response(201, {
       id: 12,
       upload_url:
-        "https://uploads.github.com/repos/TVALEJO/Moonly-Farm-MSJ/releases/12/assets{?name,label}",
+        "https://uploads.github.com/repos/TVALEJO/Moonly-Stream/releases/12/assets{?name,label}",
       assets: [],
     }),
-    "POST /repos/TVALEJO/Moonly-Farm-MSJ/releases/12/assets": response(201, {}),
+    "POST /repos/TVALEJO/Moonly-Stream/releases/12/assets": response(201, {}),
   });
   const client = new GitHubClient({
-    repository: "TVALEJO/Moonly-Farm-MSJ",
+    repository: "TVALEJO/Moonly-Stream",
     token: "token",
     fetchImpl: routes.fetchImpl,
   });
@@ -66,10 +66,10 @@ test("creates a missing owned candidate prerelease", async () => {
   assert.deepEqual(
     routes.calls.map(({ method, path }) => `${method} ${path}`),
     [
-      "GET /repos/TVALEJO/Moonly-Farm-MSJ/git/ref/tags/v1.6.0",
-      "GET /repos/TVALEJO/Moonly-Farm-MSJ/releases/tags/v1.6.0",
-      "POST /repos/TVALEJO/Moonly-Farm-MSJ/releases",
-      "POST /repos/TVALEJO/Moonly-Farm-MSJ/releases/12/assets",
+      "GET /repos/TVALEJO/Moonly-Stream/git/ref/tags/v1.6.0",
+      "GET /repos/TVALEJO/Moonly-Stream/releases/tags/v1.6.0",
+      "POST /repos/TVALEJO/Moonly-Stream/releases",
+      "POST /repos/TVALEJO/Moonly-Stream/releases/12/assets",
     ],
   );
   const creation = routes.calls.find(
@@ -80,19 +80,19 @@ test("creates a missing owned candidate prerelease", async () => {
 
 test("recovers an exact-SHA candidate tag left without a release", async () => {
   const routes = recordingFetch({
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/git/ref/tags/v1.6.0": response(200, {
+    "GET /repos/TVALEJO/Moonly-Stream/git/ref/tags/v1.6.0": response(200, {
       object: { sha: "abc123" },
     }),
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/releases/tags/v1.6.0": response(404, { message: "Not Found" }),
-    "POST /repos/TVALEJO/Moonly-Farm-MSJ/releases": response(201, {
+    "GET /repos/TVALEJO/Moonly-Stream/releases/tags/v1.6.0": response(404, { message: "Not Found" }),
+    "POST /repos/TVALEJO/Moonly-Stream/releases": response(201, {
       id: 12,
       upload_url:
-        "https://uploads.github.com/repos/TVALEJO/Moonly-Farm-MSJ/releases/12/assets{?name,label}",
+        "https://uploads.github.com/repos/TVALEJO/Moonly-Stream/releases/12/assets{?name,label}",
       assets: [],
     }),
   });
   const client = new GitHubClient({
-    repository: "TVALEJO/Moonly-Farm-MSJ",
+    repository: "TVALEJO/Moonly-Stream",
     token: "token",
     fetchImpl: routes.fetchImpl,
   });
@@ -112,13 +112,13 @@ test("recovers an exact-SHA candidate tag left without a release", async () => {
 
 test("refuses an orphan candidate tag at another SHA", async () => {
   const routes = recordingFetch({
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/git/ref/tags/v1.6.0": response(200, {
+    "GET /repos/TVALEJO/Moonly-Stream/git/ref/tags/v1.6.0": response(200, {
       object: { sha: "foreign" },
     }),
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/releases/tags/v1.6.0": response(404, { message: "Not Found" }),
+    "GET /repos/TVALEJO/Moonly-Stream/releases/tags/v1.6.0": response(404, { message: "Not Found" }),
   });
   const client = new GitHubClient({
-    repository: "TVALEJO/Moonly-Farm-MSJ",
+    repository: "TVALEJO/Moonly-Stream",
     token: "token",
     fetchImpl: routes.fetchImpl,
   });
@@ -137,10 +137,10 @@ test("refuses an orphan candidate tag at another SHA", async () => {
 
 test("writes the candidate gate status to the requested commit", async () => {
   const routes = recordingFetch({
-    "POST /repos/TVALEJO/Moonly-Farm-MSJ/statuses/abc123": response(201, {}),
+    "POST /repos/TVALEJO/Moonly-Stream/statuses/abc123": response(201, {}),
   });
   const client = new GitHubClient({
-    repository: "TVALEJO/Moonly-Farm-MSJ",
+    repository: "TVALEJO/Moonly-Stream",
     token: "token",
     fetchImpl: routes.fetchImpl,
   });
@@ -161,10 +161,10 @@ test("writes the candidate gate status to the requested commit", async () => {
 
 test("writes every required context for a generated release pull request", async () => {
   const routes = recordingFetch({
-    "POST /repos/TVALEJO/Moonly-Farm-MSJ/statuses/abc123": response(201, {}),
+    "POST /repos/TVALEJO/Moonly-Stream/statuses/abc123": response(201, {}),
   });
   const client = new GitHubClient({
-    repository: "TVALEJO/Moonly-Farm-MSJ",
+    repository: "TVALEJO/Moonly-Stream",
     token: "token",
     fetchImpl: routes.fetchImpl,
   });
@@ -184,25 +184,25 @@ test("writes every required context for a generated release pull request", async
 test("moves only an owned prerelease candidate", async () => {
   const marker = candidateMarker({ pr: 132, version: "1.6.0", head: "release/1.6.0" });
   const routes = recordingFetch({
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/git/ref/tags/v1.6.0": response(200, { object: { sha: "old" } }),
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/releases/tags/v1.6.0": response(200, {
+    "GET /repos/TVALEJO/Moonly-Stream/git/ref/tags/v1.6.0": response(200, { object: { sha: "old" } }),
+    "GET /repos/TVALEJO/Moonly-Stream/releases/tags/v1.6.0": response(200, {
       id: 12,
       prerelease: true,
       body: marker,
       upload_url:
-        "https://uploads.github.com/repos/TVALEJO/Moonly-Farm-MSJ/releases/12/assets{?name,label}",
+        "https://uploads.github.com/repos/TVALEJO/Moonly-Stream/releases/12/assets{?name,label}",
       assets: [],
     }),
-    "PATCH /repos/TVALEJO/Moonly-Farm-MSJ/git/refs/tags/v1.6.0": response(200, {}),
-    "PATCH /repos/TVALEJO/Moonly-Farm-MSJ/releases/12": response(200, {
+    "PATCH /repos/TVALEJO/Moonly-Stream/git/refs/tags/v1.6.0": response(200, {}),
+    "PATCH /repos/TVALEJO/Moonly-Stream/releases/12": response(200, {
       id: 12,
       upload_url:
-        "https://uploads.github.com/repos/TVALEJO/Moonly-Farm-MSJ/releases/12/assets{?name,label}",
+        "https://uploads.github.com/repos/TVALEJO/Moonly-Stream/releases/12/assets{?name,label}",
       assets: [],
     }),
   });
   const client = new GitHubClient({
-    repository: "TVALEJO/Moonly-Farm-MSJ",
+    repository: "TVALEJO/Moonly-Stream",
     token: "token",
     fetchImpl: routes.fetchImpl,
   });
@@ -217,7 +217,7 @@ test("moves only an owned prerelease candidate", async () => {
   assert.equal(
     routes.calls.some(
       ({ method, path }) =>
-        method === "PATCH" && path === "/repos/TVALEJO/Moonly-Farm-MSJ/git/refs/tags/v1.6.0",
+        method === "PATCH" && path === "/repos/TVALEJO/Moonly-Stream/git/refs/tags/v1.6.0",
     ),
     true,
   );
@@ -237,11 +237,11 @@ test("refuses stable or foreign candidate releases", async () => {
     },
   ]) {
     const routes = recordingFetch({
-      "GET /repos/TVALEJO/Moonly-Farm-MSJ/git/ref/tags/v1.6.0": response(200, { object: { sha: "old" } }),
-      "GET /repos/TVALEJO/Moonly-Farm-MSJ/releases/tags/v1.6.0": response(200, release),
+      "GET /repos/TVALEJO/Moonly-Stream/git/ref/tags/v1.6.0": response(200, { object: { sha: "old" } }),
+      "GET /repos/TVALEJO/Moonly-Stream/releases/tags/v1.6.0": response(200, release),
     });
     const client = new GitHubClient({
-      repository: "TVALEJO/Moonly-Farm-MSJ",
+      repository: "TVALEJO/Moonly-Stream",
       token: "token",
       fetchImpl: routes.fetchImpl,
     });
@@ -254,13 +254,13 @@ test("refuses stable or foreign candidate releases", async () => {
 
 test("updates one sticky release status comment", async () => {
   const routes = recordingFetch({
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/issues/132/comments": response(200, [
+    "GET /repos/TVALEJO/Moonly-Stream/issues/132/comments": response(200, [
       { id: 7, body: "<!-- moonly-farm-release-status -->\nold" },
     ]),
-    "PATCH /repos/TVALEJO/Moonly-Farm-MSJ/issues/comments/7": response(200, {}),
+    "PATCH /repos/TVALEJO/Moonly-Stream/issues/comments/7": response(200, {}),
   });
   const client = new GitHubClient({
-    repository: "TVALEJO/Moonly-Farm-MSJ",
+    repository: "TVALEJO/Moonly-Stream",
     token: "token",
     fetchImpl: routes.fetchImpl,
   });
@@ -271,15 +271,15 @@ test("updates one sticky release status comment", async () => {
 test("promotes the owned candidate in place without touching its tag", async () => {
   const marker = candidateMarker({ pr: 132, version: "1.6.0", head: "release/1.6.0" });
   const routes = recordingFetch({
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/releases/tags/v1.6.0": response(200, {
+    "GET /repos/TVALEJO/Moonly-Stream/releases/tags/v1.6.0": response(200, {
       id: 12,
       prerelease: true,
       body: marker,
     }),
-    "PATCH /repos/TVALEJO/Moonly-Farm-MSJ/releases/12": response(200, { id: 12, prerelease: false }),
+    "PATCH /repos/TVALEJO/Moonly-Stream/releases/12": response(200, { id: 12, prerelease: false }),
   });
   const client = new GitHubClient({
-    repository: "TVALEJO/Moonly-Farm-MSJ",
+    repository: "TVALEJO/Moonly-Stream",
     token: "token",
     fetchImpl: routes.fetchImpl,
   });
@@ -297,14 +297,14 @@ test("promotes the owned candidate in place without touching its tag", async () 
 test("promoting an already promoted release is a no-op", async () => {
   const marker = candidateMarker({ pr: 132, version: "1.6.0", head: "release/1.6.0" });
   const routes = recordingFetch({
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/releases/tags/v1.6.0": response(200, {
+    "GET /repos/TVALEJO/Moonly-Stream/releases/tags/v1.6.0": response(200, {
       id: 12,
       prerelease: false,
       body: marker,
     }),
   });
   const client = new GitHubClient({
-    repository: "TVALEJO/Moonly-Farm-MSJ",
+    repository: "TVALEJO/Moonly-Stream",
     token: "token",
     fetchImpl: routes.fetchImpl,
   });
@@ -315,14 +315,14 @@ test("promoting an already promoted release is a no-op", async () => {
 
 test("promoting an already stable release without a candidate marker is a no-op", async () => {
   const routes = recordingFetch({
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/releases/tags/v1.6.0": response(200, {
+    "GET /repos/TVALEJO/Moonly-Stream/releases/tags/v1.6.0": response(200, {
       id: 12,
       prerelease: false,
       body: "## Fixed\n- A bug.\n",
     }),
   });
   const client = new GitHubClient({
-    repository: "TVALEJO/Moonly-Farm-MSJ",
+    repository: "TVALEJO/Moonly-Stream",
     token: "token",
     fetchImpl: routes.fetchImpl,
   });
@@ -334,14 +334,14 @@ test("promoting an already stable release without a candidate marker is a no-op"
 test("refuses to promote a release belonging to another release branch", async () => {
   const marker = candidateMarker({ pr: 999, version: "1.7.0", head: "release/1.7.0" });
   const routes = recordingFetch({
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/releases/tags/v1.6.0": response(200, {
+    "GET /repos/TVALEJO/Moonly-Stream/releases/tags/v1.6.0": response(200, {
       id: 12,
       prerelease: false,
       body: marker,
     }),
   });
   const client = new GitHubClient({
-    repository: "TVALEJO/Moonly-Farm-MSJ",
+    repository: "TVALEJO/Moonly-Stream",
     token: "token",
     fetchImpl: routes.fetchImpl,
   });
@@ -353,10 +353,10 @@ test("refuses to promote a release belonging to another release branch", async (
 
 test("refuses to promote a version that never had a candidate", async () => {
   const routes = recordingFetch({
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/releases/tags/v1.6.0": response(404, { message: "Not Found" }),
+    "GET /repos/TVALEJO/Moonly-Stream/releases/tags/v1.6.0": response(404, { message: "Not Found" }),
   });
   const client = new GitHubClient({
-    repository: "TVALEJO/Moonly-Farm-MSJ",
+    repository: "TVALEJO/Moonly-Stream",
     token: "token",
     fetchImpl: routes.fetchImpl,
   });
@@ -369,15 +369,15 @@ test("refuses to promote a version that never had a candidate", async () => {
 test("a promoted release cannot be reopened by a later candidate build", async () => {
   const marker = candidateMarker({ pr: 132, version: "1.6.0", head: "release/1.6.0" });
   const routes = recordingFetch({
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/git/ref/tags/v1.6.0": response(200, { object: { sha: "abc" } }),
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/releases/tags/v1.6.0": response(200, {
+    "GET /repos/TVALEJO/Moonly-Stream/git/ref/tags/v1.6.0": response(200, { object: { sha: "abc" } }),
+    "GET /repos/TVALEJO/Moonly-Stream/releases/tags/v1.6.0": response(200, {
       id: 12,
       prerelease: false,
       body: marker,
     }),
   });
   const client = new GitHubClient({
-    repository: "TVALEJO/Moonly-Farm-MSJ",
+    repository: "TVALEJO/Moonly-Stream",
     token: "token",
     fetchImpl: routes.fetchImpl,
   });
@@ -397,14 +397,14 @@ test("a promoted release cannot be reopened by a later candidate build", async (
 
 test("prerelease tags list only unpromoted candidates", async () => {
   const routes = recordingFetch({
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/releases": response(200, [
+    "GET /repos/TVALEJO/Moonly-Stream/releases": response(200, [
       { tag_name: "v1.6.0", prerelease: true },
       { tag_name: "v1.5.0", prerelease: false },
       { tag_name: "v1.4.0", prerelease: false },
     ]),
   });
   const client = new GitHubClient({
-    repository: "TVALEJO/Moonly-Farm-MSJ",
+    repository: "TVALEJO/Moonly-Stream",
     token: "token",
     fetchImpl: routes.fetchImpl,
   });
@@ -414,16 +414,16 @@ test("prerelease tags list only unpromoted candidates", async () => {
 test("the candidate and the promoted release carry the same title", async () => {
   const marker = candidateMarker({ pr: 132, version: "1.6.0", head: "release/1.6.0" });
   const create = recordingFetch({
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/git/ref/tags/v1.6.0": response(404, { message: "Not Found" }),
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/releases/tags/v1.6.0": response(404, { message: "Not Found" }),
-    "POST /repos/TVALEJO/Moonly-Farm-MSJ/releases": response(201, {
+    "GET /repos/TVALEJO/Moonly-Stream/git/ref/tags/v1.6.0": response(404, { message: "Not Found" }),
+    "GET /repos/TVALEJO/Moonly-Stream/releases/tags/v1.6.0": response(404, { message: "Not Found" }),
+    "POST /repos/TVALEJO/Moonly-Stream/releases": response(201, {
       id: 12,
       upload_url: "https://uploads/{?name,label}",
       assets: [],
     }),
   });
   const client = new GitHubClient({
-    repository: "TVALEJO/Moonly-Farm-MSJ",
+    repository: "TVALEJO/Moonly-Stream",
     token: "t",
     fetchImpl: create.fetchImpl,
   });
@@ -438,15 +438,15 @@ test("the candidate and the promoted release carry the same title", async () => 
   const created = JSON.parse(create.calls.find(({ method }) => method === "POST").init.body);
 
   const promote = recordingFetch({
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/releases/tags/v1.6.0": response(200, {
+    "GET /repos/TVALEJO/Moonly-Stream/releases/tags/v1.6.0": response(200, {
       id: 12,
       prerelease: true,
       body: marker,
     }),
-    "PATCH /repos/TVALEJO/Moonly-Farm-MSJ/releases/12": response(200, { id: 12 }),
+    "PATCH /repos/TVALEJO/Moonly-Stream/releases/12": response(200, { id: 12 }),
   });
   const client2 = new GitHubClient({
-    repository: "TVALEJO/Moonly-Farm-MSJ",
+    repository: "TVALEJO/Moonly-Stream",
     token: "t",
     fetchImpl: promote.fetchImpl,
   });
@@ -463,21 +463,21 @@ test("the generated release pull request may take over its source pull request's
   // the release branch, which both agree on, not to whichever pull request published first.
   const marker = candidateMarker({ pr: 156, version: "1.6.0", head: "release/1.6.0" });
   const routes = recordingFetch({
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/git/ref/tags/v1.6.0": response(200, { object: { sha: "abc" } }),
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/releases/tags/v1.6.0": response(200, {
+    "GET /repos/TVALEJO/Moonly-Stream/git/ref/tags/v1.6.0": response(200, { object: { sha: "abc" } }),
+    "GET /repos/TVALEJO/Moonly-Stream/releases/tags/v1.6.0": response(200, {
       id: 12,
       prerelease: true,
       body: marker,
       assets: [],
     }),
-    "PATCH /repos/TVALEJO/Moonly-Farm-MSJ/releases/12": response(200, {
+    "PATCH /repos/TVALEJO/Moonly-Stream/releases/12": response(200, {
       id: 12,
       assets: [],
       upload_url: "https://uploads/{?name,label}",
     }),
   });
   const client = new GitHubClient({
-    repository: "TVALEJO/Moonly-Farm-MSJ",
+    repository: "TVALEJO/Moonly-Stream",
     token: "t",
     fetchImpl: routes.fetchImpl,
   });
@@ -495,15 +495,15 @@ test("the generated release pull request may take over its source pull request's
 test("the generated release pull request may promote its source pull request's candidate", async () => {
   const marker = candidateMarker({ pr: 156, version: "1.6.0", head: "release/1.6.0" });
   const routes = recordingFetch({
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/releases/tags/v1.6.0": response(200, {
+    "GET /repos/TVALEJO/Moonly-Stream/releases/tags/v1.6.0": response(200, {
       id: 12,
       prerelease: true,
       body: marker,
     }),
-    "PATCH /repos/TVALEJO/Moonly-Farm-MSJ/releases/12": response(200, { id: 12 }),
+    "PATCH /repos/TVALEJO/Moonly-Stream/releases/12": response(200, { id: 12 }),
   });
   const client = new GitHubClient({
-    repository: "TVALEJO/Moonly-Farm-MSJ",
+    repository: "TVALEJO/Moonly-Stream",
     token: "t",
     fetchImpl: routes.fetchImpl,
   });
@@ -516,15 +516,15 @@ test("the generated release pull request may promote its source pull request's c
 test("a candidate for another version is still refused", async () => {
   const marker = candidateMarker({ pr: 156, version: "1.7.0", head: "release/1.7.0" });
   const routes = recordingFetch({
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/git/ref/tags/v1.6.0": response(200, { object: { sha: "abc" } }),
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/releases/tags/v1.6.0": response(200, {
+    "GET /repos/TVALEJO/Moonly-Stream/git/ref/tags/v1.6.0": response(200, { object: { sha: "abc" } }),
+    "GET /repos/TVALEJO/Moonly-Stream/releases/tags/v1.6.0": response(200, {
       id: 12,
       prerelease: true,
       body: marker,
     }),
   });
   const client = new GitHubClient({
-    repository: "TVALEJO/Moonly-Farm-MSJ",
+    repository: "TVALEJO/Moonly-Stream",
     token: "t",
     fetchImpl: routes.fetchImpl,
   });
@@ -544,15 +544,15 @@ test("a candidate for another version is still refused", async () => {
 
 test("a release with no ownership marker is refused", async () => {
   const routes = recordingFetch({
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/git/ref/tags/v1.6.0": response(200, { object: { sha: "abc" } }),
-    "GET /repos/TVALEJO/Moonly-Farm-MSJ/releases/tags/v1.6.0": response(200, {
+    "GET /repos/TVALEJO/Moonly-Stream/git/ref/tags/v1.6.0": response(200, { object: { sha: "abc" } }),
+    "GET /repos/TVALEJO/Moonly-Stream/releases/tags/v1.6.0": response(200, {
       id: 12,
       prerelease: true,
       body: "hand written",
     }),
   });
   const client = new GitHubClient({
-    repository: "TVALEJO/Moonly-Farm-MSJ",
+    repository: "TVALEJO/Moonly-Stream",
     token: "t",
     fetchImpl: routes.fetchImpl,
   });

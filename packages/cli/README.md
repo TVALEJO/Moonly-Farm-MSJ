@@ -251,7 +251,7 @@ With Docker, [`compose.yaml`](compose.yaml) runs `serve` from the published imag
 
 ```bash
 mkdir moonly-farm && cd moonly-farm
-curl -fsSLO https://raw.githubusercontent.com/TVALEJO/Moonly-Farm-MSJ/main/packages/cli/compose.yaml
+curl -fsSLO https://raw.githubusercontent.com/TVALEJO/Moonly-Stream/main/packages/cli/compose.yaml
 echo "MOONLY_FARM_SERVE_TOKEN=$(openssl rand -hex 32)" > .env
 docker compose up -d          # http://127.0.0.1:8420
 ```

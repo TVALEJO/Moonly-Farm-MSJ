@@ -8,11 +8,11 @@ conventions a pull request has to follow, and the rules that are specific to thi
 
 ## Ways to contribute
 
-- **Report a bug** — [open a bug report](https://github.com/TVALEJO/Moonly-Farm-MSJ/issues/new?template=bug_report.yml)
+- **Report a bug** — [open a bug report](https://github.com/TVALEJO/Moonly-Stream/issues/new?template=bug_report.yml)
   with your browser, platform, and reproduction steps. Never paste passwords, cookies, session
   tokens, or a Twitch `auth-token` into an issue, a pull request, or a log excerpt; redact them
   first.
-- **Suggest a feature** — [open a feature request](https://github.com/TVALEJO/Moonly-Farm-MSJ/issues/new?template=feature_request.yml).
+- **Suggest a feature** — [open a feature request](https://github.com/TVALEJO/Moonly-Stream/issues/new?template=feature_request.yml).
   For anything large, please open the issue before writing code so the approach can be agreed on.
 - **Improve a translation** — see [docs/translations.md](docs/translations.md). Translations are
   generated with AI and native speakers are very welcome to correct them.
@@ -49,7 +49,7 @@ keep `develop` current:
 ```bash
 git clone https://github.com/<your-username>/moonly-farm.git
 cd moonly-farm
-git remote add upstream https://github.com/TVALEJO/Moonly-Farm-MSJ.git
+git remote add upstream https://github.com/TVALEJO/Moonly-Stream.git
 pnpm install
 ```
 
