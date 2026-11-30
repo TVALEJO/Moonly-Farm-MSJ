@@ -27,7 +27,7 @@ const HOVER_BACKGROUND = "rgba(128,128,128,.34)";
 // frames is the popup, and the popup's stylesheet sets `color-scheme: light
 // dark` — matching Twitch instead would leave a light title bar bolted to a
 // dark popup for anyone whose site theme and OS theme disagree.
-const CHROME_SURFACE = "light-dark(#f4f2ff, #0d0a24)";
+const CHROME_SURFACE = "light-dark(#fff2f7, #1a0a14)";
 const CHROME_TEXT = "light-dark(#18181b, #efeff1)";
 const CHROME_MUTED = "light-dark(#53535f, #adadb8)";
 const CHROME_HOVER = "light-dark(rgba(0,0,0,.08), rgba(255,255,255,.12))";
@@ -694,8 +694,8 @@ async function openPanel(): Promise<void> {
     "z-index:2147483647",
     "border-radius:20px",
     "overflow:hidden",
-    "border:1px solid rgba(167,139,250,.28)",
-    "box-shadow:0 20px 60px -12px rgba(76,29,149,.6),0 4px 14px rgba(0,0,0,.35)",
+    "border:1px solid rgba(255,156,204,.28)",
+    "box-shadow:0 20px 60px -12px rgba(163,18,63,.6),0 4px 14px rgba(0,0,0,.35)",
     // Required for light-dark() below to resolve at all.
     "color-scheme:light dark",
     `background:${PANEL_SURFACE}`,
