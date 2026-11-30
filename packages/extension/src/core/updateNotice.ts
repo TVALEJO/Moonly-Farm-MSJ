@@ -18,7 +18,7 @@ export async function dismissPendingChangelogVersion(): Promise<void> {
 }
 
 // Moonly Farm: por ahora las novedades viven en el GitHub del proyecto.
-export const MOONLY_GITHUB_URL = "https://github.com/TVAlejo20/Moonly-Farm-MSJ";
+export const MOONLY_GITHUB_URL = "https://github.com/TVALEJO/Moonly-Farm-MSJ";
 
 export function changelogUrl(_version: string): string {
   return MOONLY_GITHUB_URL;

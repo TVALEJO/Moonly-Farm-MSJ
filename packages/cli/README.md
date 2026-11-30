@@ -251,7 +251,7 @@ With Docker, [`compose.yaml`](compose.yaml) runs `serve` from the published imag
 
 ```bash
 mkdir moonly-farm && cd moonly-farm
-curl -fsSLO https://raw.githubusercontent.com/TVAlejo20/Moonly-Farm-MSJ/main/packages/cli/compose.yaml
+curl -fsSLO https://raw.githubusercontent.com/TVALEJO/Moonly-Farm-MSJ/main/packages/cli/compose.yaml
 echo "MOONLY_FARM_SERVE_TOKEN=$(openssl rand -hex 32)" > .env
 docker compose up -d          # http://127.0.0.1:8420
 ```
@@ -436,13 +436,13 @@ docker build -f packages/cli/Dockerfile -t moonly-farm-cli .
 # Or use the published image. The first command creates a documented config.json.
 # Authenticate Twitch and/or Kick before starting the farming loop.
 docker run --rm -it -v "$PWD/data:/data" \
-  ghcr.io/tvalejo20/moonly-farm-cli:latest auth twitch browser-login
+  ghcr.io/tvalejo/moonly-farm-cli:latest auth twitch browser-login
 docker run --rm -it -v "$PWD/data:/data" \
-  ghcr.io/tvalejo20/moonly-farm-cli:latest auth kick device-login
+  ghcr.io/tvalejo/moonly-farm-cli:latest auth kick device-login
 
 # Leave the farming loop running in the background.
 docker run -d --name moonly-farm --restart unless-stopped \
-  -v "$PWD/data:/data" ghcr.io/tvalejo20/moonly-farm-cli:latest
+  -v "$PWD/data:/data" ghcr.io/tvalejo/moonly-farm-cli:latest
 
 # Or run serve with the app from compose.yaml: see "The app" above.
 

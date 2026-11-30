@@ -18,7 +18,7 @@ export function AboutSection({ version }: { version: string }): React.ReactEleme
     >
       <nav aria-label={t("attributionLinks")} className="flex flex-wrap items-center gap-1.5 py-1">
         <AboutLink
-          href="https://github.com/TVAlejo20/Moonly-Farm-MSJ"
+          href="https://github.com/TVALEJO/Moonly-Farm-MSJ"
           label="Moonly Farm MSJ en GitHub"
           text="Moonly Farm"
         >

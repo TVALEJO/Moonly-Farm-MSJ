@@ -26,7 +26,7 @@ test("creates a repository-scoped contents-write installation token", async () =
   const calls = [];
   const fetchImpl = async (url, init = {}) => {
     calls.push({ url, init });
-    if (url.endsWith("/repos/TVAlejo20/Moonly-Farm-MSJ/installation")) {
+    if (url.endsWith("/repos/TVALEJO/Moonly-Farm-MSJ/installation")) {
       return {
         ok: true,
         status: 200,
@@ -44,7 +44,7 @@ test("creates a repository-scoped contents-write installation token", async () =
   const result = await createRepositoryToken({
     appId: "12345",
     privateKey: pem,
-    repository: "TVAlejo20/Moonly-Farm-MSJ",
+    repository: "TVALEJO/Moonly-Farm-MSJ",
     fetchImpl,
     now: 1_700_000_000,
   });
@@ -60,7 +60,7 @@ test("rejects missing or invalid App configuration", async () => {
   assert.throws(() => createAppJwt({ appId: "", privateKey: pem }), /App ID/);
   assert.throws(() => createAppJwt({ appId: "0", privateKey: pem }), /positive integer/);
   await assert.rejects(
-    createRepositoryToken({ appId: "12345", privateKey: "", repository: "TVAlejo20/Moonly-Farm-MSJ" }),
+    createRepositoryToken({ appId: "12345", privateKey: "", repository: "TVALEJO/Moonly-Farm-MSJ" }),
     /private key/,
   );
 });

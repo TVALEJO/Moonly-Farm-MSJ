@@ -2,7 +2,7 @@
 
 How the marketing site (`packages/site`) is organized for organic search, what
 each page is meant to rank for, and the operational steps that live outside the
-repository. Tracking issue: [#485](https://github.com/TVAlejo20/Moonly-Farm-MSJ/issues/485).
+repository. Tracking issue: [#485](https://github.com/TVALEJO/Moonly-Farm-MSJ/issues/485).
 
 ## Information architecture
 
@@ -107,9 +107,9 @@ reads.
 Not automated; these need the site owner's Google account. No code-side
 integration is planned unless reporting is later automated.
 
-- [ ] Add and verify `https://github.com/TVAlejo20/Moonly-Farm-MSJ` in Google Search Console
+- [ ] Add and verify `https://github.com/TVALEJO/Moonly-Farm-MSJ` in Google Search Console
       (DNS verification via the Cloudflare zone is the least fragile option).
-- [ ] Submit `https://github.com/TVAlejo20/Moonly-Farm-MSJ`.
+- [ ] Submit `https://github.com/TVALEJO/Moonly-Farm-MSJ`.
 - [ ] After this change deploys, run URL Inspection → *Request indexing* once
       each for `/twitch-drops-farmer` and `/kick-drops-farmer`.
 - [ ] Confirm the Rich Results Test parses `SoftwareApplication` and

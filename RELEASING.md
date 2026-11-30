@@ -63,7 +63,7 @@ not require a manual dispatch.
 - Generated `release/*` pull requests carry their release label for promotion validation but are
   ignored as new preparation sources.
 - Fork pull requests cannot prepare releases. In this public repository, native GitHub roles limit
-  label application to users with triage-or-higher access; currently only `TVAlejo20` has that access.
+  label application to users with triage-or-higher access; currently only `TVALEJO` has that access.
 
 ## Candidate behavior
 
@@ -71,7 +71,7 @@ Candidate pointers are deliberately mutable:
 
 - GitHub tag/release: `vX.Y.Z`, published as a prerelease
 - GHCR image: `candidate-X.Y.Z`
-- Site: `https://github.com/TVAlejo20/Moonly-Farm-MSJ`
+- Site: `https://github.com/TVALEJO/Moonly-Farm-MSJ`
 
 Every push to a labelled head rebuilds and refreshes those targets, as does every generated
 release-branch push, so the candidate always describes the commit that would be released rather
@@ -131,8 +131,8 @@ Stable publication operates on the exact merged commit and is idempotent:
   published the published digest stays authoritative and only the moving aliases are re-pointed.
 - Build provenance is attested during candidacy, for the signed extension assets and for the CLI
   image digest, and stable publication ships those same bytes. Verify a downloaded asset with
-  `gh attestation verify <file> --repo TVAlejo20/Moonly-Farm-MSJ`, and the image with
-  `gh attestation verify oci://ghcr.io/tvalejo20/moonly-farm-cli:X.Y.Z --repo TVAlejo20/Moonly-Farm-MSJ`.
+  `gh attestation verify <file> --repo TVALEJO/Moonly-Farm-MSJ`, and the image with
+  `gh attestation verify oci://ghcr.io/tvalejo/moonly-farm-cli:X.Y.Z --repo TVALEJO/Moonly-Farm-MSJ`.
 - Chrome Web Store receives the Chrome ZIP with `DEFAULT_PUBLISH`; Google publishes it automatically
   after review approval.
 - Firefox Add-ons receives the Firefox ZIP on the listed channel, with the Firefox source ZIP, the
@@ -140,7 +140,7 @@ Stable publication operates on the exact merged commit and is idempotent:
   notes, and desktop Firefox as its only application. Mozilla signs and publishes it after its own
   review (`scripts/amo.mjs`). A version that already exists is left in place and only its notes are
   refreshed (a refused refresh is a warning, not a failure), so a rerun is safe; a version number taken by an unlisted upload stops the step.
-- The production site deploys to `https://github.com/TVAlejo20/Moonly-Farm-MSJ`.
+- The production site deploys to `https://github.com/TVALEJO/Moonly-Farm-MSJ`.
 - The owned mutable candidate release and tag are removed after the stable release exists.
 - `main` is merged directly into `develop` after local `pnpm verify` succeeds, in the separate
   `sync` job. The release is complete before it runs; nothing it does can unpublish anything.
@@ -181,7 +181,7 @@ There are exactly two environments:
 | Environment | Approval | Credentials and purpose |
 | --- | --- | --- |
 | `preview` | none | `CRX_PRIVATE_KEY`; candidate signing, candidate GHCR, preview site |
-| `production` | `TVAlejo20` | CWS, AMO and sync App credentials; stable publication and the `develop` synchronization, approved separately |
+| `production` | `TVALEJO` | CWS, AMO and sync App credentials; stable publication and the `develop` synchronization, approved separately |
 
 Repository secrets used from both channels remain `CLOUDFLARE_API_TOKEN` and
 `CLOUDFLARE_ACCOUNT_ID`. Variables are `CWS_PUBLISHER_ID` and `CWS_EXTENSION_ID`.
@@ -204,7 +204,7 @@ authorize App registration; a workflow cannot create this identity for itself.
 1. In GitHub, open **Settings -> Developer settings -> GitHub Apps -> New GitHub App**.
 2. Use the template name and URL, disable the webhook, keep the App private, grant repository
    `Contents: Read and write`, and subscribe to no events.
-3. Install the App only on `TVAlejo20/Moonly-Farm-MSJ`.
+3. Install the App only on `TVALEJO/Moonly-Farm-MSJ`.
 4. Record the numeric App ID and generate one private key PEM.
 5. Store them on the protected environment:
 
@@ -216,7 +216,7 @@ authorize App registration; a workflow cannot create this identity for itself.
 6. Preview the ruleset migration, then apply it using the App ID:
 
    ```sh
-   export GITHUB_REPOSITORY=TVAlejo20/Moonly-Farm-MSJ
+   export GITHUB_REPOSITORY=TVALEJO/Moonly-Farm-MSJ
    export GH_TOKEN="$(gh auth token)"
    node scripts/release/cli.mjs configure-repository --sync-app-id "APP_ID"
    node scripts/release/cli.mjs configure-repository --sync-app-id "APP_ID" --apply true

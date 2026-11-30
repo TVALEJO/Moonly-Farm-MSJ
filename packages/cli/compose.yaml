@@ -11,7 +11,7 @@
 # (see the CLI README, "The app").
 services:
   moonly-farm:
-    image: ghcr.io/tvalejo20/moonly-farm-cli:latest
+    image: ghcr.io/tvalejo/moonly-farm-cli:latest
     command: ["serve", "--host", "0.0.0.0", "--config", "/data/config.json"]
     environment:
       MOONLY_FARM_SERVE_TOKEN: ${MOONLY_FARM_SERVE_TOKEN:?set MOONLY_FARM_SERVE_TOKEN in .env (openssl rand -hex 32)}

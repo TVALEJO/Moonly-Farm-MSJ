@@ -2,7 +2,7 @@
 
 These steps rebuild the Firefox add-on from the sources archive
 (`moonly-farm-X.Y.Z-firefox-sources.zip`) attached to every
-[GitHub release](https://github.com/TVAlejo20/Moonly-Farm-MSJ/releases) and uploaded to
+[GitHub release](https://github.com/TVALEJO/Moonly-Farm-MSJ/releases) and uploaded to
 Firefox Add-ons. They produce the same files as the published
 `moonly-farm-X.Y.Z-firefox.zip`.
 

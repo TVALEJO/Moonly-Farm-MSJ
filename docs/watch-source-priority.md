@@ -1,8 +1,8 @@
 # Watch-source priority
 
-Issue [#548](https://github.com/TVAlejo20/Moonly-Farm-MSJ/issues/548) covers priority between watch sources. Campaign/category ranking and the order of channels inside the Watchlist remain separate.
+Issue [#548](https://github.com/TVALEJO/Moonly-Farm-MSJ/issues/548) covers priority between watch sources. Campaign/category ranking and the order of channels inside the Watchlist remain separate.
 
-Implemented in [PR #556](https://github.com/TVAlejo20/Moonly-Farm-MSJ/pull/556).
+Implemented in [PR #556](https://github.com/TVALEJO/Moonly-Farm-MSJ/pull/556).
 
 Each platform has `platform[platform].watchSourcePriority`. Twitch defaults to Watch streaks → Drops → NoPixelV → Fortnite → Watchlist. Kick defaults to Drops → Watchlist. Settings offers source-named up/down buttons and a per-platform reset. Disabled or ungranted providers remain orderable and yield at selection time. Saving an order requests a tick for that platform.
 

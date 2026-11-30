@@ -6,13 +6,13 @@
 
 <p align="center">
   Farmea drops y recompensas de Twitch y Kick solo, y comenta en el chat de Kick con IA según lo que pasa en el live.<br>
-  Creado por <a href="https://github.com/TVAlejo20">TVAlejo20</a> · parte de la familia <b>Moonly</b>.
+  Creado por <a href="https://github.com/TVALEJO">TVALEJO</a> · parte de la familia <b>Moonly</b>.
 </p>
 
 <p align="center">
-  <a href="https://github.com/TVAlejo20/Moonly-Farm-MSJ/releases/latest">Descargar</a>
+  <a href="https://github.com/TVALEJO/Moonly-Farm-MSJ/releases/latest">Descargar</a>
   ·
-  <a href="https://github.com/TVAlejo20/Moonly-Farm-MSJ/releases">Novedades</a>
+  <a href="https://github.com/TVALEJO/Moonly-Farm-MSJ/releases">Novedades</a>
   ·
   <a href="privacy-policy.md">Privacidad</a>
 </p>
@@ -54,7 +54,7 @@ Casi todo pasa en segundo plano, sin video ni anuncios. Si hace falta, abre una 
 
 ## Instalar
 
-1. Descarga el `.zip` de la [última versión](https://github.com/TVAlejo20/Moonly-Farm-MSJ/releases/latest) y descomprímelo.
+1. Descarga el `.zip` de la [última versión](https://github.com/TVALEJO/Moonly-Farm-MSJ/releases/latest) y descomprímelo.
 2. Abre `chrome://extensions` y activa **Modo de desarrollador**.
 3. Pulsa **Cargar descomprimida** y elige la carpeta.
 4. Inicia sesión en Twitch, Kick o ambos, y activa las plataformas en el popup.

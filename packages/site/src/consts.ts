@@ -5,7 +5,7 @@ export const SITE = {
   name: "Moonly Farm",
   tagline: "Farm Twitch & Kick drops on autopilot.",
   // Used for canonical/OG absolute URLs. Mirrors astro.config `site`.
-  url: "https://tvalejo20.github.io",
+  url: "https://tvalejo.github.io",
   description:
     "Moonly Farm is a free, open-source farmer for Twitch and Kick drops that runs through your own logged-in session. Use it as a browser extension, or run it headless with the prebuilt Docker image — lightweight tabless mode, auto-claim, smart channel switching, and a private, no-password design. Works with Rust, Valorant, and any drops campaign.",
   // Released application version. The root package.json is the only manifest
@@ -17,13 +17,13 @@ export const SITE = {
 
 // Published headless image — built multi-arch (amd64 + arm64) on GHCR by the
 // unified release workflow. Used verbatim in the CLI section's snippet.
-export const DOCKER_IMAGE = "ghcr.io/tvalejo20/moonly-farm-cli:latest";
+export const DOCKER_IMAGE = "ghcr.io/tvalejo/moonly-farm-cli:latest";
 
 export const EXTERNAL_URLS = {
-  chrome: "https://github.com/TVAlejo20/Moonly-Farm-MSJ/releases/latest",
-  github: "https://github.com/TVAlejo20/Moonly-Farm-MSJ",
-  cli: "https://github.com/TVAlejo20/Moonly-Farm-MSJ/tree/main/packages/cli",
-  ghcr: "https://github.com/TVAlejo20/Moonly-Farm-MSJ/pkgs/container/moonly-farm-cli",
+  chrome: "https://github.com/TVALEJO/Moonly-Farm-MSJ/releases/latest",
+  github: "https://github.com/TVALEJO/Moonly-Farm-MSJ",
+  cli: "https://github.com/TVALEJO/Moonly-Farm-MSJ/tree/main/packages/cli",
+  ghcr: "https://github.com/TVALEJO/Moonly-Farm-MSJ/pkgs/container/moonly-farm-cli",
 } as const;
 
 function withCampaign(url: string, campaign: "extension_install" | "open_source"): string {
@@ -41,7 +41,7 @@ export const LINKS = {
   changelog: "/changelog",
   twitchFarmer: "/twitch-drops-farmer",
   kickFarmer: "/kick-drops-farmer",
-  x: "https://x.com/TVAlejo20",
+  x: "https://x.com/TVALEJO",
   // The open-source repo (not the profile) — surfaced across hero/CLI/footer.
   github: withCampaign(EXTERNAL_URLS.github, "open_source"),
   cli: withCampaign(`${EXTERNAL_URLS.cli}#readme`, "open_source"),

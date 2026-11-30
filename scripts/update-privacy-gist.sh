@@ -33,4 +33,4 @@ process.stdout.write(JSON.stringify({
 NODE
 
 gh api --method PATCH "/gists/${gist_id}" --input "${tmp_payload}" >/dev/null
-echo "Updated https://gist.github.com/TVAlejo20/${gist_id}"
+echo "Updated https://gist.github.com/TVALEJO/${gist_id}"
