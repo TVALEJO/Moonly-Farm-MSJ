@@ -1,0 +1,2618 @@
+{
+  "extensionName": {
+    "message": "Lurkloot"
+  },
+  "extensionStoreName": {
+    "message": "Lurkloot - فارم Drops على Twitch وKick"
+  },
+  "extensionDescription": {
+    "message": "فارم Drops على Twitch وKick عبر جلسات المتصفح العادية، وعلامات تبويب مرئية مكتومة، ووضع اختياري منخفض الموارد."
+  },
+  "toolbarTitleOff": {
+    "message": "الفارم متوقف"
+  },
+  "toolbarTitleWatching": {
+    "message": "$1: جارٍ الفارم"
+  },
+  "toolbarTitleIdle": {
+    "message": "$1: لا يوجد ما يُفارَم الآن"
+  },
+  "toolbarTitlePaused": {
+    "message": "$1: متوقف مؤقتًا"
+  },
+  "toolbarTitleSignedOut": {
+    "message": "$1: غير مسجل الدخول"
+  },
+  "toolbarTitleBlocked": {
+    "message": "$1: الوصول محظور"
+  },
+  "toolbarTitleStuck": {
+    "message": "$1: لا يوجد تقدم"
+  },
+  "promoTagline": {
+    "message": "فارم Drops على Twitch وKick تلقائيًا."
+  },
+  "languageBrowser": {
+    "message": "استخدام لغة المتصفح"
+  },
+  "languageEnglish": {
+    "message": "الإنجليزية"
+  },
+  "languageSpanish": {
+    "message": "الإسبانية"
+  },
+  "languageFrench": {
+    "message": "الفرنسية"
+  },
+  "languageItalian": {
+    "message": "الإيطالية"
+  },
+  "languageRussian": {
+    "message": "الروسية"
+  },
+  "languageGerman": {
+    "message": "الألمانية"
+  },
+  "languageChinese": {
+    "message": "الصينية"
+  },
+  "languageHindi": {
+    "message": "الهندية"
+  },
+  "languagePortuguese": {
+    "message": "البرتغالية"
+  },
+  "languageArabic": {
+    "message": "العربية"
+  },
+  "languageTurkish": {
+    "message": "التركية"
+  },
+  "languageJapanese": {
+    "message": "اليابانية"
+  },
+  "languageIndonesian": {
+    "message": "الإندونيسية"
+  },
+  "languagePolish": {
+    "message": "البولندية"
+  },
+  "languageKorean": {
+    "message": "الكورية"
+  },
+  "languageUkrainian": {
+    "message": "الأوكرانية"
+  },
+  "languageCzech": {
+    "message": "التشيكية"
+  },
+  "languagePersian": {
+    "message": "الفارسية"
+  },
+  "settingsLanguageTitle": {
+    "message": "اللغة"
+  },
+  "settingsLanguageDescription": {
+    "message": "اختر اللغة المستخدمة في النافذة المنبثقة وإشعارات الإضافة."
+  },
+  "navWorkspace": {
+    "message": "مساحة العمل"
+  },
+  "navPlatform": {
+    "message": "المنصة"
+  },
+  "navGroupDrops": {
+    "message": "الجوائز"
+  },
+  "navSidebarCollapse": {
+    "message": "طي الشريط الجانبي"
+  },
+  "navSidebarExpand": {
+    "message": "توسيع الشريط الجانبي"
+  },
+  "navQueue": {
+    "message": "قائمة الانتظار"
+  },
+  "navCompleted": {
+    "message": "المكتملة"
+  },
+  "navGames": {
+    "message": "الألعاب"
+  },
+  "navWatchlist": {
+    "message": "قائمة المشاهدة"
+  },
+  "navActivity": {
+    "message": "النشاط"
+  },
+  "navSettings": {
+    "message": "الإعدادات"
+  },
+  "queueGroupPinned": {
+    "message": "مثبتة"
+  },
+  "queueGroupPinnedHint": {
+    "message": "اسحب لإعادة الترتيب أو اكتب ترتيبًا"
+  },
+  "queueGroupFavourite": {
+    "message": "الألعاب المفضلة"
+  },
+  "queueGroupStrategy": {
+    "message": "ثم حسب"
+  },
+  "queueNotInQueue": {
+    "message": "ليست في قائمة الانتظار"
+  },
+  "queueSkipped": {
+    "message": "متجاوَزة"
+  },
+  "queueSkippedByFilter": {
+    "message": "$1 خارج تصفية المكافآت لديك"
+  },
+  "queueActionRequired": {
+    "message": "يلزم إجراء"
+  },
+  "queueActionRequiredHint": {
+    "message": "يحتاج إلى اشتراك أو خطوة أخرى خارج Lurkloot. التثبيت والتفضيل يغيّران الترتيب فقط."
+  },
+  "queueUpcoming": {
+    "message": "قادمة"
+  },
+  "queueStrategyLabel": {
+    "message": "ثم حسب"
+  },
+  "queueUnpinAll": {
+    "message": "إلغاء تثبيت الكل ($1)"
+  },
+  "queueUnpin": {
+    "message": "إلغاء التثبيت"
+  },
+  "queueFixInclude": {
+    "message": "تضمين"
+  },
+  "queueFixPin": {
+    "message": "تثبيت"
+  },
+  "queueFixFarmAll": {
+    "message": "جمع الكل"
+  },
+  "queueFixGames": {
+    "message": "فتح الألعاب"
+  },
+  "queueFixSettings": {
+    "message": "فتح الإعدادات"
+  },
+  "queueEmpty": {
+    "message": "لا شيء لتجميعه هنا الآن."
+  },
+  "queueEmptyRewardTypes": {
+    "message": "لا يوجد حاليًا شيء من الأنواع المحددة قابل للجمع."
+  },
+  "completedTabFinished": {
+    "message": "مكتملة"
+  },
+  "completedTabExpired": {
+    "message": "منتهية"
+  },
+  "completedEmptyFinished": {
+    "message": "تصل الحملات إلى هنا بعد المطالبة بكل المكافآت."
+  },
+  "completedEmptyExpired": {
+    "message": "تصل الحملات إلى هنا عندما تنتهي دون اكتمال."
+  },
+  "settingsTitle": {
+    "message": "الإعدادات"
+  },
+  "settingsSearchPlaceholder": {
+    "message": "البحث في الإعدادات…"
+  },
+  "settingsSearchNoResults": {
+    "message": "لا توجد إعدادات تطابق «$1»."
+  },
+  "settingsPlatformSettings": {
+    "message": "إعدادات $1"
+  },
+  "settingsShowAdvancedTitle": {
+    "message": "عرض الإعدادات المتقدمة"
+  },
+  "settingsSectionJumpNavLabel": {
+    "message": "الانتقال إلى قسم"
+  },
+  "settingsSectionAdvancedActions": {
+    "message": "إجراءات متقدمة"
+  },
+  "settingsSectionAdvancedActionsDescription": {
+    "message": "استورد إعدادات Lurkloot أو صدّرها أو أعد تعيينها."
+  },
+  "activityTitle": {
+    "message": "النشاط"
+  },
+  "activeStatus": {
+    "message": "نشط"
+  },
+  "pausedStatus": {
+    "message": "متوقف مؤقتًا"
+  },
+  "refreshSchedule": {
+    "message": "تحديث الجدول"
+  },
+  "openInventory": {
+    "message": "فتح المخزون"
+  },
+  "openActivity": {
+    "message": "فتح النشاط"
+  },
+  "closeActivity": {
+    "message": "إغلاق النشاط"
+  },
+  "openSettings": {
+    "message": "فتح الإعدادات"
+  },
+  "closeSettings": {
+    "message": "إغلاق الإعدادات"
+  },
+  "back": {
+    "message": "رجوع"
+  },
+  "loading": {
+    "message": "جارٍ التحميل"
+  },
+  "dropsTab": {
+    "message": "Drops"
+  },
+  "watchlistTab": {
+    "message": "قائمة المشاهدة"
+  },
+  "automationTitle": {
+    "message": "أتمتة $1"
+  },
+  "automationRunning": {
+    "message": "قيد التشغيل"
+  },
+  "automationStarting": {
+    "message": "جارٍ البدء"
+  },
+  "automationStopping": {
+    "message": "جارٍ الإيقاف"
+  },
+  "startingAutomation": {
+    "message": "جارٍ بدء الأتمتة..."
+  },
+  "pausingAutomation": {
+    "message": "جارٍ إيقاف الأتمتة مؤقتًا..."
+  },
+  "watchingLabel": {
+    "message": "يشاهد"
+  },
+  "farmingLabel": {
+    "message": "يفارم"
+  },
+  "waitingEligibleStream": {
+    "message": "لا يوجد بث مباشر مؤهل متاح حاليًا لهذه الحملة"
+  },
+  "watchingPausedHint": {
+    "message": "المشاهدة متوقفة مؤقتًا. فعّل المفتاح لاستئناف فارم Drops."
+  },
+  "hideTipsTitle": {
+    "message": "إخفاء النصائح"
+  },
+  "hideTipsDescription": {
+    "message": "يخفي النصائح المفيدة من النافذة الرئيسية."
+  },
+  "inPagePanelTitle": {
+    "message": "إظهار اللوحة على Twitch وKick"
+  },
+  "inPagePanelDescription": {
+    "message": "يضيف زر Lurkloot إلى twitch.tv وkick.com لفتح هذه النافذة كلوحة داخل الصفحة."
+  },
+  "tipCampaignPriority": {
+    "message": "اسحب حملة لتثبيتها أولًا، أو ضع نجمة على لعبة لتبقى حملاتها في الأعلى. والباقي يتبع الترتيب الذي تختاره في قائمة الانتظار."
+  },
+  "tipMissingCampaigns": {
+    "message": "هل هناك حملة مفقودة؟ تحقق من مخزون Drops في المنصة ثم من عوامل التصفية في الإعدادات."
+  },
+  "tipCategorySelection": {
+    "message": "تحدد صفحة الألعاب ما يتم تجميعه، وما يأتي أولًا، وما لا يُجمّع أبدًا."
+  },
+  "tipWatchlist": {
+    "message": "اختر متى تتم مشاهدة قنوات قائمة المشاهدة بتغيير أولوية المصادر في إعدادات المنصة."
+  },
+  "tipTablessMode": {
+    "message": "يستهلك الوضع بلا تبويبات موارد أقل ويفتح تبويبًا مكتومًا عند الحاجة."
+  },
+  "tipCli": {
+    "message": "تفضّل العمل بلا إضافة؟ يتوفر Lurkloot أيضًا كواجهة CLI عبر Docker."
+  },
+  "tipCliAction": {
+    "message": "اقرأ دليل CLI"
+  },
+  "tipFeedback": {
+    "message": "وجدت خطأ أو لديك فكرة؟"
+  },
+  "tipFeedbackAction": {
+    "message": "افتح issue على GitHub"
+  },
+  "tipExcludedCampaigns": {
+    "message": "استبعدت حملة بالخطأ؟ ستجدها ضمن المتجاوَزة في قائمة الانتظار، مع زر لإعادتها."
+  },
+  "tipTranslations": {
+    "message": "تُصان الترجمات تلقائيًا بالذكاء الاصطناعي. ساعد في تحسينها على GitHub."
+  },
+  "tipTranslationsAction": {
+    "message": "اقرأ دليل الترجمة"
+  },
+  "tourWelcomeTitle": {
+    "message": "مرحبًا بك في Lurkloot"
+  },
+  "tourWelcomeBody": {
+    "message": "يفارم Lurkloot جوائز Twitch وKick لك في الخلفية. هل تريد جولة سريعة لمعرفة طريقة عمله؟ نصيحة: استخدم مفاتيح الأسهم للتنقل خلال الجولة."
+  },
+  "tourWelcomeReturningTitle": {
+    "message": "Lurkloot الجديد: جولة سريعة"
+  },
+  "tourWelcomeReturningBody": {
+    "message": "اكتشف ما الجديد وما قد يكون فاتك في أقل من دقيقة. نصيحة: استخدم مفاتيح الأسهم للتنقل خلال الجولة."
+  },
+  "tourStart": {
+    "message": "أرني كيف يعمل"
+  },
+  "tourSkip": {
+    "message": "تخطّي"
+  },
+  "tourNext": {
+    "message": "التالي"
+  },
+  "tourBack": {
+    "message": "السابق"
+  },
+  "tourProgress": {
+    "message": "$1 / $2"
+  },
+  "tourStatusStripTitle": {
+    "message": "دائمًا في الواجهة"
+  },
+  "tourStatusStripBody": {
+    "message": "يعرض هذا الشريط ما يُفارَم الآن وعلى أي قناة. ويبدأ المفتاح الفارم على هذه المنصة أو يوقفه."
+  },
+  "tourPlatformTitle": {
+    "message": "Twitch وKick"
+  },
+  "tourPlatformBody": {
+    "message": "بدّل بين المنصات من هنا. لكل منصة قائمة انتظار وألعاب وقائمة مشاهدة خاصة بها."
+  },
+  "tourQueueOrderTitle": {
+    "message": "كيف تُرتَّب قائمة الانتظار"
+  },
+  "tourQueueOrderBody": {
+    "message": "تأتي الحملات المثبتة أولًا، ثم ألعابك المفضلة، ثم بقية الحملات حسب الترتيب الذي تختاره ضمن «ثم حسب». انقر على حملة لتوسيعها وترى مكافآتها وتقدمها، أو لتثبيتها أو استبعادها."
+  },
+  "tourRewardFilterTitle": {
+    "message": "اختر ما ستفارمه"
+  },
+  "tourRewardFilterBody": {
+    "message": "افتح «المكافآت للفارم» لتختار أنواع المكافآت التي تُفارَم في كل من الحملات المثبتة والألعاب المفضلة والحملات الأخرى، وما يحدث للحملات دون حساب مرتبط."
+  },
+  "tourCompletedTitle": {
+    "message": "المنتهية والمنتهية الصلاحية"
+  },
+  "tourCompletedBody": {
+    "message": "الحملات المنتهية حصلت على كل مكافآتها. أما المنتهية الصلاحية فقد انتهت قبل أن تكتمل."
+  },
+  "tourGamesTitle": {
+    "message": "اختر ألعابك"
+  },
+  "tourGamesBody": {
+    "message": "اختر «كل الفئات» لتُفارَم كل لعبة ما عدا التي تحظرها، أو «المحددة فقط» لتُفارَم الألعاب التي تحددها فقط. نجِّم لعبة لتقديم حملاتها أولًا، أو احظرها حتى لا تُفارَم أبدًا."
+  },
+  "tourWatchlistTitle": {
+    "message": "قائمة المشاهدة"
+  },
+  "tourWatchlistBody": {
+    "message": "عندما لا تكون هناك جوائز لتُفارَم، يشاهد Lurkloot هذه القنوات، فتواصل كسب نقاط القناة على Twitch، وجوائزك اليومية وسلسلة المشاهدة على Kick. ويحدد ترتيب أولوية المصادر في الإعدادات متى تُشاهَد."
+  },
+  "tourExtensionsTitle": {
+    "message": "إضافات Twitch"
+  },
+  "tourExtensionsBody": {
+    "message": "تمنح بعض الألعاب مكافآت عبر إضافات Twitch، مثل NoPixel وFortnite. فعّل كل إضافة لتُفارَم هذه المكافآت أيضًا."
+  },
+  "tourKickProgressTitle": {
+    "message": "مستواك في Kick"
+  },
+  "tourKickProgressBody": {
+    "message": "على Kick، تعرض هذه الكبسولة مستواك كمشاهد، ومدى قربك من المستوى التالي، وسلسلة مشاهدتك اليومية."
+  },
+  "tourKickChallengesTitle": {
+    "message": "التحديات اليومية"
+  },
+  "tourKickChallengesBody": {
+    "message": "يستطيع Lurkloot أن يطالب بمكافآت تحديات Kick اليومية لك. شغّلها أو أوقفها من هنا."
+  },
+  "tourActivityTitle": {
+    "message": "ما الذي فعله Lurkloot"
+  },
+  "tourActivityBody": {
+    "message": "يسرد النشاط كل مطالبة وتبديل للقنوات وكل حملة منتهية، لترى ما حدث أثناء غيابك."
+  },
+  "tourSettingsTitle": {
+    "message": "إعدادات مفيدة"
+  },
+  "tourSettingsBody": {
+    "message": "Lurkloot قابل للتخصيص بدرجة كبيرة ومتاح بـ 17 لغة. استخدم شريط البحث للعثور على إعداد معين. ومن هنا أيضًا يمكنك إعادة ضبط Lurkloot، أو تصدير إعداداتك واستيرادها لمشاركتها بين الحواسيب والمتصفحات."
+  },
+  "tourDoneTitle": {
+    "message": "أنت جاهز! هيا نفارم هذه الجوائز!"
+  },
+  "tourDoneBody": {
+    "message": "سجّل الدخول إلى Twitch أو Kick عبر موقعيهما الرسميين في هذا المتصفح. لن يطلب Lurkloot بيانات اعتمادك أبدًا. ثم فعّل المنصة التي تريد فارمها (أو كلتيهما)."
+  },
+  "tourFinish": {
+    "message": "هيا بنا!"
+  },
+  "noCampaigns": {
+    "message": "لم يتم اكتشاف أي حملات بعد."
+  },
+  "campaignSearchPlaceholder": {
+    "message": "البحث في الحملات…"
+  },
+  "campaignSearchNoResults": {
+    "message": "لا توجد حملات تطابق «$1»."
+  },
+  "closeSearch": {
+    "message": "إغلاق البحث"
+  },
+  "search": {
+    "message": "بحث"
+  },
+  "noActivity": {
+    "message": "لم يتم تسجيل أي نشاط بعد. اضغط تحديث لتشغيل فحص."
+  },
+  "noDiagnostics": {
+    "message": "لم يتم تسجيل أي تشخيصات بعد. تظهر أثناء عمل الإضافة."
+  },
+  "searchDiagnostics": {
+    "message": "البحث في التشخيصات"
+  },
+  "noDiagnosticsMatch": {
+    "message": "لا توجد تشخيصات تطابق \"$1\"."
+  },
+  "platformActivity": {
+    "message": "نشاط $1"
+  },
+  "platformDiagnostics": {
+    "message": "تشخيصات $1"
+  },
+  "lastCheck": {
+    "message": "آخر فحص $1"
+  },
+  "noChecksYet": {
+    "message": "لا توجد فحوصات بعد"
+  },
+  "debug": {
+    "message": "تصحيح"
+  },
+  "info": {
+    "message": "معلومات"
+  },
+  "warn": {
+    "message": "تحذير"
+  },
+  "error": {
+    "message": "خطأ"
+  },
+  "notLinked": {
+    "message": "غير مرتبط"
+  },
+  "subscriptionCampaigns": {
+    "message": "حملات الاشتراك"
+  },
+  "subscriptionRequired": {
+    "message": "الاشتراك مطلوب"
+  },
+  "subscriptionRewards": {
+    "message": "مكافآت الاشتراك"
+  },
+  "qualifyingSubscriptionsRequired": {
+    "message": "عدد الاشتراكات المؤهلة المطلوبة: $1"
+  },
+  "subscriptionProgressUnknown": {
+    "message": "التقدم غير متاح"
+  },
+  "rewardBadge": {
+    "message": "شارة"
+  },
+  "rewardBadgeNamed": {
+    "message": "شارة: $1"
+  },
+  "rewardAlsoWatch": {
+    "message": "بالإضافة إلى $1 من المشاهدة"
+  },
+  "rewardClaimable": {
+    "message": "جاهزة للاستلام"
+  },
+  "notEarnableByWatching": {
+    "message": "لا يمكن كسبه بالمشاهدة"
+  },
+  "subscribedRefresh": {
+    "message": "لقد اشتركت — تحديث الحالة"
+  },
+  "subscriptionMarkSubscribed": {
+    "message": "تحديد كمشترك"
+  },
+  "subscriptionMarkedSubscribed": {
+    "message": "تم التحديد كمشترك"
+  },
+  "subscriptionMarkUndo": {
+    "message": "تراجع"
+  },
+  "waitingForSubscription": {
+    "message": "في انتظار اشتراك مؤهل"
+  },
+  "actionRequired": {
+    "message": "يلزم اتخاذ إجراء"
+  },
+  "earned": {
+    "message": "تم الحصول عليها"
+  },
+  "linkAccount": {
+    "message": "اربط حسابك"
+  },
+  "externalGameAccountRequired": {
+    "message": "يلزم حساب لعبة خارجي"
+  },
+  "linkExternalGameAccount": {
+    "message": "اربط حساب اللعبة الخارجي"
+  },
+  "viewDropPage": {
+    "message": "عرض صفحة الدروب"
+  },
+  "campaignDropDetails": {
+    "message": "تفاصيل الدروب"
+  },
+  "campaignCategoryDrops": {
+    "message": "دروب الفئة"
+  },
+  "upcoming": {
+    "message": "قادمة"
+  },
+  "expired": {
+    "message": "منتهية"
+  },
+  "excluded": {
+    "message": "مستبعدة"
+  },
+  "finished": {
+    "message": "مكتملة"
+  },
+  "completedCampaigns": {
+    "message": "المكتملة"
+  },
+  "upcomingPill": {
+    "message": "قادمة"
+  },
+  "expiredPill": {
+    "message": "منتهية"
+  },
+  "complete": {
+    "message": "مكتمل"
+  },
+  "startsIn": {
+    "message": "يبدأ خلال $1"
+  },
+  "endsIn": {
+    "message": "ينتهي خلال $1"
+  },
+  "watchToGo": {
+    "message": "$1 متبقية للمشاهدة"
+  },
+  "left": {
+    "message": "المتبقي"
+  },
+  "campaignFactWatchTime": {
+    "message": "وقت المشاهدة"
+  },
+  "watchTimeLeftValue": {
+    "message": "متبقٍ $1"
+  },
+  "watchTimeNeeded": {
+    "message": "يلزم $1"
+  },
+  "watchTimeOfTotal": {
+    "message": "من أصل $1"
+  },
+  "done": {
+    "message": "تم"
+  },
+  "rewards": {
+    "message": "المكافآت"
+  },
+  "allChannels": {
+    "message": "كل القنوات"
+  },
+  "includeInFarming": {
+    "message": "تضمين في الفارم"
+  },
+  "excludeFromFarming": {
+    "message": "استبعاد من الفارم"
+  },
+  "noWatchlist": {
+    "message": "لا توجد قنوات مهيأة في قائمة المشاهدة."
+  },
+  "channelPlaceholder": {
+    "message": "قناة"
+  },
+  "add": {
+    "message": "إضافة"
+  },
+  "addChannel": {
+    "message": "إضافة قناة"
+  },
+  "watchlistChannel": {
+    "message": "غير متصل"
+  },
+  "live": {
+    "message": "مباشر"
+  },
+  "viewerCount": {
+    "message": "$1 مشاهد"
+  },
+  "settingsGeneralTitle": {
+    "message": "الإعدادات العامة"
+  },
+  "settingsGeneralDescription": {
+    "message": "اللغة وبدء التشغيل وسلوك النافذة المنبثقة."
+  },
+  "settingsGroupAppearance": {
+    "message": "المظهر والسلوك"
+  },
+  "pauseManualTitle": {
+    "message": "إيقاف مؤقت عند المشاهدة يدويًا"
+  },
+  "pauseManualDescription": {
+    "message": "أوقف الفارم أثناء فتح بث ومشاهدته بنفسك."
+  },
+  "autoStartTitle": {
+    "message": "بدء تلقائي عند التشغيل"
+  },
+  "autoStartDescription": {
+    "message": "ابدأ الفارم بمجرد تحميل الإضافة."
+  },
+  "notificationsTitle": {
+    "message": "الإشعارات"
+  },
+  "notificationsDescription": {
+    "message": "تنبيهات عند جاهزية المكافآت أو انتهاء الحملات."
+  },
+  "settingsGroupNotifications": {
+    "message": "الإشعارات"
+  },
+  "rewardEarnedTitle": {
+    "message": "تم الحصول على مكافأة"
+  },
+  "rewardEarnedDescription": {
+    "message": "إشعار عندما تصبح مكافأة Drop قابلة للاستلام."
+  },
+  "noDropsLeftTitle": {
+    "message": "لا توجد Drops متبقية"
+  },
+  "noDropsLeftDescription": {
+    "message": "إشعار عند نفاد كل الحملات النشطة."
+  },
+  "dropsSettingsTitle": {
+    "message": "Drops"
+  },
+  "dropsSettingsDescription": {
+    "message": "المطالبة والأهلية والأولويات وظهور الحملات."
+  },
+  "settingsGroupDrops": {
+    "message": "Drops"
+  },
+  "autoClaimTitle": {
+    "message": "استلام Drops تلقائيًا"
+  },
+  "autoClaimDescription": {
+    "message": "استلم المكافآت المكتسبة تلقائيًا عندما تصبح متاحة."
+  },
+  "campaignPriorityTitle": {
+    "message": "أولوية الحملة"
+  },
+  "campaignPriorityDescription": {
+    "message": "يرتّب الحملات في قائمة الانتظار غير المثبتة وغير التابعة لإحدى الألعاب المفضلة. يمكنك أيضًا تغييره من فاصل «ثم حسب» في قائمة الانتظار."
+  },
+  "endingSoonest": {
+    "message": "ينتهي أولًا"
+  },
+  "lowAvailabilityFirst": {
+    "message": "الأقل توفرًا أولًا"
+  },
+  "watchlistSettingsTitle": {
+    "message": "قائمة المشاهدة"
+  },
+  "watchlistSettingsDescription": {
+    "message": "سلوك قائمة الاحتياط المشترك."
+  },
+  "preferKnownChannelsTitle": {
+    "message": "تفضيل القنوات المتابَعة وقنوات قائمة المشاهدة"
+  },
+  "preferKnownChannelsDescription": {
+    "message": "عند توفر drop على عدة قنوات، يتم اختيار قناة تتابعها أو مدرجة في قائمة المشاهدة بدلاً من قناة غير معروفة."
+  },
+  "platformSettingsTitle": {
+    "message": "إعدادات المنصة"
+  },
+  "farmingTabsTitle": {
+    "message": "علامات تبويب الفارم"
+  },
+  "farmingTabsDescription": {
+    "message": "عناصر التحكم لفارم تبويبات الفيديو. تُعطّل عناصر التحكم الخاصة بالتبويب أثناء وضع منخفض الموارد بدون تبويب."
+  },
+  "settingsGroupFarmingTabs": {
+    "message": "علامات تبويب الفارم"
+  },
+  "tablessTitle": {
+    "message": "وضع منخفض الموارد بدون تبويب"
+  },
+  "tablessDescription": {
+    "message": "فارم عبر إشارات مشاهدة خفيفة بدل تبويب فيديو. يستخدم Twitch نبضات مشاهدة؛ ويستخدم Kick اتصال مشاهد. يعود تلقائيًا إلى تبويب إذا توقف عن الاحتساب."
+  },
+  "tablessFallbackFailureLimitTitle": {
+    "message": "حد الرجوع عن وضع بلا علامات تبويب"
+  },
+  "tablessFallbackFailureLimitDescription": {
+    "message": "يفتح علامة تبويب فيديو بعد هذا العدد من حالات فشل إشارات المشاهدة المتتالية بلا علامة تبويب."
+  },
+  "tablessFallbackFailureLimitDisabledReason": {
+    "message": "فعّل وضع الموارد المنخفضة بلا علامات تبويب لتغيير هذا الإعداد."
+  },
+  "failuresSuffix": {
+    "message": "حالات فشل"
+  },
+  "kickPageContextRecoverySuccessesTitle": {
+    "message": "استرداد صفحة Kick الاحتياطية"
+  },
+  "kickPageContextRecoverySuccessesDescription": {
+    "message": "أغلق صفحة Kick الاحتياطية التي فتحها الامتداد بعد هذا العدد من دورات التحديث الناجحة."
+  },
+  "kickPageContextRecoverySuccessesDisabledReason": {
+    "message": "فعّل Kick لتغيير هذا الإعداد."
+  },
+  "cyclesSuffix": {
+    "message": "دورات"
+  },
+  "autoCloseTabsTitle": {
+    "message": "إغلاق تبويبات الفارم تلقائيًا"
+  },
+  "autoCloseTabsDescription": {
+    "message": "يغلق تلقائيًا عندما تكون الإضافة خاملة، دون Drops للفارم أو بثوث للمشاهدة."
+  },
+  "muteTabsTitle": {
+    "message": "كتم تبويبات الفارم"
+  },
+  "muteTabsDescription": {
+    "message": "يبقي تبويبات Drops وقائمة المشاهدة مكتومة أثناء الفارم."
+  },
+  "keepVideosUnmutedTitle": {
+    "message": "إبقاء فيديوهات الفارم غير مكتومة"
+  },
+  "keepVideosUnmutedDescription": {
+    "message": "يبقي مشغلات الفيديو في الصفحة غير مكتومة بينما تبويب المتصفح مكتوم."
+  },
+  "tablessDisabledReason": {
+    "message": "معطل أثناء تفعيل وضع منخفض الموارد بدون تبويب."
+  },
+  "adFocusTitle": {
+    "message": "تركيز التبويب أثناء الإعلانات"
+  },
+  "adFocusDescription": {
+    "message": "تتجمد مؤقتات الإعلانات في تبويبات الخلفية. يركز تبويب الفارم مؤقتًا أثناء الإعلان ثم يعيد تبويبك السابق."
+  },
+  "off": {
+    "message": "إيقاف"
+  },
+  "tabOnly": {
+    "message": "التبويب فقط"
+  },
+  "tabAndWindow": {
+    "message": "التبويب + النافذة"
+  },
+  "advancedTitle": {
+    "message": "متقدم"
+  },
+  "advancedDescription": {
+    "message": "غيّرها فقط إذا كنت تعرف ما تفعل: تتحكم بالمجدول والتسجيل منخفض المستوى."
+  },
+  "settingsGroupAdvanced": {
+    "message": "متقدم"
+  },
+  "settingsGroupPlatformAdvanced": {
+    "message": "إعدادات متقدمة والتوافق"
+  },
+  "twitchSectionDescription": {
+    "message": "أولوية المصادر ونقاط القناة والفئات والقنوات المستبعدة وتوافق Twitch."
+  },
+  "kickSectionDescription": {
+    "message": "أولوية المصادر والتحديات اليومية والفئات والقنوات المستبعدة وتوافق Kick."
+  },
+  "twitchAdvancedDescription": {
+    "message": "توفّر الحملات، إضافة إلى وسائل نقل النبض والمخزون التي يستخدمها Lurkloot. لا تغيّرها إلا إذا توقف Twitch عن العمل."
+  },
+  "kickAdvancedDescription": {
+    "message": "طريقة فتح Lurkloot لروابط استلام مكافآت Kick وملف السلوك المرتبط بها. لا تغيّرها إلا إذا توقف Kick عن العمل."
+  },
+  "schedulerIntervalTitle": {
+    "message": "فاصل المجدول"
+  },
+  "schedulerIntervalDescription": {
+    "message": "مدى تكرار تحديث حالة الحملات والبثوث."
+  },
+  "postClaimHandoffTitle": {
+    "message": "تسليم سريع للمكافآت"
+  },
+  "postClaimHandoffDescription": {
+    "message": "بعد المطالبة بمكافأة، يتحقق لفترة وجيزة من المكافأة التالية في الحملة بدلاً من انتظار الدورة المجدولة التالية. Twitch فقط."
+  },
+  "postClaimHandoffIntervalTitle": {
+    "message": "فاصل التحقق أثناء التسليم"
+  },
+  "postClaimHandoffIntervalDescription": {
+    "message": "مدة الانتظار بين عمليات التحقق من المكافأة التالية."
+  },
+  "postClaimHandoffMaxTitle": {
+    "message": "الحد الزمني للتسليم"
+  },
+  "postClaimHandoffMaxDescription": {
+    "message": "التوقف والعودة إلى الجدول المعتاد بعد هذه المدة."
+  },
+  "secondsSuffix": {
+    "message": "ث"
+  },
+  "deadlineSafetyMarginTitle": {
+    "message": "هامش أمان الموعد النهائي"
+  },
+  "deadlineSafetyMarginDescription": {
+    "message": "دقائق إضافية مطلوبة قبل جمع المكافأة."
+  },
+  "deadlineSafetyMarginDisabledReason": {
+    "message": "فعّل تصفية الموعد النهائي لتغيير هامش الأمان."
+  },
+  "skipUnfinishableRewardsTitle": {
+    "message": "تخطي المكافآت التي لا يمكن إكمالها"
+  },
+  "skipUnfinishableRewardsDescription": {
+    "message": "لا تجمع المكافآت عندما يتجاوز وقت المشاهدة المتبقي الوقت المتاح قبل الموعد النهائي."
+  },
+  "minutesSuffix": {
+    "message": "د"
+  },
+  "insufficientTimeRemaining": {
+    "message": "الوقت المتبقي غير كافٍ"
+  },
+  "campaignRejectionExcluded": {
+    "message": "هذه الحملة مستبعدة من الجمع التلقائي."
+  },
+  "campaignRejectionUpcoming": {
+    "message": "هذه الحملة لم تبدأ بعد."
+  },
+  "campaignRejectionExpired": {
+    "message": "انتهت هذه الحملة."
+  },
+  "campaignRejectionCompleted": {
+    "message": "اكتملت جميع مكافآت هذه الحملة."
+  },
+  "campaignRejectionUnlinkedDisabled": {
+    "message": "الحملات دون حساب مرتبط مضبوطة على «تخطي»."
+  },
+  "campaignRejectionTwitchLinkRequired": {
+    "message": "تتطلب حملة Twitch هذه ربط حساب."
+  },
+  "campaignRejectionCategoryFiltered": {
+    "message": "هذه الحملة لا تطابق الفئات المحددة."
+  },
+  "campaignRejectionCategoryBlocked": {
+    "message": "هذه اللعبة محظورة، لذلك لا يتم تجميع حملاتها أبدًا."
+  },
+  "campaignRejectionNotPinned": {
+    "message": "مجموعة قائمة الانتظار الخاصة بها لا تجمع أي أنواع مكافآت. ثبّتها لتجميعها."
+  },
+  "campaignRejectionGroupOff": {
+    "message": "مجموعة قائمة الانتظار الخاصة بها لا تجمع أي أنواع مكافآت."
+  },
+  "campaignRejectionRewardKind": {
+    "message": "لا يوجد هنا ما يطابق أنواع المكافآت التي اخترتها ($1)."
+  },
+  "campaignRejectionSubscriptionSkipped": {
+    "message": "مكافآتها تتطلب اشتراكًا، وأنت تتخطى هذه المكافآت."
+  },
+  "campaignRejectionSubscriptionOnly": {
+    "message": "لا تحتوي على مكافآت اشتراك، وأنت تفارم هذه المكافآت فقط."
+  },
+  "campaignRejectionRewardTypesObtained": {
+    "message": "جوائزها من الأنواع التي تجمعها مكتسبة بالفعل."
+  },
+  "campaignRejectionNoRewards": {
+    "message": "لا تحتوي هذه الحملة على مكافآت قابلة للجمع."
+  },
+  "campaignRejectionNoUnclaimedRewards": {
+    "message": "لا تحتوي هذه الحملة على مكافآت غير مستلمة."
+  },
+  "campaignRejectionPrerequisites": {
+    "message": "$1 بانتظار مكافأة أو شرط سابق."
+  },
+  "campaignRejectionRewardNotStarted": {
+    "message": "$1 غير متاحة بعد."
+  },
+  "campaignRejectionRewardWindowEnded": {
+    "message": "$1 لم تعد متاحة."
+  },
+  "campaignRejectionInsufficientTime": {
+    "message": "لا يمكن إكمال $1 قبل الموعد النهائي."
+  },
+  "campaignRejectionSubscriptionRequired": {
+    "message": "تتطلب $1 اشتراكًا مؤهلًا."
+  },
+  "campaignRejectionActionRequired": {
+    "message": "تتطلب $1 إجراءً غير المشاهدة."
+  },
+  "campaignRejectionThen": {
+    "message": "بعد ذلك: $1"
+  },
+  "campaignRejectionNoFarmableReward": {
+    "message": "لا يمكن جمع أي مكافأة من هذه الحملة حاليًا."
+  },
+  "automationSectionTitle": {
+    "message": "الأتمتة"
+  },
+  "farmOnPlatform": {
+    "message": "فارم Drops وشاهد قائمة المشاهدة على $1."
+  },
+  "enabled": {
+    "message": "مفعل"
+  },
+  "watchlistEditHint": {
+    "message": "حررها من تبويب قائمة المشاهدة بعد اختيار $1."
+  },
+  "autoClaimChannelPointsTitle": {
+    "message": "استلام نقاط القناة تلقائيًا"
+  },
+  "autoClaimChannelPointsDescription": {
+    "message": "استلم مكافآت نقاط القناة تلقائيًا أثناء الفارم على هذه المنصة."
+  },
+  "channelPointsPushClaimTitle": {
+    "message": "استلام نقاط القناة من الأحداث المباشرة"
+  },
+  "channelPointsPushClaimDescription": {
+    "message": "استلم المكافأة فور إتاحتها من Twitch. عطّل الخيار للتحقق مرة واحدة فقط كل دقيقة."
+  },
+  "alwaysEnterChatTitle": {
+    "message": "الدخول دائمًا إلى دردشة القناة"
+  },
+  "alwaysEnterChatDescription": {
+    "message": "انضم إلى دردشة كل قناة تتم مشاهدتها. يمكن لصانعي المحتوى والمشرفين رؤيتك في قائمة مشاهدي الدردشة. لا تُرسل أي رسائل أبدًا."
+  },
+  "chatPresenceJoined": {
+    "message": "في الدردشة"
+  },
+  "chatPresenceJoining": {
+    "message": "جارٍ الانضمام إلى الدردشة…"
+  },
+  "chatPresenceUnavailable": {
+    "message": "الدردشة غير متاحة"
+  },
+  "chatPresenceBlockedAuth": {
+    "message": "الدردشة غير متاحة: سجّل الدخول إلى Twitch مجددًا"
+  },
+  "strictCampaignAvailabilityTitle": {
+    "message": "توفر الحملات الصارم"
+  },
+  "strictCampaignAvailabilityDescription": {
+    "message": "احصد الحملة فقط على القنوات التي تعرضها تويتش لها. غالبًا ما تغفل تويتش حملات قابلة للحصد، لذا قد تبقى بعض الدروبس دون حصد."
+  },
+  "watchStreakBudgetTitle": {
+    "message": "ميزانية سلسلة المشاهدة"
+  },
+  "watchStreakBudgetDescription": {
+    "message": "المدة التي يُشاهد فيها صف السلسلة قبل أن ينتقل LurkLoot إذا لم تؤكد Twitch السلسلة."
+  },
+  "watchStreakRetryCooldownTitle": {
+    "message": "تأخير إعادة محاولة سلسلة المشاهدة"
+  },
+  "watchStreakRetryCooldownDescription": {
+    "message": "المدة التي ينتظرها صف السلسلة قبل إعادة المحاولة بعد تعذّر تشغيل الفيديو."
+  },
+  "watchStreakMaxRoundsTitle": {
+    "message": "محاولات سلسلة المشاهدة"
+  },
+  "watchStreakMaxRoundsDescription": {
+    "message": "عدد مرات محاولة صف السلسلة عند تعذّر تشغيل الفيديو، قبل عرضه بعبارة «تعذّرت المشاهدة»."
+  },
+  "roundsSuffix": {
+    "message": "محاولات"
+  },
+  "autoClaimChallengesTitle": {
+    "message": "استلام التحديات اليومية تلقائيًا"
+  },
+  "autoClaimChallengesDescription": {
+    "message": "استلم مكافأة تحدي Kick اليومي بمجرد تحقيق هدف وقت المشاهدة."
+  },
+  "settingsGroupExcludedChannels": {
+    "message": "القنوات المستبعدة"
+  },
+  "excludedChannelsTitle": {
+    "message": "قنوات Drops المستبعدة"
+  },
+  "excludedChannelsDescription": {
+    "message": "سيتخطى فارم الحملات هؤلاء الباثين."
+  },
+  "excludedChannelsEmpty": {
+    "message": "لا توجد قنوات Drops مستبعدة."
+  },
+  "settingsGroupCategories": {
+    "message": "الفئات"
+  },
+  "categoryModeTitle": {
+    "message": "تصفية الفئات"
+  },
+  "categoryModeDescription": {
+    "message": "افرم كل فئات $1، أو ضمّن الفئات المحددة فقط، أو استبعدها."
+  },
+  "categoryModeAll": {
+    "message": "كل الفئات"
+  },
+  "categoryModeInclude": {
+    "message": "المحددة فقط"
+  },
+  "includeCategoriesInstruction": {
+    "message": "لن يتم الفارم على $1 إلا في هذه الفئات."
+  },
+  "categoriesToFarm": {
+    "message": "الفئات للفارم"
+  },
+  "noCategoriesSelected": {
+    "message": "لم يتم تحديد فئات: لن يتم فارم أي شيء على $1. أضف فئات أدناه."
+  },
+  "hasActiveDrops": {
+    "message": "لديه Drops نشطة"
+  },
+  "otherCategories": {
+    "message": "فئات أخرى"
+  },
+  "searchCategories": {
+    "message": "البحث في فئات $1"
+  },
+  "searching": {
+    "message": "جارٍ البحث…"
+  },
+  "noCategoriesFound": {
+    "message": "لم يتم العثور على فئات."
+  },
+  "alreadyAdded": {
+    "message": "مضاف بالفعل."
+  },
+  "activityLogLevelsTitle": {
+    "message": "مستويات سجل النشاط"
+  },
+  "activityLogLevelsDescription": {
+    "message": "اختر المستويات المسجلة في سجل النشاط. تبقى الأخطاء دائمًا."
+  },
+  "rewardFilterTitle": {
+    "message": "المكافآت للفارم"
+  },
+  "rewardFilterTitleCustomized": {
+    "message": "المكافآت للفارم (مخصّصة)"
+  },
+  "rewardGridTickAll": {
+    "message": "تحديد الكل لـ $1"
+  },
+  "rewardGridUntickAll": {
+    "message": "إلغاء تحديد الكل لـ $1"
+  },
+  "rewardFilterDescription": {
+    "message": "ما يفارمه Lurkloot على $1. قائمة التصفية في قائمة الانتظار تغيّر الإعداد نفسه."
+  },
+  "rewardKindsTitle": {
+    "message": "أنواع المكافآت"
+  },
+  "rewardKindsDescription": {
+    "message": "تُفارَم المكافأة إذا تطابق أي جزء منها."
+  },
+  "rewardKindsGroupsDescription": {
+    "message": "اختر أنواع المكافآت التي يتم فارمها في كل جزء من قائمة الانتظار."
+  },
+  "rewardGroupPinned": {
+    "message": "الحملات المثبتة"
+  },
+  "rewardGroupFavourite": {
+    "message": "الألعاب المفضلة"
+  },
+  "rewardGroupOther": {
+    "message": "حملات أخرى"
+  },
+  "rewardKindForGroup": {
+    "message": "$1 لـ $2"
+  },
+  "rewardKindItem": {
+    "message": "عناصر داخل اللعبة"
+  },
+  "rewardKindBadge": {
+    "message": "شارات"
+  },
+  "rewardKindEmote": {
+    "message": "إيموتات"
+  },
+  "subscriptionRewardsTitle": {
+    "message": "مكافآت الاشتراك"
+  },
+  "subscriptionRewardsDescription": {
+    "message": "المكافآت التي تتطلب الاشتراك في القناة."
+  },
+  "subscriptionModeInclude": {
+    "message": "تضمين"
+  },
+  "subscriptionModeSkip": {
+    "message": "تخطي"
+  },
+  "subscriptionModeOnly": {
+    "message": "فقط"
+  },
+  "subscriptionModeIncludeHint": {
+    "message": "تُفارَم مكافآت الاشتراك مع باقي المكافآت."
+  },
+  "subscriptionModeSkipHint": {
+    "message": "لا تُفارَم المكافآت التي تتطلب اشتراكًا."
+  },
+  "subscriptionModeOnlyHint": {
+    "message": "تُفارَم المكافآت التي تتطلب اشتراكًا فقط."
+  },
+  "unlinkedCampaignsTitle": {
+    "message": "حملات دون حساب مرتبط"
+  },
+  "unlinkedCampaignsDescription": {
+    "message": "اختر فارم الحملات التي تتطلب ربط حساب اللعبة أو تخطيها أو فارمها أخيرًا. قد تظل متطلبات المنصة تفرض الربط قبل استلام أي مكافأة."
+  },
+  "unlinkedModeInclude": {
+    "message": "تضمين"
+  },
+  "unlinkedModeSkip": {
+    "message": "تخطي"
+  },
+  "unlinkedModeLast": {
+    "message": "فارم أخيرًا"
+  },
+  "unlinkedModeIncludeHint": {
+    "message": "تُفارَم مع باقي الحملات. اربط الحساب لاستلام مكافآتها."
+  },
+  "unlinkedModeSkipHint": {
+    "message": "لا تُفارَم أبدًا، حتى لو كانت مثبتة."
+  },
+  "unlinkedModeLastHint": {
+    "message": "تُفارَم فقط عندما لا يمكن فارم أي حملة مرتبطة. تحتفظ الحملات المثبتة والألعاب المفضلة بمكانها."
+  },
+  "queueGroupUnlinked": {
+    "message": "غير مرتبط · يُفارَم أخيرًا"
+  },
+  "rankReasonUnlinked": {
+    "message": "الحساب غير مرتبط"
+  },
+  "queueFixFarmLast": {
+    "message": "فارم أخيرًا"
+  },
+  "rewardFilterReset": {
+    "message": "إعادة الضبط إلى كل المكافآت"
+  },
+  "forgetExcludedTitle": {
+    "message": "نسيان الحملات المستبعدة"
+  },
+  "forgetExcludedDescription": {
+    "message": "امسح كل الحملات التي استبعدتها من الفارم."
+  },
+  "forget": {
+    "message": "نسيان"
+  },
+  "unknownGame": {
+    "message": "لعبة غير معروفة"
+  },
+  "noCategory": {
+    "message": "بدون فئة"
+  },
+  "dropsCampaign": {
+    "message": "حملة Drops"
+  },
+  "later": {
+    "message": "لاحقًا"
+  },
+  "ended": {
+    "message": "انتهى"
+  },
+  "notificationRewardClaimed": {
+    "message": "تم استلام المكافأة"
+  },
+  "notificationRewardEarned": {
+    "message": "تم الحصول على مكافأة"
+  },
+  "notificationNoDropsLeft": {
+    "message": "لا توجد Drops متبقية"
+  },
+  "notificationRewardFromCampaign": {
+    "message": "$1 من $2"
+  },
+  "notificationChallengeClaimed": {
+    "message": "تم استلام مكافأة التحدي"
+  },
+  "notificationChallengeReward": {
+    "message": "ربحت بطاقة $1 من تحدي $2."
+  },
+  "notificationNoDropsLeftMessage": {
+    "message": "لا توجد Drops مؤهلة للفارم على $1."
+  },
+  "screenshotHeroEyebrow": {
+    "message": "Twitch + Kick"
+  },
+  "screenshotHeroHeadline": {
+    "message": "فارم الدروبس وأنت مشغول بشيء آخر."
+  },
+  "screenshotHeroSubcopy": {
+    "message": "مطالبة تلقائية من جلستك المسجّلة. بلا كلمات مرور."
+  },
+  "screenshotExtrasEyebrow": {
+    "message": "أكثر من الحملات"
+  },
+  "screenshotExtrasHeadline": {
+    "message": "أكثر من دروبس."
+  },
+  "screenshotExtrasSubcopy": {
+    "message": "نقاط القناة وتحديات Kick ودروبات الدقيقتين تُطالب أيضاً لأجلك. قائمة مشاهدة عندما لا يبقى شيء للفارم."
+  },
+  "screenshotExtrasPointsName": {
+    "message": "نقاط القناة"
+  },
+  "screenshotExtrasPointsMeta": {
+    "message": "Twitch · تُطالب أيضاً لأجلك"
+  },
+  "screenshotExtrasChallengesName": {
+    "message": "التحديات اليومية"
+  },
+  "screenshotExtrasChallengesMeta": {
+    "message": "Kick · تُطالب أيضاً لأجلك"
+  },
+  "screenshotExtrasWatchlistName": {
+    "message": "قائمة المشاهدة"
+  },
+  "screenshotExtrasWatchlistMeta": {
+    "message": "تشاهد ستريمرك بين الحملات"
+  },
+  "screenshotExtrasFlashName": {
+    "message": "دروبات دقيقتين"
+  },
+  "screenshotExtrasFlashMeta": {
+    "message": "Kick · لحظة إعلانها"
+  },
+  "screenshotEasyEyebrow": {
+    "message": "سهل الاستخدام"
+  },
+  "screenshotEasyHeadline": {
+    "message": "بهذه السهولة."
+  },
+  "screenshotEasyInstallTitle": {
+    "message": "ثبّت"
+  },
+  "screenshotEasyInstallSub": {
+    "message": "Chrome Web Store. بلا حساب."
+  },
+  "screenshotEasyPinTitle": {
+    "message": "ثبّت الأيقونة"
+  },
+  "screenshotEasyPinSub": {
+    "message": "النافذة المنبثقة بنقرة."
+  },
+  "screenshotEasyEnableTitle": {
+    "message": "فعّل منصة"
+  },
+  "screenshotEasyEnableSub": {
+    "message": "Twitch أو Kick أو كلاهما."
+  },
+  "screenshotEasyProfitTitle": {
+    "message": "والفارم يبدأ"
+  },
+  "screenshotEasyProfitSub": {
+    "message": "هو يفارم، وأنت تعمل شيئاً آخر."
+  },
+  "screenshotSettingsEyebrow": {
+    "message": "قواعدك"
+  },
+  "screenshotSettingsHeadline": {
+    "message": "فارم كما تريد."
+  },
+  "screenshotSettingsSubcopy": {
+    "message": "أولويات، ألعاب، وضع بلا تبويب، مطالبة تلقائية — لكل منصة."
+  },
+  "screenshotUpdatedEyebrow": {
+    "message": "مفتوح المصدر"
+  },
+  "screenshotUpdatedHeadline": {
+    "message": "غني بالميزات. محدَّث دائماً."
+  },
+  "screenshotUpdatedSubcopy": {
+    "message": "إصدارات متكررة كلما تغيّر Twitch وKick — ومفتوح للأفكار والتحسينات."
+  },
+  "screenshotUpdatedBrowsersTitle": {
+    "message": "متصفحات مبنية على Chromium"
+  },
+  "screenshotUpdatedBrowsersSub": {
+    "message": "صفحة Chrome Web Store. نفس الإضافة."
+  },
+  "screenshotUpdatedHeadlessTitle": {
+    "message": "CLI"
+  },
+  "screenshotUpdatedHeadlessSub": {
+    "message": "بلا واجهة. نفس المحرك."
+  },
+  "screenshotUpdatedDockerTitle": {
+    "message": "Docker"
+  },
+  "screenshotUpdatedDockerSub": {
+    "message": "نفس المحرك. في حاوية."
+  },
+  "screenshotUpdatedLicense": {
+    "message": "Apache-2.0"
+  },
+  "autoClaimReady": {
+    "message": "الاستلام التلقائي جاهز"
+  },
+  "attributionLinks": {
+    "message": "روابط النسبة"
+  },
+  "githubAttribution": {
+    "message": "Lurkloot على GitHub"
+  },
+  "githubAttributionShort": {
+    "message": "GitHub"
+  },
+  "chromeWebStoreAttribution": {
+    "message": "Lurkloot على متجر Chrome الإلكتروني"
+  },
+  "chromeWebStoreAttributionShort": {
+    "message": "Chrome"
+  },
+  "siteAttribution": {
+    "message": "موقع Lurkloot"
+  },
+  "siteAttributionShort": {
+    "message": "الموقع"
+  },
+  "updateNoticeTitle": {
+    "message": "تم تحديث Lurkloot إلى الإصدار $1"
+  },
+  "updateNoticeBody": {
+    "message": "تعرّف على الميزات الجديدة والتغييرات."
+  },
+  "updateNoticeAction": {
+    "message": "عرض التغييرات"
+  },
+  "updateNoticeDismiss": {
+    "message": "تجاهل إشعار التحديث"
+  },
+  "rateNudgeTitle": {
+    "message": "هل يعجبك Lurkloot؟"
+  },
+  "rateNudgeBody": {
+    "message": "تقييم سريع على متجر Chrome يساعد كثيرًا."
+  },
+  "rateNudgeBodyFirefox": {
+    "message": "تقييم سريع على متجر Firefox Add-ons يساعد كثيرًا."
+  },
+  "rateNudgeAction": {
+    "message": "قيّمه"
+  },
+  "rateNudgeDismiss": {
+    "message": "ليس الآن"
+  },
+  "githubStarNudgeTitle": {
+    "message": "Lurkloot مفتوح المصدر"
+  },
+  "githubStarNudgeBody": {
+    "message": "إذا كان مفيدًا، فإن نجمة على GitHub تساعد الآخرين على العثور عليه. المساهمات مرحب بها، خاصة الميزات والترجمات."
+  },
+  "githubStarNudgeAction": {
+    "message": "ضع نجمة على GitHub"
+  },
+  "removeItem": {
+    "message": "إزالة $1"
+  },
+  "cliExportTitle": {
+    "message": "واجهة سطر الأوامر بدون متصفح"
+  },
+  "cliExportDescription": {
+    "message": "شغّل جمع المكافآت (drops) على خادم أو في Docker باستخدام أداة Lurkloot CLI، مستعينًا بجلسة تسجيل الدخول في هذا المتصفح."
+  },
+  "cliExportHint": {
+    "message": "يُصدّر رموز جلسات Twitch وKick لكي يتمكن الأمر «login --import» في الأداة من إعادة استخدامها. احتفظ بالملف خاصًا — فأي شخص يملكه يمكنه استخدام جلساتك."
+  },
+  "cliExportConfirm": {
+    "message": "سيؤدي هذا إلى تنزيل رموز جلسات Twitch وKick في ملف. أي شخص يملك هذا الملف يمكنه التصرف نيابةً عنك على هذه المواقع. هل تريد المتابعة؟"
+  },
+  "cliExportCancel": {
+    "message": "إلغاء"
+  },
+  "cliExportConfirmButton": {
+    "message": "تأكيد التصدير"
+  },
+  "cliExportButton": {
+    "message": "تصدير بيانات الاعتماد"
+  },
+  "settingsExportTitle": {
+    "message": "استيراد/تصدير الإعدادات"
+  },
+  "settingsExportHint": {
+    "message": "احفظ إعداداتك في ملف، أو حمّلها على متصفح آخر. لا يتضمن أبدًا بيانات تسجيل الدخول إلى Twitch أو Kick."
+  },
+  "settingsExportButton": {
+    "message": "تصدير الإعدادات"
+  },
+  "settingsImportButton": {
+    "message": "استيراد الإعدادات"
+  },
+  "settingsImportConfirm": {
+    "message": "سيؤدي هذا إلى استبدال إعداداتك الحالية بالإعدادات من الملف المحدد. هل تريد المتابعة؟"
+  },
+  "settingsImportCancel": {
+    "message": "إلغاء"
+  },
+  "settingsImportConfirmButton": {
+    "message": "اختر ملفًا واستورد"
+  },
+  "settingsImportFailed": {
+    "message": "هذا الملف ليس تصديرًا صالحًا لإعدادات Lurkloot."
+  },
+  "settingsExportFailed": {
+    "message": "تعذّر على Lurkloot تصدير إعداداتك. حاول مرة أخرى."
+  },
+  "factoryResetTitle": {
+    "message": "إعادة ضبط Lurkloot"
+  },
+  "factoryResetHint": {
+    "message": "يمسح جميع إعدادات Lurkloot وتقدم التجميع وسجل النشاط. ستبقى مسجّلًا في Twitch وKick."
+  },
+  "factoryResetButton": {
+    "message": "إعادة ضبط Lurkloot"
+  },
+  "factoryResetConfirm": {
+    "message": "يؤدي هذا إلى إيقاف التجميع وإغلاق علامات التبويب التي فتحها Lurkloot ومسح جميع بياناته نهائيًا. ستبقى مسجّلًا في Twitch وKick."
+  },
+  "factoryResetCancel": {
+    "message": "إلغاء"
+  },
+  "factoryResetConfirmButton": {
+    "message": "إعادة ضبط الكل"
+  },
+  "factoryResetProgress": {
+    "message": "جارٍ إعادة الضبط…"
+  },
+  "factoryResetFailed": {
+    "message": "تعذّرت إعادة ضبط Lurkloot بالكامل. حاول مرة أخرى."
+  },
+  "factoryResetRetry": {
+    "message": "حاول إعادة الضبط مجددًا"
+  },
+  "diagnosticLoggingTitle": {
+    "message": "تضمين سجلات التشخيص"
+  },
+  "diagnosticLoggingDescription": {
+    "message": "يسجل تفاصيل تقنية إضافية للمساعدة في تشخيص المشكلات. يتم الاحتفاظ بالنشاط العادي دائمًا."
+  },
+  "activityFarmingStarted": {
+    "message": "بدأ جمع $1 من $2."
+  },
+  "activityFarmingStopped": {
+    "message": "توقف جمع $1 من $2: $3."
+  },
+  "activityRewardClaimed": {
+    "message": "تم استلام $1 من $2."
+  },
+  "activityChallengeClaimed": {
+    "message": "تم استلام بطاقة $1 من تحدي $2"
+  },
+  "activityWatchStreakCredited": {
+    "message": "أكّد Twitch سلسلة المشاهدة في $1"
+  },
+  "activityWatchStreakNotConfirmed": {
+    "message": "لم تُؤكَّد سلسلة المشاهدة في $1 في الوقت المحدد؛ تم الانتقال إلى التالي"
+  },
+  "activityWatchStreakPlaybackFailed": {
+    "message": "تعذّرت مشاهدة $1 لسلسلة المشاهدة: ظل التشغيل يفشل مرارًا؛ تم الانتقال إلى التالي"
+  },
+  "activityAuthHealthChanged": {
+    "message": "تغيّرت مصادقة $1 من $2 إلى $3."
+  },
+  "activityCriticalFailureDetected": {
+    "message": "$1 لا يعمل: $2."
+  },
+  "activityCriticalFailureCleared": {
+    "message": "تم تجاهل العطل الحرج في $1؛ جارٍ إعادة المحاولة."
+  },
+  "activitySessionCurrent": {
+    "message": "هذه الجلسة"
+  },
+  "activitySessionLive": {
+    "message": "منذ $1"
+  },
+  "activitySessionOutside": {
+    "message": "خارج الجلسة"
+  },
+  "activitySessionEarlier": {
+    "message": "سابقًا"
+  },
+  "activitySessionEmpty": {
+    "message": "لم يُحصل على شيء بعد. تظهر المكافآت والنقاط هنا فور حصولك عليها."
+  },
+  "activitySessionSummary": {
+    "message": "$1 نقطة · $2 مكافأة"
+  },
+  "activitySessionStarted": {
+    "message": "بدأت جلسة يفارم"
+  },
+  "activitySessionEnded": {
+    "message": "انتهت جلسة اليفارم"
+  },
+  "activityTotalPoints": {
+    "message": "نقاط"
+  },
+  "activityTotalDrops": {
+    "message": "دروبس"
+  },
+  "activityTotalCards": {
+    "message": "بطاقات"
+  },
+  "activityTotalExtension": {
+    "message": "الإضافة"
+  },
+  "activitySectionRewards": {
+    "message": "المكافآت"
+  },
+  "activitySectionPoints": {
+    "message": "النقاط حسب القناة"
+  },
+  "activitySectionStatus": {
+    "message": "الحالة ($1)"
+  },
+  "activityPointsEarned": {
+    "message": "+$1 نقطة في $2"
+  },
+  "activityRewardObtained": {
+    "message": "تم الحصول على $1"
+  },
+  "activityChannelId": {
+    "message": "القناة $1"
+  },
+  "pointsReasonWatch": {
+    "message": "المشاهدة"
+  },
+  "pointsReasonClaim": {
+    "message": "مكافأة ×$1"
+  },
+  "pointsReasonWatchStreak": {
+    "message": "سلسلة المشاهدة"
+  },
+  "pointsReasonRaid": {
+    "message": "الغارة"
+  },
+  "rewardCardTitle": {
+    "message": "بطاقة $1"
+  },
+  "rewardPackTitle": {
+    "message": "فتح حزمة · $1 بطاقة"
+  },
+  "rewardCaptureTitle": {
+    "message": "الالتقاط"
+  },
+  "rewardGiveawayTitle": {
+    "message": "تم الدخول في السحب"
+  },
+  "rewardGenericTitle": {
+    "message": "مكافأة"
+  },
+  "rewardConsolationMinutes": {
+    "message": "+$1 دقيقة مشاهدة"
+  },
+  "rewardEditionNormal": {
+    "message": "$1 عادية"
+  },
+  "rewardEditionGold": {
+    "message": "$1 ذهبية"
+  },
+  "rewardEditionLegendary": {
+    "message": "$1 أسطورية"
+  },
+  "criticalFailureReasonNoProgress": {
+    "message": "لا تقدّم رغم تكرار الأخطاء"
+  },
+  "criticalFailureReasonPageContextChurn": {
+    "message": "ظلّت علامة تبويب تُعاد فتحها باستمرار"
+  },
+  "criticalFailureTitle": {
+    "message": "توقف Lurkloot عن العمل"
+  },
+  "criticalFailureBodyNoProgress": {
+    "message": "أخطاء متكررة ولا يوجد أي تقدم في الدروبس منذ وقت طويل. على الأرجح تغيّر شيء في هذه المنصة ولم يعد بإمكان الإضافة كسب الدروبس."
+  },
+  "criticalFailureBodyTabChurn": {
+    "message": "ظلت إحدى علامات التبويب تُفتح من جديد مرارًا. تم إيقاف إعادة الفتح لتتمكن من استخدام المتصفح بشكل طبيعي، وتم إيقاف الفارم مؤقتًا لهذه المنصة."
+  },
+  "criticalFailureCopyAndReport": {
+    "message": "نسخ السجلات وفتح بلاغ"
+  },
+  "criticalFailureDismiss": {
+    "message": "تجاهل وإعادة المحاولة"
+  },
+  "criticalFailureClipboardFallback": {
+    "message": "تعذّر النسخ تلقائيًا. حدّد هذا النص وانسخه ثم افتح بلاغًا."
+  },
+  "activityPageContextOpened": {
+    "message": "تم فتح سياق في الخلفية على $1 لأن $2."
+  },
+  "activityPageContextClosed": {
+    "message": "تم إغلاق سياق الخلفية على $1 لأن $2."
+  },
+  "activityPageContextOpenReasonBackgroundRejected": {
+    "message": "Kick رفض الطلب دون علامة تبويب"
+  },
+  "activityPageContextReasonManagedContextUnusable": {
+    "message": "سياق الخلفية السابق لم يكن صالحًا للاستخدام"
+  },
+  "activityPageContextCloseReasonBackgroundRecovered": {
+    "message": "طلبات العمل دون علامة تبويب عادت للعمل"
+  },
+  "activityPageContextCloseReasonUserTabAvailable": {
+    "message": "أصبحت علامة تبويب Kick موجودة متاحة"
+  },
+  "activityInterruption": {
+    "message": "توقف الجمع: $1."
+  },
+  "activityInterruptionWithDetail": {
+    "message": "توقف الجمع: $1 ($2)."
+  },
+  "activityReasonAutomationDisabled": {
+    "message": "تم تعطيل التشغيل التلقائي"
+  },
+  "activityReasonPlatformDisabled": {
+    "message": "تم تعطيل المنصة"
+  },
+  "activityReasonAuthenticationUnhealthy": {
+    "message": "المصادقة غير متاحة"
+  },
+  "activityReasonPlatformBackoff": {
+    "message": "المنصة في انتظار مؤقت"
+  },
+  "activityReasonPlatformError": {
+    "message": "حدث خطأ في المنصة"
+  },
+  "activityReasonCampaignIneligible": {
+    "message": "لم تعد الحملة مؤهلة"
+  },
+  "activityReasonChannelExcluded": {
+    "message": "القناة مستبعدة"
+  },
+  "activityReasonChannelOffline": {
+    "message": "أصبحت القناة غير متصلة"
+  },
+  "activityReasonChannelMismatch": {
+    "message": "لم تعد القناة مطابقة"
+  },
+  "activityReasonWatchUnhealthy": {
+    "message": "فشل فحص التشغيل"
+  },
+  "activityReasonNoProgress": {
+    "message": "لم تحقق القناة أي تقدم في الدروبس"
+  },
+  "activityReasonHigherPriorityReward": {
+    "message": "تم الانتقال إلى مكافأة ذات أولوية أعلى"
+  },
+  "activityReasonHigherPriorityWatchlist": {
+    "message": "أصبحت قائمة المشاهدة ذات أولوية"
+  },
+  "activityReasonWatchRequirementCompleted": {
+    "message": "اكتمل شرط المشاهدة"
+  },
+  "activityReasonRuntimeRestart": {
+    "message": "أُعيد تشغيل الإضافة"
+  },
+  "activityReasonTargetChanged": {
+    "message": "تغيّر هدف الجمع"
+  },
+  "activityReasonCriticalFailure": {
+    "message": "تم اكتشاف عطل حرج"
+  },
+  "activityReasonManualWatch": {
+    "message": "تم الانتقال إلى المشاهدة اليدوية"
+  },
+  "loadMoreActivity": {
+    "message": "تحميل المزيد"
+  },
+  "clearActivityHistory": {
+    "message": "مسح السجل"
+  },
+  "confirmClearActivityHistory": {
+    "message": "تأكيد المسح"
+  },
+  "clearActivityFailed": {
+    "message": "تعذر مسح سجل النشاط. حاول مرة أخرى."
+  },
+  "copyActivityLog": {
+    "message": "نسخ السجل"
+  },
+  "copyLoadedActivityLog": {
+    "message": "نسخ المحمّل"
+  },
+  "copyActivityLogCopied": {
+    "message": "تم نسخ $1 حدثًا"
+  },
+  "copyActivityLogFailed": {
+    "message": "تعذّر نسخ السجل. حاول مرة أخرى."
+  },
+  "exportAllDiagnostics": {
+    "message": "تصدير الكل"
+  },
+  "exportAllDiagnosticsDone": {
+    "message": "تم تصدير $1 من الإدخالات"
+  },
+  "exportAllDiagnosticsFailed": {
+    "message": "تعذر تصدير السجل. حاول مرة أخرى."
+  },
+  "activityViewTab": {
+    "message": "النشاط"
+  },
+  "diagnosticsViewTab": {
+    "message": "التشخيصات"
+  },
+  "compatibilityAutomatic": {
+    "message": "تلقائي"
+  },
+  "compatibilityTwitchProfileTitle": {
+    "message": "ملف توافق Twitch"
+  },
+  "compatibilityTwitchProfileDescription": {
+    "message": "اختر ملف Twitch مضمنًا أو دع Lurkloot يختاره تلقائيًا."
+  },
+  "compatibilityKickProfileTitle": {
+    "message": "ملف توافق Kick"
+  },
+  "compatibilityKickProfileDescription": {
+    "message": "اختر ملف Kick مضمنًا أو دع Lurkloot يختاره تلقائيًا."
+  },
+  "compatibilitySectionTitle": {
+    "message": "التوافق"
+  },
+  "compatibilitySectionDescription": {
+    "message": "لا تغيّرها إلا إذا لم يعمل Twitch أو Kick؛ فقد تساعد في تجاوز مشكلات المنصة."
+  },
+  "compatibilityComponentProfile": {
+    "message": "الملف الشخصي"
+  },
+  "compatibilityComponentHeartbeat": {
+    "message": "نقل نبضات المتابعة"
+  },
+  "compatibilityComponentInventory": {
+    "message": "استعلام المخزون"
+  },
+  "compatibilityComponentClaim": {
+    "message": "معالجة المطالبات"
+  },
+  "compatibilityFromProfile": {
+    "message": "من الملف الشخصي"
+  },
+  "compatibilityOverridden": {
+    "message": "تم التجاوز"
+  },
+  "compatibilityReplacedBy": {
+    "message": "تم استبداله بـ $1"
+  },
+  "compatibilityTwitchHeartbeatTitle": {
+    "message": "نقل نبضات Twitch"
+  },
+  "compatibilityTwitchHeartbeatDescription": {
+    "message": "تجاوز نبض مشاهدة Twitch المضمن."
+  },
+  "compatibilityTwitchInventoryTitle": {
+    "message": "استعلام مخزون Twitch"
+  },
+  "compatibilityTwitchInventoryDescription": {
+    "message": "تجاوز استعلام مخزون Twitch المضمن."
+  },
+  "compatibilityKickClaimTitle": {
+    "message": "معالجة روابط Kick"
+  },
+  "compatibilityKickClaimDescription": {
+    "message": "تجاوز المعالجة المضمنة لروابط حساب Kick."
+  },
+  "compatibilityLifecycleRecommended": {
+    "message": "موصى به"
+  },
+  "compatibilityLifecycleLegacy": {
+    "message": "قديم"
+  },
+  "compatibilityLifecycleExperimental": {
+    "message": "تجريبي"
+  },
+  "compatibilityOverrideWarning": {
+    "message": "تجاوزات التوافق اليدوية مفعّلة. قد تتوقف عن العمل عندما تتغير المنصات."
+  },
+  "compatibilityRestoreAutomatic": {
+    "message": "استعادة التوافق التلقائي"
+  },
+  "compatibilityOptionTwitchProfile202607": {
+    "message": "Twitch يوليو 2026"
+  },
+  "compatibilityOptionTwitchProfile202610": {
+    "message": "Twitch أكتوبر 2026"
+  },
+  "compatibilityOptionTwitchHeartbeatGqlV1": {
+    "message": "نبض GraphQL الإصدار 1"
+  },
+  "compatibilityOptionTwitchHeartbeatSpadeV1": {
+    "message": "نبض Spade الإصدار 1"
+  },
+  "compatibilityOptionTwitchHeartbeatHlsV1": {
+    "message": "نبض HLS + Spade الإصدار 1"
+  },
+  "compatibilityOptionTwitchHeartbeatTrowelV1": {
+    "message": "نبض Trowel الإصدار 1"
+  },
+  "compatibilityOptionTwitchInventoryV1": {
+    "message": "استعلام المخزون الإصدار 1"
+  },
+  "compatibilityOptionTwitchInventoryV2": {
+    "message": "استعلام المخزون الإصدار 2"
+  },
+  "compatibilityOptionKickProfile202607": {
+    "message": "Kick يوليو 2026"
+  },
+  "compatibilityOptionKickClaimV1": {
+    "message": "معالجة الروابط الإصدار 1"
+  },
+  "compatibilityOptionKickClaimV2": {
+    "message": "معالجة الروابط الإصدار 2"
+  },
+  "automationChecking": {
+    "message": "جارٍ التحقق"
+  },
+  "automationNeedsSignIn": {
+    "message": "يلزم تسجيل الدخول"
+  },
+  "automationBlocked": {
+    "message": "محظور"
+  },
+  "automationUnavailable": {
+    "message": "غير متاح"
+  },
+  "authCheckingDetail": {
+    "message": "جارٍ التحقق من جلسة تسجيل دخولك…"
+  },
+  "authSignInMissing": {
+    "message": "سجّل الدخول لمواصلة جمع المكافآت."
+  },
+  "authSignInRejected": {
+    "message": "لم تعد جلستك صالحة. سجّل الدخول مجددًا للمتابعة."
+  },
+  "signInToTwitch": {
+    "message": "تسجيل الدخول إلى Twitch"
+  },
+  "signInToKick": {
+    "message": "تسجيل الدخول إلى Kick"
+  },
+  "authBrowserProfileBlocked": {
+    "message": "رفض Kick ملف تعريف المتصفح هذا. قد لا يكفي تسجيل الدخول وحده لحل المشكلة."
+  },
+  "authCredentialCheckUnavailable": {
+    "message": "تعذر التحقق من جلسة المتصفح. سيعيد Lurkloot المحاولة تلقائيًا."
+  },
+  "authNetworkTemporarilyUnavailable": {
+    "message": "الشبكة غير متاحة مؤقتًا. سيعيد Lurkloot المحاولة تلقائيًا."
+  },
+  "authPlatformTemporarilyUnavailable": {
+    "message": "المنصة غير متاحة مؤقتًا. سيعيد Lurkloot المحاولة تلقائيًا."
+  },
+  "automationPausedTabClosed": {
+    "message": "متوقّف مؤقتًا — أُغلقت علامة التبويب"
+  },
+  "watchTabClosedPauseDetail": {
+    "message": "لقد أغلقت علامة تبويب الزراعة، لذا أوقف Lurkloot الزراعة هنا."
+  },
+  "resumeFarming": {
+    "message": "استئناف الزراعة"
+  },
+  "activityReasonManualTabClose": {
+    "message": "أُغلقت علامة تبويب الزراعة"
+  },
+  "activityReasonPermissionMissing": {
+    "message": "إذن مطلوب من المتصفح غير متوفر؛ أعد تفعيل المنصة لمنحه"
+  },
+  "automationPausedManualWatch": {
+    "message": "المشاهدة اليدوية"
+  },
+  "manualWatchPauseDetail": {
+    "message": "تم إيقاف الزراعة مؤقتًا أثناء مشاهدتك لبث مباشر بنفسك. أوقفه مؤقتًا أو أغلقه أو انتقل بعيدًا عن علامة التبويب هذه لاستئناف الزراعة تلقائيًا عند الفحص التالي."
+  },
+  "manualWatchPauseDetailNamed": {
+    "message": "يتوقف التجميع مؤقتًا بينما تشاهد بثًا بنفسك."
+  },
+  "manualWatchPauseDetailNamedSuffix": {
+    "message": "— أوقفه أو أغلقه أو انتقل لعلامة تبويب أخرى للاستئناف."
+  },
+  "reorderItem": {
+    "message": "إعادة ترتيب $1"
+  },
+  "scrollRewardsLeft": {
+    "message": "تمرير المكافآت إلى اليسار"
+  },
+  "scrollRewardsRight": {
+    "message": "تمرير المكافآت إلى اليمين"
+  },
+  "activityExtensionGiveawayJoined": {
+    "message": "تم الانضمام إلى سحب $1 على قناة $2."
+  },
+  "activityExtensionSpriteCaptured": {
+    "message": "تم التقاط كائن $1 على قناة $2."
+  },
+  "activityExtensionTakeoverStarted": {
+    "message": "تم بدء هجوم $1 من قناة $2."
+  },
+  "extensionSettingsTitle": {
+    "message": "إضافات Twitch"
+  },
+  "extensionDropsTitle": {
+    "message": "الإضافات"
+  },
+  "extensionSettingsHint": {
+    "message": "احصل على المكافآت دون تبويبات Twitch. تسري إعدادات الأتمتة والاستثناءات والإيقاف اليدوي."
+  },
+  "extensionNoPixelHint": {
+    "message": "احصل على الحزم اليومية وشارك في السحوبات. يتطلب احتساب وقت المشاهدة الانضمام إلى دردشة القناة التي تتم مشاهدتها، لذا ستظهر في قائمة مشاهديها."
+  },
+  "extensionChatPresenceBlocked": {
+    "message": "لست في الدردشة: لا يُحتسب وقت مشاهدة NoPixel حتى يعود الحضور في الدردشة"
+  },
+  "extensionFortniteHint": {
+    "message": "اجمع الشخصيات واحصل على مكافآت المراحل."
+  },
+  "extensionIdentityRequired": {
+    "message": "اربط حساب الإضافة"
+  },
+  "extensionPermissionRequired": {
+    "message": "اسمح بالوصول إلى المزوّد"
+  },
+  "extensionAuthRequired": {
+    "message": "سجّل الدخول إلى Twitch"
+  },
+  "extensionChannelRequired": {
+    "message": "البحث عن قناة مؤهلة"
+  },
+  "extensionComplete": {
+    "message": "تم الحصول على المكافآت"
+  },
+  "extensionFarming": {
+    "message": "جمع المكافآت"
+  },
+  "extensionPhaseClosed": {
+    "message": "لا توجد مرحلة تفاعلية مفتوحة"
+  },
+  "extensionConnecting": {
+    "message": "جارٍ الاتصال"
+  },
+  "extensionUnavailable": {
+    "message": "غير متاح مؤقتًا"
+  },
+  "extensionIdle": {
+    "message": "انتظار"
+  },
+  "extensionDailyPackProgress": {
+    "message": "الحزمة اليومية: $1/$2 دقيقة"
+  },
+  "extensionCaptureProgress": {
+    "message": "المجموعة: $1/$2"
+  },
+  "extensionTakeoversTitle": {
+    "message": "السماح بهجمات Fortnite"
+  },
+  "extensionTakeoversHint": {
+    "message": "ابدأ الهجمات المؤهلة خلال المراحل التفاعلية. معطّل افتراضيًا."
+  },
+  "extensionAccountSetup": {
+    "message": "إعداد الحساب"
+  },
+  "extensionGiveawayUnavailable": {
+    "message": "التحقق من السحب غير متاح"
+  },
+  "extensionGiveawayEntered": {
+    "message": "تم تأكيد المشاركة في السحب"
+  },
+  "extensionGiveawayOpen": {
+    "message": "السحب مفتوح"
+  },
+  "extensionRewardProgress": {
+    "message": "المكافآت: $1/$2"
+  },
+  "extensionTakeoverActive": {
+    "message": "الاستيلاء نشط"
+  },
+  "extensionWatchtimeComplete": {
+    "message": "اكتمل وقت المشاهدة"
+  },
+  "extensionUnopenedPacks": {
+    "message": "الحزم غير المفتوحة: $1"
+  },
+  "extensionPackCheckUnavailable": {
+    "message": "التحقق من تسليم الحزم غير متاح"
+  },
+  "extensionAutoOpenPacksTitle": {
+    "message": "فتح حزم NoPixelV تلقائيًا"
+  },
+  "extensionAutoOpenPacksHint": {
+    "message": "يكشف بطاقات الحزم غير المفتوحة. تُستهلك كل حزمة ولا يمكن التراجع."
+  },
+  "activityExtensionPackOpened": {
+    "message": "$1 فتح حزمة بطاقات على $2"
+  },
+  "watchSourcePriorityTitle": {
+    "message": "أولوية مصادر المشاهدة"
+  },
+  "watchSourcePriorityDescription": {
+    "message": "تتم مشاهدة أول مصدر متاح. تُتخطى المصادر المعطلة أو غير المتاحة."
+  },
+  "watchSourcePriorityMoveUp": {
+    "message": "نقل $1 لأعلى"
+  },
+  "watchSourcePriorityMoveDown": {
+    "message": "نقل $1 لأسفل"
+  },
+  "watchSourcePriorityReset": {
+    "message": "إعادة تعيين الأولوية"
+  },
+  "watchSourcePriorityMoved": {
+    "message": "$1 الآن في الأولوية $2."
+  },
+  "watchSourcePriorityResetDone": {
+    "message": "تمت إعادة تعيين أولوية مصادر المشاهدة."
+  },
+  "watchSourceDrops": {
+    "message": "الدروب"
+  },
+  "watchSourceWatchlist": {
+    "message": "قائمة المشاهدة"
+  },
+  "watchSourceNoPixel": {
+    "message": "NoPixelV"
+  },
+  "watchSourceFortnite": {
+    "message": "Fortnite"
+  },
+  "watchSourceWatchStreaks": {
+    "message": "سلاسل المشاهدة"
+  },
+  "gamesStarHint": {
+    "message": "★ ترفع اللعبة فوق الاستراتيجية"
+  },
+  "gamesFavourite": {
+    "message": "ارفع $1 فوق الاستراتيجية"
+  },
+  "gamesUnfavourite": {
+    "message": "أوقف ترتيب $1 فوق الاستراتيجية"
+  },
+  "gamesBlock": {
+    "message": "لا تجمّع $1 أبدًا"
+  },
+  "gamesUnblock": {
+    "message": "إلغاء الحظر"
+  },
+  "gamesBlocked": {
+    "message": "محظورة"
+  },
+  "gamesBlockedHint": {
+    "message": "لا يتم تجميعها في أي وضع"
+  },
+  "gamesBlockedKeepsStar": {
+    "message": "لا يتم تجميعها · النجمة محفوظة"
+  },
+  "gamesCampaignCount": {
+    "message": "$1 حملات نشطة"
+  },
+  "gamesCampaignCountOne": {
+    "message": "حملة واحدة نشطة"
+  },
+  "gamesNoCampaigns": {
+    "message": "لا توجد حملات الآن"
+  },
+  "gamesFarmGame": {
+    "message": "تجميع $1"
+  },
+  "gamesEmpty": {
+    "message": "لا توجد حملات $1 نشطة الآن."
+  },
+  "inPageOpenPanel": {
+    "message": "فتح Lurkloot"
+  },
+  "inPageAddToWatchlist": {
+    "message": "أضف $1 إلى قائمة المشاهدة"
+  },
+  "inPageRemoveFromWatchlist": {
+    "message": "أزل $1 من قائمة المشاهدة"
+  },
+  "navNoPixel": {
+    "message": "NoPixel V"
+  },
+  "navFortnite": {
+    "message": "Fortnite"
+  },
+  "gamesBlockedEmpty": {
+    "message": "لا يوجد شيء محظور. استخدم ⊘ على لعبة لإبقائها خارج التجميع في كلا الوضعين."
+  },
+  "campaignRewardsProgress": {
+    "message": "$1 من $2 مكافآت"
+  },
+  "campaignTimeLeft": {
+    "message": "متبقٍ $1"
+  },
+  "campaignFactStarts": {
+    "message": "يبدأ"
+  },
+  "campaignFactStarted": {
+    "message": "بدأت"
+  },
+  "campaignFactEnds": {
+    "message": "ينتهي"
+  },
+  "relativeIn": {
+    "message": "خلال $1"
+  },
+  "relativeAgo": {
+    "message": "منذ $1"
+  },
+  "campaignLasts": {
+    "message": "تستمر $1"
+  },
+  "campaignFactEnded": {
+    "message": "انتهت"
+  },
+  "campaignFactWatching": {
+    "message": "تتم المشاهدة"
+  },
+  "campaignFactChannels": {
+    "message": "القنوات"
+  },
+  "campaignFactNextReward": {
+    "message": "المكافأة التالية"
+  },
+  "campaignFactWhyRank": {
+    "message": "سبب هذا الترتيب"
+  },
+  "campaignMoreChannels": {
+    "message": "+$1 أخرى"
+  },
+  "campaignFewerChannels": {
+    "message": "عرض أقل"
+  },
+  "campaignExclude": {
+    "message": "استبعاد"
+  },
+  "campaignCategoryBlocked": {
+    "message": "تم حظر $1"
+  },
+  "campaignPinToTop": {
+    "message": "تثبيت في الأعلى"
+  },
+  "campaignPinnedAt": {
+    "message": "مثبتة · $1"
+  },
+  "campaignFavourite": {
+    "message": "إضافة $1 إلى المفضلة"
+  },
+  "campaignFavouriteOn": {
+    "message": "$1 من المفضلة"
+  },
+  "campaignExcludeThis": {
+    "message": "هذه الحملة فقط"
+  },
+  "campaignExcludeThisHint": {
+    "message": "تستمر بقية حملات $1 في الجمع"
+  },
+  "campaignExcludeThisUndo": {
+    "message": "اخترها مجددًا لإعادة الحملة إلى القائمة"
+  },
+  "campaignExcludeCategory": {
+    "message": "الفئة «$1»"
+  },
+  "campaignExcludeCategoryHint": {
+    "message": "يحظر كل حملات $1 الآن ولاحقًا"
+  },
+  "campaignExcludeCategoryUndo": {
+    "message": "اخترها مجددًا لإلغاء حظر اللعبة"
+  },
+  "rewardMissed": {
+    "message": "لم تُكسب في الوقت"
+  },
+  "rankReasonPinned": {
+    "message": "مثبتة في المرتبة $1"
+  },
+  "rankReasonFavourite": {
+    "message": "$1 هي المفضلة رقم $2"
+  },
+  "rankReasonEnding": {
+    "message": "تنتهي قبل ما تحتها"
+  },
+  "rankReasonAvailability": {
+    "message": "قنوات أقل مما تحتها"
+  },
+  "queueEditFavourites": {
+    "message": "تعديل"
+  },
+  "navWatchingNow": {
+    "message": "تتم مشاهدته الآن"
+  },
+  "gamesFavouritesGroup": {
+    "message": "المفضلة"
+  },
+  "gamesFavouritesGroupHint": {
+    "message": "بهذا الترتيب، قبل الاستراتيجية"
+  },
+  "gamesOtherGroup": {
+    "message": "ألعاب أخرى"
+  },
+  "gamesOtherGroupAllHint": {
+    "message": "تُجمع كلها عدا المحظورة"
+  },
+  "gamesOtherGroupIncludeHint": {
+    "message": "تُجمع المحددة فقط"
+  },
+  "watchSourcePlace": {
+    "message": "الموضع في ترتيب المشاهدة: $1 من $2"
+  },
+  "watchSourcePlaceFirst": {
+    "message": "تُشاهد قبل أي مصدر آخر."
+  },
+  "watchSourcePlaceAfter": {
+    "message": "تُشاهد عندما لا يكون لدى $1 ما يُشاهد."
+  },
+  "watchSourceChangeOrderShort": {
+    "message": "تغيير الترتيب"
+  },
+  "railWhatsNew": {
+    "message": "ما الجديد"
+  },
+  "campaignShowDetails": {
+    "message": "عرض التفاصيل"
+  },
+  "campaignHideDetails": {
+    "message": "إخفاء التفاصيل"
+  },
+  "settingsGamesPointerTitle": {
+    "message": "الألعاب والفئات"
+  },
+  "settingsGamesPointerDescription": {
+    "message": "اختر ألعاب $1 التي تُجمع، وضع نجمة على ما يجب أن يأتي أولًا، أو احظرها."
+  },
+  "settingsGamesPointerAction": {
+    "message": "فتح الألعاب"
+  },
+  "watchlistAddPlaceholder": {
+    "message": "اسم القناة أو رابطها"
+  },
+  "watchlistFull": {
+    "message": "القائمة ممتلئة ($1 قناة). أزل واحدة لإضافة أخرى."
+  },
+  "watchlistInvalid": {
+    "message": "أدخل اسم قناة أو رابطها."
+  },
+  "watchlistDuplicate": {
+    "message": "$1 موجودة في القائمة بالفعل."
+  },
+  "watchlistOrderTitle": {
+    "message": "ترتيب المشاهدة"
+  },
+  "watchlistOrderHint": {
+    "message": "تُشاهَد أول قناة تبث مباشرة"
+  },
+  "watchlistStreakHint": {
+    "message": "تُشاهد صفوف السلاسل في موضع سلاسل المشاهدة ضمن ترتيب المشاهدة، كل صف حتى يؤكد Twitch السلسلة أو تمر $1 دقيقة."
+  },
+  "watchlistStreakToggle": {
+    "message": "الحفاظ على سلسلة المشاهدة في $1"
+  },
+  "watchStreakPending": {
+    "message": "السلسلة معلّقة"
+  },
+  "watchStreakWatching": {
+    "message": "الحفاظ على السلسلة"
+  },
+  "watchStreakCredited": {
+    "message": "تم تأكيد السلسلة"
+  },
+  "watchStreakNotConfirmed": {
+    "message": "لم تُؤكَّد"
+  },
+  "watchStreakPlaybackFailed": {
+    "message": "تعذّرت المشاهدة"
+  },
+  "watchStreakUnavailable": {
+    "message": "السلسلة غير متاحة"
+  },
+  "gamesModeAllDescription": {
+    "message": "تُجمع كل لعبة لديها دروبس نشطة، باستثناء المحظورة."
+  },
+  "gamesModeIncludeDescription": {
+    "message": "تُجمع الألعاب التي تحددها فقط."
+  },
+  "gamesStarLegend": {
+    "message": "يضع اللعبة فوق الاستراتيجية"
+  },
+  "gamesBlockLegend": {
+    "message": "لا يجمعها أبدًا"
+  },
+  "gamesSearchPlaceholder": {
+    "message": "ابحث عن لعبة على $1 أو أضفها"
+  },
+  "gamesAddGroup": {
+    "message": "إضافة من $1"
+  },
+  "gamesAddIncludeHint": {
+    "message": "إضافة لعبة تحددها"
+  },
+  "gamesAddAllHint": {
+    "message": "إضافة لعبة تجعلها مفضلة"
+  },
+  "gamesAddActionFarm": {
+    "message": "اجمع"
+  },
+  "gamesAddActionFavourite": {
+    "message": "مفضلة"
+  },
+  "gamesNoMoreResults": {
+    "message": "لم يُعثر على ألعاب أخرى."
+  },
+  "navBeta": {
+    "message": "تجريبي"
+  },
+  "navExtensions": {
+    "message": "الإضافات"
+  },
+  "navGroupOthers": {
+    "message": "أخرى"
+  },
+  "kickLevelSummary": {
+    "message": "مستوى Kick ‏$1 · ‏$2% نحو المستوى $3"
+  },
+  "kickLevelShort": {
+    "message": "Lv $1"
+  },
+  "kickLevelXp": {
+    "message": "$1 / $2 XP"
+  },
+  "kickStreakDays": {
+    "message": "سلسلة مشاهدة لمدة $1 يوم"
+  },
+  "rewardRepeatProgress": {
+    "message": "اليوم $1 من $2"
+  },
+  "rewardNextWindow": {
+    "message": "الفترة التالية $1"
+  },
+  "rewardLaneNotEquipped": {
+    "message": "المسار غير مفعّل"
+  },
+  "rewardLanesTitle": {
+    "message": "المسار الذي تكسب فيه"
+  },
+  "rewardLanesPick": {
+    "message": "اختر مسارًا لتكسب فيه"
+  },
+  "rewardLaneEquipped": {
+    "message": "مفعّل"
+  },
+  "rewardLanesOwnedOnly": {
+    "message": "يطوّر الخط شارةً تملكها مسبقًا فقط. دونها، لا تكسب المشاهدة شيئًا."
+  },
+  "activityNoHistoryTitle": {
+    "message": "لا يوجد سجل نشاط هنا"
+  },
+  "activityNoHistoryBody": {
+    "message": "يكتب Lurkloot ما يفعله في سجله هنا، وليس في سجل يمكنك تصفحه. أدناه ما يفعله الآن."
+  },
+  "activityLastCheck": {
+    "message": "آخر فحص"
+  },
+  "activityNoCheckYet": {
+    "message": "ليس بعد"
+  },
+  "appNavAccounts": {
+    "message": "الحسابات"
+  },
+  "windowAccountTitle": {
+    "message": "حساب $1"
+  },
+  "windowAccountManage": {
+    "message": "إدارة الحسابات"
+  },
+  "appAccountsIntro": {
+    "message": "سجّل دخول Lurkloot إلى Twitch وKick. يُحفظ تسجيل دخولك في المخزن الخاص بـ Lurkloot على الجهاز الذي يعمل عليه. هذه الصفحة لا تعرض أي رمز ولا تحتفظ به."
+  },
+  "appAccountSignedIn": {
+    "message": "مسجّل الدخول"
+  },
+  "appAccountChecking": {
+    "message": "جارٍ التحقق…"
+  },
+  "appAccountSignedOut": {
+    "message": "غير مسجّل الدخول"
+  },
+  "appAccountRejected": {
+    "message": "تسجيل الدخول لم يعد صالحًا"
+  },
+  "appAccountUnavailable": {
+    "message": "تعذّر التحقق الآن"
+  },
+  "appAccountSourceStored": {
+    "message": "محفوظ بواسطة Lurkloot"
+  },
+  "appAccountSourceEnvironment": {
+    "message": "من متغير بيئة"
+  },
+  "appAccountEnvironmentNote": {
+    "message": "ما زال متغير البيئة SA_* يوفّر تسجيل الدخول هذا، لذا يواصل Lurkloot استخدامه مهما سجّلت الدخول أو خرجت هنا. احذف المتغير وأعد تشغيل Lurkloot لاستخدام تسجيل الدخول من هذه الصفحة."
+  },
+  "appAccountSignOut": {
+    "message": "تسجيل الخروج"
+  },
+  "appAccountSignedOutDone": {
+    "message": "تم تسجيل الخروج."
+  },
+  "appAccountSignedOutEnvironment": {
+    "message": "تم تسجيل الخروج، لكن متغير البيئة SA_* ما زال يسجّل دخول Lurkloot."
+  },
+  "appAccountNothingToForget": {
+    "message": "لم يكن هناك تسجيل دخول محفوظ ليُنسى."
+  },
+  "appRecommended": {
+    "message": "موصى به"
+  },
+  "appTwitchBrowserLoginTitle": {
+    "message": "سجّل الدخول عبر متصفحك"
+  },
+  "appTwitchBrowserLoginDescription": {
+    "message": "يرى كل حملات Drops."
+  },
+  "appTwitchBrowserLoginStepOpen": {
+    "message": "افتح صفحة تسجيل الدخول إلى Twitch وسجّل الدخول."
+  },
+  "appTwitchBrowserLoginOpen": {
+    "message": "فتح تسجيل الدخول إلى Twitch"
+  },
+  "appTwitchBrowserLoginStepCopy": {
+    "message": "ثم يرسلك Twitch إلى $1. انسخ هذا العنوان كاملًا من شريط العناوين."
+  },
+  "appTwitchBrowserLoginAddressLabel": {
+    "message": "الصق العنوان الذي أرسلك إليه Twitch"
+  },
+  "appTwitchBrowserLoginSubmit": {
+    "message": "إنهاء تسجيل الدخول"
+  },
+  "appTwitchBrowserLoginDone": {
+    "message": "تم تسجيل الدخول إلى Twitch."
+  },
+  "appTwitchBrowserLoginDoneAs": {
+    "message": "تم تسجيل الدخول إلى Twitch باسم $1."
+  },
+  "appTwitchBrowserLoginFallbackTitle": {
+    "message": "هل العنوان بلا جزء #access_token؟"
+  },
+  "appTwitchBrowserLoginFallbackBody": {
+    "message": "قد يزيل twitch.tv هذا الجزء من شريط العناوين تقريبًا فورًا. قبل تسجيل الدخول، افتح DevTools في المتصفح على تبويب Network وفعّل Preserve log. ثم سجّل الدخول، وفلتر بكلمة access_token، وانسخ قيمة location من إعادة توجيه id.twitch.tv. الصقها هنا بدلًا من ذلك."
+  },
+  "appTwitchDeviceLoginTitle": {
+    "message": "سجّل الدخول برمز"
+  },
+  "appTwitchDeviceLoginDescription": {
+    "message": "لا يحتاج إلى تسجيل دخول عبر المتصفح هنا، لكن Twitch لا يعرض هذا التسجيل إلا للحملات التي بدأتها بالفعل."
+  },
+  "appKickDeviceLoginTitle": {
+    "message": "اربط الحساب برمز التلفاز"
+  },
+  "appKickDeviceLoginDescription": {
+    "message": "امسح الرمز بهاتفك، في تطبيق Kick حيث أنت مسجّل الدخول، ثم أكّد الرمز هناك."
+  },
+  "appDeviceLoginStart": {
+    "message": "احصل على رمز"
+  },
+  "appDeviceLoginOpen": {
+    "message": "فتح الرابط"
+  },
+  "appDeviceLoginQrLabel": {
+    "message": "رمز QR لرابط تسجيل الدخول"
+  },
+  "appKickDeviceLoginScan": {
+    "message": "امسح هذا الرمز بكاميرا هاتفك. يفتح الرابط في تطبيق Kick، ولا يفتح في متصفح الكمبيوتر."
+  },
+  "appDeviceLoginCode": {
+    "message": "الرمز"
+  },
+  "appDeviceLoginWaiting": {
+    "message": "في انتظار تأكيدك للرمز…"
+  },
+  "appDeviceLoginCancel": {
+    "message": "إلغاء"
+  },
+  "appDeviceLoginApproved": {
+    "message": "تم تسجيل الدخول."
+  },
+  "appDeviceLoginExpired": {
+    "message": "انتهت صلاحية الرمز. احصل على رمز جديد لتجربة أخرى."
+  },
+  "appDeviceLoginFailed": {
+    "message": "فشل تسجيل الدخول. احصل على رمز جديد لتجربة أخرى."
+  },
+  "appDeviceLoginCancelled": {
+    "message": "أُلغي تسجيل الدخول."
+  },
+  "appErrorInvalidRedirect": {
+    "message": "هذا العنوان لا يحتوي على رمز تسجيل دخول. انسخ العنوان كاملًا الذي أرسلك إليه Twitch."
+  },
+  "appErrorLoginRejected": {
+    "message": "رفض Twitch تسجيل الدخول هذا. ابدأ من جديد من صفحة تسجيل الدخول."
+  },
+  "appErrorUpstreamUnavailable": {
+    "message": "تعذّر الوصول إلى Twitch أو Kick. حاول مرة أخرى بعد قليل."
+  },
+  "appErrorPlatformUnavailable": {
+    "message": "تعذّر الوصول إلى $1. حاول مرة أخرى بعد قليل."
+  },
+  "appErrorNetwork": {
+    "message": "تعذّر الوصول إلى Lurkloot. هل ما زال lurkloot serve يعمل؟"
+  },
+  "appErrorUnauthorized": {
+    "message": "رُفض رمز الوصول."
+  },
+  "appErrorGeneric": {
+    "message": "فشل الطلب ($1)."
+  },
+  "appErrorSettingsUnrepresentable": {
+    "message": "لا يستطيع Lurkloot حفظ هذا الإعداد في ملف الإعدادات الخاص به: $1"
+  },
+  "appErrorSettingsInvalid": {
+    "message": "رفض Lurkloot هذه القيمة: $1"
+  },
+  "appErrorSettingsNotSaved": {
+    "message": "تعذّر على Lurkloot تحديث ملف الإعدادات. لم يتغير شيء."
+  },
+  "appErrorUnsupported": {
+    "message": "لا يستطيع Lurkloot تنفيذ ذلك هنا."
+  },
+  "appConnecting": {
+    "message": "جارٍ الاتصال بـ Lurkloot…"
+  },
+  "appUnreachableTitle": {
+    "message": "تعذّر الوصول إلى Lurkloot"
+  },
+  "appUnreachableBody": {
+    "message": "شغّله بالأمر lurkloot serve، ثم حاول مرة أخرى."
+  },
+  "appRetry": {
+    "message": "حاول مرة أخرى"
+  },
+  "appConnectionLost": {
+    "message": "انقطع الاتصال بـ Lurkloot. جارٍ إعادة المحاولة…"
+  },
+  "appDismiss": {
+    "message": "إغلاق"
+  },
+  "appTokenTitle": {
+    "message": "رمز الوصول"
+  },
+  "appTokenBody": {
+    "message": "يحتاج هذا Lurkloot إلى رمز الوصول الخاص به، أي قيمة LURKLOOT_SERVE_TOKEN. يُحفظ في تبويب المتصفح هذا فقط."
+  },
+  "appTokenRejected": {
+    "message": "رُفض هذا الرمز. تحقق منه وحاول مرة أخرى."
+  },
+  "appTokenLabel": {
+    "message": "رمز الوصول"
+  },
+  "appTokenSubmit": {
+    "message": "متابعة"
+  }
+}

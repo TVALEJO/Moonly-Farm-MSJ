@@ -1,0 +1,598 @@
+// Moonly Farm · Chat IA — vistas del bot de chat dentro del popup de Lurkloot.
+// El bot vive en el service worker (packages/extension/src/chatbot/bot.ts) y guarda
+// sus datos con el prefijo "kac." en chrome.storage; sus mensajes llevan ns: "kac".
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  ArrowUpRight,
+  BookOpen,
+  ChevronRight,
+  KeyRound,
+  Plus,
+  Radio,
+  Send,
+  X,
+  Zap,
+} from "lucide-react";
+import { cn, EmptyPanel, Pill, Toggle } from "./primitives";
+import { SelectControl, SettingRow, SettingsSection } from "./settingsControls";
+
+type Chrome = {
+  storage: {
+    local: ChromeArea;
+    session: ChromeArea;
+  };
+  runtime: { sendMessage(msg: unknown): Promise<unknown>; getURL(path: string): string };
+  tabs: { create(opts: { url: string }): void };
+};
+type ChromeArea = {
+  get(keys: string[] | string | null): Promise<Record<string, unknown>>;
+  set(values: Record<string, unknown>): Promise<void>;
+  onChanged: { addListener(fn: (changes: Record<string, { newValue?: unknown }>) => void): void; removeListener(fn: unknown): void };
+};
+const chromeApi = (): Chrome | undefined => (globalThis as { chrome?: Chrome }).chrome;
+
+const P = "kac.";
+const MIN_GAP_S = 180;
+
+export interface ChatConfig {
+  channels: string[];
+  enabled: boolean;
+  mode: "auto" | "approve";
+  groqKey: string;
+  groqModel: string;
+  minInterval: number;
+  maxInterval: number;
+  audioSeconds: number;
+  maxLatency: number;
+  persona: string;
+  language: string;
+  banned: string;
+  record: boolean;
+}
+const DEFAULTS: ChatConfig = {
+  channels: [],
+  enabled: true,
+  mode: "auto",
+  groqKey: "",
+  groqModel: "openai/gpt-oss-120b",
+  minInterval: 180,
+  maxInterval: 180,
+  audioSeconds: 30,
+  maxLatency: 12,
+  persona: "Eres un fan habitual del canal, gracioso y con buena onda.",
+  language:
+    "español latinoamericano neutro y general, entendible en cualquier país (jaja, bro, qué crack, uff, qué locura, se pasó, brutal); NADA de modismos mexicanos (wey, chido, no manches, órale, neta) ni de España (vosotros, tío, mola, vale)",
+  banned: "",
+  record: true,
+};
+const CONFIG_KEYS = Object.keys(DEFAULTS) as Array<keyof ChatConfig>;
+
+interface SentEntry { t: number; text: string; heard?: string; original?: string; channel?: string }
+interface LogEntry { t: number; text: string }
+interface LiveInfo { slug: string; name: string; host?: string | null }
+interface ChatState { live?: LiveInfo | null; status?: string; nextAt?: number; pending?: { text: string } | null; log?: LogEntry[] }
+
+/** Estado del bot leído de chrome.storage, en vivo. */
+export function useChatBot() {
+  const api = chromeApi();
+  const [cfg, setCfg] = useState<ChatConfig>(DEFAULTS);
+  const [state, setState] = useState<ChatState>({});
+  const [history, setHistory] = useState<SentEntry[]>([]);
+  const [usage, setUsage] = useState(0);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (!api?.storage) { setReady(true); return; }
+    const keys = [...CONFIG_KEYS, "sentHistory", "usage"].map((k) => P + k);
+    const today = new Date().toDateString();
+    const readUsage = (u: unknown) => {
+      const v = u as { date?: string; count?: number } | undefined;
+      setUsage(v?.date === today ? v.count ?? 0 : 0);
+    };
+    void api.storage.local.get(keys).then((o) => {
+      const c = { ...DEFAULTS } as Record<string, unknown>;
+      for (const k of CONFIG_KEYS) if (P + k in o) c[k] = o[P + k];
+      setCfg(c as unknown as ChatConfig);
+      setHistory((o[P + "sentHistory"] as SentEntry[]) ?? []);
+      readUsage(o[P + "usage"]);
+      setReady(true);
+    });
+    void api.storage.session.get(P + "state").then((o) => setState((o[P + "state"] as ChatState) ?? {}));
+    const onLocal = (ch: Record<string, { newValue?: unknown }>) => {
+      const patch: Record<string, unknown> = {};
+      for (const [k, v] of Object.entries(ch)) {
+        if (!k.startsWith(P)) continue;
+        const key = k.slice(P.length);
+        if (key === "sentHistory") setHistory((v.newValue as SentEntry[]) ?? []);
+        else if (key === "usage") readUsage(v.newValue);
+        else if ((CONFIG_KEYS as string[]).includes(key)) patch[key] = v.newValue;
+      }
+      if (Object.keys(patch).length) setCfg((c) => ({ ...c, ...patch }));
+    };
+    const onSession = (ch: Record<string, { newValue?: unknown }>) => {
+      if (ch[P + "state"]) setState((ch[P + "state"].newValue as ChatState) ?? {});
+    };
+    api.storage.local.onChanged.addListener(onLocal);
+    api.storage.session.onChanged.addListener(onSession);
+    return () => {
+      api.storage.local.onChanged.removeListener(onLocal);
+      api.storage.session.onChanged.removeListener(onSession);
+    };
+  }, [api]);
+
+  const save = useCallback(
+    async (patch: Partial<ChatConfig>) => {
+      setCfg((c) => ({ ...c, ...patch }));
+      if (!api?.storage) return;
+      await api.storage.local.set(Object.fromEntries(Object.entries(patch).map(([k, v]) => [P + k, v])));
+      void send({ type: "settingsChanged" });
+    },
+    [api],
+  );
+  const send = useCallback(
+    (msg: Record<string, unknown>) => api?.runtime.sendMessage({ ...msg, ns: "kac" }).catch(() => undefined),
+    [api],
+  );
+  const todayCount = useMemo(() => history.filter((h) => isToday(h.t)).length, [history]);
+  return { available: Boolean(api?.storage), ready, cfg, state, history, usage, todayCount, save, send };
+}
+type ChatBot = ReturnType<typeof useChatBot>;
+
+// ---------- utilidades ----------
+const isToday = (t: number) => new Date(t).toDateString() === new Date().toDateString();
+const hhmm = (t: number) => new Date(t).toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" });
+function dayLabel(t: number): string {
+  if (isToday(t)) return "Hoy";
+  if (new Date(t).toDateString() === new Date(Date.now() - 864e5).toDateString()) return "Ayer";
+  return new Date(t).toLocaleDateString("es", { weekday: "long", day: "numeric", month: "short" });
+}
+function Pretty({ text }: { text: string }) {
+  const parts = text.split(/(\[emote:\d+:[^\]]+\])/g);
+  return (
+    <>
+      {parts.map((p, i) => {
+        const m = p.match(/^\[emote:\d+:([^\]]+)\]$/);
+        return m ? (
+          <span key={i} className="font-mono text-[11px] font-semibold text-[var(--platform-kick-text)]">:{m[1]}:</span>
+        ) : (
+          <React.Fragment key={i}>{p}</React.Fragment>
+        );
+      })}
+    </>
+  );
+}
+function openUrl(url: string) {
+  const api = chromeApi();
+  if (api?.tabs) api.tabs.create({ url });
+  else window.open(url, "_blank", "noopener");
+}
+export function openJournal() {
+  const api = chromeApi();
+  if (api) openUrl(api.runtime.getURL("chatbot/notes.html"));
+}
+
+const card = "rounded-xl border border-[var(--surface-edge)] bg-[var(--surface)]";
+const label = "text-[10.5px] font-medium tracking-[0.01em] text-zinc-500 dark:text-zinc-400";
+const input =
+  "w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-[12px] text-zinc-800 outline-none transition-colors placeholder:text-zinc-400 focus:border-[var(--accent-ring)] focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100";
+function Button({
+  children, onClick, primary, disabled, title, className,
+}: { children: React.ReactNode; onClick(): void; primary?: boolean; disabled?: boolean; title?: string; className?: string }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      title={title}
+      className={cn(
+        "inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] font-semibold outline-none transition-[background-color,border-color,transform] duration-150 focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45 disabled:active:scale-100",
+        primary
+          ? "bg-[var(--ink)] text-[var(--ink-contrast)] hover:opacity-90"
+          : "border border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-600",
+        className,
+      )}
+    >
+      {children}
+    </button>
+  );
+}
+
+function Unavailable() {
+  return <EmptyPanel>El Chat IA funciona en la extensión de Chrome.</EmptyPanel>;
+}
+
+// ---------- Bienvenida: key de Groq ----------
+function KeyOnboarding({ bot }: { bot: ChatBot }) {
+  const [key, setKey] = useState("");
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+  async function submit() {
+    const k = key.trim();
+    if (!/^gsk_\w{20,}/.test(k)) { setMsg({ ok: false, text: "La key debe empezar con gsk_" }); return; }
+    setBusy(true); setMsg(null);
+    const err = await testGroqKey(k);
+    setBusy(false);
+    if (err) { setMsg({ ok: false, text: err }); return; }
+    await bot.save({ groqKey: k });
+    setMsg({ ok: true, text: "Listo. Ahora agrega tu streamer." });
+  }
+  return (
+    <div className={cn(card, "p-4")}>
+      <div className="flex items-center gap-2">
+        <span className="grid h-8 w-8 place-items-center rounded-lg bg-[var(--ink-soft)] text-zinc-700 dark:text-zinc-200"><KeyRound size={15} /></span>
+        <div>
+          <div className="font-display text-[14px] font-bold tracking-[-0.01em] text-zinc-900 dark:text-zinc-50">Activa el Chat IA</div>
+          <div className="text-[11.5px] text-zinc-500 dark:text-zinc-400">Escucha el live y comenta solo. Usa Groq, una IA gratuita.</div>
+        </div>
+      </div>
+      <ol className="mt-3 space-y-1.5 text-[12px] text-zinc-600 dark:text-zinc-300">
+        {["Crea tu cuenta gratis en Groq (con Google sirve).", "Pulsa «Create API Key» y cópiala (empieza con gsk_).", "Pégala aquí abajo."].map((s, i) => (
+          <li key={s} className="flex gap-2">
+            <span className="tabular mt-px grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full bg-[var(--ink-soft)] font-mono text-[10px] font-semibold">{i + 1}</span>
+            {s}
+          </li>
+        ))}
+      </ol>
+      <div className="mt-3 flex gap-2">
+        <input className={input} type="password" placeholder="gsk_…" value={key} onChange={(e) => setKey(e.target.value)} onKeyDown={(e) => e.key === "Enter" && void submit()} />
+        <Button primary onClick={() => void submit()} disabled={busy}>{busy ? "Probando…" : "Guardar"}</Button>
+      </div>
+      <div className="mt-2 flex items-center justify-between">
+        <span className={cn("text-[11.5px]", msg ? (msg.ok ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400") : "text-transparent")}>{msg?.text ?? "·"}</span>
+        <button type="button" onClick={() => openUrl("https://console.groq.com/keys")} className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white">
+          Abrir Groq <ArrowUpRight size={12} />
+        </button>
+      </div>
+    </div>
+  );
+}
+async function testGroqKey(key: string): Promise<string> {
+  try {
+    const r = await fetch("https://api.groq.com/openai/v1/models", { headers: { Authorization: `Bearer ${key}` } });
+    if (r.ok) return "";
+    return r.status === 401 ? "Esa key no es válida. Revisa que la copiaste completa." : `Groq respondió ${r.status}. Intenta de nuevo.`;
+  } catch {
+    return "Sin conexión con Groq. Revisa tu internet.";
+  }
+}
+
+// ---------- Inicio ----------
+function useCountdown(nextAt: number | undefined, active: boolean): number | null {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  if (!active || !nextAt) return null;
+  return Math.max(0, Math.round((nextAt - now) / 1000));
+}
+
+export function ChatHomeView({ onOpenMessages }: { onOpenMessages(): void }) {
+  const bot = useChatBot();
+  const { cfg, state, history } = bot;
+  const live = state.live;
+  const on = cfg.enabled !== false;
+  const secs = useCountdown(state.nextAt, on && Boolean(live));
+  const [newChannel, setNewChannel] = useState("");
+  const [pendingText, setPendingText] = useState("");
+  useEffect(() => { if (state.pending) setPendingText(state.pending.text); }, [state.pending?.text]);
+
+  if (!bot.available) return <Unavailable />;
+  if (!bot.ready) return null;
+
+  const otherHost = live?.host && live.host.toLowerCase() !== live.name.toLowerCase();
+  const name = live?.name ?? cfg.channels[0] ?? "Sin streamer";
+  const addChannel = () => {
+    const slug = newChannel.trim().toLowerCase().replace(/^.*kick\.com\//, "").replace(/[^a-z0-9_-]/g, "");
+    if (!slug || cfg.channels.includes(slug)) return;
+    void bot.save({ channels: [...cfg.channels, slug] });
+    setNewChannel("");
+  };
+  const countdown = secs === null ? "—" : secs > 0 ? `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}` : "pensando…";
+
+  return (
+    <div className="space-y-2.5">
+      {!cfg.groqKey ? <KeyOnboarding bot={bot} /> : null}
+
+      <div className={cn(card, "p-3")}>
+        <div className="flex items-center gap-3">
+          <span className="font-display grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[var(--ink-soft)] text-[15px] font-bold text-zinc-700 dark:text-zinc-200">
+            {name.slice(0, 1).toUpperCase()}
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="font-display truncate text-[14px] font-bold tracking-[-0.01em] text-zinc-900 dark:text-zinc-50">{name}</div>
+            <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
+              {!on ? <Pill>Pausado</Pill> : live ? <Pill tone="live"><Radio size={10} /> En vivo</Pill> : <Pill tone="outline">Esperando live</Pill>}
+              {otherHost ? <span className="truncate text-[11px] text-zinc-500 dark:text-zinc-400">Transmite {live!.host}</span> : null}
+            </div>
+          </div>
+          <Toggle checked={on} onChange={(v) => void bot.save({ enabled: v })} label="Bot activo" />
+        </div>
+        <div className="mt-2.5 truncate border-t border-[var(--surface-edge)] pt-2 text-[11.5px] text-zinc-500 dark:text-zinc-400">{state.status || "—"}</div>
+      </div>
+
+      <div className="grid grid-cols-3 gap-2">
+        {[
+          ["Próximo", countdown],
+          ["Enviados hoy", String(bot.todayCount)],
+          ["Llamadas API", String(bot.usage)],
+        ].map(([k, v]) => (
+          <div key={k} className={cn(card, "px-2.5 py-2")}>
+            <div className="tabular font-mono text-[16px] font-semibold tracking-[-0.02em] text-zinc-900 dark:text-zinc-50">{v}</div>
+            <div className={label}>{k}</div>
+          </div>
+        ))}
+      </div>
+
+      {state.pending ? (
+        <div className={cn(card, "border-amber-500/40 p-3")}>
+          <div className="mb-1.5 text-[11px] font-semibold text-amber-700 dark:text-amber-400">Para aprobar</div>
+          <textarea className={cn(input, "min-h-[52px] resize-y")} value={pendingText} onChange={(e) => setPendingText(e.target.value)} />
+          <div className="mt-2 flex gap-2">
+            <Button primary onClick={() => void bot.send({ type: "approve", text: pendingText.trim() })}><Send size={12} /> Enviar</Button>
+            <Button onClick={() => void bot.send({ type: "discard" })}>Descartar</Button>
+          </div>
+        </div>
+      ) : null}
+
+      <div className="grid grid-cols-2 gap-2">
+        <Button
+          onClick={() => void bot.send({ type: "testComment" })}
+          disabled={!live || !on || (secs ?? 0) > 0}
+          title={(secs ?? 0) > 0 ? "Mínimo 3 minutos entre mensajes" : undefined}
+        >
+          <Zap size={13} /> Comentar ahora
+        </Button>
+        <Button onClick={openJournal}><BookOpen size={13} /> Bitácora</Button>
+      </div>
+
+      <div className={cn(card, "p-3")}>
+        <div className={cn(label, "mb-2")}>Streamers</div>
+        <div className="flex gap-2">
+          <input className={input} placeholder="canal o link de kick.com" value={newChannel} onChange={(e) => setNewChannel(e.target.value)} onKeyDown={(e) => e.key === "Enter" && addChannel()} />
+          <Button primary onClick={addChannel}><Plus size={13} /> Agregar</Button>
+        </div>
+        {cfg.channels.length ? (
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {cfg.channels.map((c) => (
+              <span key={c} className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 py-0.5 ps-2.5 pe-1 text-[11.5px] text-zinc-700 dark:border-zinc-700 dark:text-zinc-200">
+                {live?.slug === c ? <span className="h-1.5 w-1.5 rounded-full bg-[var(--platform-kick)]" /> : null}
+                {c}
+                <button type="button" aria-label={`Quitar ${c}`} onClick={() => void bot.save({ channels: cfg.channels.filter((k) => k !== c) })} className="grid h-4 w-4 place-items-center rounded-full text-zinc-400 hover:bg-[var(--ink-soft)] hover:text-zinc-800 dark:hover:text-zinc-100">
+                  <X size={10} />
+                </button>
+              </span>
+            ))}
+          </div>
+        ) : (
+          <div className="mt-2 text-[11.5px] text-zinc-500 dark:text-zinc-400">El bot se conecta solo cuando el streamer prende live.</div>
+        )}
+      </div>
+
+      <div className={cn(card, "p-1")}>
+        <button type="button" onClick={onOpenMessages} className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-start outline-none hover:bg-[var(--ink-soft)] focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)]">
+          <span className={label}>Últimos mensajes</span>
+          <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">Ver todos <ChevronRight size={12} /></span>
+        </button>
+        {history.length ? (
+          history.slice(0, 3).map((h) => (
+            <div key={h.t} className="flex items-baseline justify-between gap-3 border-t border-[var(--surface-edge)] px-2.5 py-2">
+              <span className="min-w-0 text-[12.5px] text-zinc-800 dark:text-zinc-100"><Pretty text={h.text} /></span>
+              <time className="tabular shrink-0 font-mono text-[10.5px] text-zinc-400">{hhmm(h.t)}</time>
+            </div>
+          ))
+        ) : (
+          <div className="border-t border-[var(--surface-edge)] px-2.5 py-3 text-[11.5px] text-zinc-500 dark:text-zinc-400">Aún no se ha enviado ningún mensaje.</div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ---------- Mensajes ----------
+function badItems(log: LogEntry[] = []) {
+  return log
+    .filter((l) => /^(🚫|🔁|⏱️|⏳|⌛|🎵)/u.test(l.text))
+    .map((l) => {
+      const m = l.text.match(/"([^"]+)"/);
+      const why = l.text.match(/\(([^)]+)\)\s*$/);
+      const kind = l.text.startsWith("🔁") ? "Muy parecido a uno reciente"
+        : l.text.startsWith("⏱️") ? "Tardó demasiado"
+        : l.text.startsWith("⏳") ? "Aún no pasaban 3 min"
+        : l.text.startsWith("🎵") ? "Era música, no el streamer"
+        : "Rechazado por el revisor";
+      return { t: l.t, text: m ? m[1] : l.text.replace(/^\S+\s/, ""), why: why ? `${kind} · ${why[1]}` : kind };
+    });
+}
+
+export function ChatMessagesView() {
+  const bot = useChatBot();
+  const [filter, setFilter] = useState<"sent" | "bad">("sent");
+  const [open, setOpen] = useState<number | null>(null);
+  if (!bot.available) return <Unavailable />;
+  const sent = bot.history;
+  const bad = badItems(bot.state.log);
+  const items = filter === "sent" ? sent : bad;
+  let lastDay = "";
+  return (
+    <div className="space-y-2.5">
+      <div className="inline-flex rounded-lg border border-zinc-200 p-0.5 dark:border-zinc-700" role="tablist">
+        {([["sent", `Enviados · ${sent.length}`], ["bad", `Descartados · ${bad.length}`]] as const).map(([id, text]) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={filter === id}
+            onClick={() => setFilter(id)}
+            className={cn(
+              "rounded-md px-2.5 py-1 text-[11.5px] font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)]",
+              filter === id ? "bg-[var(--ink)] text-[var(--ink-contrast)]" : "text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-100",
+            )}
+          >
+            {text}
+          </button>
+        ))}
+      </div>
+      {!items.length ? (
+        <EmptyPanel>{filter === "sent" ? "Aún no se ha enviado ningún mensaje." : "Nada descartado en esta sesión."}</EmptyPanel>
+      ) : (
+        <div className="space-y-1.5">
+          {items.slice(0, 150).map((h) => {
+            const d = dayLabel(h.t);
+            const head = d !== lastDay ? ((lastDay = d), <div className="px-0.5 pt-1.5 text-[10.5px] font-semibold capitalize text-zinc-400">{d}</div>) : null;
+            const s = h as SentEntry & { why?: string };
+            const expandable = filter === "sent" && Boolean(s.heard || s.original || s.channel);
+            const isOpen = open === h.t;
+            return (
+              <React.Fragment key={`${filter}-${h.t}`}>
+                {head}
+                <div className={cn(card, "overflow-hidden")}>
+                  <button
+                    type="button"
+                    disabled={!expandable}
+                    aria-expanded={expandable ? isOpen : undefined}
+                    onClick={() => setOpen(isOpen ? null : h.t)}
+                    className="flex w-full items-baseline justify-between gap-3 px-3 py-2 text-start outline-none enabled:hover:bg-[var(--accent-softer)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-ring)]"
+                  >
+                    <span className={cn("min-w-0 text-[12.5px]", filter === "sent" ? "text-zinc-800 dark:text-zinc-100" : "text-zinc-500 dark:text-zinc-400")}>
+                      <Pretty text={h.text} />
+                      {s.why ? <span className="mt-0.5 block text-[11px] text-amber-700 dark:text-amber-400">{s.why}</span> : null}
+                    </span>
+                    <time className="tabular shrink-0 font-mono text-[10.5px] text-zinc-400">{hhmm(h.t)}</time>
+                  </button>
+                  {expandable && isOpen ? (
+                    <dl className="space-y-1.5 border-t border-[var(--surface-edge)] px-3 py-2 text-[11.5px] text-zinc-600 dark:text-zinc-300">
+                      {s.channel ? (<div><dt className={label}>Canal</dt><dd>{s.channel}</dd></div>) : null}
+                      {s.heard ? (<div><dt className={label}>Lo que escuchó</dt><dd>“{s.heard.slice(0, 260)}”</dd></div>) : null}
+                      {s.original ? (<div><dt className={label}>Propuesta original</dt><dd><Pretty text={s.original} /></dd></div>) : null}
+                    </dl>
+                  ) : null}
+                </div>
+              </React.Fragment>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ---------- Ajustes ----------
+function FieldRow({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
+  return (
+    <div className="py-2.5">
+      <div className="text-[12.5px] font-semibold text-zinc-800 dark:text-zinc-100">{title}</div>
+      {description ? <div className="mt-0.5 text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">{description}</div> : null}
+      <div className="mt-1.5">{children}</div>
+    </div>
+  );
+}
+function CommitInput({ value, onCommit, type = "text", min, max, multiline, placeholder }: {
+  value: string | number; onCommit(v: string): void; type?: string; min?: number; max?: number; multiline?: boolean; placeholder?: string;
+}) {
+  const [v, setV] = useState(String(value));
+  useEffect(() => setV(String(value)), [value]);
+  const commit = () => { if (v !== String(value)) onCommit(v); };
+  return multiline ? (
+    <textarea className={cn(input, "min-h-[56px] resize-y")} value={v} onChange={(e) => setV(e.target.value)} onBlur={commit} />
+  ) : (
+    <input className={input} type={type} min={min} max={max} placeholder={placeholder} value={v} onChange={(e) => setV(e.target.value)} onBlur={commit} onKeyDown={(e) => e.key === "Enter" && commit()} />
+  );
+}
+
+export function ChatSettingsView() {
+  const bot = useChatBot();
+  const { cfg } = bot;
+  const [keyMsg, setKeyMsg] = useState<string>("");
+  if (!bot.available) return <Unavailable />;
+  if (!bot.ready) return null;
+  const num = (k: keyof ChatConfig, floor: number) => (v: string) => {
+    const n = Math.max(floor, Number(v) || floor);
+    void bot.save({ [k]: n } as Partial<ChatConfig>);
+  };
+  return (
+    <div className="space-y-2.5">
+      <SettingsSection id="kac-ai" title="Inteligencia artificial" description="Groq transcribe el live y escribe los comentarios.">
+        <FieldRow title="API key de Groq" description="Gratis. Cada persona usa la suya.">
+          <div className="flex gap-2">
+            <CommitInput
+              type="password"
+              placeholder="gsk_…"
+              value={cfg.groqKey}
+              onCommit={async (v) => {
+                const k = v.trim();
+                const err = k ? await testGroqKey(k) : "";
+                setKeyMsg(err || (k ? "Key válida y guardada." : ""));
+                if (!err) void bot.save({ groqKey: k });
+              }}
+            />
+            <Button onClick={() => openUrl("https://console.groq.com/keys")}>Obtener <ArrowUpRight size={12} /></Button>
+          </div>
+          {keyMsg ? <div className="mt-1 text-[11px] text-zinc-500 dark:text-zinc-400">{keyMsg}</div> : null}
+        </FieldRow>
+        <div className="flex items-center gap-4 py-2.5">
+          <div className="min-w-0 flex-1">
+            <div className="text-[12.5px] font-semibold text-zinc-800 dark:text-zinc-100">Modelo</div>
+            <div className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">Si se acaba su cuota, usa otro solo.</div>
+          </div>
+          <SelectControl
+            label="Modelo"
+            value={cfg.groqModel}
+            options={[
+              { value: "openai/gpt-oss-120b", label: "GPT-OSS 120B" },
+              { value: "llama-3.3-70b-versatile", label: "Llama 3.3 70B" },
+              { value: "llama-3.1-8b-instant", label: "Llama 3.1 8B · más cuota" },
+            ]}
+            onChange={(v) => void bot.save({ groqModel: v })}
+          />
+        </div>
+      </SettingsSection>
+
+      <SettingsSection id="kac-behavior" title="Comportamiento">
+        <div className="flex items-center gap-4 py-2.5">
+          <div className="min-w-0 flex-1">
+            <div className="text-[12.5px] font-semibold text-zinc-800 dark:text-zinc-100">Envío</div>
+            <div className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">Automático con revisor de IA, o apruebas tú cada mensaje.</div>
+          </div>
+          <SelectControl
+            label="Envío"
+            value={cfg.mode}
+            options={[{ value: "auto", label: "Automático" }, { value: "approve", label: "Aprobar yo" }]}
+            onChange={(v) => void bot.save({ mode: v })}
+          />
+        </div>
+        <FieldRow title="Intervalo entre mensajes" description="En segundos. Mínimo 180 (1 mensaje cada 3 min).">
+          <div className="grid grid-cols-2 gap-2">
+            <CommitInput type="number" min={MIN_GAP_S} value={cfg.minInterval} onCommit={num("minInterval", MIN_GAP_S)} />
+            <CommitInput type="number" min={MIN_GAP_S} value={cfg.maxInterval} onCommit={num("maxInterval", MIN_GAP_S)} />
+          </div>
+        </FieldRow>
+        <FieldRow title="Personalidad" description="Cómo habla el bot en el chat.">
+          <CommitInput multiline value={cfg.persona} onCommit={(v) => void bot.save({ persona: v.trim() })} />
+        </FieldRow>
+        <SettingRow
+          title="Bitácora"
+          description="Guarda lo que se dice en cada live y escribe la historia de cada streamer. Todo queda en tu PC."
+          checked={cfg.record !== false}
+          onChange={(v) => void bot.save({ record: v })}
+        />
+      </SettingsSection>
+
+      <SettingsSection id="kac-advanced" title="Avanzado">
+        <FieldRow title="Idioma y estilo">
+          <CommitInput multiline value={cfg.language} onCommit={(v) => void bot.save({ language: v.trim() })} />
+        </FieldRow>
+        <FieldRow title="Audio y latencia" description="Segundos de audio que escucha · tiempo máximo para responder.">
+          <div className="grid grid-cols-2 gap-2">
+            <CommitInput type="number" min={10} max={45} value={cfg.audioSeconds} onCommit={num("audioSeconds", 10)} />
+            <CommitInput type="number" min={2} value={cfg.maxLatency} onCommit={num("maxLatency", 2)} />
+          </div>
+        </FieldRow>
+        <FieldRow title="Palabras prohibidas" description="Separadas por coma.">
+          <CommitInput value={cfg.banned} onCommit={(v) => void bot.save({ banned: v.trim() })} />
+        </FieldRow>
+      </SettingsSection>
+      <div className="px-1 pb-1 text-center text-[10.5px] text-zinc-400">Llamadas a la API hoy: <span className="tabular font-mono">{bot.usage}</span></div>
+    </div>
+  );
+}

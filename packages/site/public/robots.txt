@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lurkloot.jamezrin.com/sitemap-index.xml

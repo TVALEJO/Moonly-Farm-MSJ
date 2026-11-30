@@ -1,0 +1,37 @@
+{
+  "name": "@lurkloot/shared",
+  "license": "Apache-2.0",
+  "type": "module",
+  "private": true,
+  "exports": {
+    "./models": "./src/models.ts",
+    "./categories": "./src/categories.ts",
+    "./campaignFilters": "./src/campaignFilters.ts",
+    "./campaignFarming": "./src/campaignFarming.ts",
+    "./ranking": "./src/ranking.ts",
+    "./messages": "./src/messages.ts",
+    "./settings": "./src/settings.ts",
+    "./watchSources": "./src/watchSources.ts",
+    "./settingsSchema": "./src/settingsSchema.ts",
+    "./settingsExport": "./src/settingsExport.ts",
+    "./i18n": "./src/i18n.ts",
+    "./logging": "./src/logging.ts",
+    "./rewards": "./src/rewards.ts",
+    "./rewardEvents": "./src/rewardEvents.ts",
+    "./farmingSessions": "./src/farmingSessions.ts",
+    "./rewardFilter": "./src/rewardFilter.ts",
+    "./unlinkedCampaigns": "./src/unlinkedCampaigns.ts",
+    "./events": "./src/events.ts",
+    "./criticalHealth": "./src/criticalHealth.ts",
+    "./failureReport": "./src/failureReport.ts",
+    "./compatibility": "./src/compatibility.ts",
+    "./errors": "./src/errors.ts",
+    "./records": "./src/records.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.0"
+  }
+}

@@ -1,0 +1,2618 @@
+{
+  "extensionName": {
+    "message": "Lurkloot"
+  },
+  "extensionStoreName": {
+    "message": "Lurkloot - Farm de drops Twitch et Kick"
+  },
+  "extensionDescription": {
+    "message": "Farmez les drops Twitch et Kick avec des sessions normales du navigateur, des onglets visibles et muets, et un mode basse consommation optionnel."
+  },
+  "toolbarTitleOff": {
+    "message": "Farm désactivé"
+  },
+  "toolbarTitleWatching": {
+    "message": "$1 : farm en cours"
+  },
+  "toolbarTitleIdle": {
+    "message": "$1 : rien à farmer pour l'instant"
+  },
+  "toolbarTitlePaused": {
+    "message": "$1 : en pause"
+  },
+  "toolbarTitleSignedOut": {
+    "message": "$1 : déconnecté"
+  },
+  "toolbarTitleBlocked": {
+    "message": "$1 : accès bloqué"
+  },
+  "toolbarTitleStuck": {
+    "message": "$1 : aucune progression"
+  },
+  "promoTagline": {
+    "message": "Farmez les drops Twitch et Kick en pilote automatique."
+  },
+  "languageBrowser": {
+    "message": "Utiliser la langue du navigateur"
+  },
+  "languageEnglish": {
+    "message": "Anglais"
+  },
+  "languageSpanish": {
+    "message": "Espagnol"
+  },
+  "languageFrench": {
+    "message": "Français"
+  },
+  "languageItalian": {
+    "message": "Italien"
+  },
+  "languageRussian": {
+    "message": "Russe"
+  },
+  "languageGerman": {
+    "message": "Allemand"
+  },
+  "languageChinese": {
+    "message": "Chinois"
+  },
+  "languageHindi": {
+    "message": "Hindi"
+  },
+  "languagePortuguese": {
+    "message": "Portugais"
+  },
+  "languageArabic": {
+    "message": "Arabe"
+  },
+  "languageTurkish": {
+    "message": "Turc"
+  },
+  "languageJapanese": {
+    "message": "Japonais"
+  },
+  "languageIndonesian": {
+    "message": "Indonésien"
+  },
+  "languagePolish": {
+    "message": "Polonais"
+  },
+  "languageKorean": {
+    "message": "Coréen"
+  },
+  "languageUkrainian": {
+    "message": "Ukrainien"
+  },
+  "languageCzech": {
+    "message": "Tchèque"
+  },
+  "languagePersian": {
+    "message": "persan"
+  },
+  "settingsLanguageTitle": {
+    "message": "Langue"
+  },
+  "settingsLanguageDescription": {
+    "message": "Choisissez la langue utilisée par la fenêtre contextuelle et les notifications de l’extension."
+  },
+  "navWorkspace": {
+    "message": "Espace de travail"
+  },
+  "navPlatform": {
+    "message": "Plateforme"
+  },
+  "navGroupDrops": {
+    "message": "Drops"
+  },
+  "navSidebarCollapse": {
+    "message": "Réduire la barre latérale"
+  },
+  "navSidebarExpand": {
+    "message": "Développer la barre latérale"
+  },
+  "navQueue": {
+    "message": "File"
+  },
+  "navCompleted": {
+    "message": "Terminées"
+  },
+  "navGames": {
+    "message": "Jeux"
+  },
+  "navWatchlist": {
+    "message": "Liste de visionnage"
+  },
+  "navActivity": {
+    "message": "Activité"
+  },
+  "navSettings": {
+    "message": "Paramètres"
+  },
+  "queueGroupPinned": {
+    "message": "Épinglées"
+  },
+  "queueGroupPinnedHint": {
+    "message": "faites glisser pour réordonner, ou saisissez un rang"
+  },
+  "queueGroupFavourite": {
+    "message": "Jeux favoris"
+  },
+  "queueGroupStrategy": {
+    "message": "Ensuite par"
+  },
+  "queueNotInQueue": {
+    "message": "Hors de la file"
+  },
+  "queueSkipped": {
+    "message": "Ignorées"
+  },
+  "queueSkippedByFilter": {
+    "message": "$1 hors de votre filtre de récompenses"
+  },
+  "queueActionRequired": {
+    "message": "Action requise"
+  },
+  "queueActionRequiredHint": {
+    "message": "Nécessite un abonnement ou une autre étape hors de Lurkloot. Épingler et mettre en favori ne changent que l’ordre."
+  },
+  "queueUpcoming": {
+    "message": "À venir"
+  },
+  "queueStrategyLabel": {
+    "message": "Ensuite par"
+  },
+  "queueUnpinAll": {
+    "message": "Tout désépingler ($1)"
+  },
+  "queueUnpin": {
+    "message": "Désépingler"
+  },
+  "queueFixInclude": {
+    "message": "Inclure"
+  },
+  "queueFixPin": {
+    "message": "Épingler"
+  },
+  "queueFixFarmAll": {
+    "message": "Tout farmer"
+  },
+  "queueFixGames": {
+    "message": "Ouvrir Jeux"
+  },
+  "queueFixSettings": {
+    "message": "Ouvrir les paramètres"
+  },
+  "queueEmpty": {
+    "message": "Rien à farmer pour l'instant."
+  },
+  "queueEmptyRewardTypes": {
+    "message": "Rien des types sélectionnés n'est farmable pour le moment."
+  },
+  "completedTabFinished": {
+    "message": "Terminées"
+  },
+  "completedTabExpired": {
+    "message": "Expirées"
+  },
+  "completedEmptyFinished": {
+    "message": "Les campagnes arrivent ici une fois toutes les récompenses réclamées."
+  },
+  "completedEmptyExpired": {
+    "message": "Les campagnes arrivent ici quand elles se terminent inachevées."
+  },
+  "settingsTitle": {
+    "message": "Paramètres"
+  },
+  "settingsSearchPlaceholder": {
+    "message": "Rechercher des paramètres…"
+  },
+  "settingsSearchNoResults": {
+    "message": "Aucun paramètre ne correspond à « $1 »."
+  },
+  "settingsPlatformSettings": {
+    "message": "Paramètres de $1"
+  },
+  "settingsShowAdvancedTitle": {
+    "message": "Afficher les paramètres avancés"
+  },
+  "settingsSectionJumpNavLabel": {
+    "message": "Aller à la section"
+  },
+  "settingsSectionAdvancedActions": {
+    "message": "Actions avancées"
+  },
+  "settingsSectionAdvancedActionsDescription": {
+    "message": "Importez, exportez ou réinitialisez les paramètres de Lurkloot."
+  },
+  "activityTitle": {
+    "message": "Activité"
+  },
+  "activeStatus": {
+    "message": "Actif"
+  },
+  "pausedStatus": {
+    "message": "En pause"
+  },
+  "refreshSchedule": {
+    "message": "Actualiser le planning"
+  },
+  "openInventory": {
+    "message": "Ouvrir l’inventaire"
+  },
+  "openActivity": {
+    "message": "Ouvrir l’activité"
+  },
+  "closeActivity": {
+    "message": "Fermer l’activité"
+  },
+  "openSettings": {
+    "message": "Ouvrir les paramètres"
+  },
+  "closeSettings": {
+    "message": "Fermer les paramètres"
+  },
+  "back": {
+    "message": "Retour"
+  },
+  "loading": {
+    "message": "Chargement"
+  },
+  "dropsTab": {
+    "message": "Drops"
+  },
+  "watchlistTab": {
+    "message": "Liste de visionnage"
+  },
+  "automationTitle": {
+    "message": "Automatisation $1"
+  },
+  "automationRunning": {
+    "message": "En cours"
+  },
+  "automationStarting": {
+    "message": "Démarrage"
+  },
+  "automationStopping": {
+    "message": "Arrêt"
+  },
+  "startingAutomation": {
+    "message": "Démarrage de l’automatisation..."
+  },
+  "pausingAutomation": {
+    "message": "Mise en pause de l’automatisation..."
+  },
+  "watchingLabel": {
+    "message": "Visionnage"
+  },
+  "farmingLabel": {
+    "message": "Farm"
+  },
+  "waitingEligibleStream": {
+    "message": "Aucun stream en direct éligible n’est actuellement disponible pour cette campagne"
+  },
+  "watchingPausedHint": {
+    "message": "Visionnage en pause. Activez le bouton pour reprendre le farm de drops."
+  },
+  "hideTipsTitle": {
+    "message": "Masquer les astuces"
+  },
+  "hideTipsDescription": {
+    "message": "Masque les astuces de la fenêtre principale."
+  },
+  "inPagePanelTitle": {
+    "message": "Afficher le panneau sur Twitch et Kick"
+  },
+  "inPagePanelDescription": {
+    "message": "Ajoute un bouton Lurkloot sur twitch.tv et kick.com qui ouvre cette fenêtre dans un panneau sur la page."
+  },
+  "tipCampaignPriority": {
+    "message": "Faites glisser une campagne pour l'épingler en tête, ou étoilez un jeu pour que ses campagnes soient toujours bien classées. Le reste suit l'ordre choisi dans la File."
+  },
+  "tipMissingCampaigns": {
+    "message": "Une campagne manque ? Vérifiez l’inventaire Drops de la plateforme puis les filtres dans les paramètres."
+  },
+  "tipCategorySelection": {
+    "message": "La vue Jeux décide quels jeux sont farmés, lesquels passent en premier et lesquels ne le sont jamais."
+  },
+  "tipWatchlist": {
+    "message": "Choisissez quand regarder les chaînes de la liste de visionnage grâce à la priorité des sources dans les paramètres de la plateforme."
+  },
+  "tipTablessMode": {
+    "message": "Le mode sans onglet utilise moins de ressources et ouvre un onglet muet si nécessaire."
+  },
+  "tipCli": {
+    "message": "Vous préférez éviter l’extension ? Lurkloot existe aussi en CLI Docker."
+  },
+  "tipCliAction": {
+    "message": "Lire le guide CLI"
+  },
+  "tipFeedback": {
+    "message": "Un bug ou une idée ?"
+  },
+  "tipFeedbackAction": {
+    "message": "Ouvrir une issue GitHub"
+  },
+  "tipExcludedCampaigns": {
+    "message": "Campagne exclue par erreur ? Elle est sous Ignorées dans la File, avec un bouton pour la remettre."
+  },
+  "tipTranslations": {
+    "message": "Les traductions sont maintenues automatiquement par IA. Aidez à les améliorer sur GitHub."
+  },
+  "tipTranslationsAction": {
+    "message": "Lire le guide de traduction"
+  },
+  "tourWelcomeTitle": {
+    "message": "Bienvenue sur Lurkloot"
+  },
+  "tourWelcomeBody": {
+    "message": "Lurkloot farme les drops Twitch et Kick pour vous en arrière-plan. Voulez-vous un aperçu rapide de son fonctionnement ? Astuce : utilisez les touches fléchées pour parcourir la visite."
+  },
+  "tourWelcomeReturningTitle": {
+    "message": "Nouveautés de Lurkloot : une visite rapide"
+  },
+  "tourWelcomeReturningBody": {
+    "message": "Découvrez en moins d'une minute les nouveautés et ce que vous auriez pu manquer. Astuce : utilisez les touches fléchées pour parcourir la visite."
+  },
+  "tourStart": {
+    "message": "Faites le tour"
+  },
+  "tourSkip": {
+    "message": "Passer"
+  },
+  "tourNext": {
+    "message": "Suivant"
+  },
+  "tourBack": {
+    "message": "Retour"
+  },
+  "tourProgress": {
+    "message": "$1 / $2"
+  },
+  "tourStatusStripTitle": {
+    "message": "Toujours visible"
+  },
+  "tourStatusStripBody": {
+    "message": "Cette bande affiche ce qui est farmé en ce moment et sur quelle chaîne. L'interrupteur démarre ou arrête le farm sur cette plateforme."
+  },
+  "tourPlatformTitle": {
+    "message": "Twitch et Kick"
+  },
+  "tourPlatformBody": {
+    "message": "Changez de plateforme ici. Chacune a sa propre file, ses jeux et sa liste de visionnage."
+  },
+  "tourQueueOrderTitle": {
+    "message": "Comment la file est ordonnée"
+  },
+  "tourQueueOrderBody": {
+    "message": "Les campagnes épinglées passent en premier, puis vos jeux favoris, puis le reste selon l'ordre choisi dans « Ensuite par ». Cliquez sur une campagne pour la développer et voir ses récompenses et sa progression, ou pour l'épingler ou l'exclure."
+  },
+  "tourRewardFilterTitle": {
+    "message": "Choisissez ce que vous farmez"
+  },
+  "tourRewardFilterBody": {
+    "message": "Ouvrez « Récompenses à farmer » pour choisir les types de récompenses que farment vos campagnes épinglées, vos jeux favoris et les autres campagnes, et ce qu'il faut faire des campagnes sans compte lié."
+  },
+  "tourCompletedTitle": {
+    "message": "Terminées et expirées"
+  },
+  "tourCompletedBody": {
+    "message": "Les campagnes terminées ont toutes leurs récompenses réclamées. Les expirées se sont achevées avant d'être finies."
+  },
+  "tourGamesTitle": {
+    "message": "Choisissez vos jeux"
+  },
+  "tourGamesBody": {
+    "message": "Choisissez « Toutes les catégories » pour farmer tous les jeux sauf ceux que vous bloquez, ou « Uniquement les sélectionnées » pour farmer seulement les jeux cochés. Mettez un jeu en favori pour placer ses campagnes en premier, ou bloquez-le pour qu'il ne soit jamais farmé."
+  },
+  "tourWatchlistTitle": {
+    "message": "Liste de visionnage"
+  },
+  "tourWatchlistBody": {
+    "message": "Quand il n'y a aucun drop à farmer, Lurkloot regarde ces chaînes pour que vous continuiez à gagner des points de chaîne sur Twitch, ainsi que vos récompenses quotidiennes et votre série de visionnage sur Kick. La priorité des sources dans les Paramètres décide quand elles sont regardées."
+  },
+  "tourExtensionsTitle": {
+    "message": "Extensions Twitch"
+  },
+  "tourExtensionsBody": {
+    "message": "Certains jeux distribuent des récompenses via les extensions Twitch, comme NoPixel et Fortnite. Activez chacune pour farmer aussi ces récompenses."
+  },
+  "tourKickProgressTitle": {
+    "message": "Votre niveau Kick"
+  },
+  "tourKickProgressBody": {
+    "message": "Sur Kick, cette pastille affiche votre niveau de spectateur, votre progression vers le suivant et votre série de visionnage quotidienne."
+  },
+  "tourKickChallengesTitle": {
+    "message": "Défis quotidiens"
+  },
+  "tourKickChallengesBody": {
+    "message": "Lurkloot peut réclamer pour vous les récompenses des défis quotidiens de Kick. Activez-le ou désactivez-le ici."
+  },
+  "tourActivityTitle": {
+    "message": "Ce qu'a fait Lurkloot"
+  },
+  "tourActivityBody": {
+    "message": "L'Activité liste chaque réclamation, changement de chaîne et campagne terminée, pour voir ce qui s'est passé pendant votre absence."
+  },
+  "tourSettingsTitle": {
+    "message": "Paramètres utiles"
+  },
+  "tourSettingsBody": {
+    "message": "Lurkloot est très configurable et disponible en 17 langues. Utilisez la barre de recherche pour trouver un paramètre précis. C'est aussi ici que vous réinitialisez Lurkloot, ou que vous exportez et importez vos paramètres pour les partager entre ordinateurs et navigateurs."
+  },
+  "tourDoneTitle": {
+    "message": "C'est parti ! Farmons ces drops !"
+  },
+  "tourDoneBody": {
+    "message": "Connectez-vous à Twitch ou Kick sur leurs sites officiels dans ce navigateur. Lurkloot ne vous demande jamais vos identifiants. Activez ensuite la plateforme que vous voulez farmer (ou les deux)."
+  },
+  "tourFinish": {
+    "message": "Allons-y !"
+  },
+  "noCampaigns": {
+    "message": "Aucune campagne découverte pour le moment."
+  },
+  "campaignSearchPlaceholder": {
+    "message": "Rechercher des campagnes…"
+  },
+  "campaignSearchNoResults": {
+    "message": "Aucune campagne ne correspond à « $1 »."
+  },
+  "closeSearch": {
+    "message": "Fermer la recherche"
+  },
+  "search": {
+    "message": "Rechercher"
+  },
+  "noActivity": {
+    "message": "Aucune activité enregistrée. Appuyez sur actualiser pour lancer une vérification."
+  },
+  "noDiagnostics": {
+    "message": "Aucun diagnostic enregistré. Ils apparaissent au fil du travail de l'extension."
+  },
+  "searchDiagnostics": {
+    "message": "Rechercher des diagnostics"
+  },
+  "noDiagnosticsMatch": {
+    "message": "Aucun diagnostic ne correspond à \"$1\"."
+  },
+  "platformActivity": {
+    "message": "Activité $1"
+  },
+  "platformDiagnostics": {
+    "message": "Diagnostics $1"
+  },
+  "lastCheck": {
+    "message": "dernière vérification $1"
+  },
+  "noChecksYet": {
+    "message": "aucune vérification"
+  },
+  "debug": {
+    "message": "Debug"
+  },
+  "info": {
+    "message": "Info"
+  },
+  "warn": {
+    "message": "Avertissement"
+  },
+  "error": {
+    "message": "Erreur"
+  },
+  "notLinked": {
+    "message": "Non lié"
+  },
+  "subscriptionCampaigns": {
+    "message": "Campagnes avec abonnement"
+  },
+  "subscriptionRequired": {
+    "message": "Abonnement requis"
+  },
+  "subscriptionRewards": {
+    "message": "Récompenses d’abonnement"
+  },
+  "qualifyingSubscriptionsRequired": {
+    "message": "$1 abonnements admissibles requis"
+  },
+  "subscriptionProgressUnknown": {
+    "message": "Progression indisponible"
+  },
+  "rewardBadge": {
+    "message": "Badge"
+  },
+  "rewardBadgeNamed": {
+    "message": "Badge : $1"
+  },
+  "rewardAlsoWatch": {
+    "message": "Et $1 de visionnage"
+  },
+  "rewardClaimable": {
+    "message": "Prêt à réclamer"
+  },
+  "notEarnableByWatching": {
+    "message": "Impossible à obtenir en regardant"
+  },
+  "subscribedRefresh": {
+    "message": "Abonnement effectué — actualiser le statut"
+  },
+  "subscriptionMarkSubscribed": {
+    "message": "Marquer comme abonné"
+  },
+  "subscriptionMarkedSubscribed": {
+    "message": "Marqué comme abonné"
+  },
+  "subscriptionMarkUndo": {
+    "message": "Annuler"
+  },
+  "waitingForSubscription": {
+    "message": "En attente d’un abonnement admissible"
+  },
+  "actionRequired": {
+    "message": "Action requise"
+  },
+  "earned": {
+    "message": "Obtenu"
+  },
+  "linkAccount": {
+    "message": "Associez votre compte"
+  },
+  "externalGameAccountRequired": {
+    "message": "Compte de jeu externe requis"
+  },
+  "linkExternalGameAccount": {
+    "message": "Associer le compte de jeu externe"
+  },
+  "viewDropPage": {
+    "message": "Voir la page du drop"
+  },
+  "campaignDropDetails": {
+    "message": "Détails du drop"
+  },
+  "campaignCategoryDrops": {
+    "message": "Drops de la catégorie"
+  },
+  "upcoming": {
+    "message": "À venir"
+  },
+  "expired": {
+    "message": "Expirées"
+  },
+  "excluded": {
+    "message": "Exclues"
+  },
+  "finished": {
+    "message": "Terminées"
+  },
+  "completedCampaigns": {
+    "message": "Terminées"
+  },
+  "upcomingPill": {
+    "message": "À venir"
+  },
+  "expiredPill": {
+    "message": "Expirée"
+  },
+  "complete": {
+    "message": "Terminé"
+  },
+  "startsIn": {
+    "message": "Commence dans $1"
+  },
+  "endsIn": {
+    "message": "Se termine dans $1"
+  },
+  "watchToGo": {
+    "message": "$1 à regarder"
+  },
+  "left": {
+    "message": "Restant"
+  },
+  "campaignFactWatchTime": {
+    "message": "Temps de visionnage"
+  },
+  "watchTimeLeftValue": {
+    "message": "Reste $1"
+  },
+  "watchTimeNeeded": {
+    "message": "$1 nécessaires"
+  },
+  "watchTimeOfTotal": {
+    "message": "sur $1 au total"
+  },
+  "done": {
+    "message": "Terminé"
+  },
+  "rewards": {
+    "message": "Récompenses"
+  },
+  "allChannels": {
+    "message": "Toutes les chaînes"
+  },
+  "includeInFarming": {
+    "message": "Inclure dans le farm"
+  },
+  "excludeFromFarming": {
+    "message": "Exclure du farm"
+  },
+  "noWatchlist": {
+    "message": "Aucune chaîne configurée dans la liste de visionnage."
+  },
+  "channelPlaceholder": {
+    "message": "chaîne"
+  },
+  "add": {
+    "message": "Ajouter"
+  },
+  "addChannel": {
+    "message": "Ajouter une chaîne"
+  },
+  "watchlistChannel": {
+    "message": "Hors ligne"
+  },
+  "live": {
+    "message": "en direct"
+  },
+  "viewerCount": {
+    "message": "$1 spectateurs"
+  },
+  "settingsGeneralTitle": {
+    "message": "Paramètres généraux"
+  },
+  "settingsGeneralDescription": {
+    "message": "Langue, démarrage et comportement de la fenêtre contextuelle."
+  },
+  "settingsGroupAppearance": {
+    "message": "Apparence et comportement"
+  },
+  "pauseManualTitle": {
+    "message": "Pause pendant le visionnage manuel"
+  },
+  "pauseManualDescription": {
+    "message": "Arrête le farm lorsqu’un stream est ouvert et que vous le regardez vous-même."
+  },
+  "autoStartTitle": {
+    "message": "Démarrage automatique au lancement"
+  },
+  "autoStartDescription": {
+    "message": "Commence le farm dès que l’extension se charge."
+  },
+  "notificationsTitle": {
+    "message": "Notifications"
+  },
+  "notificationsDescription": {
+    "message": "Alertes lorsque les récompenses sont prêtes ou que les campagnes se terminent."
+  },
+  "settingsGroupNotifications": {
+    "message": "Notifications"
+  },
+  "rewardEarnedTitle": {
+    "message": "Récompense obtenue"
+  },
+  "rewardEarnedDescription": {
+    "message": "Avertir lorsqu’une récompense de drop peut être réclamée."
+  },
+  "noDropsLeftTitle": {
+    "message": "Plus aucun drop"
+  },
+  "noDropsLeftDescription": {
+    "message": "Avertir lorsque toutes les campagnes actives sont épuisées."
+  },
+  "dropsSettingsTitle": {
+    "message": "Drops"
+  },
+  "dropsSettingsDescription": {
+    "message": "Réclamation, éligibilité, priorités et visibilité des campagnes."
+  },
+  "settingsGroupDrops": {
+    "message": "Drops"
+  },
+  "autoClaimTitle": {
+    "message": "Réclamer automatiquement les drops"
+  },
+  "autoClaimDescription": {
+    "message": "Réclame automatiquement les récompenses gagnées lorsqu’elles sont disponibles."
+  },
+  "campaignPriorityTitle": {
+    "message": "Priorité des campagnes"
+  },
+  "campaignPriorityDescription": {
+    "message": "Ordonne les campagnes de la File qui ne sont ni épinglées ni liées à un jeu favori. Vous pouvez aussi la modifier depuis le séparateur « Ensuite par » de la File."
+  },
+  "endingSoonest": {
+    "message": "Se termine le plus tôt"
+  },
+  "lowAvailabilityFirst": {
+    "message": "Faible disponibilité d’abord"
+  },
+  "watchlistSettingsTitle": {
+    "message": "Liste de visionnage"
+  },
+  "watchlistSettingsDescription": {
+    "message": "Comportement partagé de la liste de secours."
+  },
+  "preferKnownChannelsTitle": {
+    "message": "Préférer les chaînes suivies et celles de la Liste de visionnage"
+  },
+  "preferKnownChannelsDescription": {
+    "message": "Lorsqu’un drop est disponible sur plusieurs chaînes, choisit une chaîne que vous suivez ou qui figure dans votre Liste de visionnage plutôt qu’une chaîne inconnue."
+  },
+  "platformSettingsTitle": {
+    "message": "Paramètres de plateforme"
+  },
+  "farmingTabsTitle": {
+    "message": "Onglets de farm"
+  },
+  "farmingTabsDescription": {
+    "message": "Contrôles du farm avec onglets vidéo. Les contrôles propres aux onglets sont désactivés en mode sans onglet basse consommation."
+  },
+  "settingsGroupFarmingTabs": {
+    "message": "Onglets de farm"
+  },
+  "tablessTitle": {
+    "message": "Mode basse consommation sans onglet"
+  },
+  "tablessDescription": {
+    "message": "Farme via des signaux légers au lieu d’un onglet vidéo. Twitch utilise des heartbeats de visionnage ; Kick utilise une connexion spectateur. Revient automatiquement à un onglet si cela ne progresse plus."
+  },
+  "tablessFallbackFailureLimitTitle": {
+    "message": "Seuil de repli du mode sans onglet"
+  },
+  "tablessFallbackFailureLimitDescription": {
+    "message": "Ouvre un onglet vidéo après ce nombre d’échecs consécutifs des signaux de visionnage sans onglet."
+  },
+  "tablessFallbackFailureLimitDisabledReason": {
+    "message": "Activez le mode basse consommation sans onglet pour modifier ce réglage."
+  },
+  "failuresSuffix": {
+    "message": "échecs"
+  },
+  "kickPageContextRecoverySuccessesTitle": {
+    "message": "Récupération de la page de secours Kick"
+  },
+  "kickPageContextRecoverySuccessesDescription": {
+    "message": "Ferme une page de secours Kick ouverte par l’extension après ce nombre de cycles d’actualisation réussis."
+  },
+  "kickPageContextRecoverySuccessesDisabledReason": {
+    "message": "Activez Kick pour modifier ce réglage."
+  },
+  "cyclesSuffix": {
+    "message": "cycles réussis"
+  },
+  "autoCloseTabsTitle": {
+    "message": "Fermer automatiquement les onglets de farm"
+  },
+  "autoCloseTabsDescription": {
+    "message": "Ferme automatiquement lorsque l’extension est inactive, sans drops à farmer ni streamers à regarder."
+  },
+  "muteTabsTitle": {
+    "message": "Mettre les onglets de farm en sourdine"
+  },
+  "muteTabsDescription": {
+    "message": "Garde les onglets Drops et liste de visionnage en sourdine pendant le farm."
+  },
+  "keepVideosUnmutedTitle": {
+    "message": "Garder les vidéos de farm non muettes"
+  },
+  "keepVideosUnmutedDescription": {
+    "message": "Garde les lecteurs vidéo non muets lorsque l’onglet du navigateur est muet."
+  },
+  "tablessDisabledReason": {
+    "message": "Désactivé lorsque le mode sans onglet basse consommation est actif."
+  },
+  "adFocusTitle": {
+    "message": "Focus sur l’onglet pendant les pubs"
+  },
+  "adFocusDescription": {
+    "message": "Les comptes à rebours publicitaires se figent en arrière-plan. Focalise brièvement l’onglet de farm pendant une pub puis restaure l’onglet précédent."
+  },
+  "off": {
+    "message": "Désactivé"
+  },
+  "tabOnly": {
+    "message": "Onglet seulement"
+  },
+  "tabAndWindow": {
+    "message": "Onglet + fenêtre"
+  },
+  "advancedTitle": {
+    "message": "Avancé"
+  },
+  "advancedDescription": {
+    "message": "Ne modifiez ces options que si vous savez ce que vous faites : elles contrôlent le planificateur et les journaux bas niveau."
+  },
+  "settingsGroupAdvanced": {
+    "message": "Avancé"
+  },
+  "settingsGroupPlatformAdvanced": {
+    "message": "Avancé et compatibilité"
+  },
+  "twitchSectionDescription": {
+    "message": "Priorité des sources, points de chaîne, catégories, chaînes exclues et compatibilité Twitch."
+  },
+  "kickSectionDescription": {
+    "message": "Priorité des sources, défis quotidiens, catégories, chaînes exclues et compatibilité Kick."
+  },
+  "twitchAdvancedDescription": {
+    "message": "Disponibilité des campagnes, ainsi que les transports de battement et d'inventaire utilisés par Lurkloot. Ne les modifiez que si Twitch cesse de fonctionner."
+  },
+  "kickAdvancedDescription": {
+    "message": "La façon dont Lurkloot ouvre les liens de récupération Kick, et le profil de comportement associé. Ne les modifiez que si Kick cesse de fonctionner."
+  },
+  "schedulerIntervalTitle": {
+    "message": "Intervalle du planificateur"
+  },
+  "schedulerIntervalDescription": {
+    "message": "Fréquence d’actualisation des campagnes et streamers."
+  },
+  "postClaimHandoffTitle": {
+    "message": "Transfert rapide des récompenses"
+  },
+  "postClaimHandoffDescription": {
+    "message": "Après avoir réclamé un drop, recherche brièvement la récompense suivante de la campagne au lieu d’attendre le prochain cycle planifié. Twitch uniquement."
+  },
+  "postClaimHandoffIntervalTitle": {
+    "message": "Intervalle de vérification du transfert"
+  },
+  "postClaimHandoffIntervalDescription": {
+    "message": "Temps d’attente entre deux vérifications de la récompense suivante."
+  },
+  "postClaimHandoffMaxTitle": {
+    "message": "Limite de temps du transfert"
+  },
+  "postClaimHandoffMaxDescription": {
+    "message": "Abandonner et revenir au planning normal après ce délai."
+  },
+  "secondsSuffix": {
+    "message": "s"
+  },
+  "deadlineSafetyMarginTitle": {
+    "message": "Marge de sécurité avant échéance"
+  },
+  "deadlineSafetyMarginDescription": {
+    "message": "Minutes supplémentaires requises avant de farmer une récompense."
+  },
+  "deadlineSafetyMarginDisabledReason": {
+    "message": "Activez le filtre des échéances pour modifier la marge."
+  },
+  "skipUnfinishableRewardsTitle": {
+    "message": "Ignorer les récompenses impossibles à terminer"
+  },
+  "skipUnfinishableRewardsDescription": {
+    "message": "Ne pas farmer une récompense si le temps de visionnage restant dépasse son échéance."
+  },
+  "minutesSuffix": {
+    "message": "min."
+  },
+  "insufficientTimeRemaining": {
+    "message": "Temps restant insuffisant"
+  },
+  "campaignRejectionExcluded": {
+    "message": "Cette campagne est exclue du farming."
+  },
+  "campaignRejectionUpcoming": {
+    "message": "Cette campagne n'a pas encore commencé."
+  },
+  "campaignRejectionExpired": {
+    "message": "Cette campagne est terminée."
+  },
+  "campaignRejectionCompleted": {
+    "message": "Toutes les récompenses de cette campagne sont terminées."
+  },
+  "campaignRejectionUnlinkedDisabled": {
+    "message": "Les campagnes sans compte lié sont réglées sur Ignorer."
+  },
+  "campaignRejectionTwitchLinkRequired": {
+    "message": "Cette campagne Twitch nécessite de lier un compte."
+  },
+  "campaignRejectionCategoryFiltered": {
+    "message": "Cette campagne ne correspond pas aux catégories sélectionnées."
+  },
+  "campaignRejectionCategoryBlocked": {
+    "message": "Ce jeu est bloqué, ses campagnes ne sont donc jamais farmées."
+  },
+  "campaignRejectionNotPinned": {
+    "message": "Son groupe de la file ne farme aucun type de récompense. Épinglez-la pour la farmer."
+  },
+  "campaignRejectionGroupOff": {
+    "message": "Son groupe de la file ne farme aucun type de récompense."
+  },
+  "campaignRejectionRewardKind": {
+    "message": "Rien ici ne correspond à vos types de récompenses ($1)."
+  },
+  "campaignRejectionSubscriptionSkipped": {
+    "message": "Ses récompenses nécessitent un abonnement, et vous les ignorez."
+  },
+  "campaignRejectionSubscriptionOnly": {
+    "message": "Elle n’a aucune récompense d’abonnement, et vous ne farmez que celles-ci."
+  },
+  "campaignRejectionRewardTypesObtained": {
+    "message": "Ses récompenses des types que tu farmes sont obtenues."
+  },
+  "campaignRejectionNoRewards": {
+    "message": "Cette campagne n'a aucune récompense à farmer."
+  },
+  "campaignRejectionNoUnclaimedRewards": {
+    "message": "Cette campagne n'a aucune récompense non réclamée."
+  },
+  "campaignRejectionPrerequisites": {
+    "message": "$1 attend une récompense ou condition préalable."
+  },
+  "campaignRejectionRewardNotStarted": {
+    "message": "$1 n'est pas encore disponible."
+  },
+  "campaignRejectionRewardWindowEnded": {
+    "message": "$1 n'est plus disponible."
+  },
+  "campaignRejectionInsufficientTime": {
+    "message": "$1 ne peut pas être terminée avant son échéance."
+  },
+  "campaignRejectionSubscriptionRequired": {
+    "message": "$1 nécessite un abonnement éligible."
+  },
+  "campaignRejectionActionRequired": {
+    "message": "$1 nécessite une action autre que regarder."
+  },
+  "campaignRejectionThen": {
+    "message": "Ensuite : $1"
+  },
+  "campaignRejectionNoFarmableReward": {
+    "message": "Aucune récompense de cette campagne ne peut être farmée actuellement."
+  },
+  "automationSectionTitle": {
+    "message": "Automatisation"
+  },
+  "farmOnPlatform": {
+    "message": "Farme les drops et regarde la liste de visionnage sur $1."
+  },
+  "enabled": {
+    "message": "Activé"
+  },
+  "watchlistEditHint": {
+    "message": "Modifiez-la depuis l’onglet Liste de visionnage après avoir sélectionné $1."
+  },
+  "autoClaimChannelPointsTitle": {
+    "message": "Réclamer automatiquement les points de chaîne"
+  },
+  "autoClaimChannelPointsDescription": {
+    "message": "Réclame automatiquement les bonus de points de chaîne lors du farm sur cette plateforme."
+  },
+  "channelPointsPushClaimTitle": {
+    "message": "Réclamer les points de chaîne depuis les événements en direct"
+  },
+  "channelPointsPushClaimDescription": {
+    "message": "Réclame le bonus dès que Twitch le rend disponible. Désactivez pour ne vérifier qu'une fois par minute."
+  },
+  "alwaysEnterChatTitle": {
+    "message": "Toujours rejoindre le chat de la chaîne"
+  },
+  "alwaysEnterChatDescription": {
+    "message": "Rejoindre le chat de chaque chaîne regardée. Les streamers et modérateurs peuvent vous voir dans la liste des spectateurs du chat. Aucun message n'est jamais envoyé."
+  },
+  "chatPresenceJoined": {
+    "message": "Dans le chat"
+  },
+  "chatPresenceJoining": {
+    "message": "Connexion au chat…"
+  },
+  "chatPresenceUnavailable": {
+    "message": "Chat indisponible"
+  },
+  "chatPresenceBlockedAuth": {
+    "message": "Chat indisponible : reconnectez-vous à Twitch"
+  },
+  "strictCampaignAvailabilityTitle": {
+    "message": "Disponibilité stricte des campagnes"
+  },
+  "strictCampaignAvailabilityDescription": {
+    "message": "Ne farmer une campagne que sur les chaînes pour lesquelles Twitch l'affiche. Twitch omet souvent des campagnes farmables, ce qui peut laisser des drops non farmés."
+  },
+  "watchStreakBudgetTitle": {
+    "message": "Budget de série de visionnage"
+  },
+  "watchStreakBudgetDescription": {
+    "message": "Durée pendant laquelle une ligne de série est regardée avant que LurkLoot passe à la suite si Twitch n’a pas confirmé la série."
+  },
+  "watchStreakRetryCooldownTitle": {
+    "message": "Délai avant nouvelle tentative de série de visionnage"
+  },
+  "watchStreakRetryCooldownDescription": {
+    "message": "Délai d’attente d’une ligne de série avant de réessayer, après l’échec de lecture de sa vidéo."
+  },
+  "watchStreakMaxRoundsTitle": {
+    "message": "Tentatives de série de visionnage"
+  },
+  "watchStreakMaxRoundsDescription": {
+    "message": "Nombre de tentatives d’une ligne de série lorsque sa vidéo ne se lit pas, avant qu’elle soit affichée comme Lecture impossible."
+  },
+  "roundsSuffix": {
+    "message": "essais"
+  },
+  "autoClaimChallengesTitle": {
+    "message": "Réclamer automatiquement les défis quotidiens"
+  },
+  "autoClaimChallengesDescription": {
+    "message": "Réclame la récompense du défi quotidien de Kick une fois l’objectif de temps de visionnage atteint."
+  },
+  "settingsGroupExcludedChannels": {
+    "message": "Chaînes exclues"
+  },
+  "excludedChannelsTitle": {
+    "message": "Chaînes de drops exclues"
+  },
+  "excludedChannelsDescription": {
+    "message": "Le farm de campagnes ignorera ces streamers."
+  },
+  "excludedChannelsEmpty": {
+    "message": "Aucune chaîne de drops exclue."
+  },
+  "settingsGroupCategories": {
+    "message": "Catégories"
+  },
+  "categoryModeTitle": {
+    "message": "Filtre de catégories"
+  },
+  "categoryModeDescription": {
+    "message": "Farmez toutes les catégories $1, incluez uniquement celles que vous sélectionnez, ou excluez-les."
+  },
+  "categoryModeAll": {
+    "message": "Toutes les catégories"
+  },
+  "categoryModeInclude": {
+    "message": "Uniquement les sélectionnées"
+  },
+  "includeCategoriesInstruction": {
+    "message": "Seules ces catégories sont farmées sur $1."
+  },
+  "categoriesToFarm": {
+    "message": "Catégories à farmer"
+  },
+  "noCategoriesSelected": {
+    "message": "Aucune catégorie sélectionnée : rien ne sera farmé sur $1. Ajoutez des catégories ci-dessous."
+  },
+  "hasActiveDrops": {
+    "message": "Drops actifs"
+  },
+  "otherCategories": {
+    "message": "Autres catégories"
+  },
+  "searchCategories": {
+    "message": "Rechercher des catégories $1"
+  },
+  "searching": {
+    "message": "Recherche…"
+  },
+  "noCategoriesFound": {
+    "message": "Aucune catégorie trouvée."
+  },
+  "alreadyAdded": {
+    "message": "Déjà ajouté."
+  },
+  "activityLogLevelsTitle": {
+    "message": "Niveaux du journal d’activité"
+  },
+  "activityLogLevelsDescription": {
+    "message": "Choisissez les niveaux enregistrés dans le journal d’activité. Les erreurs sont toujours conservées."
+  },
+  "rewardFilterTitle": {
+    "message": "Récompenses à farmer"
+  },
+  "rewardFilterTitleCustomized": {
+    "message": "Récompenses à farmer (personnalisé)"
+  },
+  "rewardGridTickAll": {
+    "message": "Tout cocher pour $1"
+  },
+  "rewardGridUntickAll": {
+    "message": "Tout décocher pour $1"
+  },
+  "rewardFilterDescription": {
+    "message": "Ce que Lurkloot farme sur $1. Le menu de filtre dans la File modifie le même réglage."
+  },
+  "rewardKindsTitle": {
+    "message": "Types de récompenses"
+  },
+  "rewardKindsDescription": {
+    "message": "Une récompense est farmée si une partie quelconque correspond."
+  },
+  "rewardKindsGroupsDescription": {
+    "message": "Choisissez les types de récompenses à farmer pour chaque partie de la file."
+  },
+  "rewardGroupPinned": {
+    "message": "Campagnes épinglées"
+  },
+  "rewardGroupFavourite": {
+    "message": "Jeux favoris"
+  },
+  "rewardGroupOther": {
+    "message": "Autres campagnes"
+  },
+  "rewardKindForGroup": {
+    "message": "$1 pour $2"
+  },
+  "rewardKindItem": {
+    "message": "Objets en jeu"
+  },
+  "rewardKindBadge": {
+    "message": "Badges"
+  },
+  "rewardKindEmote": {
+    "message": "Émotes"
+  },
+  "subscriptionRewardsTitle": {
+    "message": "Récompenses d’abonnement"
+  },
+  "subscriptionRewardsDescription": {
+    "message": "Récompenses qui nécessitent un abonnement à la chaîne."
+  },
+  "subscriptionModeInclude": {
+    "message": "Inclure"
+  },
+  "subscriptionModeSkip": {
+    "message": "Ignorer"
+  },
+  "subscriptionModeOnly": {
+    "message": "Uniquement"
+  },
+  "subscriptionModeIncludeHint": {
+    "message": "Les récompenses d’abonnement sont farmées avec les autres."
+  },
+  "subscriptionModeSkipHint": {
+    "message": "Les récompenses qui nécessitent un abonnement ne sont pas farmées."
+  },
+  "subscriptionModeOnlyHint": {
+    "message": "Seules les récompenses qui nécessitent un abonnement sont farmées."
+  },
+  "unlinkedCampaignsTitle": {
+    "message": "Campagnes sans compte lié"
+  },
+  "unlinkedCampaignsDescription": {
+    "message": "Choisissez d’inclure, d’ignorer ou de farmer en dernier les campagnes qui nécessitent de lier votre compte de jeu. Les exigences de la plateforme peuvent toujours imposer la liaison avant de réclamer une récompense."
+  },
+  "unlinkedModeInclude": {
+    "message": "Inclure"
+  },
+  "unlinkedModeSkip": {
+    "message": "Ignorer"
+  },
+  "unlinkedModeLast": {
+    "message": "Farmer en dernier"
+  },
+  "unlinkedModeIncludeHint": {
+    "message": "Farmée avec les autres. Liez le compte pour réclamer leurs récompenses."
+  },
+  "unlinkedModeSkipHint": {
+    "message": "Jamais farmée, même épinglée."
+  },
+  "unlinkedModeLastHint": {
+    "message": "Farmée seulement lorsqu’aucune campagne liée ne peut l’être. Les campagnes épinglées et les jeux favoris gardent leur place."
+  },
+  "queueGroupUnlinked": {
+    "message": "Non liées · farmées en dernier"
+  },
+  "rankReasonUnlinked": {
+    "message": "Compte non lié"
+  },
+  "queueFixFarmLast": {
+    "message": "Farmer en dernier"
+  },
+  "rewardFilterReset": {
+    "message": "Réinitialiser toutes les récompenses"
+  },
+  "forgetExcludedTitle": {
+    "message": "Oublier les campagnes exclues"
+  },
+  "forgetExcludedDescription": {
+    "message": "Efface toutes les campagnes exclues du farm."
+  },
+  "forget": {
+    "message": "Oublier"
+  },
+  "unknownGame": {
+    "message": "Jeu inconnu"
+  },
+  "noCategory": {
+    "message": "Sans catégorie"
+  },
+  "dropsCampaign": {
+    "message": "Campagne de drops"
+  },
+  "later": {
+    "message": "plus tard"
+  },
+  "ended": {
+    "message": "Terminé"
+  },
+  "notificationRewardClaimed": {
+    "message": "Récompense réclamée"
+  },
+  "notificationRewardEarned": {
+    "message": "Récompense obtenue"
+  },
+  "notificationNoDropsLeft": {
+    "message": "Plus aucun drop"
+  },
+  "notificationRewardFromCampaign": {
+    "message": "$1 de $2"
+  },
+  "notificationChallengeClaimed": {
+    "message": "Récompense de défi réclamée"
+  },
+  "notificationChallengeReward": {
+    "message": "Vous avez gagné une carte $1 de votre défi $2."
+  },
+  "notificationNoDropsLeftMessage": {
+    "message": "$1 n’a aucun drop éligible à farmer."
+  },
+  "screenshotHeroEyebrow": {
+    "message": "Twitch + Kick"
+  },
+  "screenshotHeroHeadline": {
+    "message": "Farmez des drops pendant que vous faites autre chose."
+  },
+  "screenshotHeroSubcopy": {
+    "message": "Réclamation auto depuis votre session déjà connectée. Sans mot de passe."
+  },
+  "screenshotExtrasEyebrow": {
+    "message": "Au-delà des campagnes"
+  },
+  "screenshotExtrasHeadline": {
+    "message": "Plus que des drops."
+  },
+  "screenshotExtrasSubcopy": {
+    "message": "Points de chaîne, défis Kick et drops de 2 minutes, aussi réclamés pour vous. Une liste de visionnage quand il n'y a plus rien à farmer."
+  },
+  "screenshotExtrasPointsName": {
+    "message": "Points de chaîne"
+  },
+  "screenshotExtrasPointsMeta": {
+    "message": "Twitch · aussi réclamés pour vous"
+  },
+  "screenshotExtrasChallengesName": {
+    "message": "Défis quotidiens"
+  },
+  "screenshotExtrasChallengesMeta": {
+    "message": "Kick · aussi réclamés pour vous"
+  },
+  "screenshotExtrasWatchlistName": {
+    "message": "Liste de visionnage"
+  },
+  "screenshotExtrasWatchlistMeta": {
+    "message": "Regarde vos streamers entre les campagnes"
+  },
+  "screenshotExtrasFlashName": {
+    "message": "Drops de 2 minutes"
+  },
+  "screenshotExtrasFlashMeta": {
+    "message": "Kick · dès qu'ils tombent"
+  },
+  "screenshotEasyEyebrow": {
+    "message": "Simple à utiliser"
+  },
+  "screenshotEasyHeadline": {
+    "message": "Aussi simple."
+  },
+  "screenshotEasyInstallTitle": {
+    "message": "Installer"
+  },
+  "screenshotEasyInstallSub": {
+    "message": "Chrome Web Store. Sans compte."
+  },
+  "screenshotEasyPinTitle": {
+    "message": "Épinglez-le"
+  },
+  "screenshotEasyPinSub": {
+    "message": "Le popup à un clic."
+  },
+  "screenshotEasyEnableTitle": {
+    "message": "Activez une plateforme"
+  },
+  "screenshotEasyEnableSub": {
+    "message": "Twitch, Kick, ou les deux."
+  },
+  "screenshotEasyProfitTitle": {
+    "message": "Et ça farme"
+  },
+  "screenshotEasyProfitSub": {
+    "message": "Vous faites autre chose."
+  },
+  "screenshotSettingsEyebrow": {
+    "message": "Vos règles"
+  },
+  "screenshotSettingsHeadline": {
+    "message": "Farmez exactement comme vous voulez."
+  },
+  "screenshotSettingsSubcopy": {
+    "message": "Priorités, jeux, mode sans onglet, réclamation auto — par plateforme."
+  },
+  "screenshotUpdatedEyebrow": {
+    "message": "Code ouvert"
+  },
+  "screenshotUpdatedHeadline": {
+    "message": "Complet. Toujours à jour."
+  },
+  "screenshotUpdatedSubcopy": {
+    "message": "Des versions fréquentes quand Twitch et Kick changent — et ouvert aux idées et améliorations."
+  },
+  "screenshotUpdatedBrowsersTitle": {
+    "message": "Navigateurs basés sur Chromium"
+  },
+  "screenshotUpdatedBrowsersSub": {
+    "message": "Fiche Chrome Web Store. La même extension."
+  },
+  "screenshotUpdatedHeadlessTitle": {
+    "message": "CLI"
+  },
+  "screenshotUpdatedHeadlessSub": {
+    "message": "Sans interface. Le même moteur."
+  },
+  "screenshotUpdatedDockerTitle": {
+    "message": "Docker"
+  },
+  "screenshotUpdatedDockerSub": {
+    "message": "Le même moteur. Dans un conteneur."
+  },
+  "screenshotUpdatedLicense": {
+    "message": "Apache-2.0"
+  },
+  "autoClaimReady": {
+    "message": "Réclamation auto prête"
+  },
+  "attributionLinks": {
+    "message": "Liens d’attribution"
+  },
+  "githubAttribution": {
+    "message": "Lurkloot sur GitHub"
+  },
+  "githubAttributionShort": {
+    "message": "GitHub"
+  },
+  "chromeWebStoreAttribution": {
+    "message": "Lurkloot sur le Chrome Web Store"
+  },
+  "chromeWebStoreAttributionShort": {
+    "message": "Chrome"
+  },
+  "siteAttribution": {
+    "message": "Site web de Lurkloot"
+  },
+  "siteAttributionShort": {
+    "message": "Site web"
+  },
+  "updateNoticeTitle": {
+    "message": "Lurkloot a été mis à jour vers la version $1"
+  },
+  "updateNoticeBody": {
+    "message": "Découvrez les nouveautés et les changements."
+  },
+  "updateNoticeAction": {
+    "message": "Voir les changements"
+  },
+  "updateNoticeDismiss": {
+    "message": "Fermer l’avis de mise à jour"
+  },
+  "rateNudgeTitle": {
+    "message": "Lurkloot vous plaît ?"
+  },
+  "rateNudgeBody": {
+    "message": "Un petit avis sur le Chrome Web Store aide beaucoup."
+  },
+  "rateNudgeBodyFirefox": {
+    "message": "Un petit avis sur les Modules complémentaires Firefox aide beaucoup."
+  },
+  "rateNudgeAction": {
+    "message": "Noter"
+  },
+  "rateNudgeDismiss": {
+    "message": "Pas maintenant"
+  },
+  "githubStarNudgeTitle": {
+    "message": "Lurkloot est open source"
+  },
+  "githubStarNudgeBody": {
+    "message": "S’il vous a été utile, une étoile GitHub aide les autres à le trouver. Les contributions sont les bienvenues, surtout pour les fonctionnalités et les traductions."
+  },
+  "githubStarNudgeAction": {
+    "message": "Mettre une étoile sur GitHub"
+  },
+  "removeItem": {
+    "message": "Supprimer $1"
+  },
+  "cliExportTitle": {
+    "message": "CLI sans navigateur"
+  },
+  "cliExportDescription": {
+    "message": "Exécutez le farming de drops sur un serveur ou dans Docker avec la CLI Lurkloot, en utilisant la session connectée de ce navigateur."
+  },
+  "cliExportHint": {
+    "message": "Exporte vos jetons de session Twitch et Kick pour que « login --import » de la CLI puisse les réutiliser. Gardez le fichier privé : quiconque le possède peut utiliser vos sessions."
+  },
+  "cliExportConfirm": {
+    "message": "Ceci télécharge vos jetons de session Twitch et Kick dans un fichier. Quiconque possède ce fichier peut agir en votre nom sur ces sites. Continuer ?"
+  },
+  "cliExportCancel": {
+    "message": "Annuler"
+  },
+  "cliExportConfirmButton": {
+    "message": "Confirmer l’exportation"
+  },
+  "cliExportButton": {
+    "message": "Exporter les identifiants"
+  },
+  "settingsExportTitle": {
+    "message": "Importer/exporter les paramètres"
+  },
+  "settingsExportHint": {
+    "message": "Enregistrez vos paramètres dans un fichier ou chargez-les sur un autre navigateur. N'inclut jamais vos identifiants Twitch ou Kick."
+  },
+  "settingsExportButton": {
+    "message": "Exporter les paramètres"
+  },
+  "settingsImportButton": {
+    "message": "Importer les paramètres"
+  },
+  "settingsImportConfirm": {
+    "message": "Cela remplacera vos paramètres actuels par ceux du fichier sélectionné. Continuer ?"
+  },
+  "settingsImportCancel": {
+    "message": "Annuler"
+  },
+  "settingsImportConfirmButton": {
+    "message": "Choisir un fichier et importer"
+  },
+  "settingsImportFailed": {
+    "message": "Ce fichier n'est pas une exportation de paramètres Lurkloot valide."
+  },
+  "settingsExportFailed": {
+    "message": "Lurkloot n'a pas pu exporter vos paramètres. Réessayez."
+  },
+  "factoryResetTitle": {
+    "message": "Réinitialiser Lurkloot"
+  },
+  "factoryResetHint": {
+    "message": "Efface tous les réglages, la progression de farming et l’historique d’activité de Lurkloot. Vos comptes Twitch et Kick restent connectés."
+  },
+  "factoryResetButton": {
+    "message": "Réinitialiser Lurkloot"
+  },
+  "factoryResetConfirm": {
+    "message": "Cela arrête le farming, ferme les onglets ouverts par Lurkloot et efface définitivement toutes ses données. Twitch et Kick restent connectés."
+  },
+  "factoryResetCancel": {
+    "message": "Annuler"
+  },
+  "factoryResetConfirmButton": {
+    "message": "Tout réinitialiser"
+  },
+  "factoryResetProgress": {
+    "message": "Réinitialisation…"
+  },
+  "factoryResetFailed": {
+    "message": "Lurkloot n’a pas pu être entièrement réinitialisé. Réessayez."
+  },
+  "factoryResetRetry": {
+    "message": "Réessayer"
+  },
+  "diagnosticLoggingTitle": {
+    "message": "Inclure les journaux de diagnostic"
+  },
+  "diagnosticLoggingDescription": {
+    "message": "Enregistre des détails techniques supplémentaires pour diagnostiquer les problèmes. L’activité normale est toujours conservée."
+  },
+  "activityFarmingStarted": {
+    "message": "Collecte de $1 dans $2 démarrée."
+  },
+  "activityFarmingStopped": {
+    "message": "Collecte de $1 dans $2 arrêtée : $3."
+  },
+  "activityRewardClaimed": {
+    "message": "$1 de $2 a été récupéré."
+  },
+  "activityChallengeClaimed": {
+    "message": "Carte $1 réclamée depuis le défi $2"
+  },
+  "activityWatchStreakCredited": {
+    "message": "Twitch a confirmé la série de visionnage sur $1"
+  },
+  "activityWatchStreakNotConfirmed": {
+    "message": "Série de visionnage sur $1 non confirmée à temps ; passage au suivant"
+  },
+  "activityWatchStreakPlaybackFailed": {
+    "message": "Impossible de regarder $1 pour sa série de visionnage : la lecture n'a cessé d'échouer ; passage au suivant"
+  },
+  "activityAuthHealthChanged": {
+    "message": "L’authentification de $1 est passée de $2 à $3."
+  },
+  "activityCriticalFailureDetected": {
+    "message": "$1 ne fonctionne pas : $2."
+  },
+  "activityCriticalFailureCleared": {
+    "message": "Échec critique de $1 ignoré ; nouvelle tentative en cours."
+  },
+  "activitySessionCurrent": {
+    "message": "Cette session"
+  },
+  "activitySessionLive": {
+    "message": "depuis $1"
+  },
+  "activitySessionOutside": {
+    "message": "Hors session"
+  },
+  "activitySessionEarlier": {
+    "message": "Plus tôt"
+  },
+  "activitySessionEmpty": {
+    "message": "Rien d'obtenu pour l'instant. Les récompenses et les points s'affichent ici au fur et à mesure."
+  },
+  "activitySessionSummary": {
+    "message": "$1 points · $2 récompenses"
+  },
+  "activitySessionStarted": {
+    "message": "Session de farm démarrée"
+  },
+  "activitySessionEnded": {
+    "message": "Session de farm terminée"
+  },
+  "activityTotalPoints": {
+    "message": "points"
+  },
+  "activityTotalDrops": {
+    "message": "drops"
+  },
+  "activityTotalCards": {
+    "message": "cartes"
+  },
+  "activityTotalExtension": {
+    "message": "extension"
+  },
+  "activitySectionRewards": {
+    "message": "Récompenses"
+  },
+  "activitySectionPoints": {
+    "message": "Points par chaîne"
+  },
+  "activitySectionStatus": {
+    "message": "Statut ($1)"
+  },
+  "activityPointsEarned": {
+    "message": "+$1 points sur $2"
+  },
+  "activityRewardObtained": {
+    "message": "Obtenu : $1"
+  },
+  "activityChannelId": {
+    "message": "Chaîne $1"
+  },
+  "pointsReasonWatch": {
+    "message": "Visionnage"
+  },
+  "pointsReasonClaim": {
+    "message": "Bonus ×$1"
+  },
+  "pointsReasonWatchStreak": {
+    "message": "Série"
+  },
+  "pointsReasonRaid": {
+    "message": "Raid"
+  },
+  "rewardCardTitle": {
+    "message": "Carte $1"
+  },
+  "rewardPackTitle": {
+    "message": "Paquet ouvert · $1 cartes"
+  },
+  "rewardCaptureTitle": {
+    "message": "Capture"
+  },
+  "rewardGiveawayTitle": {
+    "message": "Jeu-concours rejoint"
+  },
+  "rewardGenericTitle": {
+    "message": "Récompense"
+  },
+  "rewardConsolationMinutes": {
+    "message": "+$1 min de visionnage"
+  },
+  "rewardEditionNormal": {
+    "message": "$1 normal"
+  },
+  "rewardEditionGold": {
+    "message": "$1 or"
+  },
+  "rewardEditionLegendary": {
+    "message": "$1 légendaire"
+  },
+  "criticalFailureReasonNoProgress": {
+    "message": "aucune progression malgré des erreurs répétées"
+  },
+  "criticalFailureReasonPageContextChurn": {
+    "message": "un onglet n’arrêtait pas de se rouvrir"
+  },
+  "criticalFailureTitle": {
+    "message": "Lurkloot a cessé de fonctionner"
+  },
+  "criticalFailureBodyNoProgress": {
+    "message": "Des erreurs répétées et aucune progression des drops depuis longtemps. Quelque chose a probablement changé sur cette plateforme et l'extension ne peut plus obtenir de drops."
+  },
+  "criticalFailureBodyTabChurn": {
+    "message": "Un onglet se rouvrait sans cesse. La réouverture a été stoppée pour que vous puissiez utiliser votre navigateur normalement, et le farming est en pause sur cette plateforme."
+  },
+  "criticalFailureCopyAndReport": {
+    "message": "Copier les journaux et ouvrir un ticket"
+  },
+  "criticalFailureDismiss": {
+    "message": "Ignorer et réessayer"
+  },
+  "criticalFailureClipboardFallback": {
+    "message": "Copie automatique impossible. Sélectionnez et copiez ceci, puis ouvrez un ticket."
+  },
+  "activityPageContextOpened": {
+    "message": "Un contexte en arrière-plan a été ouvert sur $1 car $2."
+  },
+  "activityPageContextClosed": {
+    "message": "Le contexte en arrière-plan sur $1 a été fermé car $2."
+  },
+  "activityPageContextOpenReasonBackgroundRejected": {
+    "message": "Kick a refusé la requête sans onglet"
+  },
+  "activityPageContextReasonManagedContextUnusable": {
+    "message": "le contexte précédent était inutilisable"
+  },
+  "activityPageContextCloseReasonBackgroundRecovered": {
+    "message": "les requêtes sans onglet ont été rétablies"
+  },
+  "activityPageContextCloseReasonUserTabAvailable": {
+    "message": "un onglet Kick existant est devenu disponible"
+  },
+  "activityInterruption": {
+    "message": "Collecte interrompue : $1."
+  },
+  "activityInterruptionWithDetail": {
+    "message": "Collecte interrompue : $1 ($2)."
+  },
+  "activityReasonAutomationDisabled": {
+    "message": "l’automatisation a été désactivée"
+  },
+  "activityReasonPlatformDisabled": {
+    "message": "la plateforme a été désactivée"
+  },
+  "activityReasonAuthenticationUnhealthy": {
+    "message": "l’authentification est indisponible"
+  },
+  "activityReasonPlatformBackoff": {
+    "message": "la plateforme est temporairement en attente"
+  },
+  "activityReasonPlatformError": {
+    "message": "une erreur de plateforme s’est produite"
+  },
+  "activityReasonCampaignIneligible": {
+    "message": "la campagne n’est plus éligible"
+  },
+  "activityReasonChannelExcluded": {
+    "message": "la chaîne est exclue"
+  },
+  "activityReasonChannelOffline": {
+    "message": "la chaîne est passée hors ligne"
+  },
+  "activityReasonChannelMismatch": {
+    "message": "la chaîne ne correspond plus"
+  },
+  "activityReasonWatchUnhealthy": {
+    "message": "le contrôle de lecture a échoué"
+  },
+  "activityReasonNoProgress": {
+    "message": "la chaîne n'a généré aucune progression de drops"
+  },
+  "activityReasonHigherPriorityReward": {
+    "message": "une récompense prioritaire a pris le relais"
+  },
+  "activityReasonHigherPriorityWatchlist": {
+    "message": "la liste de visionnage est devenue prioritaire"
+  },
+  "activityReasonWatchRequirementCompleted": {
+    "message": "la durée de visionnage requise est atteinte"
+  },
+  "activityReasonRuntimeRestart": {
+    "message": "l’extension a redémarré"
+  },
+  "activityReasonTargetChanged": {
+    "message": "la cible de collecte a changé"
+  },
+  "activityReasonCriticalFailure": {
+    "message": "une défaillance critique a été détectée"
+  },
+  "activityReasonManualWatch": {
+    "message": "le visionnage manuel a pris le relais"
+  },
+  "loadMoreActivity": {
+    "message": "Charger plus"
+  },
+  "clearActivityHistory": {
+    "message": "Effacer l’historique"
+  },
+  "confirmClearActivityHistory": {
+    "message": "Confirmer l’effacement"
+  },
+  "clearActivityFailed": {
+    "message": "Impossible d’effacer l’historique. Réessayez."
+  },
+  "copyActivityLog": {
+    "message": "Copier le journal"
+  },
+  "copyLoadedActivityLog": {
+    "message": "Copier la page"
+  },
+  "copyActivityLogCopied": {
+    "message": "$1 événements copiés"
+  },
+  "copyActivityLogFailed": {
+    "message": "Impossible de copier le journal. Réessayez."
+  },
+  "exportAllDiagnostics": {
+    "message": "Tout exporter"
+  },
+  "exportAllDiagnosticsDone": {
+    "message": "$1 événements exportés"
+  },
+  "exportAllDiagnosticsFailed": {
+    "message": "Impossible d'exporter le journal. Réessayez."
+  },
+  "activityViewTab": {
+    "message": "Activité"
+  },
+  "diagnosticsViewTab": {
+    "message": "Diagnostics"
+  },
+  "compatibilityAutomatic": {
+    "message": "Automatique"
+  },
+  "compatibilityTwitchProfileTitle": {
+    "message": "Profil de compatibilité Twitch"
+  },
+  "compatibilityTwitchProfileDescription": {
+    "message": "Choisissez un profil Twitch fourni ou laissez Lurkloot le sélectionner automatiquement."
+  },
+  "compatibilityKickProfileTitle": {
+    "message": "Profil de compatibilité Kick"
+  },
+  "compatibilityKickProfileDescription": {
+    "message": "Choisissez un profil Kick fourni ou laissez Lurkloot le sélectionner automatiquement."
+  },
+  "compatibilitySectionTitle": {
+    "message": "Compatibilité"
+  },
+  "compatibilitySectionDescription": {
+    "message": "Modifiez-les seulement si Twitch ou Kick ne fonctionne pas ; ils peuvent contourner des problèmes de plateforme."
+  },
+  "compatibilityComponentProfile": {
+    "message": "Profil"
+  },
+  "compatibilityComponentHeartbeat": {
+    "message": "Transport du signal de suivi"
+  },
+  "compatibilityComponentInventory": {
+    "message": "Requête d'inventaire"
+  },
+  "compatibilityComponentClaim": {
+    "message": "Gestion des réclamations"
+  },
+  "compatibilityFromProfile": {
+    "message": "Depuis le profil"
+  },
+  "compatibilityOverridden": {
+    "message": "Remplacé"
+  },
+  "compatibilityReplacedBy": {
+    "message": "Remplacé par $1"
+  },
+  "compatibilityTwitchHeartbeatTitle": {
+    "message": "Transport des pulsations Twitch"
+  },
+  "compatibilityTwitchHeartbeatDescription": {
+    "message": "Remplacez la pulsation de visionnage Twitch fournie."
+  },
+  "compatibilityTwitchInventoryTitle": {
+    "message": "Requête d’inventaire Twitch"
+  },
+  "compatibilityTwitchInventoryDescription": {
+    "message": "Remplacez la requête d’inventaire Twitch fournie."
+  },
+  "compatibilityKickClaimTitle": {
+    "message": "Gestion des liens Kick"
+  },
+  "compatibilityKickClaimDescription": {
+    "message": "Remplacez la gestion fournie des liens de compte Kick."
+  },
+  "compatibilityLifecycleRecommended": {
+    "message": "Recommandé"
+  },
+  "compatibilityLifecycleLegacy": {
+    "message": "Ancien"
+  },
+  "compatibilityLifecycleExperimental": {
+    "message": "Expérimental"
+  },
+  "compatibilityOverrideWarning": {
+    "message": "Des options manuelles sont actives. Elles peuvent cesser de fonctionner lorsque les plateformes évoluent."
+  },
+  "compatibilityRestoreAutomatic": {
+    "message": "Rétablir la compatibilité automatique"
+  },
+  "compatibilityOptionTwitchProfile202607": {
+    "message": "Twitch juillet 2026"
+  },
+  "compatibilityOptionTwitchProfile202610": {
+    "message": "Twitch octobre 2026"
+  },
+  "compatibilityOptionTwitchHeartbeatGqlV1": {
+    "message": "Pulsation GraphQL v1"
+  },
+  "compatibilityOptionTwitchHeartbeatSpadeV1": {
+    "message": "Pulsation Spade v1"
+  },
+  "compatibilityOptionTwitchHeartbeatHlsV1": {
+    "message": "Pulsation HLS + Spade v1"
+  },
+  "compatibilityOptionTwitchHeartbeatTrowelV1": {
+    "message": "Pulsation Trowel v1"
+  },
+  "compatibilityOptionTwitchInventoryV1": {
+    "message": "Requête d’inventaire v1"
+  },
+  "compatibilityOptionTwitchInventoryV2": {
+    "message": "Requête d’inventaire v2"
+  },
+  "compatibilityOptionKickProfile202607": {
+    "message": "Kick juillet 2026"
+  },
+  "compatibilityOptionKickClaimV1": {
+    "message": "Gestion des liens v1"
+  },
+  "compatibilityOptionKickClaimV2": {
+    "message": "Gestion des liens v2"
+  },
+  "automationChecking": {
+    "message": "Vérification"
+  },
+  "automationNeedsSignIn": {
+    "message": "Connexion requise"
+  },
+  "automationBlocked": {
+    "message": "Bloqué"
+  },
+  "automationUnavailable": {
+    "message": "Indisponible"
+  },
+  "authCheckingDetail": {
+    "message": "Vérification de votre session connectée…"
+  },
+  "authSignInMissing": {
+    "message": "Connectez-vous pour continuer à récupérer des drops."
+  },
+  "authSignInRejected": {
+    "message": "Votre session n’est plus valide. Reconnectez-vous pour continuer."
+  },
+  "signInToTwitch": {
+    "message": "Se connecter à Twitch"
+  },
+  "signInToKick": {
+    "message": "Se connecter à Kick"
+  },
+  "authBrowserProfileBlocked": {
+    "message": "Kick a rejeté ce profil de navigateur. Se reconnecter uniquement ne suffira peut-être pas."
+  },
+  "authCredentialCheckUnavailable": {
+    "message": "Votre session de navigateur n’a pas pu être vérifiée. Lurkloot réessaiera automatiquement."
+  },
+  "authNetworkTemporarilyUnavailable": {
+    "message": "Le réseau est temporairement indisponible. Lurkloot réessaiera automatiquement."
+  },
+  "authPlatformTemporarilyUnavailable": {
+    "message": "La plateforme est temporairement indisponible. Lurkloot réessaiera automatiquement."
+  },
+  "automationPausedTabClosed": {
+    "message": "En pause — onglet fermé"
+  },
+  "watchTabClosedPauseDetail": {
+    "message": "Vous avez fermé l'onglet de farming, Lurkloot a donc arrêté de farmer ici."
+  },
+  "resumeFarming": {
+    "message": "Reprendre le farming"
+  },
+  "activityReasonManualTabClose": {
+    "message": "onglet de farming fermé"
+  },
+  "activityReasonPermissionMissing": {
+    "message": "une autorisation requise du navigateur manque ; réactivez la plateforme pour l'accorder"
+  },
+  "automationPausedManualWatch": {
+    "message": "Visionnage manuel"
+  },
+  "manualWatchPauseDetail": {
+    "message": "Le farming est en pause pendant que vous regardez vous-même un stream. Mettez-le en pause, fermez-le ou quittez cet onglet pour que le farming reprenne automatiquement lors de la prochaine vérification."
+  },
+  "manualWatchPauseDetailNamed": {
+    "message": "Le farming est en pause pendant que vous regardez un stream vous-même."
+  },
+  "manualWatchPauseDetailNamedSuffix": {
+    "message": "— mettez-le en pause, fermez-le ou changez d'onglet pour reprendre."
+  },
+  "reorderItem": {
+    "message": "Réorganiser $1"
+  },
+  "scrollRewardsLeft": {
+    "message": "Faire défiler les récompenses vers la gauche"
+  },
+  "scrollRewardsRight": {
+    "message": "Faire défiler les récompenses vers la droite"
+  },
+  "activityExtensionGiveawayJoined": {
+    "message": "Participation à un tirage au sort $1 sur $2."
+  },
+  "activityExtensionSpriteCaptured": {
+    "message": "Sprite $1 capturé sur $2."
+  },
+  "activityExtensionTakeoverStarted": {
+    "message": "Attaque $1 lancée depuis $2."
+  },
+  "extensionSettingsTitle": {
+    "message": "Extensions Twitch"
+  },
+  "extensionDropsTitle": {
+    "message": "Extensions"
+  },
+  "extensionSettingsHint": {
+    "message": "Obtenez des récompenses sans onglets Twitch. Automatisation Twitch, exclusions et pause manuelle restent applicables."
+  },
+  "extensionNoPixelHint": {
+    "message": "Obtenez des packs quotidiens et participez aux tirages. Pour cumuler du temps de visionnage, Lurkloot rejoint le chat de la chaîne regardée : vous apparaissez donc dans sa liste de spectateurs."
+  },
+  "extensionChatPresenceBlocked": {
+    "message": "Hors du chat : le temps de visionnage NoPixel n'est pas comptabilisé tant que la présence dans le chat n'est pas rétablie"
+  },
+  "extensionFortniteHint": {
+    "message": "Collectez des sprites et obtenez les récompenses des phases."
+  },
+  "extensionIdentityRequired": {
+    "message": "Liez votre compte à l’extension"
+  },
+  "extensionPermissionRequired": {
+    "message": "Autorisez l’accès au fournisseur"
+  },
+  "extensionAuthRequired": {
+    "message": "Connectez-vous à Twitch"
+  },
+  "extensionChannelRequired": {
+    "message": "Recherche d’une chaîne éligible"
+  },
+  "extensionComplete": {
+    "message": "Récompenses obtenues"
+  },
+  "extensionFarming": {
+    "message": "Collecte en cours"
+  },
+  "extensionPhaseClosed": {
+    "message": "Aucune phase interactive ouverte"
+  },
+  "extensionConnecting": {
+    "message": "Connexion"
+  },
+  "extensionUnavailable": {
+    "message": "Temporairement indisponible"
+  },
+  "extensionIdle": {
+    "message": "En attente"
+  },
+  "extensionDailyPackProgress": {
+    "message": "Pack quotidien : $1/$2 minutes"
+  },
+  "extensionCaptureProgress": {
+    "message": "Collection : $1/$2"
+  },
+  "extensionTakeoversTitle": {
+    "message": "Autoriser les attaques Fortnite"
+  },
+  "extensionTakeoversHint": {
+    "message": "Lancez les attaques éligibles pendant les phases interactives. Désactivé par défaut."
+  },
+  "extensionAccountSetup": {
+    "message": "Configurer le compte"
+  },
+  "extensionGiveawayUnavailable": {
+    "message": "Vérification du tirage au sort indisponible"
+  },
+  "extensionGiveawayEntered": {
+    "message": "Participation confirmée"
+  },
+  "extensionGiveawayOpen": {
+    "message": "Tirage au sort ouvert"
+  },
+  "extensionRewardProgress": {
+    "message": "Récompenses : $1/$2"
+  },
+  "extensionTakeoverActive": {
+    "message": "Prise de contrôle active"
+  },
+  "extensionWatchtimeComplete": {
+    "message": "Temps de visionnage terminé"
+  },
+  "extensionUnopenedPacks": {
+    "message": "Packs non ouverts : $1"
+  },
+  "extensionPackCheckUnavailable": {
+    "message": "Vérification de livraison indisponible"
+  },
+  "extensionAutoOpenPacksTitle": {
+    "message": "Ouvrir automatiquement les packs NoPixelV"
+  },
+  "extensionAutoOpenPacksHint": {
+    "message": "Révèle les cartes des packs non ouverts. Chaque pack est consommé et cette action est irréversible."
+  },
+  "activityExtensionPackOpened": {
+    "message": "$1 a ouvert un pack de cartes sur $2"
+  },
+  "watchSourcePriorityTitle": {
+    "message": "Priorité des sources"
+  },
+  "watchSourcePriorityDescription": {
+    "message": "La première source disponible est regardée. Les sources désactivées ou indisponibles sont ignorées."
+  },
+  "watchSourcePriorityMoveUp": {
+    "message": "Monter $1"
+  },
+  "watchSourcePriorityMoveDown": {
+    "message": "Descendre $1"
+  },
+  "watchSourcePriorityReset": {
+    "message": "Réinitialiser la priorité"
+  },
+  "watchSourcePriorityMoved": {
+    "message": "$1 est maintenant en priorité $2."
+  },
+  "watchSourcePriorityResetDone": {
+    "message": "Priorité des sources réinitialisée."
+  },
+  "watchSourceDrops": {
+    "message": "Drops"
+  },
+  "watchSourceWatchlist": {
+    "message": "Liste de visionnage"
+  },
+  "watchSourceNoPixel": {
+    "message": "NoPixelV"
+  },
+  "watchSourceFortnite": {
+    "message": "Fortnite"
+  },
+  "watchSourceWatchStreaks": {
+    "message": "Séries de visionnage"
+  },
+  "gamesStarHint": {
+    "message": "★ classe un jeu au-dessus de la stratégie"
+  },
+  "gamesFavourite": {
+    "message": "Classer $1 au-dessus de la stratégie"
+  },
+  "gamesUnfavourite": {
+    "message": "Ne plus classer $1 au-dessus"
+  },
+  "gamesBlock": {
+    "message": "Ne jamais farmer $1"
+  },
+  "gamesUnblock": {
+    "message": "Débloquer"
+  },
+  "gamesBlocked": {
+    "message": "Bloqués"
+  },
+  "gamesBlockedHint": {
+    "message": "jamais farmé, dans les deux modes"
+  },
+  "gamesBlockedKeepsStar": {
+    "message": "jamais farmé · étoile conservée"
+  },
+  "gamesCampaignCount": {
+    "message": "$1 campagnes en cours"
+  },
+  "gamesCampaignCountOne": {
+    "message": "1 campagne en cours"
+  },
+  "gamesNoCampaigns": {
+    "message": "aucune campagne pour l'instant"
+  },
+  "gamesFarmGame": {
+    "message": "Farmer $1"
+  },
+  "gamesEmpty": {
+    "message": "Aucune campagne $1 en cours."
+  },
+  "inPageOpenPanel": {
+    "message": "Ouvrir Lurkloot"
+  },
+  "inPageAddToWatchlist": {
+    "message": "Ajouter $1 à la liste de visionnage"
+  },
+  "inPageRemoveFromWatchlist": {
+    "message": "Retirer $1 de la liste de visionnage"
+  },
+  "navNoPixel": {
+    "message": "NoPixel V"
+  },
+  "navFortnite": {
+    "message": "Fortnite"
+  },
+  "gamesBlockedEmpty": {
+    "message": "Rien n'est bloqué. Utilisez le ⊘ d'un jeu pour l'exclure du farming dans les deux modes."
+  },
+  "campaignRewardsProgress": {
+    "message": "$1 récompenses sur $2"
+  },
+  "campaignTimeLeft": {
+    "message": "Encore $1"
+  },
+  "campaignFactStarts": {
+    "message": "Début"
+  },
+  "campaignFactStarted": {
+    "message": "Commencée"
+  },
+  "campaignFactEnds": {
+    "message": "Fin"
+  },
+  "relativeIn": {
+    "message": "dans $1"
+  },
+  "relativeAgo": {
+    "message": "il y a $1"
+  },
+  "campaignLasts": {
+    "message": "Dure $1"
+  },
+  "campaignFactEnded": {
+    "message": "Terminée"
+  },
+  "campaignFactWatching": {
+    "message": "Regarde"
+  },
+  "campaignFactChannels": {
+    "message": "Chaînes"
+  },
+  "campaignFactNextReward": {
+    "message": "Récompense suivante"
+  },
+  "campaignFactWhyRank": {
+    "message": "Pourquoi ce rang"
+  },
+  "campaignMoreChannels": {
+    "message": "+$1 de plus"
+  },
+  "campaignFewerChannels": {
+    "message": "Afficher moins"
+  },
+  "campaignExclude": {
+    "message": "Exclure"
+  },
+  "campaignCategoryBlocked": {
+    "message": "$1 bloqué"
+  },
+  "campaignPinToTop": {
+    "message": "Épingler en haut"
+  },
+  "campaignPinnedAt": {
+    "message": "Épinglée · $1"
+  },
+  "campaignFavourite": {
+    "message": "Mettre $1 en favori"
+  },
+  "campaignFavouriteOn": {
+    "message": "$1 est un favori"
+  },
+  "campaignExcludeThis": {
+    "message": "Seulement cette campagne"
+  },
+  "campaignExcludeThisHint": {
+    "message": "Les autres campagnes de $1 continuent"
+  },
+  "campaignExcludeThisUndo": {
+    "message": "Choisissez-la à nouveau pour remettre la campagne dans la file"
+  },
+  "campaignExcludeCategory": {
+    "message": "Catégorie « $1 »"
+  },
+  "campaignExcludeCategoryHint": {
+    "message": "Bloque toutes les campagnes de $1, maintenant et à l’avenir"
+  },
+  "campaignExcludeCategoryUndo": {
+    "message": "Choisissez-la à nouveau pour débloquer le jeu"
+  },
+  "rewardMissed": {
+    "message": "Pas obtenue à temps"
+  },
+  "rankReasonPinned": {
+    "message": "Épinglée au rang $1"
+  },
+  "rankReasonFavourite": {
+    "message": "$1 est le favori $2"
+  },
+  "rankReasonEnding": {
+    "message": "Se termine avant celles du dessous"
+  },
+  "rankReasonAvailability": {
+    "message": "Moins de chaînes que celles du dessous"
+  },
+  "queueEditFavourites": {
+    "message": "Modifier"
+  },
+  "navWatchingNow": {
+    "message": "Regardée en ce moment"
+  },
+  "gamesFavouritesGroup": {
+    "message": "Favoris"
+  },
+  "gamesFavouritesGroupHint": {
+    "message": "classés dans cet ordre, avant la stratégie"
+  },
+  "gamesOtherGroup": {
+    "message": "Autres jeux"
+  },
+  "gamesOtherGroupAllHint": {
+    "message": "tous farmés, sauf ceux bloqués"
+  },
+  "gamesOtherGroupIncludeHint": {
+    "message": "farmés seulement s’ils sont cochés"
+  },
+  "watchSourcePlace": {
+    "message": "Place dans l’ordre de visionnage : $1 sur $2"
+  },
+  "watchSourcePlaceFirst": {
+    "message": "Regardée avant toute autre source."
+  },
+  "watchSourcePlaceAfter": {
+    "message": "Regardée quand $1 n’ont rien à regarder."
+  },
+  "watchSourceChangeOrderShort": {
+    "message": "Modifier l’ordre"
+  },
+  "railWhatsNew": {
+    "message": "Nouveautés"
+  },
+  "campaignShowDetails": {
+    "message": "Afficher les détails"
+  },
+  "campaignHideDetails": {
+    "message": "Masquer les détails"
+  },
+  "settingsGamesPointerTitle": {
+    "message": "Jeux et catégories"
+  },
+  "settingsGamesPointerDescription": {
+    "message": "Choisissez quels jeux $1 sont farmés, mettez en favori ceux à placer en premier, ou bloquez-les."
+  },
+  "settingsGamesPointerAction": {
+    "message": "Ouvrir Jeux"
+  },
+  "watchlistAddPlaceholder": {
+    "message": "Nom ou lien de la chaîne"
+  },
+  "watchlistFull": {
+    "message": "La liste est pleine ($1 chaînes). Retirez-en une pour en ajouter une autre."
+  },
+  "watchlistInvalid": {
+    "message": "Saisissez un nom ou un lien de chaîne."
+  },
+  "watchlistDuplicate": {
+    "message": "$1 est déjà dans la liste."
+  },
+  "watchlistOrderTitle": {
+    "message": "Ordre de visionnage"
+  },
+  "watchlistOrderHint": {
+    "message": "la première chaîne en direct est regardée"
+  },
+  "watchlistStreakHint": {
+    "message": "Les lignes de série sont traitées à la place « Séries de visionnage » dans l’ordre de visionnage, chacune jusqu'à ce que Twitch confirme la série ou que $1 minutes s'écoulent."
+  },
+  "watchlistStreakToggle": {
+    "message": "Maintenir la série de visionnage sur $1"
+  },
+  "watchStreakPending": {
+    "message": "Série en attente"
+  },
+  "watchStreakWatching": {
+    "message": "Série en cours"
+  },
+  "watchStreakCredited": {
+    "message": "Série confirmée"
+  },
+  "watchStreakNotConfirmed": {
+    "message": "Non confirmée"
+  },
+  "watchStreakPlaybackFailed": {
+    "message": "Lecture impossible"
+  },
+  "watchStreakUnavailable": {
+    "message": "Série indisponible"
+  },
+  "gamesModeAllDescription": {
+    "message": "Tous les jeux avec des drops actifs sont farmés, sauf ceux bloqués."
+  },
+  "gamesModeIncludeDescription": {
+    "message": "Seuls les jeux cochés sont farmés."
+  },
+  "gamesStarLegend": {
+    "message": "place un jeu au-dessus de la stratégie"
+  },
+  "gamesBlockLegend": {
+    "message": "ne le farme jamais"
+  },
+  "gamesSearchPlaceholder": {
+    "message": "Trouver ou ajouter un jeu $1"
+  },
+  "gamesAddGroup": {
+    "message": "Ajouter depuis $1"
+  },
+  "gamesAddIncludeHint": {
+    "message": "ajouter un jeu le coche"
+  },
+  "gamesAddAllHint": {
+    "message": "ajouter un jeu le met en favori"
+  },
+  "gamesAddActionFarm": {
+    "message": "Farmer"
+  },
+  "gamesAddActionFavourite": {
+    "message": "Favori"
+  },
+  "gamesNoMoreResults": {
+    "message": "Aucun autre jeu trouvé."
+  },
+  "navBeta": {
+    "message": "Bêta"
+  },
+  "navExtensions": {
+    "message": "Extensions"
+  },
+  "navGroupOthers": {
+    "message": "Autres"
+  },
+  "kickLevelSummary": {
+    "message": "Niveau Kick $1 · $2 % vers le niveau $3"
+  },
+  "kickLevelShort": {
+    "message": "Niv. $1"
+  },
+  "kickLevelXp": {
+    "message": "$1 / $2 XP"
+  },
+  "kickStreakDays": {
+    "message": "Série de $1 jours de visionnage"
+  },
+  "rewardRepeatProgress": {
+    "message": "Jour $1 sur $2"
+  },
+  "rewardNextWindow": {
+    "message": "Prochaine fenêtre $1"
+  },
+  "rewardLaneNotEquipped": {
+    "message": "Ligne non équipée"
+  },
+  "rewardLanesTitle": {
+    "message": "Ligne que vous gagnez"
+  },
+  "rewardLanesPick": {
+    "message": "Choisir une ligne à gagner"
+  },
+  "rewardLaneEquipped": {
+    "message": "Équipée"
+  },
+  "rewardLanesOwnedOnly": {
+    "message": "Une lignée ne fait évoluer qu'un badge que vous possédez déjà. Sans ce badge, le visionnage ne rapporte rien."
+  },
+  "activityNoHistoryTitle": {
+    "message": "Aucun historique d’activité ici"
+  },
+  "activityNoHistoryBody": {
+    "message": "Lurkloot consigne ici ce qu’il fait dans son journal, et non dans un historique consultable. Ci-dessous, ce qu’il fait en ce moment."
+  },
+  "activityLastCheck": {
+    "message": "Dernière vérification"
+  },
+  "activityNoCheckYet": {
+    "message": "Pas encore"
+  },
+  "appNavAccounts": {
+    "message": "Comptes"
+  },
+  "windowAccountTitle": {
+    "message": "Compte $1"
+  },
+  "windowAccountManage": {
+    "message": "Gérer les comptes"
+  },
+  "appAccountsIntro": {
+    "message": "Connectez Lurkloot à Twitch et Kick. Votre connexion est enregistrée dans le stockage privé de Lurkloot, sur la machine où il tourne. Cette page n’affiche ni ne conserve jamais de jeton."
+  },
+  "appAccountSignedIn": {
+    "message": "Connecté"
+  },
+  "appAccountChecking": {
+    "message": "Vérification…"
+  },
+  "appAccountSignedOut": {
+    "message": "Non connecté"
+  },
+  "appAccountRejected": {
+    "message": "La connexion n’est plus valide"
+  },
+  "appAccountUnavailable": {
+    "message": "Vérification impossible pour le moment"
+  },
+  "appAccountSourceStored": {
+    "message": "Enregistrée par Lurkloot"
+  },
+  "appAccountSourceEnvironment": {
+    "message": "Depuis une variable d’environnement"
+  },
+  "appAccountEnvironmentNote": {
+    "message": "Une variable d’environnement SA_* fournit toujours cette connexion : Lurkloot continue de l’utiliser, quoi que vous connectiez ou déconnectiez ici. Supprimez la variable et redémarrez Lurkloot pour utiliser la connexion de cette page."
+  },
+  "appAccountSignOut": {
+    "message": "Se déconnecter"
+  },
+  "appAccountSignedOutDone": {
+    "message": "Déconnecté."
+  },
+  "appAccountSignedOutEnvironment": {
+    "message": "Déconnecté, mais une variable d’environnement SA_* connecte toujours Lurkloot."
+  },
+  "appAccountNothingToForget": {
+    "message": "Aucune connexion enregistrée à oublier."
+  },
+  "appRecommended": {
+    "message": "Recommandé"
+  },
+  "appTwitchBrowserLoginTitle": {
+    "message": "Se connecter avec votre navigateur"
+  },
+  "appTwitchBrowserLoginDescription": {
+    "message": "Voit toutes les campagnes de drops."
+  },
+  "appTwitchBrowserLoginStepOpen": {
+    "message": "Ouvrez la page de connexion Twitch et connectez-vous."
+  },
+  "appTwitchBrowserLoginOpen": {
+    "message": "Ouvrir la connexion Twitch"
+  },
+  "appTwitchBrowserLoginStepCopy": {
+    "message": "Twitch vous renvoie ensuite vers $1. Copiez cette adresse complète depuis la barre d’adresse."
+  },
+  "appTwitchBrowserLoginAddressLabel": {
+    "message": "Collez l’adresse vers laquelle Twitch vous a renvoyé"
+  },
+  "appTwitchBrowserLoginSubmit": {
+    "message": "Terminer la connexion"
+  },
+  "appTwitchBrowserLoginDone": {
+    "message": "Connecté à Twitch."
+  },
+  "appTwitchBrowserLoginDoneAs": {
+    "message": "Connecté à Twitch en tant que $1."
+  },
+  "appTwitchBrowserLoginFallbackTitle": {
+    "message": "L’adresse n’a pas de partie #access_token ?"
+  },
+  "appTwitchBrowserLoginFallbackBody": {
+    "message": "twitch.tv peut la retirer de la barre d’adresse presque aussitôt. Avant de vous connecter, ouvrez les outils de développement du navigateur sur l’onglet Network et activez Preserve log. Connectez-vous ensuite, filtrez sur access_token et copiez l’en-tête location de la redirection id.twitch.tv. Collez-le ici à la place."
+  },
+  "appTwitchDeviceLoginTitle": {
+    "message": "Se connecter avec un code"
+  },
+  "appTwitchDeviceLoginDescription": {
+    "message": "Ne nécessite pas de connexion dans le navigateur ici, mais Twitch ne propose cette connexion que pour les campagnes que vous avez déjà commencées."
+  },
+  "appKickDeviceLoginTitle": {
+    "message": "Lier avec un code TV"
+  },
+  "appKickDeviceLoginDescription": {
+    "message": "Scannez le code avec votre téléphone, dans l’application Kick où vous êtes connecté, et confirmez-le dans l’application."
+  },
+  "appDeviceLoginStart": {
+    "message": "Obtenir un code"
+  },
+  "appDeviceLoginOpen": {
+    "message": "Ouvrir le lien"
+  },
+  "appDeviceLoginQrLabel": {
+    "message": "Code QR du lien de connexion"
+  },
+  "appKickDeviceLoginScan": {
+    "message": "Scannez-le avec l’appareil photo de votre téléphone. Le lien s’ouvre dans l’application Kick, pas dans le navigateur d’un ordinateur."
+  },
+  "appDeviceLoginCode": {
+    "message": "Code"
+  },
+  "appDeviceLoginWaiting": {
+    "message": "En attente de la confirmation du code…"
+  },
+  "appDeviceLoginCancel": {
+    "message": "Annuler"
+  },
+  "appDeviceLoginApproved": {
+    "message": "Connecté."
+  },
+  "appDeviceLoginExpired": {
+    "message": "Le code a expiré. Obtenez-en un nouveau pour réessayer."
+  },
+  "appDeviceLoginFailed": {
+    "message": "La connexion a échoué. Obtenez un nouveau code pour réessayer."
+  },
+  "appDeviceLoginCancelled": {
+    "message": "La connexion a été annulée."
+  },
+  "appErrorInvalidRedirect": {
+    "message": "Cette adresse ne contient pas de jeton de connexion. Copiez l’adresse complète vers laquelle Twitch vous a renvoyé."
+  },
+  "appErrorLoginRejected": {
+    "message": "Twitch a refusé cette connexion. Recommencez depuis la page de connexion."
+  },
+  "appErrorUpstreamUnavailable": {
+    "message": "Impossible de joindre Twitch ou Kick. Réessayez dans un instant."
+  },
+  "appErrorPlatformUnavailable": {
+    "message": "Impossible de joindre $1. Réessayez dans un instant."
+  },
+  "appErrorNetwork": {
+    "message": "Impossible de joindre Lurkloot. lurkloot serve tourne-t-il toujours ?"
+  },
+  "appErrorUnauthorized": {
+    "message": "Le jeton d’accès a été refusé."
+  },
+  "appErrorGeneric": {
+    "message": "La requête a échoué ($1)."
+  },
+  "appErrorSettingsUnrepresentable": {
+    "message": "Lurkloot ne peut pas enregistrer ce paramètre dans son fichier de configuration : $1"
+  },
+  "appErrorSettingsInvalid": {
+    "message": "Lurkloot a refusé cette valeur : $1"
+  },
+  "appErrorSettingsNotSaved": {
+    "message": "Lurkloot n’a pas pu mettre à jour son fichier de configuration. Rien n’a été modifié."
+  },
+  "appErrorUnsupported": {
+    "message": "Lurkloot ne peut pas faire cela ici."
+  },
+  "appConnecting": {
+    "message": "Connexion à Lurkloot…"
+  },
+  "appUnreachableTitle": {
+    "message": "Impossible de joindre Lurkloot"
+  },
+  "appUnreachableBody": {
+    "message": "Démarrez-le avec lurkloot serve, puis réessayez."
+  },
+  "appRetry": {
+    "message": "Réessayer"
+  },
+  "appConnectionLost": {
+    "message": "Connexion à Lurkloot perdue. Nouvelle tentative…"
+  },
+  "appDismiss": {
+    "message": "Ignorer"
+  },
+  "appTokenTitle": {
+    "message": "Jeton d’accès"
+  },
+  "appTokenBody": {
+    "message": "Ce Lurkloot a besoin de son jeton d’accès, la valeur de LURKLOOT_SERVE_TOKEN. Il n’est conservé que dans cet onglet du navigateur."
+  },
+  "appTokenRejected": {
+    "message": "Ce jeton a été refusé. Vérifiez-le et réessayez."
+  },
+  "appTokenLabel": {
+    "message": "Jeton d’accès"
+  },
+  "appTokenSubmit": {
+    "message": "Continuer"
+  }
+}

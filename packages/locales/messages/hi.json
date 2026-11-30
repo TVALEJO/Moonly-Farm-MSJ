@@ -1,0 +1,2618 @@
+{
+  "extensionName": {
+    "message": "Lurkloot"
+  },
+  "extensionStoreName": {
+    "message": "Lurkloot - Twitch और Kick drops फ़ार्मर"
+  },
+  "extensionDescription": {
+    "message": "सामान्य ब्राउज़र सत्रों, दिखने वाले म्यूट टैब और वैकल्पिक लो-रिसोर्स मोड से Twitch और Kick drops फ़ार्म करें।"
+  },
+  "toolbarTitleOff": {
+    "message": "फ़ार्म बंद है"
+  },
+  "toolbarTitleWatching": {
+    "message": "$1: फ़ार्म हो रहा है"
+  },
+  "toolbarTitleIdle": {
+    "message": "$1: अभी फ़ार्म करने को कुछ नहीं"
+  },
+  "toolbarTitlePaused": {
+    "message": "$1: रुका हुआ"
+  },
+  "toolbarTitleSignedOut": {
+    "message": "$1: साइन आउट"
+  },
+  "toolbarTitleBlocked": {
+    "message": "$1: एक्सेस अवरुद्ध"
+  },
+  "toolbarTitleStuck": {
+    "message": "$1: प्रगति नहीं हो रही"
+  },
+  "promoTagline": {
+    "message": "Twitch और Kick drops ऑटोपायलट पर फ़ार्म करें।"
+  },
+  "languageBrowser": {
+    "message": "ब्राउज़र भाषा का उपयोग करें"
+  },
+  "languageEnglish": {
+    "message": "अंग्रेज़ी"
+  },
+  "languageSpanish": {
+    "message": "स्पेनिश"
+  },
+  "languageFrench": {
+    "message": "फ़्रेंच"
+  },
+  "languageItalian": {
+    "message": "इतालवी"
+  },
+  "languageRussian": {
+    "message": "रूसी"
+  },
+  "languageGerman": {
+    "message": "जर्मन"
+  },
+  "languageChinese": {
+    "message": "चीनी"
+  },
+  "languageHindi": {
+    "message": "हिन्दी"
+  },
+  "languagePortuguese": {
+    "message": "पुर्तगाली"
+  },
+  "languageArabic": {
+    "message": "अरबी"
+  },
+  "languageTurkish": {
+    "message": "तुर्की"
+  },
+  "languageJapanese": {
+    "message": "जापानी"
+  },
+  "languageIndonesian": {
+    "message": "इंडोनेशियाई"
+  },
+  "languagePolish": {
+    "message": "पोलिश"
+  },
+  "languageKorean": {
+    "message": "कोरियाई"
+  },
+  "languageUkrainian": {
+    "message": "यूक्रेनियाई"
+  },
+  "languageCzech": {
+    "message": "चेक"
+  },
+  "languagePersian": {
+    "message": "फ़ारसी"
+  },
+  "settingsLanguageTitle": {
+    "message": "भाषा"
+  },
+  "settingsLanguageDescription": {
+    "message": "पॉपअप और एक्सटेंशन सूचनाओं की भाषा चुनें।"
+  },
+  "navWorkspace": {
+    "message": "वर्कस्पेस"
+  },
+  "navPlatform": {
+    "message": "प्लेटफ़ॉर्म"
+  },
+  "navGroupDrops": {
+    "message": "ड्रॉप्स"
+  },
+  "navSidebarCollapse": {
+    "message": "साइडबार छोटा करें"
+  },
+  "navSidebarExpand": {
+    "message": "साइडबार बड़ा करें"
+  },
+  "navQueue": {
+    "message": "क़तार"
+  },
+  "navCompleted": {
+    "message": "पूर्ण"
+  },
+  "navGames": {
+    "message": "गेम्स"
+  },
+  "navWatchlist": {
+    "message": "वॉचलिस्ट"
+  },
+  "navActivity": {
+    "message": "गतिविधि"
+  },
+  "navSettings": {
+    "message": "सेटिंग्स"
+  },
+  "queueGroupPinned": {
+    "message": "पिन किए गए"
+  },
+  "queueGroupPinnedHint": {
+    "message": "क्रम बदलने के लिए खींचें, या रैंक टाइप करें"
+  },
+  "queueGroupFavourite": {
+    "message": "पसंदीदा गेम"
+  },
+  "queueGroupStrategy": {
+    "message": "फिर इसके अनुसार"
+  },
+  "queueNotInQueue": {
+    "message": "क़तार में नहीं"
+  },
+  "queueSkipped": {
+    "message": "छोड़े गए"
+  },
+  "queueSkippedByFilter": {
+    "message": "$1 आपके रिवॉर्ड फ़िल्टर से बाहर"
+  },
+  "queueActionRequired": {
+    "message": "कार्रवाई आवश्यक"
+  },
+  "queueActionRequiredHint": {
+    "message": "सदस्यता या Lurkloot के बाहर कोई और कदम चाहिए। पिन और पसंदीदा केवल क्रम बदलते हैं।"
+  },
+  "queueUpcoming": {
+    "message": "आगामी"
+  },
+  "queueStrategyLabel": {
+    "message": "फिर इसके अनुसार"
+  },
+  "queueUnpinAll": {
+    "message": "सभी अनपिन करें ($1)"
+  },
+  "queueUnpin": {
+    "message": "अनपिन"
+  },
+  "queueFixInclude": {
+    "message": "शामिल करें"
+  },
+  "queueFixPin": {
+    "message": "पिन करें"
+  },
+  "queueFixFarmAll": {
+    "message": "सब फ़ार्म करें"
+  },
+  "queueFixGames": {
+    "message": "गेम्स खोलें"
+  },
+  "queueFixSettings": {
+    "message": "सेटिंग्स खोलें"
+  },
+  "queueEmpty": {
+    "message": "अभी यहाँ फ़ार्म करने को कुछ नहीं है।"
+  },
+  "queueEmptyRewardTypes": {
+    "message": "अभी चुने गए प्रकारों में से कुछ भी फ़ार्म करने योग्य नहीं है।"
+  },
+  "completedTabFinished": {
+    "message": "पूरे हुए"
+  },
+  "completedTabExpired": {
+    "message": "समाप्त"
+  },
+  "completedEmptyFinished": {
+    "message": "सभी इनाम क्लेम होने पर कैंपेन यहाँ आते हैं।"
+  },
+  "completedEmptyExpired": {
+    "message": "अधूरे खत्म होने पर कैंपेन यहाँ आते हैं।"
+  },
+  "settingsTitle": {
+    "message": "सेटिंग्स"
+  },
+  "settingsSearchPlaceholder": {
+    "message": "सेटिंग्स खोजें…"
+  },
+  "settingsSearchNoResults": {
+    "message": "कोई सेटिंग “$1” से मेल नहीं खाती।"
+  },
+  "settingsPlatformSettings": {
+    "message": "$1 सेटिंग्स"
+  },
+  "settingsShowAdvancedTitle": {
+    "message": "उन्नत सेटिंग्स दिखाएँ"
+  },
+  "settingsSectionJumpNavLabel": {
+    "message": "अनुभाग पर जाएँ"
+  },
+  "settingsSectionAdvancedActions": {
+    "message": "उन्नत कार्रवाइयाँ"
+  },
+  "settingsSectionAdvancedActionsDescription": {
+    "message": "Lurkloot सेटिंग्स आयात, निर्यात या रीसेट करें।"
+  },
+  "activityTitle": {
+    "message": "गतिविधि"
+  },
+  "activeStatus": {
+    "message": "सक्रिय"
+  },
+  "pausedStatus": {
+    "message": "रुका हुआ"
+  },
+  "refreshSchedule": {
+    "message": "शेड्यूल रीफ़्रेश करें"
+  },
+  "openInventory": {
+    "message": "इन्वेंटरी खोलें"
+  },
+  "openActivity": {
+    "message": "गतिविधि खोलें"
+  },
+  "closeActivity": {
+    "message": "गतिविधि बंद करें"
+  },
+  "openSettings": {
+    "message": "सेटिंग्स खोलें"
+  },
+  "closeSettings": {
+    "message": "सेटिंग्स बंद करें"
+  },
+  "back": {
+    "message": "वापस"
+  },
+  "loading": {
+    "message": "लोड हो रहा है"
+  },
+  "dropsTab": {
+    "message": "Drops"
+  },
+  "watchlistTab": {
+    "message": "वॉचलिस्ट"
+  },
+  "automationTitle": {
+    "message": "$1 ऑटोमेशन"
+  },
+  "automationRunning": {
+    "message": "चल रहा है"
+  },
+  "automationStarting": {
+    "message": "शुरू हो रहा है"
+  },
+  "automationStopping": {
+    "message": "रुक रहा है"
+  },
+  "startingAutomation": {
+    "message": "ऑटोमेशन शुरू हो रहा है..."
+  },
+  "pausingAutomation": {
+    "message": "ऑटोमेशन रोका जा रहा है..."
+  },
+  "watchingLabel": {
+    "message": "देख रहा है"
+  },
+  "farmingLabel": {
+    "message": "फ़ार्मिंग"
+  },
+  "waitingEligibleStream": {
+    "message": "इस अभियान के लिए वर्तमान में कोई योग्य लाइव स्ट्रीम उपलब्ध नहीं है"
+  },
+  "watchingPausedHint": {
+    "message": "देखना रुका है। Drops फ़ार्मिंग फिर शुरू करने के लिए टॉगल करें।"
+  },
+  "hideTipsTitle": {
+    "message": "सुझाव छिपाएँ"
+  },
+  "hideTipsDescription": {
+    "message": "मुख्य पॉपअप से उपयोगी सुझाव हटाएँ।"
+  },
+  "inPagePanelTitle": {
+    "message": "Twitch और Kick पर पैनल दिखाएँ"
+  },
+  "inPagePanelDescription": {
+    "message": "twitch.tv और kick.com पर एक Lurkloot बटन जोड़ता है जो इस पॉपअप को पेज पर एक पैनल में खोलता है।"
+  },
+  "tipCampaignPriority": {
+    "message": "किसी कैंपेन को खींचकर सबसे ऊपर पिन करें, या गेम को स्टार करें ताकि उसके कैंपेन हमेशा ऊपर रहें। बाक़ी क़तार में चुने क्रम से चलते हैं।"
+  },
+  "tipMissingCampaigns": {
+    "message": "कैंपेन नहीं दिख रहा? प्लेटफ़ॉर्म की Drops इन्वेंट्री और सेटिंग्स के फ़िल्टर जाँचें।"
+  },
+  "tipCategorySelection": {
+    "message": "गेम्स व्यू तय करता है कि कौन-से गेम फ़ार्म हों, कौन पहले आएँ और कौन कभी न हों।"
+  },
+  "tipWatchlist": {
+    "message": "प्लेटफ़ॉर्म सेटिंग्स में स्रोतों की प्राथमिकता बदलकर चुनें कि वॉचलिस्ट के चैनल कब देखे जाएँ।"
+  },
+  "tipTablessMode": {
+    "message": "टैबलेस मोड कम संसाधन इस्तेमाल करता है और ज़रूरत पर म्यूट टैब खोलता है।"
+  },
+  "tipCli": {
+    "message": "एक्सटेंशन नहीं चाहिए? Lurkloot Docker-आधारित CLI के रूप में भी उपलब्ध है।"
+  },
+  "tipCliAction": {
+    "message": "CLI गाइड पढ़ें"
+  },
+  "tipFeedback": {
+    "message": "बग मिला या कोई सुझाव है?"
+  },
+  "tipFeedbackAction": {
+    "message": "GitHub issue खोलें"
+  },
+  "tipExcludedCampaigns": {
+    "message": "ग़लती से कोई कैंपेन हटा दिया? वह क़तार के “छोड़े गए” में है, वापस लाने के बटन के साथ।"
+  },
+  "tipTranslations": {
+    "message": "अनुवादों का रखरखाव AI द्वारा स्वचालित रूप से किया जाता है। उन्हें बेहतर बनाने में GitHub पर मदद करें।"
+  },
+  "tipTranslationsAction": {
+    "message": "अनुवाद गाइड पढ़ें"
+  },
+  "tourWelcomeTitle": {
+    "message": "Lurkloot में आपका स्वागत है"
+  },
+  "tourWelcomeBody": {
+    "message": "Lurkloot बैकग्राउंड में आपके लिए Twitch और Kick drops फ़ार्म करता है। क्या आप जानना चाहेंगे कि यह कैसे काम करता है? सुझाव: टूर में आगे-पीछे जाने के लिए तीर कुंजियों का उपयोग करें।"
+  },
+  "tourWelcomeReturningTitle": {
+    "message": "Lurkloot में नया: एक त्वरित टूर"
+  },
+  "tourWelcomeReturningBody": {
+    "message": "एक मिनट से भी कम समय में जानें कि क्या नया है और आपसे क्या छूट गया हो सकता है। सुझाव: टूर में आगे-पीछे जाने के लिए तीर कुंजियों का उपयोग करें।"
+  },
+  "tourStart": {
+    "message": "मुझे दिखाओ"
+  },
+  "tourSkip": {
+    "message": "छोड़ें"
+  },
+  "tourNext": {
+    "message": "आगे"
+  },
+  "tourBack": {
+    "message": "पीछे"
+  },
+  "tourProgress": {
+    "message": "$1 / $2"
+  },
+  "tourStatusStripTitle": {
+    "message": "हमेशा दिखेगा"
+  },
+  "tourStatusStripBody": {
+    "message": "यह पट्टी दिखाती है कि अभी क्या फ़ार्म हो रहा है और किस चैनल पर। स्विच इस प्लेटफ़ॉर्म पर फ़ार्मिंग शुरू या बंद करता है।"
+  },
+  "tourPlatformTitle": {
+    "message": "Twitch और Kick"
+  },
+  "tourPlatformBody": {
+    "message": "यहाँ प्लेटफ़ॉर्म बदलें। हर एक की अपनी क़तार, गेम्स और वॉचलिस्ट है।"
+  },
+  "tourQueueOrderTitle": {
+    "message": "क़तार कैसे क्रमबद्ध होती है"
+  },
+  "tourQueueOrderBody": {
+    "message": "पिन किए गए कैंपेन सबसे पहले आते हैं, फिर आपके पसंदीदा गेम्स, और फिर बाक़ी सब उस क्रम में जो आप “फिर इसके अनुसार” में चुनते हैं। किसी कैंपेन को विस्तार से देखने, उसके रिवॉर्ड और प्रगति जानने, या उसे पिन करने या बाहर रखने के लिए उस पर क्लिक करें।"
+  },
+  "tourRewardFilterTitle": {
+    "message": "तय करें कि क्या फ़ार्म करना है"
+  },
+  "tourRewardFilterBody": {
+    "message": "“फ़ार्म करने वाले रिवॉर्ड” खोलें और चुनें कि पिन किए गए कैंपेन, पसंदीदा गेम और अन्य कैंपेन किन रिवॉर्ड प्रकारों को फ़ार्म करें, और बिना लिंक किए खाते वाले कैंपेन के साथ क्या करना है।"
+  },
+  "tourCompletedTitle": {
+    "message": "पूर्ण और समाप्त"
+  },
+  "tourCompletedBody": {
+    "message": "पूर्ण कैंपेन में सभी इनाम क्लेम हो चुके हैं। समाप्त कैंपेन पूरे होने से पहले ख़त्म हो गए।"
+  },
+  "tourGamesTitle": {
+    "message": "अपने गेम्स चुनें"
+  },
+  "tourGamesBody": {
+    "message": "“सभी श्रेणियाँ” चुनें तो आपके ब्लॉक किए गए गेम्स को छोड़कर सभी गेम्स फ़ार्म होंगे, या “केवल चयनित” चुनें तो सिर्फ़ टिक किए गए गेम्स फ़ार्म होंगे। किसी गेम को स्टार करें ताकि उसके कैंपेन सबसे ऊपर रहें, या ब्लॉक करें ताकि वह कभी फ़ार्म न हो।"
+  },
+  "tourWatchlistTitle": {
+    "message": "वॉचलिस्ट"
+  },
+  "tourWatchlistBody": {
+    "message": "जब फ़ार्म करने को कोई drop न हो, तब Lurkloot इन चैनलों को देखता है ताकि Twitch पर आपके चैनल पॉइंट्स और Kick पर आपके दैनिक रिवॉर्ड और वॉच स्ट्रीक जारी रहें। सेटिंग्स में स्रोत प्राथमिकता तय करती है कि इन्हें कब देखा जाए।"
+  },
+  "tourExtensionsTitle": {
+    "message": "Twitch एक्सटेंशन"
+  },
+  "tourExtensionsBody": {
+    "message": "कुछ गेम्स, जैसे NoPixel और Fortnite, Twitch एक्सटेंशन के ज़रिए इनाम देते हैं। उनके इनाम भी फ़ार्म करने के लिए हर एक को चालू करें।"
+  },
+  "tourKickProgressTitle": {
+    "message": "आपका Kick लेवल"
+  },
+  "tourKickProgressBody": {
+    "message": "Kick पर यह पिल आपका व्यूअर लेवल, अगले लेवल तक की प्रगति और आपकी दैनिक वॉच स्ट्रीक दिखाता है।"
+  },
+  "tourKickChallengesTitle": {
+    "message": "दैनिक चुनौतियाँ"
+  },
+  "tourKickChallengesBody": {
+    "message": "Lurkloot आपके लिए Kick की दैनिक चुनौतियों के इनाम क्लेम कर सकता है। इसे यहाँ चालू या बंद करें।"
+  },
+  "tourActivityTitle": {
+    "message": "Lurkloot ने क्या किया"
+  },
+  "tourActivityBody": {
+    "message": "गतिविधि में हर क्लेम, चैनल स्विच और पूरा हुआ कैंपेन दर्ज होता है, ताकि आप देख सकें कि आपके बाहर रहते समय क्या हुआ।"
+  },
+  "tourSettingsTitle": {
+    "message": "उपयोगी सेटिंग्स"
+  },
+  "tourSettingsBody": {
+    "message": "Lurkloot बहुत कॉन्फ़िगर करने योग्य है और 17 भाषाओं में उपलब्ध है। किसी खास सेटिंग को ढूँढने के लिए सर्च बार का उपयोग करें। यहीं से आप Lurkloot को रीसेट भी कर सकते हैं, या अपनी सेटिंग्स निर्यात और आयात करके उन्हें कंप्यूटरों और ब्राउज़रों के बीच साझा कर सकते हैं।"
+  },
+  "tourDoneTitle": {
+    "message": "तैयार हैं! चलिए ये drops फ़ार्म करते हैं!"
+  },
+  "tourDoneBody": {
+    "message": "इस ब्राउज़र में Twitch या Kick की आधिकारिक वेबसाइट पर साइन इन करें। Lurkloot कभी आपके क्रेडेंशियल नहीं माँगता। फिर वह प्लेटफ़ॉर्म चालू करें जिसे आप फ़ार्म करना चाहते हैं (या दोनों)।"
+  },
+  "tourFinish": {
+    "message": "चलो शुरू करें!"
+  },
+  "noCampaigns": {
+    "message": "अभी कोई अभियान नहीं मिला।"
+  },
+  "campaignSearchPlaceholder": {
+    "message": "अभियान खोजें…"
+  },
+  "campaignSearchNoResults": {
+    "message": "कोई अभियान “$1” से मेल नहीं खाता।"
+  },
+  "closeSearch": {
+    "message": "खोज बंद करें"
+  },
+  "search": {
+    "message": "खोजें"
+  },
+  "noActivity": {
+    "message": "अभी कोई गतिविधि रिकॉर्ड नहीं हुई। जाँच चलाने के लिए रीफ़्रेश दबाएँ।"
+  },
+  "noDiagnostics": {
+    "message": "अभी कोई डायग्नोस्टिक रिकॉर्ड नहीं हुआ। एक्सटेंशन के काम करते ही ये दिखेंगे।"
+  },
+  "searchDiagnostics": {
+    "message": "डायग्नोस्टिक खोजें"
+  },
+  "noDiagnosticsMatch": {
+    "message": "\"$1\" से मेल खाने वाला कोई डायग्नोस्टिक नहीं है।"
+  },
+  "platformActivity": {
+    "message": "$1 गतिविधि"
+  },
+  "platformDiagnostics": {
+    "message": "$1 डायग्नोस्टिक"
+  },
+  "lastCheck": {
+    "message": "अंतिम जाँच $1"
+  },
+  "noChecksYet": {
+    "message": "अभी कोई जाँच नहीं"
+  },
+  "debug": {
+    "message": "डीबग"
+  },
+  "info": {
+    "message": "जानकारी"
+  },
+  "warn": {
+    "message": "चेतावनी"
+  },
+  "error": {
+    "message": "त्रुटि"
+  },
+  "notLinked": {
+    "message": "लिंक नहीं"
+  },
+  "subscriptionCampaigns": {
+    "message": "सदस्यता अभियान"
+  },
+  "subscriptionRequired": {
+    "message": "सदस्यता आवश्यक है"
+  },
+  "subscriptionRewards": {
+    "message": "सदस्यता पुरस्कार"
+  },
+  "qualifyingSubscriptionsRequired": {
+    "message": "योग्य सदस्यताओं की आवश्यक संख्या: $1"
+  },
+  "subscriptionProgressUnknown": {
+    "message": "प्रगति उपलब्ध नहीं है"
+  },
+  "rewardBadge": {
+    "message": "बैज"
+  },
+  "rewardBadgeNamed": {
+    "message": "बैज: $1"
+  },
+  "rewardAlsoWatch": {
+    "message": "साथ में $1 देखना"
+  },
+  "rewardClaimable": {
+    "message": "क्लेम के लिए तैयार"
+  },
+  "notEarnableByWatching": {
+    "message": "देखकर अर्जित नहीं किया जा सकता"
+  },
+  "subscribedRefresh": {
+    "message": "मैंने सदस्यता ले ली है — स्थिति रीफ़्रेश करें"
+  },
+  "subscriptionMarkSubscribed": {
+    "message": "सदस्यता ली गई के रूप में चिह्नित करें"
+  },
+  "subscriptionMarkedSubscribed": {
+    "message": "सदस्यता ली गई के रूप में चिह्नित"
+  },
+  "subscriptionMarkUndo": {
+    "message": "पूर्ववत करें"
+  },
+  "waitingForSubscription": {
+    "message": "योग्य सदस्यता की प्रतीक्षा है"
+  },
+  "actionRequired": {
+    "message": "कार्रवाई आवश्यक है"
+  },
+  "earned": {
+    "message": "अर्जित"
+  },
+  "linkAccount": {
+    "message": "अपना खाता लिंक करें"
+  },
+  "externalGameAccountRequired": {
+    "message": "बाहरी गेम खाता आवश्यक है"
+  },
+  "linkExternalGameAccount": {
+    "message": "बाहरी गेम खाता लिंक करें"
+  },
+  "viewDropPage": {
+    "message": "ड्रॉप पेज देखें"
+  },
+  "campaignDropDetails": {
+    "message": "ड्रॉप विवरण"
+  },
+  "campaignCategoryDrops": {
+    "message": "श्रेणी ड्रॉप"
+  },
+  "upcoming": {
+    "message": "आगामी"
+  },
+  "expired": {
+    "message": "समाप्त"
+  },
+  "excluded": {
+    "message": "हटाया गया"
+  },
+  "finished": {
+    "message": "पूर्ण"
+  },
+  "completedCampaigns": {
+    "message": "पूर्ण"
+  },
+  "upcomingPill": {
+    "message": "आगामी"
+  },
+  "expiredPill": {
+    "message": "समाप्त"
+  },
+  "complete": {
+    "message": "पूर्ण"
+  },
+  "startsIn": {
+    "message": "$1 में शुरू"
+  },
+  "endsIn": {
+    "message": "$1 में समाप्त"
+  },
+  "watchToGo": {
+    "message": "$1 देखना बाकी"
+  },
+  "left": {
+    "message": "बाकी"
+  },
+  "campaignFactWatchTime": {
+    "message": "देखने का समय"
+  },
+  "watchTimeLeftValue": {
+    "message": "$1 शेष"
+  },
+  "watchTimeNeeded": {
+    "message": "$1 चाहिए"
+  },
+  "watchTimeOfTotal": {
+    "message": "कुल $1 में से"
+  },
+  "done": {
+    "message": "हो गया"
+  },
+  "rewards": {
+    "message": "इनाम"
+  },
+  "allChannels": {
+    "message": "सभी चैनल"
+  },
+  "includeInFarming": {
+    "message": "फ़ार्मिंग में शामिल करें"
+  },
+  "excludeFromFarming": {
+    "message": "फ़ार्मिंग से हटाएँ"
+  },
+  "noWatchlist": {
+    "message": "वॉचलिस्ट में कोई चैनल कॉन्फ़िगर नहीं है।"
+  },
+  "channelPlaceholder": {
+    "message": "चैनल"
+  },
+  "add": {
+    "message": "जोड़ें"
+  },
+  "addChannel": {
+    "message": "चैनल जोड़ें"
+  },
+  "watchlistChannel": {
+    "message": "ऑफ़लाइन"
+  },
+  "live": {
+    "message": "लाइव"
+  },
+  "viewerCount": {
+    "message": "$1 दर्शक"
+  },
+  "settingsGeneralTitle": {
+    "message": "सामान्य सेटिंग्स"
+  },
+  "settingsGeneralDescription": {
+    "message": "भाषा, स्टार्टअप और पॉप-अप व्यवहार।"
+  },
+  "settingsGroupAppearance": {
+    "message": "रूप और व्यवहार"
+  },
+  "pauseManualTitle": {
+    "message": "मैन्युअल देखने पर रोकें"
+  },
+  "pauseManualDescription": {
+    "message": "जब आपके पास स्ट्रीम खुली हो और आप खुद देख रहे हों तो फ़ार्मिंग रोकें।"
+  },
+  "autoStartTitle": {
+    "message": "लॉन्च पर ऑटो-स्टार्ट"
+  },
+  "autoStartDescription": {
+    "message": "एक्सटेंशन लोड होते ही फ़ार्मिंग शुरू करें।"
+  },
+  "notificationsTitle": {
+    "message": "सूचनाएँ"
+  },
+  "notificationsDescription": {
+    "message": "रिवॉर्ड तैयार होने या अभियान समाप्त होने पर अलर्ट।"
+  },
+  "settingsGroupNotifications": {
+    "message": "सूचनाएँ"
+  },
+  "rewardEarnedTitle": {
+    "message": "इनाम मिला"
+  },
+  "rewardEarnedDescription": {
+    "message": "जब drop इनाम क्लेम किया जा सके तो सूचित करें।"
+  },
+  "noDropsLeftTitle": {
+    "message": "कोई Drops बाकी नहीं"
+  },
+  "noDropsLeftDescription": {
+    "message": "सभी सक्रिय कैंपेन समाप्त होने पर सूचित करें।"
+  },
+  "dropsSettingsTitle": {
+    "message": "Drops"
+  },
+  "dropsSettingsDescription": {
+    "message": "क्लेम करना, पात्रता, प्राथमिकताएँ और अभियान दृश्यता।"
+  },
+  "settingsGroupDrops": {
+    "message": "Drops"
+  },
+  "autoClaimTitle": {
+    "message": "Drops अपने आप क्लेम करें"
+  },
+  "autoClaimDescription": {
+    "message": "मिले हुए इनाम उपलब्ध होने पर अपने आप क्लेम करें।"
+  },
+  "campaignPriorityTitle": {
+    "message": "कैंपेन प्राथमिकता"
+  },
+  "campaignPriorityDescription": {
+    "message": "क़तार के उन कैंपेन का क्रम तय करता है जो पिन नहीं किए गए हैं और किसी पसंदीदा गेम के नहीं हैं। आप इसे क़तार में “फिर इसके अनुसार” विभाजक से भी बदल सकते हैं।"
+  },
+  "endingSoonest": {
+    "message": "सबसे पहले समाप्त"
+  },
+  "lowAvailabilityFirst": {
+    "message": "कम उपलब्धता पहले"
+  },
+  "watchlistSettingsTitle": {
+    "message": "वॉचलिस्ट"
+  },
+  "watchlistSettingsDescription": {
+    "message": "साझा फ़ॉलबैक वॉचलिस्ट व्यवहार।"
+  },
+  "preferKnownChannelsTitle": {
+    "message": "फ़ॉलो किए गए और वॉचलिस्ट चैनलों को प्राथमिकता दें"
+  },
+  "preferKnownChannelsDescription": {
+    "message": "जब कोई drop कई चैनलों पर उपलब्ध हो, तो किसी अनजान चैनल के बजाय ऐसा चैनल चुनता है जिसे आप फ़ॉलो करते हैं या जो आपकी वॉचलिस्ट में है।"
+  },
+  "platformSettingsTitle": {
+    "message": "प्लेटफ़ॉर्म सेटिंग्स"
+  },
+  "farmingTabsTitle": {
+    "message": "फ़ार्मिंग टैब"
+  },
+  "farmingTabsDescription": {
+    "message": "वीडियो-टैब फ़ार्मिंग के नियंत्रण। टैबलेस लो-रिसोर्स मोड में टैब-विशिष्ट नियंत्रण अक्षम रहते हैं।"
+  },
+  "settingsGroupFarmingTabs": {
+    "message": "फ़ार्मिंग टैब"
+  },
+  "tablessTitle": {
+    "message": "टैबलेस लो-रिसोर्स मोड"
+  },
+  "tablessDescription": {
+    "message": "वीडियो टैब के बजाय हल्के watch signals से फ़ार्म करें। Twitch watch heartbeats उपयोग करता है; Kick viewer connection उपयोग करता है। कमाई रुकने पर अपने आप टैब पर लौटता है।"
+  },
+  "tablessFallbackFailureLimitTitle": {
+    "message": "टैबलेस फ़ॉलबैक सीमा"
+  },
+  "tablessFallbackFailureLimitDescription": {
+    "message": "लगातार इतनी टैबलेस वॉच सिग्नल विफलताओं के बाद वीडियो टैब खोलें।"
+  },
+  "tablessFallbackFailureLimitDisabledReason": {
+    "message": "यह सेटिंग बदलने के लिए कम-संसाधन टैबलेस मोड चालू करें।"
+  },
+  "failuresSuffix": {
+    "message": "विफलताएँ"
+  },
+  "kickPageContextRecoverySuccessesTitle": {
+    "message": "Kick फ़ॉलबैक पेज रिकवरी"
+  },
+  "kickPageContextRecoverySuccessesDescription": {
+    "message": "इतने सफल रीफ़्रेश चक्रों के बाद एक्सटेंशन द्वारा खोला गया Kick फ़ॉलबैक पेज बंद करें।"
+  },
+  "kickPageContextRecoverySuccessesDisabledReason": {
+    "message": "यह सेटिंग बदलने के लिए Kick चालू करें।"
+  },
+  "cyclesSuffix": {
+    "message": "चक्र"
+  },
+  "autoCloseTabsTitle": {
+    "message": "फ़ार्मिंग टैब अपने आप बंद करें"
+  },
+  "autoCloseTabsDescription": {
+    "message": "एक्सटेंशन idle होने पर अपने आप बंद करें, जब कोई drops या streamers न हों।"
+  },
+  "muteTabsTitle": {
+    "message": "फ़ार्मिंग टैब म्यूट करें"
+  },
+  "muteTabsDescription": {
+    "message": "फ़ार्मिंग के दौरान Drops और वॉचलिस्ट वाले टैब म्यूट रखें।"
+  },
+  "keepVideosUnmutedTitle": {
+    "message": "फ़ार्मिंग वीडियो अनम्यूट रखें"
+  },
+  "keepVideosUnmutedDescription": {
+    "message": "ब्राउज़र टैब म्यूट होने पर भी पेज वीडियो प्लेयर अनम्यूट रखता है।"
+  },
+  "tablessDisabledReason": {
+    "message": "टैबलेस लो-रिसोर्स मोड सक्षम होने पर अक्षम।"
+  },
+  "adFocusTitle": {
+    "message": "विज्ञापनों के दौरान टैब फ़ोकस करें"
+  },
+  "adFocusDescription": {
+    "message": "बैकग्राउंड टैब में विज्ञापन countdown रुक जाते हैं। विज्ञापन के दौरान फ़ार्मिंग टैब को थोड़ी देर फ़ोकस कर फिर पिछला टैब लौटाता है।"
+  },
+  "off": {
+    "message": "बंद"
+  },
+  "tabOnly": {
+    "message": "केवल टैब"
+  },
+  "tabAndWindow": {
+    "message": "टैब + विंडो"
+  },
+  "advancedTitle": {
+    "message": "उन्नत"
+  },
+  "advancedDescription": {
+    "message": "इन्हें तभी बदलें जब आप जानते हों: ये low-level scheduler और logging नियंत्रित करते हैं।"
+  },
+  "settingsGroupAdvanced": {
+    "message": "उन्नत"
+  },
+  "settingsGroupPlatformAdvanced": {
+    "message": "उन्नत और संगतता"
+  },
+  "twitchSectionDescription": {
+    "message": "स्रोतों की प्राथमिकता, चैनल पॉइंट्स, श्रेणियाँ, बाहर किए गए चैनल और Twitch अनुकूलता।"
+  },
+  "kickSectionDescription": {
+    "message": "स्रोतों की प्राथमिकता, दैनिक चुनौतियाँ, श्रेणियाँ, बाहर किए गए चैनल और Kick अनुकूलता।"
+  },
+  "twitchAdvancedDescription": {
+    "message": "अभियान उपलब्धता, साथ ही Lurkloot द्वारा उपयोग किए जाने वाले हार्टबीट और इन्वेंटरी ट्रांसपोर्ट। इन्हें तभी बदलें जब Twitch काम करना बंद कर दे।"
+  },
+  "kickAdvancedDescription": {
+    "message": "Lurkloot, Kick के क्लेम लिंक कैसे खोलता है और उसके पीछे का व्यवहार प्रोफ़ाइल। इन्हें तभी बदलें जब Kick काम करना बंद कर दे।"
+  },
+  "schedulerIntervalTitle": {
+    "message": "शेड्यूलर अंतराल"
+  },
+  "schedulerIntervalDescription": {
+    "message": "कैंपेन और streamer स्थिति कितनी बार refresh होती है।"
+  },
+  "postClaimHandoffTitle": {
+    "message": "तेज़ इनाम हैंडऑफ़"
+  },
+  "postClaimHandoffDescription": {
+    "message": "ड्रॉप क्लेम करने के बाद, अगले निर्धारित चक्र की प्रतीक्षा करने के बजाय अभियान के अगले इनाम की थोड़ी देर जाँच करें। केवल Twitch।"
+  },
+  "postClaimHandoffIntervalTitle": {
+    "message": "हैंडऑफ़ जाँच अंतराल"
+  },
+  "postClaimHandoffIntervalDescription": {
+    "message": "अगले इनाम की जाँच के बीच कितनी देर प्रतीक्षा करनी है।"
+  },
+  "postClaimHandoffMaxTitle": {
+    "message": "हैंडऑफ़ समय सीमा"
+  },
+  "postClaimHandoffMaxDescription": {
+    "message": "इतने समय बाद छोड़ दें और नियमित शेड्यूल पर लौट आएँ।"
+  },
+  "secondsSuffix": {
+    "message": "सेक"
+  },
+  "deadlineSafetyMarginTitle": {
+    "message": "समय-सीमा सुरक्षा मार्जिन"
+  },
+  "deadlineSafetyMarginDescription": {
+    "message": "इनाम फ़ार्म करने से पहले आवश्यक अतिरिक्त मिनट।"
+  },
+  "deadlineSafetyMarginDisabledReason": {
+    "message": "सुरक्षा मार्जिन बदलने के लिए समय-सीमा फ़िल्टर सक्षम करें।"
+  },
+  "skipUnfinishableRewardsTitle": {
+    "message": "पूरा न हो सकने वाले इनाम छोड़ें"
+  },
+  "skipUnfinishableRewardsDescription": {
+    "message": "जब बचा हुआ देखने का समय समय-सीमा से अधिक हो तो इनाम फ़ार्म न करें।"
+  },
+  "minutesSuffix": {
+    "message": "मिनट"
+  },
+  "insufficientTimeRemaining": {
+    "message": "पर्याप्त समय शेष नहीं"
+  },
+  "campaignRejectionExcluded": {
+    "message": "इस कैंपेन को फ़ार्मिंग से बाहर रखा गया है।"
+  },
+  "campaignRejectionUpcoming": {
+    "message": "यह कैंपेन अभी शुरू नहीं हुआ है।"
+  },
+  "campaignRejectionExpired": {
+    "message": "यह कैंपेन समाप्त हो गया है।"
+  },
+  "campaignRejectionCompleted": {
+    "message": "इस कैंपेन के सभी रिवॉर्ड पूरे हो चुके हैं।"
+  },
+  "campaignRejectionUnlinkedDisabled": {
+    "message": "बिना लिंक किए खाते वाले कैंपेन छोड़ने पर सेट हैं।"
+  },
+  "campaignRejectionTwitchLinkRequired": {
+    "message": "इस Twitch कैंपेन के लिए खाता लिंक करना आवश्यक है।"
+  },
+  "campaignRejectionCategoryFiltered": {
+    "message": "यह कैंपेन चुनी गई कैटेगरी से मेल नहीं खाता।"
+  },
+  "campaignRejectionCategoryBlocked": {
+    "message": "यह गेम ब्लॉक है, इसलिए इसके कैंपेन कभी फ़ार्म नहीं होते।"
+  },
+  "campaignRejectionNotPinned": {
+    "message": "इसके क़तार-समूह में कोई रिवॉर्ड प्रकार फ़ार्म नहीं होता। फ़ार्म करने के लिए इसे पिन करें।"
+  },
+  "campaignRejectionGroupOff": {
+    "message": "इसके क़तार-समूह में कोई रिवॉर्ड प्रकार फ़ार्म नहीं होता।"
+  },
+  "campaignRejectionRewardKind": {
+    "message": "यहाँ आपके चुने रिवॉर्ड प्रकार ($1) से कुछ भी मेल नहीं खाता।"
+  },
+  "campaignRejectionSubscriptionSkipped": {
+    "message": "इसके रिवॉर्ड के लिए सदस्यता चाहिए, और आपने वे छोड़ने के लिए चुने हैं।"
+  },
+  "campaignRejectionSubscriptionOnly": {
+    "message": "इसमें कोई सदस्यता रिवॉर्ड नहीं है, और आप केवल वही फ़ार्म कर रहे हैं।"
+  },
+  "campaignRejectionRewardTypesObtained": {
+    "message": "आपके फ़ार्म किए जाने वाले प्रकारों के इसके इनाम मिल चुके हैं।"
+  },
+  "campaignRejectionNoRewards": {
+    "message": "इस कैंपेन में फ़ार्म करने योग्य रिवॉर्ड नहीं हैं।"
+  },
+  "campaignRejectionNoUnclaimedRewards": {
+    "message": "इस कैंपेन में बिना क्लेम किए रिवॉर्ड नहीं हैं।"
+  },
+  "campaignRejectionPrerequisites": {
+    "message": "$1 पहले के रिवॉर्ड या आवश्यकता की प्रतीक्षा कर रहा है।"
+  },
+  "campaignRejectionRewardNotStarted": {
+    "message": "$1 अभी उपलब्ध नहीं है।"
+  },
+  "campaignRejectionRewardWindowEnded": {
+    "message": "$1 अब उपलब्ध नहीं है।"
+  },
+  "campaignRejectionInsufficientTime": {
+    "message": "$1 समय सीमा से पहले पूरा नहीं हो सकता।"
+  },
+  "campaignRejectionSubscriptionRequired": {
+    "message": "$1 के लिए योग्य सब्सक्रिप्शन चाहिए।"
+  },
+  "campaignRejectionActionRequired": {
+    "message": "$1 के लिए देखने के अलावा दूसरी कार्रवाई चाहिए।"
+  },
+  "campaignRejectionThen": {
+    "message": "उसके बाद: $1"
+  },
+  "campaignRejectionNoFarmableReward": {
+    "message": "इस कैंपेन का कोई रिवॉर्ड अभी फ़ार्म नहीं किया जा सकता।"
+  },
+  "automationSectionTitle": {
+    "message": "ऑटोमेशन"
+  },
+  "farmOnPlatform": {
+    "message": "$1 पर drops फ़ार्म करें और वॉचलिस्ट देखें।"
+  },
+  "enabled": {
+    "message": "सक्षम"
+  },
+  "watchlistEditHint": {
+    "message": "$1 चुनने के बाद वॉचलिस्ट टैब से संपादित करें।"
+  },
+  "autoClaimChannelPointsTitle": {
+    "message": "चैनल पॉइंट अपने आप क्लेम करें"
+  },
+  "autoClaimChannelPointsDescription": {
+    "message": "इस प्लेटफ़ॉर्म पर फ़ार्म करते समय चैनल-पॉइंट बोनस अपने आप क्लेम करें।"
+  },
+  "channelPointsPushClaimTitle": {
+    "message": "लाइव इवेंट से चैनल पॉइंट क्लेम करें"
+  },
+  "channelPointsPushClaimDescription": {
+    "message": "जैसे ही Twitch बोनस उपलब्ध कराए, उसे क्लेम करें। बंद करने पर जाँच केवल एक बार प्रति मिनट होगी।"
+  },
+  "alwaysEnterChatTitle": {
+    "message": "हमेशा चैनल चैट में शामिल हों"
+  },
+  "alwaysEnterChatDescription": {
+    "message": "देखे जा रहे हर चैनल की चैट में शामिल हों। स्ट्रीमर और मॉडरेटर आपको चैट की दर्शक सूची में देख सकते हैं। कोई संदेश कभी नहीं भेजा जाता।"
+  },
+  "chatPresenceJoined": {
+    "message": "चैट में"
+  },
+  "chatPresenceJoining": {
+    "message": "चैट में शामिल हो रहे हैं…"
+  },
+  "chatPresenceUnavailable": {
+    "message": "चैट उपलब्ध नहीं"
+  },
+  "chatPresenceBlockedAuth": {
+    "message": "चैट उपलब्ध नहीं: Twitch में फिर से साइन इन करें"
+  },
+  "strictCampaignAvailabilityTitle": {
+    "message": "सख्त अभियान उपलब्धता"
+  },
+  "strictCampaignAvailabilityDescription": {
+    "message": "किसी अभियान को केवल उन चैनलों पर फ़ार्म करें जिनके लिए Twitch उसे सूचीबद्ध करता है। Twitch अक्सर फ़ार्म करने योग्य अभियान छोड़ देता है, जिससे कुछ ड्रॉप्स अनफ़ार्म रह सकते हैं।"
+  },
+  "watchStreakBudgetTitle": {
+    "message": "वॉच स्ट्रीक बजट"
+  },
+  "watchStreakBudgetDescription": {
+    "message": "Twitch ने स्ट्रीक की पुष्टि न की हो तो LurkLoot आगे बढ़ने से पहले स्ट्रीक वाली पंक्ति कितनी देर देखेगा।"
+  },
+  "watchStreakRetryCooldownTitle": {
+    "message": "वॉच स्ट्रीक पुनः प्रयास विलंब"
+  },
+  "watchStreakRetryCooldownDescription": {
+    "message": "वीडियो न चलने पर स्ट्रीक वाली पंक्ति फिर से कोशिश करने से पहले कितनी देर रुकेगी।"
+  },
+  "watchStreakMaxRoundsTitle": {
+    "message": "वॉच स्ट्रीक प्रयास"
+  },
+  "watchStreakMaxRoundsDescription": {
+    "message": "वीडियो न चलने पर स्ट्रीक वाली पंक्ति कितनी बार आज़माई जाए, उसके बाद उसे “देख नहीं सके” दिखाया जाएगा।"
+  },
+  "roundsSuffix": {
+    "message": "बार"
+  },
+  "autoClaimChallengesTitle": {
+    "message": "दैनिक चैलेंज अपने आप क्लेम करें"
+  },
+  "autoClaimChallengesDescription": {
+    "message": "देखने के समय का लक्ष्य पूरा होते ही Kick का दैनिक चैलेंज इनाम प्राप्त करें।"
+  },
+  "settingsGroupExcludedChannels": {
+    "message": "हटाए गए चैनल"
+  },
+  "excludedChannelsTitle": {
+    "message": "हटाए गए drop चैनल"
+  },
+  "excludedChannelsDescription": {
+    "message": "कैंपेन फ़ार्मिंग इन streamers को छोड़ेगी।"
+  },
+  "excludedChannelsEmpty": {
+    "message": "कोई हटाया गया drop चैनल नहीं।"
+  },
+  "settingsGroupCategories": {
+    "message": "श्रेणियाँ"
+  },
+  "categoryModeTitle": {
+    "message": "श्रेणी फ़िल्टर"
+  },
+  "categoryModeDescription": {
+    "message": "$1 की सभी श्रेणियाँ फ़ार्म करें, केवल चयनित श्रेणियाँ शामिल करें, या उन्हें बाहर रखें।"
+  },
+  "categoryModeAll": {
+    "message": "सभी श्रेणियाँ"
+  },
+  "categoryModeInclude": {
+    "message": "केवल चयनित"
+  },
+  "includeCategoriesInstruction": {
+    "message": "$1 पर केवल ये श्रेणियाँ फ़ार्म की जाती हैं।"
+  },
+  "categoriesToFarm": {
+    "message": "फ़ार्म करने की श्रेणियाँ"
+  },
+  "noCategoriesSelected": {
+    "message": "कोई श्रेणी चयनित नहीं: $1 पर कुछ फ़ार्म नहीं होगा। नीचे श्रेणियाँ जोड़ें।"
+  },
+  "hasActiveDrops": {
+    "message": "सक्रिय drops हैं"
+  },
+  "otherCategories": {
+    "message": "अन्य श्रेणियाँ"
+  },
+  "searchCategories": {
+    "message": "$1 श्रेणियाँ खोजें"
+  },
+  "searching": {
+    "message": "खोज रहा है…"
+  },
+  "noCategoriesFound": {
+    "message": "कोई श्रेणी नहीं मिली।"
+  },
+  "alreadyAdded": {
+    "message": "पहले से जोड़ा गया।"
+  },
+  "activityLogLevelsTitle": {
+    "message": "गतिविधि लॉग स्तर"
+  },
+  "activityLogLevelsDescription": {
+    "message": "गतिविधि लॉग में कौन से स्तर रिकॉर्ड हों चुनें। त्रुटियाँ हमेशा रखी जाती हैं।"
+  },
+  "rewardFilterTitle": {
+    "message": "फ़ार्म करने वाले रिवॉर्ड"
+  },
+  "rewardFilterTitleCustomized": {
+    "message": "फ़ार्म करने वाले रिवॉर्ड (बदले गए)"
+  },
+  "rewardGridTickAll": {
+    "message": "$1 के लिए सभी चुनें"
+  },
+  "rewardGridUntickAll": {
+    "message": "$1 के लिए सभी हटाएँ"
+  },
+  "rewardFilterDescription": {
+    "message": "$1 पर Lurkloot किन रिवॉर्ड को फ़ार्म करता है। क़तार के फ़िल्टर मेनू में भी यही सेटिंग बदलती है।"
+  },
+  "rewardKindsTitle": {
+    "message": "रिवॉर्ड के प्रकार"
+  },
+  "rewardKindsDescription": {
+    "message": "रिवॉर्ड का कोई भी हिस्सा मेल खाए, तो वह फ़ार्म किया जाता है।"
+  },
+  "rewardKindsGroupsDescription": {
+    "message": "चुनें कि कतार का हर हिस्सा किन रिवॉर्ड प्रकारों को फ़ार्म करेगा।"
+  },
+  "rewardGroupPinned": {
+    "message": "पिन किए गए कैंपेन"
+  },
+  "rewardGroupFavourite": {
+    "message": "पसंदीदा गेम"
+  },
+  "rewardGroupOther": {
+    "message": "अन्य कैंपेन"
+  },
+  "rewardKindForGroup": {
+    "message": "$1 के लिए $2"
+  },
+  "rewardKindItem": {
+    "message": "इन-गेम आइटम"
+  },
+  "rewardKindBadge": {
+    "message": "बैज"
+  },
+  "rewardKindEmote": {
+    "message": "इमोट"
+  },
+  "subscriptionRewardsTitle": {
+    "message": "सदस्यता रिवॉर्ड"
+  },
+  "subscriptionRewardsDescription": {
+    "message": "वे रिवॉर्ड जिनके लिए चैनल की सदस्यता चाहिए।"
+  },
+  "subscriptionModeInclude": {
+    "message": "शामिल"
+  },
+  "subscriptionModeSkip": {
+    "message": "छोड़ें"
+  },
+  "subscriptionModeOnly": {
+    "message": "केवल"
+  },
+  "subscriptionModeIncludeHint": {
+    "message": "सदस्यता वाले रिवॉर्ड बाकी रिवॉर्ड के साथ फ़ार्म किए जाते हैं।"
+  },
+  "subscriptionModeSkipHint": {
+    "message": "जिन रिवॉर्ड के लिए सदस्यता चाहिए, वे फ़ार्म नहीं किए जाते।"
+  },
+  "subscriptionModeOnlyHint": {
+    "message": "केवल वे रिवॉर्ड फ़ार्म किए जाते हैं जिनके लिए सदस्यता चाहिए।"
+  },
+  "unlinkedCampaignsTitle": {
+    "message": "बिना लिंक किए खाते वाले कैंपेन"
+  },
+  "unlinkedCampaignsDescription": {
+    "message": "जिन कैंपेन के लिए आपको गेम खाता लिंक करना होता है, उन्हें फ़ार्म करें, छोड़ें या सबसे आख़िर में फ़ार्म करें। पुरस्कार का दावा करने से पहले प्लेटफ़ॉर्म की शर्तों के तहत लिंक करना अब भी ज़रूरी हो सकता है।"
+  },
+  "unlinkedModeInclude": {
+    "message": "शामिल"
+  },
+  "unlinkedModeSkip": {
+    "message": "छोड़ें"
+  },
+  "unlinkedModeLast": {
+    "message": "आख़िर में फ़ार्म"
+  },
+  "unlinkedModeIncludeHint": {
+    "message": "बाकी के साथ फ़ार्म किए जाते हैं। उनके रिवॉर्ड पाने के लिए खाता लिंक करें।"
+  },
+  "unlinkedModeSkipHint": {
+    "message": "पिन होने पर भी कभी फ़ार्म नहीं किए जाते।"
+  },
+  "unlinkedModeLastHint": {
+    "message": "केवल तभी फ़ार्म किए जाते हैं जब कोई लिंक्ड कैंपेन फ़ार्म न हो सके। पिन किए गए कैंपेन और पसंदीदा गेम अपनी जगह बनाए रखते हैं।"
+  },
+  "queueGroupUnlinked": {
+    "message": "बिना लिंक · आख़िर में फ़ार्म"
+  },
+  "rankReasonUnlinked": {
+    "message": "खाता लिंक नहीं है"
+  },
+  "queueFixFarmLast": {
+    "message": "आख़िर में फ़ार्म"
+  },
+  "rewardFilterReset": {
+    "message": "सभी रिवॉर्ड पर वापस जाएँ"
+  },
+  "forgetExcludedTitle": {
+    "message": "हटाए गए कैंपेन भूलें"
+  },
+  "forgetExcludedDescription": {
+    "message": "फ़ार्मिंग से हटाए गए सभी कैंपेन साफ़ करें।"
+  },
+  "forget": {
+    "message": "भूलें"
+  },
+  "unknownGame": {
+    "message": "अज्ञात गेम"
+  },
+  "noCategory": {
+    "message": "कोई श्रेणी नहीं"
+  },
+  "dropsCampaign": {
+    "message": "Drops कैंपेन"
+  },
+  "later": {
+    "message": "बाद में"
+  },
+  "ended": {
+    "message": "समाप्त"
+  },
+  "notificationRewardClaimed": {
+    "message": "इनाम क्लेम किया गया"
+  },
+  "notificationRewardEarned": {
+    "message": "इनाम मिला"
+  },
+  "notificationNoDropsLeft": {
+    "message": "कोई ड्रॉप बाकी नहीं"
+  },
+  "notificationRewardFromCampaign": {
+    "message": "$2 से $1"
+  },
+  "notificationChallengeClaimed": {
+    "message": "चैलेंज इनाम क्लेम किया गया"
+  },
+  "notificationChallengeReward": {
+    "message": "आपने अपने $2 चैलेंज से $1 कार्ड जीता।"
+  },
+  "notificationNoDropsLeftMessage": {
+    "message": "$1 पर फ़ार्म करने योग्य drops नहीं हैं。"
+  },
+  "screenshotHeroEyebrow": {
+    "message": "Twitch + Kick"
+  },
+  "screenshotHeroHeadline": {
+    "message": "कुछ और करते रहो, drops खुद फार्म हों।"
+  },
+  "screenshotHeroSubcopy": {
+    "message": "जिस सेशन में तुम पहले से लॉग इन हो, वहीं से ऑटो-क्लेम। पासवर्ड नहीं।"
+  },
+  "screenshotExtrasEyebrow": {
+    "message": "कैंपेन से आगे"
+  },
+  "screenshotExtrasHeadline": {
+    "message": "सिर्फ़ drops नहीं।"
+  },
+  "screenshotExtrasSubcopy": {
+    "message": "चैनल पॉइंट्स, Kick चैलेंज और 2-मिनट ड्रॉप्स भी तुम्हारे लिए क्लेम। जब फार्म करने को कुछ न हो, वॉचलिस्ट।"
+  },
+  "screenshotExtrasPointsName": {
+    "message": "चैनल पॉइंट्स"
+  },
+  "screenshotExtrasPointsMeta": {
+    "message": "Twitch · तुम्हारे लिए भी क्लेम"
+  },
+  "screenshotExtrasChallengesName": {
+    "message": "डेली चैलेंज"
+  },
+  "screenshotExtrasChallengesMeta": {
+    "message": "Kick · तुम्हारे लिए भी क्लेम"
+  },
+  "screenshotExtrasWatchlistName": {
+    "message": "वॉचलिस्ट"
+  },
+  "screenshotExtrasWatchlistMeta": {
+    "message": "कैंपेन के बीच तुम्हारे स्ट्रीमर देखे जाते हैं"
+  },
+  "screenshotExtrasFlashName": {
+    "message": "2-मिनट ड्रॉप्स"
+  },
+  "screenshotExtrasFlashMeta": {
+    "message": "Kick · जैसे ही आएं"
+  },
+  "screenshotEasyEyebrow": {
+    "message": "आसान"
+  },
+  "screenshotEasyHeadline": {
+    "message": "इतना आसान।"
+  },
+  "screenshotEasyInstallTitle": {
+    "message": "इंस्टॉल"
+  },
+  "screenshotEasyInstallSub": {
+    "message": "Chrome Web Store. कोई अकाउंट नहीं."
+  },
+  "screenshotEasyPinTitle": {
+    "message": "पिन करो"
+  },
+  "screenshotEasyPinSub": {
+    "message": "पॉपअप एक क्लिक पर।"
+  },
+  "screenshotEasyEnableTitle": {
+    "message": "प्लेटफ़ॉर्म चालू करो"
+  },
+  "screenshotEasyEnableSub": {
+    "message": "Twitch, Kick, या दोनों."
+  },
+  "screenshotEasyProfitTitle": {
+    "message": "फार्म शुरू"
+  },
+  "screenshotEasyProfitSub": {
+    "message": "यह फार्म करे, तुम और काम करो।"
+  },
+  "screenshotSettingsEyebrow": {
+    "message": "तुम्हारे नियम"
+  },
+  "screenshotSettingsHeadline": {
+    "message": "जैसा चाहो वैसा फार्म।"
+  },
+  "screenshotSettingsSubcopy": {
+    "message": "प्राथमिकता, गेम, टैबलेस मोड, ऑटो-क्लेम — हर प्लेटफ़ॉर्म पर।"
+  },
+  "screenshotUpdatedEyebrow": {
+    "message": "ओपन सोर्स"
+  },
+  "screenshotUpdatedHeadline": {
+    "message": "फीचर भरा। हमेशा अपडेट।"
+  },
+  "screenshotUpdatedSubcopy": {
+    "message": "Twitch और Kick बदलें तो रिलीज़ आती रहें — और सुझाव खुले हैं।"
+  },
+  "screenshotUpdatedBrowsersTitle": {
+    "message": "Chromium-आधारित ब्राउज़र"
+  },
+  "screenshotUpdatedBrowsersSub": {
+    "message": "Chrome Web Store लिस्टिंग। वही एक्सटेंशन।"
+  },
+  "screenshotUpdatedHeadlessTitle": {
+    "message": "CLI"
+  },
+  "screenshotUpdatedHeadlessSub": {
+    "message": "हेडलेस। वही इंजन।"
+  },
+  "screenshotUpdatedDockerTitle": {
+    "message": "Docker"
+  },
+  "screenshotUpdatedDockerSub": {
+    "message": "वही इंजन। कंटेनर में।"
+  },
+  "screenshotUpdatedLicense": {
+    "message": "Apache-2.0"
+  },
+  "autoClaimReady": {
+    "message": "ऑटो-क्लेम तैयार"
+  },
+  "attributionLinks": {
+    "message": "श्रेय लिंक"
+  },
+  "githubAttribution": {
+    "message": "GitHub पर Lurkloot"
+  },
+  "githubAttributionShort": {
+    "message": "GitHub"
+  },
+  "chromeWebStoreAttribution": {
+    "message": "Chrome वेब स्टोर पर Lurkloot"
+  },
+  "chromeWebStoreAttributionShort": {
+    "message": "Chrome"
+  },
+  "siteAttribution": {
+    "message": "Lurkloot वेबसाइट"
+  },
+  "siteAttributionShort": {
+    "message": "वेबसाइट"
+  },
+  "updateNoticeTitle": {
+    "message": "Lurkloot को $1 में अपडेट किया गया"
+  },
+  "updateNoticeBody": {
+    "message": "नई सुविधाएँ और बदलाव देखें।"
+  },
+  "updateNoticeAction": {
+    "message": "बदलाव देखें"
+  },
+  "updateNoticeDismiss": {
+    "message": "अपडेट सूचना हटाएँ"
+  },
+  "rateNudgeTitle": {
+    "message": "Lurkloot पसंद आया?"
+  },
+  "rateNudgeBody": {
+    "message": "Chrome Web Store पर एक छोटी समीक्षा बहुत मदद करती है।"
+  },
+  "rateNudgeBodyFirefox": {
+    "message": "Firefox Add-ons पर एक छोटी समीक्षा बहुत मदद करती है।"
+  },
+  "rateNudgeAction": {
+    "message": "रेटिंग दें"
+  },
+  "rateNudgeDismiss": {
+    "message": "अभी नहीं"
+  },
+  "githubStarNudgeTitle": {
+    "message": "Lurkloot ओपन सोर्स है"
+  },
+  "githubStarNudgeBody": {
+    "message": "अगर यह उपयोगी रहा, तो GitHub पर एक स्टार दूसरों को इसे खोजने में मदद करता है। योगदान स्वागत योग्य हैं, खासकर फीचर्स और अनुवाद।"
+  },
+  "githubStarNudgeAction": {
+    "message": "GitHub पर स्टार दें"
+  },
+  "removeItem": {
+    "message": "$1 हटाएँ"
+  },
+  "cliExportTitle": {
+    "message": "हेडलेस CLI"
+  },
+  "cliExportDescription": {
+    "message": "Lurkloot CLI के साथ किसी सर्वर या Docker में ड्रॉप फ़ार्मिंग चलाएँ, इस ब्राउज़र के लॉग-इन सत्र का उपयोग करते हुए।"
+  },
+  "cliExportHint": {
+    "message": "आपके Twitch और Kick सत्र टोकन निर्यात करता है ताकि CLI का “login --import” उन्हें पुनः उपयोग कर सके। फ़ाइल को निजी रखें — जिसके पास यह होगी वह आपके सत्रों का उपयोग कर सकता है।"
+  },
+  "cliExportConfirm": {
+    "message": "यह आपके Twitch और Kick सत्र टोकन को एक फ़ाइल में डाउनलोड करेगा। उस फ़ाइल वाला कोई भी व्यक्ति उन साइटों पर आपके रूप में कार्य कर सकता है। जारी रखें?"
+  },
+  "cliExportCancel": {
+    "message": "रद्द करें"
+  },
+  "cliExportConfirmButton": {
+    "message": "निर्यात की पुष्टि करें"
+  },
+  "cliExportButton": {
+    "message": "क्रेडेंशियल निर्यात करें"
+  },
+  "settingsExportTitle": {
+    "message": "सेटिंग्स आयात/निर्यात करें"
+  },
+  "settingsExportHint": {
+    "message": "अपनी सेटिंग्स को एक फ़ाइल में सहेजें, या उन्हें किसी अन्य ब्राउज़र पर लोड करें। इसमें कभी भी आपका Twitch या Kick लॉगिन शामिल नहीं होता।"
+  },
+  "settingsExportButton": {
+    "message": "सेटिंग्स निर्यात करें"
+  },
+  "settingsImportButton": {
+    "message": "सेटिंग्स आयात करें"
+  },
+  "settingsImportConfirm": {
+    "message": "यह आपकी वर्तमान सेटिंग्स को चयनित फ़ाइल की सेटिंग्स से बदल देगा। जारी रखें?"
+  },
+  "settingsImportCancel": {
+    "message": "रद्द करें"
+  },
+  "settingsImportConfirmButton": {
+    "message": "फ़ाइल चुनें और आयात करें"
+  },
+  "settingsImportFailed": {
+    "message": "वह फ़ाइल एक मान्य Lurkloot सेटिंग्स निर्यात नहीं है।"
+  },
+  "settingsExportFailed": {
+    "message": "Lurkloot आपकी सेटिंग्स निर्यात नहीं कर सका। फिर से कोशिश करें।"
+  },
+  "factoryResetTitle": {
+    "message": "Lurkloot रीसेट करें"
+  },
+  "factoryResetHint": {
+    "message": "Lurkloot की सभी सेटिंग, फ़ार्मिंग प्रगति और गतिविधि इतिहास मिटाता है। आपके Twitch और Kick खाते साइन इन रहेंगे।"
+  },
+  "factoryResetButton": {
+    "message": "Lurkloot रीसेट करें"
+  },
+  "factoryResetConfirm": {
+    "message": "यह फ़ार्मिंग रोकता है, Lurkloot द्वारा खोले गए टैब बंद करता है और Lurkloot का सारा डेटा स्थायी रूप से मिटाता है। Twitch और Kick साइन इन रहेंगे।"
+  },
+  "factoryResetCancel": {
+    "message": "रद्द करें"
+  },
+  "factoryResetConfirmButton": {
+    "message": "सब कुछ रीसेट करें"
+  },
+  "factoryResetProgress": {
+    "message": "रीसेट किया जा रहा है…"
+  },
+  "factoryResetFailed": {
+    "message": "Lurkloot पूरी तरह रीसेट नहीं हो सका। फिर से कोशिश करें।"
+  },
+  "factoryResetRetry": {
+    "message": "फिर से रीसेट करें"
+  },
+  "diagnosticLoggingTitle": {
+    "message": "डायग्नोस्टिक लॉग शामिल करें"
+  },
+  "diagnosticLoggingDescription": {
+    "message": "समस्याओं के निदान में मदद के लिए अतिरिक्त तकनीकी विवरण रिकॉर्ड करें। सामान्य गतिविधि हमेशा रखी जाती है।"
+  },
+  "activityFarmingStarted": {
+    "message": "$2 से $1 जुटाना शुरू किया गया।"
+  },
+  "activityFarmingStopped": {
+    "message": "$2 से $1 जुटाना रोका गया: $3।"
+  },
+  "activityRewardClaimed": {
+    "message": "$2 से $1 प्राप्त किया गया।"
+  },
+  "activityChallengeClaimed": {
+    "message": "$2 चैलेंज से $1 कार्ड प्राप्त किया"
+  },
+  "activityWatchStreakCredited": {
+    "message": "Twitch ने $1 पर वॉच स्ट्रीक की पुष्टि की"
+  },
+  "activityWatchStreakNotConfirmed": {
+    "message": "समय पर $1 की वॉच स्ट्रीक की पुष्टि नहीं हुई; आगे बढ़ा गया"
+  },
+  "activityWatchStreakPlaybackFailed": {
+    "message": "$1 की वॉच स्ट्रीक के लिए देख नहीं सके: प्लेबैक बार-बार विफल होता रहा; आगे बढ़ा गया"
+  },
+  "activityAuthHealthChanged": {
+    "message": "$1 प्रमाणीकरण $2 से $3 में बदल गया।"
+  },
+  "activityCriticalFailureDetected": {
+    "message": "$1 काम नहीं कर रहा है: $2।"
+  },
+  "activityCriticalFailureCleared": {
+    "message": "$1 की गंभीर विफलता खारिज की गई; दोबारा प्रयास किया जा रहा है।"
+  },
+  "activitySessionCurrent": {
+    "message": "यह सत्र"
+  },
+  "activitySessionLive": {
+    "message": "$1 से"
+  },
+  "activitySessionOutside": {
+    "message": "सत्र के बाहर"
+  },
+  "activitySessionEarlier": {
+    "message": "पहले"
+  },
+  "activitySessionEmpty": {
+    "message": "अभी तक कुछ भी नहीं मिला है। रिवॉर्ड और पॉइंट्स मिलते ही यहाँ दिखेंगे।"
+  },
+  "activitySessionSummary": {
+    "message": "$1 पॉइंट्स · $2 रिवॉर्ड"
+  },
+  "activitySessionStarted": {
+    "message": "फ़ार्मिंग सत्र शुरू हुआ"
+  },
+  "activitySessionEnded": {
+    "message": "फ़ार्मिंग सत्र समाप्त हुआ"
+  },
+  "activityTotalPoints": {
+    "message": "पॉइंट्स"
+  },
+  "activityTotalDrops": {
+    "message": "ड्रॉप्स"
+  },
+  "activityTotalCards": {
+    "message": "कार्ड"
+  },
+  "activityTotalExtension": {
+    "message": "एक्सटेंशन"
+  },
+  "activitySectionRewards": {
+    "message": "रिवॉर्ड"
+  },
+  "activitySectionPoints": {
+    "message": "चैनल के अनुसार पॉइंट्स"
+  },
+  "activitySectionStatus": {
+    "message": "स्थिति ($1)"
+  },
+  "activityPointsEarned": {
+    "message": "+$1 पॉइंट्स, $2 पर"
+  },
+  "activityRewardObtained": {
+    "message": "$1 मिला"
+  },
+  "activityChannelId": {
+    "message": "चैनल $1"
+  },
+  "pointsReasonWatch": {
+    "message": "देखना"
+  },
+  "pointsReasonClaim": {
+    "message": "बोनस ×$1"
+  },
+  "pointsReasonWatchStreak": {
+    "message": "स्ट्रीक"
+  },
+  "pointsReasonRaid": {
+    "message": "रेड"
+  },
+  "rewardCardTitle": {
+    "message": "$1 कार्ड"
+  },
+  "rewardPackTitle": {
+    "message": "पैक खुला · $1 कार्ड"
+  },
+  "rewardCaptureTitle": {
+    "message": "कैप्चर"
+  },
+  "rewardGiveawayTitle": {
+    "message": "गिवअवे में हिस्सा लिया"
+  },
+  "rewardGenericTitle": {
+    "message": "रिवॉर्ड"
+  },
+  "rewardConsolationMinutes": {
+    "message": "+$1 मिनट वॉच टाइम"
+  },
+  "rewardEditionNormal": {
+    "message": "$1 नॉर्मल"
+  },
+  "rewardEditionGold": {
+    "message": "$1 गोल्ड"
+  },
+  "rewardEditionLegendary": {
+    "message": "$1 लेजेंडरी"
+  },
+  "criticalFailureReasonNoProgress": {
+    "message": "बार-बार त्रुटियों के बावजूद कोई प्रगति नहीं हुई"
+  },
+  "criticalFailureReasonPageContextChurn": {
+    "message": "एक टैब बार-बार फिर से खुल रहा था"
+  },
+  "criticalFailureTitle": {
+    "message": "Lurkloot ने काम करना बंद कर दिया है"
+  },
+  "criticalFailureBodyNoProgress": {
+    "message": "लंबे समय से बार-बार त्रुटियाँ और ड्रॉप्स में कोई प्रगति नहीं। संभवतः इस प्लेटफ़ॉर्म पर कुछ बदल गया है और एक्सटेंशन अब ड्रॉप्स नहीं कमा पा रहा है।"
+  },
+  "criticalFailureBodyTabChurn": {
+    "message": "एक टैब बार-बार फिर से खुल रहा था। इसे रोक दिया गया है ताकि आप ब्राउज़र सामान्य रूप से उपयोग कर सकें, और इस प्लेटफ़ॉर्म पर फ़ार्मिंग रोक दी गई है।"
+  },
+  "criticalFailureCopyAndReport": {
+    "message": "लॉग कॉपी करें और issue खोलें"
+  },
+  "criticalFailureDismiss": {
+    "message": "खारिज करें और फिर कोशिश करें"
+  },
+  "criticalFailureClipboardFallback": {
+    "message": "अपने आप कॉपी नहीं हो सका। इसे चुनकर कॉपी करें, फिर issue खोलें।"
+  },
+  "activityPageContextOpened": {
+    "message": "$1 पर बैकग्राउंड कॉन्टेक्स्ट खोला गया क्योंकि $2।"
+  },
+  "activityPageContextClosed": {
+    "message": "$1 का बैकग्राउंड कॉन्टेक्स्ट बंद किया गया क्योंकि $2।"
+  },
+  "activityPageContextOpenReasonBackgroundRejected": {
+    "message": "Kick ने बिना टैब वाला अनुरोध अस्वीकार किया"
+  },
+  "activityPageContextReasonManagedContextUnusable": {
+    "message": "पिछला बैकग्राउंड कॉन्टेक्स्ट उपयोग योग्य नहीं था"
+  },
+  "activityPageContextCloseReasonBackgroundRecovered": {
+    "message": "बिना टैब वाले अनुरोध फिर से काम करने लगे"
+  },
+  "activityPageContextCloseReasonUserTabAvailable": {
+    "message": "एक मौजूदा Kick टैब उपलब्ध हो गया"
+  },
+  "activityInterruption": {
+    "message": "ड्रॉप जुटाना रुका: $1।"
+  },
+  "activityInterruptionWithDetail": {
+    "message": "ड्रॉप जुटाना रुका: $1 ($2)।"
+  },
+  "activityReasonAutomationDisabled": {
+    "message": "ऑटोमेशन बंद किया गया"
+  },
+  "activityReasonPlatformDisabled": {
+    "message": "प्लेटफ़ॉर्म बंद किया गया"
+  },
+  "activityReasonAuthenticationUnhealthy": {
+    "message": "प्रमाणीकरण उपलब्ध नहीं है"
+  },
+  "activityReasonPlatformBackoff": {
+    "message": "प्लेटफ़ॉर्म कुछ समय के लिए प्रतीक्षा कर रहा है"
+  },
+  "activityReasonPlatformError": {
+    "message": "प्लेटफ़ॉर्म में त्रुटि हुई"
+  },
+  "activityReasonCampaignIneligible": {
+    "message": "कैंपेन अब योग्य नहीं है"
+  },
+  "activityReasonChannelExcluded": {
+    "message": "चैनल को बाहर रखा गया है"
+  },
+  "activityReasonChannelOffline": {
+    "message": "चैनल ऑफ़लाइन हो गया"
+  },
+  "activityReasonChannelMismatch": {
+    "message": "चैनल अब मेल नहीं खाता"
+  },
+  "activityReasonWatchUnhealthy": {
+    "message": "प्लेबैक जाँच विफल हुई"
+  },
+  "activityReasonNoProgress": {
+    "message": "चैनल ने कोई ड्रॉप प्रगति अर्जित नहीं की"
+  },
+  "activityReasonHigherPriorityReward": {
+    "message": "अधिक प्राथमिकता वाला इनाम चुना गया"
+  },
+  "activityReasonHigherPriorityWatchlist": {
+    "message": "वॉचलिस्ट को प्राथमिकता मिली"
+  },
+  "activityReasonWatchRequirementCompleted": {
+    "message": "देखने की आवश्यकता पूरी हुई"
+  },
+  "activityReasonRuntimeRestart": {
+    "message": "एक्सटेंशन फिर से शुरू हुआ"
+  },
+  "activityReasonTargetChanged": {
+    "message": "ड्रॉप का लक्ष्य बदला"
+  },
+  "activityReasonCriticalFailure": {
+    "message": "एक गंभीर विफलता का पता चला"
+  },
+  "activityReasonManualWatch": {
+    "message": "मैन्युअल रूप से देखना शुरू हुआ"
+  },
+  "loadMoreActivity": {
+    "message": "और लोड करें"
+  },
+  "clearActivityHistory": {
+    "message": "इतिहास साफ़ करें"
+  },
+  "confirmClearActivityHistory": {
+    "message": "साफ़ करने की पुष्टि करें"
+  },
+  "clearActivityFailed": {
+    "message": "गतिविधि इतिहास साफ़ नहीं हो सका। फिर कोशिश करें।"
+  },
+  "copyActivityLog": {
+    "message": "लॉग कॉपी करें"
+  },
+  "copyLoadedActivityLog": {
+    "message": "लोड की गई कॉपी करें"
+  },
+  "copyActivityLogCopied": {
+    "message": "$1 इवेंट कॉपी किए गए"
+  },
+  "copyActivityLogFailed": {
+    "message": "लॉग कॉपी नहीं हो सका। फिर से कोशिश करें।"
+  },
+  "exportAllDiagnostics": {
+    "message": "सभी निर्यात करें"
+  },
+  "exportAllDiagnosticsDone": {
+    "message": "$1 इवेंट निर्यात किए गए"
+  },
+  "exportAllDiagnosticsFailed": {
+    "message": "लॉग निर्यात नहीं हो सका। फिर से कोशिश करें."
+  },
+  "activityViewTab": {
+    "message": "गतिविधि"
+  },
+  "diagnosticsViewTab": {
+    "message": "डायग्नोस्टिक"
+  },
+  "compatibilityAutomatic": {
+    "message": "स्वचालित"
+  },
+  "compatibilityTwitchProfileTitle": {
+    "message": "Twitch संगतता प्रोफ़ाइल"
+  },
+  "compatibilityTwitchProfileDescription": {
+    "message": "शामिल Twitch प्रोफ़ाइल चुनें या Lurkloot को अपने आप चुनने दें।"
+  },
+  "compatibilityKickProfileTitle": {
+    "message": "Kick संगतता प्रोफ़ाइल"
+  },
+  "compatibilityKickProfileDescription": {
+    "message": "शामिल Kick प्रोफ़ाइल चुनें या Lurkloot को अपने आप चुनने दें।"
+  },
+  "compatibilitySectionTitle": {
+    "message": "संगतता"
+  },
+  "compatibilitySectionDescription": {
+    "message": "इन्हें केवल तब बदलें जब Twitch या Kick काम न करे; ये प्लेटफ़ॉर्म समस्याओं का समाधान करने में मदद कर सकते हैं।"
+  },
+  "compatibilityComponentProfile": {
+    "message": "प्रोफ़ाइल"
+  },
+  "compatibilityComponentHeartbeat": {
+    "message": "हार्टबीट ट्रांसपोर्ट"
+  },
+  "compatibilityComponentInventory": {
+    "message": "इन्वेंट्री क्वेरी"
+  },
+  "compatibilityComponentClaim": {
+    "message": "क्लेम हैंडलिंग"
+  },
+  "compatibilityFromProfile": {
+    "message": "प्रोफ़ाइल से"
+  },
+  "compatibilityOverridden": {
+    "message": "अधिलेखित"
+  },
+  "compatibilityReplacedBy": {
+    "message": "$1 द्वारा प्रतिस्थापित"
+  },
+  "compatibilityTwitchHeartbeatTitle": {
+    "message": "Twitch हार्टबीट ट्रांसपोर्ट"
+  },
+  "compatibilityTwitchHeartbeatDescription": {
+    "message": "शामिल Twitch हार्टबीट बदलें।"
+  },
+  "compatibilityTwitchInventoryTitle": {
+    "message": "Twitch इन्वेंट्री क्वेरी"
+  },
+  "compatibilityTwitchInventoryDescription": {
+    "message": "शामिल Twitch इन्वेंट्री क्वेरी बदलें।"
+  },
+  "compatibilityKickClaimTitle": {
+    "message": "Kick लिंक प्रबंधन"
+  },
+  "compatibilityKickClaimDescription": {
+    "message": "शामिल Kick खाता-लिंक प्रबंधन बदलें।"
+  },
+  "compatibilityLifecycleRecommended": {
+    "message": "अनुशंसित"
+  },
+  "compatibilityLifecycleLegacy": {
+    "message": "पुराना"
+  },
+  "compatibilityLifecycleExperimental": {
+    "message": "प्रायोगिक"
+  },
+  "compatibilityOverrideWarning": {
+    "message": "मैन्युअल संगतता बदलाव सक्रिय हैं। प्लेटफ़ॉर्म बदलने पर वे काम करना बंद कर सकते हैं।"
+  },
+  "compatibilityRestoreAutomatic": {
+    "message": "स्वचालित संगतता बहाल करें"
+  },
+  "compatibilityOptionTwitchProfile202607": {
+    "message": "Twitch जुलाई 2026"
+  },
+  "compatibilityOptionTwitchProfile202610": {
+    "message": "Twitch अक्टूबर 2026"
+  },
+  "compatibilityOptionTwitchHeartbeatGqlV1": {
+    "message": "GraphQL हार्टबीट v1"
+  },
+  "compatibilityOptionTwitchHeartbeatSpadeV1": {
+    "message": "Spade हार्टबीट v1"
+  },
+  "compatibilityOptionTwitchHeartbeatHlsV1": {
+    "message": "HLS + Spade हार्टबीट v1"
+  },
+  "compatibilityOptionTwitchHeartbeatTrowelV1": {
+    "message": "Trowel हार्टबीट v1"
+  },
+  "compatibilityOptionTwitchInventoryV1": {
+    "message": "इन्वेंट्री क्वेरी v1"
+  },
+  "compatibilityOptionTwitchInventoryV2": {
+    "message": "इन्वेंट्री क्वेरी v2"
+  },
+  "compatibilityOptionKickProfile202607": {
+    "message": "Kick जुलाई 2026"
+  },
+  "compatibilityOptionKickClaimV1": {
+    "message": "लिंक प्रबंधन v1"
+  },
+  "compatibilityOptionKickClaimV2": {
+    "message": "लिंक प्रबंधन v2"
+  },
+  "automationChecking": {
+    "message": "जाँच जारी है"
+  },
+  "automationNeedsSignIn": {
+    "message": "साइन इन आवश्यक"
+  },
+  "automationBlocked": {
+    "message": "अवरुद्ध"
+  },
+  "automationUnavailable": {
+    "message": "अनुपलब्ध"
+  },
+  "authCheckingDetail": {
+    "message": "आपके साइन-इन सत्र की जाँच हो रही है…"
+  },
+  "authSignInMissing": {
+    "message": "ड्रॉप पाना जारी रखने के लिए साइन इन करें।"
+  },
+  "authSignInRejected": {
+    "message": "आपका सत्र अब मान्य नहीं है। जारी रखने के लिए फिर से साइन इन करें।"
+  },
+  "signInToTwitch": {
+    "message": "Twitch में साइन इन करें"
+  },
+  "signInToKick": {
+    "message": "Kick में साइन इन करें"
+  },
+  "authBrowserProfileBlocked": {
+    "message": "Kick ने इस ब्राउज़र प्रोफ़ाइल को अस्वीकार कर दिया। केवल साइन इन करने से समस्या शायद हल न हो।"
+  },
+  "authCredentialCheckUnavailable": {
+    "message": "आपके ब्राउज़र सत्र की जाँच नहीं हो सकी। Lurkloot अपने आप फिर प्रयास करेगा।"
+  },
+  "authNetworkTemporarilyUnavailable": {
+    "message": "नेटवर्क अस्थायी रूप से अनुपलब्ध है। Lurkloot अपने आप फिर प्रयास करेगा।"
+  },
+  "authPlatformTemporarilyUnavailable": {
+    "message": "प्लेटफ़ॉर्म अस्थायी रूप से अनुपलब्ध है। Lurkloot अपने आप फिर प्रयास करेगा।"
+  },
+  "automationPausedTabClosed": {
+    "message": "रुका हुआ — टैब बंद"
+  },
+  "watchTabClosedPauseDetail": {
+    "message": "आपने फ़ार्मिंग टैब बंद कर दिया, इसलिए Lurkloot ने यहाँ फ़ार्मिंग रोक दी।"
+  },
+  "resumeFarming": {
+    "message": "फ़ार्मिंग फिर से शुरू करें"
+  },
+  "activityReasonManualTabClose": {
+    "message": "फ़ार्मिंग टैब बंद"
+  },
+  "activityReasonPermissionMissing": {
+    "message": "ज़रूरी ब्राउज़र अनुमति नहीं है; अनुमति देने के लिए प्लेटफ़ॉर्म फिर से चालू करें"
+  },
+  "automationPausedManualWatch": {
+    "message": "मैन्युअल देखना"
+  },
+  "manualWatchPauseDetail": {
+    "message": "आपके खुद कोई स्ट्रीम देखने के दौरान फ़ार्मिंग रुकी हुई है। अगली जाँच पर फ़ार्मिंग अपने आप फिर शुरू करने के लिए उसे रोकें, बंद करें या उस टैब से हट जाएँ।"
+  },
+  "manualWatchPauseDetailNamed": {
+    "message": "जब आप खुद स्ट्रीम देख रहे होते हैं, फ़ार्मिंग रुक जाती है।"
+  },
+  "manualWatchPauseDetailNamedSuffix": {
+    "message": "— फिर से शुरू करने के लिए इसे रोकें, बंद करें या टैब बदलें।"
+  },
+  "reorderItem": {
+    "message": "$1 का क्रम बदलें"
+  },
+  "scrollRewardsLeft": {
+    "message": "पुरस्कारों को बाईं ओर स्क्रॉल करें"
+  },
+  "scrollRewardsRight": {
+    "message": "पुरस्कारों को दाईं ओर स्क्रॉल करें"
+  },
+  "activityExtensionGiveawayJoined": {
+    "message": "$2 पर $1 के गिवअवे में भाग लिया।"
+  },
+  "activityExtensionSpriteCaptured": {
+    "message": "$2 पर $1 का स्प्राइट पकड़ा।"
+  },
+  "activityExtensionTakeoverStarted": {
+    "message": "$2 से $1 का हमला शुरू किया।"
+  },
+  "extensionSettingsTitle": {
+    "message": "Twitch एक्सटेंशन"
+  },
+  "extensionDropsTitle": {
+    "message": "एक्सटेंशन"
+  },
+  "extensionSettingsHint": {
+    "message": "Twitch टैब के बिना पुरस्कार पाएँ। Twitch स्वचालन, बहिष्करण और मैन्युअल विराम लागू होते हैं।"
+  },
+  "extensionNoPixelHint": {
+    "message": "दैनिक पैक पाएँ और उपहार प्रतियोगिताओं में शामिल हों। वॉच टाइम कमाने के लिए देखे जा रहे चैनल की चैट में शामिल होना पड़ता है, इसलिए आप उसकी दर्शक सूची में दिखेंगे।"
+  },
+  "extensionChatPresenceBlocked": {
+    "message": "चैट में नहीं: चैट उपस्थिति लौटने तक NoPixel का वॉच टाइम नहीं गिना जाता"
+  },
+  "extensionFortniteHint": {
+    "message": "स्प्राइट इकट्ठा करें और चरण पुरस्कार पाएँ।"
+  },
+  "extensionIdentityRequired": {
+    "message": "अपना एक्सटेंशन खाता लिंक करें"
+  },
+  "extensionPermissionRequired": {
+    "message": "प्रदाता की पहुँच की अनुमति दें"
+  },
+  "extensionAuthRequired": {
+    "message": "Twitch में लॉग इन करें"
+  },
+  "extensionChannelRequired": {
+    "message": "योग्य चैनल खोज रहे हैं"
+  },
+  "extensionComplete": {
+    "message": "पुरस्कार मिले"
+  },
+  "extensionFarming": {
+    "message": "संग्रह जारी"
+  },
+  "extensionPhaseClosed": {
+    "message": "कोई इंटरैक्टिव चरण खुला नहीं है"
+  },
+  "extensionConnecting": {
+    "message": "कनेक्ट हो रहा है"
+  },
+  "extensionUnavailable": {
+    "message": "अस्थायी रूप से अनुपलब्ध"
+  },
+  "extensionIdle": {
+    "message": "प्रतीक्षा"
+  },
+  "extensionDailyPackProgress": {
+    "message": "दैनिक पैक: $1/$2 मिनट"
+  },
+  "extensionCaptureProgress": {
+    "message": "संग्रह: $1/$2"
+  },
+  "extensionTakeoversTitle": {
+    "message": "Fortnite टेकओवर की अनुमति दें"
+  },
+  "extensionTakeoversHint": {
+    "message": "इंटरैक्टिव चरणों में योग्य टेकओवर शुरू करें। डिफ़ॉल्ट रूप से बंद।"
+  },
+  "extensionAccountSetup": {
+    "message": "खाता सेटअप"
+  },
+  "extensionGiveawayUnavailable": {
+    "message": "गिवअवे की जाँच उपलब्ध नहीं है"
+  },
+  "extensionGiveawayEntered": {
+    "message": "गिवअवे में भागीदारी की पुष्टि हुई"
+  },
+  "extensionGiveawayOpen": {
+    "message": "गिवअवे खुला है"
+  },
+  "extensionRewardProgress": {
+    "message": "पुरस्कार: $1/$2"
+  },
+  "extensionTakeoverActive": {
+    "message": "टेकओवर सक्रिय है"
+  },
+  "extensionWatchtimeComplete": {
+    "message": "देखने का समय पूरा हुआ"
+  },
+  "extensionUnopenedPacks": {
+    "message": "बंद पैक: $1"
+  },
+  "extensionPackCheckUnavailable": {
+    "message": "पैक मिलने की जाँच उपलब्ध नहीं है"
+  },
+  "extensionAutoOpenPacksTitle": {
+    "message": "NoPixelV पैक अपने आप खोलें"
+  },
+  "extensionAutoOpenPacksHint": {
+    "message": "बंद पैक के कार्ड दिखाता है। हर पैक खर्च होता है और इसे वापस नहीं किया जा सकता।"
+  },
+  "activityExtensionPackOpened": {
+    "message": "$1 ने $2 पर कार्ड पैक खोला"
+  },
+  "watchSourcePriorityTitle": {
+    "message": "देखने के स्रोतों की प्राथमिकता"
+  },
+  "watchSourcePriorityDescription": {
+    "message": "पहला उपलब्ध स्रोत देखा जाता है। बंद या अनुपलब्ध स्रोत छोड़ दिए जाते हैं।"
+  },
+  "watchSourcePriorityMoveUp": {
+    "message": "$1 को ऊपर करें"
+  },
+  "watchSourcePriorityMoveDown": {
+    "message": "$1 को नीचे करें"
+  },
+  "watchSourcePriorityReset": {
+    "message": "प्राथमिकता रीसेट करें"
+  },
+  "watchSourcePriorityMoved": {
+    "message": "$1 अब प्राथमिकता $2 पर है।"
+  },
+  "watchSourcePriorityResetDone": {
+    "message": "देखने के स्रोतों की प्राथमिकता रीसेट हुई।"
+  },
+  "watchSourceDrops": {
+    "message": "ड्रॉप्स"
+  },
+  "watchSourceWatchlist": {
+    "message": "वॉचलिस्ट"
+  },
+  "watchSourceNoPixel": {
+    "message": "NoPixelV"
+  },
+  "watchSourceFortnite": {
+    "message": "Fortnite"
+  },
+  "watchSourceWatchStreaks": {
+    "message": "वॉच स्ट्रीक्स"
+  },
+  "gamesStarHint": {
+    "message": "★ गेम को रणनीति से ऊपर रखता है"
+  },
+  "gamesFavourite": {
+    "message": "$1 को रणनीति से ऊपर रखें"
+  },
+  "gamesUnfavourite": {
+    "message": "$1 को प्राथमिकता देना बंद करें"
+  },
+  "gamesBlock": {
+    "message": "$1 कभी फ़ार्म न करें"
+  },
+  "gamesUnblock": {
+    "message": "अनब्लॉक"
+  },
+  "gamesBlocked": {
+    "message": "ब्लॉक"
+  },
+  "gamesBlockedHint": {
+    "message": "किसी भी मोड में फ़ार्म नहीं होता"
+  },
+  "gamesBlockedKeepsStar": {
+    "message": "फ़ार्म नहीं होता · स्टार सुरक्षित"
+  },
+  "gamesCampaignCount": {
+    "message": "$1 कैंपेन चालू"
+  },
+  "gamesCampaignCountOne": {
+    "message": "1 कैंपेन चालू"
+  },
+  "gamesNoCampaigns": {
+    "message": "अभी कोई कैंपेन नहीं"
+  },
+  "gamesFarmGame": {
+    "message": "$1 फ़ार्म करें"
+  },
+  "gamesEmpty": {
+    "message": "अभी कोई $1 कैंपेन चालू नहीं है।"
+  },
+  "inPageOpenPanel": {
+    "message": "Lurkloot खोलें"
+  },
+  "inPageAddToWatchlist": {
+    "message": "$1 को वॉचलिस्ट में जोड़ें"
+  },
+  "inPageRemoveFromWatchlist": {
+    "message": "$1 को वॉचलिस्ट से हटाएँ"
+  },
+  "navNoPixel": {
+    "message": "NoPixel V"
+  },
+  "navFortnite": {
+    "message": "Fortnite"
+  },
+  "gamesBlockedEmpty": {
+    "message": "कुछ भी ब्लॉक नहीं है। किसी गेम पर ⊘ दबाएँ ताकि वह दोनों मोड में फ़ार्म न हो।"
+  },
+  "campaignRewardsProgress": {
+    "message": "$2 में से $1 इनाम"
+  },
+  "campaignTimeLeft": {
+    "message": "$1 बाकी"
+  },
+  "campaignFactStarts": {
+    "message": "शुरू"
+  },
+  "campaignFactStarted": {
+    "message": "शुरू हुआ"
+  },
+  "campaignFactEnds": {
+    "message": "समाप्त"
+  },
+  "relativeIn": {
+    "message": "$1 में"
+  },
+  "relativeAgo": {
+    "message": "$1 पहले"
+  },
+  "campaignLasts": {
+    "message": "$1 तक चलेगा"
+  },
+  "campaignFactEnded": {
+    "message": "समाप्त हुआ"
+  },
+  "campaignFactWatching": {
+    "message": "देख रहे हैं"
+  },
+  "campaignFactChannels": {
+    "message": "चैनल"
+  },
+  "campaignFactNextReward": {
+    "message": "अगला इनाम"
+  },
+  "campaignFactWhyRank": {
+    "message": "यह रैंक क्यों"
+  },
+  "campaignMoreChannels": {
+    "message": "+$1 और"
+  },
+  "campaignFewerChannels": {
+    "message": "कम दिखाएँ"
+  },
+  "campaignExclude": {
+    "message": "बाहर रखें"
+  },
+  "campaignCategoryBlocked": {
+    "message": "$1 ब्लॉक है"
+  },
+  "campaignPinToTop": {
+    "message": "सबसे ऊपर पिन करें"
+  },
+  "campaignPinnedAt": {
+    "message": "पिन किया · $1"
+  },
+  "campaignFavourite": {
+    "message": "$1 को पसंदीदा बनाएं"
+  },
+  "campaignFavouriteOn": {
+    "message": "$1 पसंदीदा है"
+  },
+  "campaignExcludeThis": {
+    "message": "सिर्फ़ यह कैंपेन"
+  },
+  "campaignExcludeThisHint": {
+    "message": "$1 के बाकी कैंपेन फ़ार्म होते रहेंगे"
+  },
+  "campaignExcludeThisUndo": {
+    "message": "कैंपेन को कतार में वापस लाने के लिए फिर से चुनें"
+  },
+  "campaignExcludeCategory": {
+    "message": "श्रेणी “$1”"
+  },
+  "campaignExcludeCategoryHint": {
+    "message": "$1 के सभी कैंपेन अभी और आगे भी ब्लॉक करता है"
+  },
+  "campaignExcludeCategoryUndo": {
+    "message": "गेम अनब्लॉक करने के लिए फिर से चुनें"
+  },
+  "rewardMissed": {
+    "message": "समय पर नहीं मिला"
+  },
+  "rankReasonPinned": {
+    "message": "$1 पर पिन किया"
+  },
+  "rankReasonFavourite": {
+    "message": "$1 पसंदीदा नंबर $2 है"
+  },
+  "rankReasonEnding": {
+    "message": "नीचे वालों से पहले खत्म होता है"
+  },
+  "rankReasonAvailability": {
+    "message": "नीचे वालों से कम चैनल"
+  },
+  "queueEditFavourites": {
+    "message": "बदलें"
+  },
+  "navWatchingNow": {
+    "message": "अभी देखा जा रहा है"
+  },
+  "gamesFavouritesGroup": {
+    "message": "पसंदीदा"
+  },
+  "gamesFavouritesGroupHint": {
+    "message": "इसी क्रम में, रणनीति से ऊपर"
+  },
+  "gamesOtherGroup": {
+    "message": "अन्य गेम"
+  },
+  "gamesOtherGroupAllHint": {
+    "message": "ब्लॉक किए गए को छोड़कर सभी फ़ार्म होते हैं"
+  },
+  "gamesOtherGroupIncludeHint": {
+    "message": "सिर्फ़ चुने गए फ़ार्म होते हैं"
+  },
+  "watchSourcePlace": {
+    "message": "देखने के क्रम में स्थान: $2 में से $1"
+  },
+  "watchSourcePlaceFirst": {
+    "message": "हर दूसरे स्रोत से पहले देखा जाता है।"
+  },
+  "watchSourcePlaceAfter": {
+    "message": "जब $1 में देखने को कुछ न हो, तब देखा जाता है।"
+  },
+  "watchSourceChangeOrderShort": {
+    "message": "क्रम बदलें"
+  },
+  "railWhatsNew": {
+    "message": "नया क्या है"
+  },
+  "campaignShowDetails": {
+    "message": "विवरण दिखाएं"
+  },
+  "campaignHideDetails": {
+    "message": "विवरण छिपाएं"
+  },
+  "settingsGamesPointerTitle": {
+    "message": "गेम और श्रेणियां"
+  },
+  "settingsGamesPointerDescription": {
+    "message": "चुनें कि $1 के कौन से गेम फ़ार्म हों, जिन्हें पहले रखना है उन्हें पसंदीदा बनाएं, या ब्लॉक करें।"
+  },
+  "settingsGamesPointerAction": {
+    "message": "गेम खोलें"
+  },
+  "watchlistAddPlaceholder": {
+    "message": "चैनल का नाम या लिंक"
+  },
+  "watchlistFull": {
+    "message": "सूची भरी है ($1 चैनल)। नया जोड़ने के लिए एक हटाएँ।"
+  },
+  "watchlistInvalid": {
+    "message": "चैनल का नाम या चैनल लिंक दर्ज करें।"
+  },
+  "watchlistDuplicate": {
+    "message": "$1 पहले से सूची में है।"
+  },
+  "watchlistOrderTitle": {
+    "message": "देखने का क्रम"
+  },
+  "watchlistOrderHint": {
+    "message": "पहला लाइव चैनल देखा जाता है"
+  },
+  "watchlistStreakHint": {
+    "message": "स्ट्रीक वाली पंक्तियाँ देखने के क्रम में वॉच स्ट्रीक्स के स्थान पर देखी जाती हैं, हर एक तब तक जब तक Twitch स्ट्रीक की पुष्टि न करे या $1 मिनट न बीत जाएँ।"
+  },
+  "watchlistStreakToggle": {
+    "message": "$1 पर वॉच स्ट्रीक बनाए रखें"
+  },
+  "watchStreakPending": {
+    "message": "स्ट्रीक लंबित"
+  },
+  "watchStreakWatching": {
+    "message": "स्ट्रीक जारी"
+  },
+  "watchStreakCredited": {
+    "message": "स्ट्रीक की पुष्टि"
+  },
+  "watchStreakNotConfirmed": {
+    "message": "पुष्टि नहीं हुई"
+  },
+  "watchStreakPlaybackFailed": {
+    "message": "देख नहीं सके"
+  },
+  "watchStreakUnavailable": {
+    "message": "स्ट्रीक उपलब्ध नहीं"
+  },
+  "gamesModeAllDescription": {
+    "message": "सक्रिय ड्रॉप्स वाला हर गेम फ़ार्म होता है, ब्लॉक किए गए को छोड़कर।"
+  },
+  "gamesModeIncludeDescription": {
+    "message": "सिर्फ़ चुने गए गेम फ़ार्म होते हैं।"
+  },
+  "gamesStarLegend": {
+    "message": "गेम को रणनीति से ऊपर रखता है"
+  },
+  "gamesBlockLegend": {
+    "message": "इसे कभी फ़ार्म नहीं करता"
+  },
+  "gamesSearchPlaceholder": {
+    "message": "$1 गेम खोजें या जोड़ें"
+  },
+  "gamesAddGroup": {
+    "message": "$1 से जोड़ें"
+  },
+  "gamesAddIncludeHint": {
+    "message": "जोड़ने पर गेम चुना जाता है"
+  },
+  "gamesAddAllHint": {
+    "message": "जोड़ने पर गेम पसंदीदा बनता है"
+  },
+  "gamesAddActionFarm": {
+    "message": "फ़ार्म करें"
+  },
+  "gamesAddActionFavourite": {
+    "message": "पसंदीदा"
+  },
+  "gamesNoMoreResults": {
+    "message": "कोई और गेम नहीं मिला।"
+  },
+  "navBeta": {
+    "message": "बीटा"
+  },
+  "navExtensions": {
+    "message": "एक्सटेंशन"
+  },
+  "navGroupOthers": {
+    "message": "अन्य"
+  },
+  "kickLevelSummary": {
+    "message": "Kick लेवल $1 · लेवल $3 तक $2%"
+  },
+  "kickLevelShort": {
+    "message": "Lv $1"
+  },
+  "kickLevelXp": {
+    "message": "$1 / $2 XP"
+  },
+  "kickStreakDays": {
+    "message": "$1 दिन की देखने की स्ट्रीक"
+  },
+  "rewardRepeatProgress": {
+    "message": "दिन $1 / $2"
+  },
+  "rewardNextWindow": {
+    "message": "अगली विंडो $1"
+  },
+  "rewardLaneNotEquipped": {
+    "message": "लेन सक्रिय नहीं है"
+  },
+  "rewardLanesTitle": {
+    "message": "वह लेन जिससे आप कमा रहे हैं"
+  },
+  "rewardLanesPick": {
+    "message": "कमाने के लिए एक लेन चुनें"
+  },
+  "rewardLaneEquipped": {
+    "message": "सक्रिय"
+  },
+  "rewardLanesOwnedOnly": {
+    "message": "कोई लाइन केवल वही बैज विकसित करती है जो आपके पास पहले से है। उस बैज के बिना, देखने से कुछ नहीं मिलता।"
+  },
+  "activityNoHistoryTitle": {
+    "message": "यहाँ गतिविधि का इतिहास नहीं है"
+  },
+  "activityNoHistoryBody": {
+    "message": "Lurkloot अपने काम का लॉग यहाँ लिखता है, किसी ब्राउज़ किए जा सकने वाले इतिहास में नहीं। नीचे दिखता है कि वह अभी क्या कर रहा है।"
+  },
+  "activityLastCheck": {
+    "message": "पिछली जाँच"
+  },
+  "activityNoCheckYet": {
+    "message": "अभी नहीं"
+  },
+  "appNavAccounts": {
+    "message": "खाते"
+  },
+  "windowAccountTitle": {
+    "message": "$1 खाता"
+  },
+  "windowAccountManage": {
+    "message": "खाते प्रबंधित करें"
+  },
+  "appAccountsIntro": {
+    "message": "Lurkloot को Twitch और Kick में साइन इन कराएँ। आपका साइन इन उस मशीन पर, जहाँ Lurkloot चलता है, Lurkloot के अपने निजी स्टोर में सेव रहता है। यह पेज कभी कोई टोकन न दिखाता है, न रखता है।"
+  },
+  "appAccountSignedIn": {
+    "message": "साइन इन है"
+  },
+  "appAccountChecking": {
+    "message": "जाँच हो रही है…"
+  },
+  "appAccountSignedOut": {
+    "message": "साइन इन नहीं है"
+  },
+  "appAccountRejected": {
+    "message": "साइन इन अब मान्य नहीं है"
+  },
+  "appAccountUnavailable": {
+    "message": "अभी जाँच नहीं हो सकती"
+  },
+  "appAccountSourceStored": {
+    "message": "Lurkloot द्वारा सेव किया गया"
+  },
+  "appAccountSourceEnvironment": {
+    "message": "एनवायरनमेंट वेरिएबल से"
+  },
+  "appAccountEnvironmentNote": {
+    "message": "एक SA_* एनवायरनमेंट वेरिएबल अब भी यह साइन इन दे रहा है, इसलिए आप यहाँ साइन इन या साइन आउट कुछ भी करें, Lurkloot उसी का उपयोग करता रहेगा। वेरिएबल हटाकर Lurkloot को रीस्टार्ट करें, तब इस पेज का साइन इन उपयोग होगा।"
+  },
+  "appAccountSignOut": {
+    "message": "साइन आउट"
+  },
+  "appAccountSignedOutDone": {
+    "message": "साइन आउट हो गया।"
+  },
+  "appAccountSignedOutEnvironment": {
+    "message": "साइन आउट हो गया, लेकिन एक SA_* एनवायरनमेंट वेरिएबल अब भी Lurkloot को साइन इन रखता है।"
+  },
+  "appAccountNothingToForget": {
+    "message": "हटाने के लिए कोई सेव किया हुआ साइन इन नहीं था।"
+  },
+  "appRecommended": {
+    "message": "अनुशंसित"
+  },
+  "appTwitchBrowserLoginTitle": {
+    "message": "अपने ब्राउज़र से साइन इन करें"
+  },
+  "appTwitchBrowserLoginDescription": {
+    "message": "हर drop कैंपेन दिखता है।"
+  },
+  "appTwitchBrowserLoginStepOpen": {
+    "message": "Twitch का साइन इन पेज खोलें और साइन इन करें।"
+  },
+  "appTwitchBrowserLoginOpen": {
+    "message": "Twitch साइन इन खोलें"
+  },
+  "appTwitchBrowserLoginStepCopy": {
+    "message": "इसके बाद Twitch आपको $1 पर भेजता है। एड्रेस बार से पूरा पता कॉपी करें।"
+  },
+  "appTwitchBrowserLoginAddressLabel": {
+    "message": "Twitch ने जिस पते पर भेजा, उसे यहाँ पेस्ट करें"
+  },
+  "appTwitchBrowserLoginSubmit": {
+    "message": "साइन इन पूरा करें"
+  },
+  "appTwitchBrowserLoginDone": {
+    "message": "Twitch में साइन इन हो गया।"
+  },
+  "appTwitchBrowserLoginDoneAs": {
+    "message": "$1 के रूप में Twitch में साइन इन हो गया।"
+  },
+  "appTwitchBrowserLoginFallbackTitle": {
+    "message": "पते में #access_token वाला हिस्सा नहीं है?"
+  },
+  "appTwitchBrowserLoginFallbackBody": {
+    "message": "twitch.tv उस हिस्से को लगभग तुरंत एड्रेस बार से हटा सकता है। साइन इन करने से पहले, ब्राउज़र के डेवलपर टूल्स में Network टैब खोलें और Preserve log चालू करें। फिर साइन इन करें, access_token से फ़िल्टर करें, और id.twitch.tv रीडायरेक्ट का location हेडर कॉपी करें। इसके बजाय उसे यहाँ पेस्ट करें।"
+  },
+  "appTwitchDeviceLoginTitle": {
+    "message": "कोड से साइन इन करें"
+  },
+  "appTwitchDeviceLoginDescription": {
+    "message": "यहाँ ब्राउज़र साइन इन की ज़रूरत नहीं है, लेकिन Twitch इस साइन इन पर केवल वही कैंपेन दिखाता है जिन्हें आप पहले ही शुरू कर चुके हैं।"
+  },
+  "appKickDeviceLoginTitle": {
+    "message": "TV कोड से लिंक करें"
+  },
+  "appKickDeviceLoginDescription": {
+    "message": "अपने फ़ोन से कोड स्कैन करें, उस Kick ऐप में जहाँ आप साइन इन हैं, और वहीं उसकी पुष्टि करें।"
+  },
+  "appDeviceLoginStart": {
+    "message": "कोड लें"
+  },
+  "appDeviceLoginOpen": {
+    "message": "लिंक खोलें"
+  },
+  "appDeviceLoginQrLabel": {
+    "message": "साइन-इन लिंक के लिए QR कोड"
+  },
+  "appKickDeviceLoginScan": {
+    "message": "इसे अपने फ़ोन के कैमरे से स्कैन करें। लिंक Kick ऐप में खुलता है, कंप्यूटर के ब्राउज़र में नहीं।"
+  },
+  "appDeviceLoginCode": {
+    "message": "कोड"
+  },
+  "appDeviceLoginWaiting": {
+    "message": "आपके कोड की पुष्टि का इंतज़ार हो रहा है…"
+  },
+  "appDeviceLoginCancel": {
+    "message": "रद्द करें"
+  },
+  "appDeviceLoginApproved": {
+    "message": "साइन इन हो गया।"
+  },
+  "appDeviceLoginExpired": {
+    "message": "कोड की समय-सीमा समाप्त हो गई। फिर से कोशिश करने के लिए नया कोड लें।"
+  },
+  "appDeviceLoginFailed": {
+    "message": "साइन इन विफल रहा। फिर से कोशिश करने के लिए नया कोड लें।"
+  },
+  "appDeviceLoginCancelled": {
+    "message": "साइन इन रद्द कर दिया गया।"
+  },
+  "appErrorInvalidRedirect": {
+    "message": "उस पते में साइन इन टोकन नहीं है। Twitch ने जिस पूरे पते पर भेजा, उसे कॉपी करें।"
+  },
+  "appErrorLoginRejected": {
+    "message": "Twitch ने इस साइन इन को अस्वीकार कर दिया। साइन इन पेज से फिर शुरू करें।"
+  },
+  "appErrorUpstreamUnavailable": {
+    "message": "Twitch या Kick तक पहुँच नहीं हो सकी। थोड़ी देर बाद फिर कोशिश करें।"
+  },
+  "appErrorPlatformUnavailable": {
+    "message": "$1 तक पहुँच नहीं हो सकी। थोड़ी देर बाद फिर कोशिश करें।"
+  },
+  "appErrorNetwork": {
+    "message": "Lurkloot तक पहुँच नहीं हो पा रही। क्या lurkloot serve अब भी चल रहा है?"
+  },
+  "appErrorUnauthorized": {
+    "message": "एक्सेस टोकन अस्वीकार कर दिया गया।"
+  },
+  "appErrorGeneric": {
+    "message": "अनुरोध विफल रहा ($1)।"
+  },
+  "appErrorSettingsUnrepresentable": {
+    "message": "Lurkloot इस सेटिंग को अपनी कॉन्फ़िग फ़ाइल में सेव नहीं कर सकता: $1"
+  },
+  "appErrorSettingsInvalid": {
+    "message": "Lurkloot ने यह मान अस्वीकार कर दिया: $1"
+  },
+  "appErrorSettingsNotSaved": {
+    "message": "Lurkloot अपनी कॉन्फ़िग फ़ाइल अपडेट नहीं कर सका। कुछ भी नहीं बदला गया।"
+  },
+  "appErrorUnsupported": {
+    "message": "Lurkloot यहाँ यह काम नहीं कर सकता।"
+  },
+  "appConnecting": {
+    "message": "Lurkloot से जुड़ा जा रहा है…"
+  },
+  "appUnreachableTitle": {
+    "message": "Lurkloot तक पहुँच नहीं हो पा रही"
+  },
+  "appUnreachableBody": {
+    "message": "इसे lurkloot serve से शुरू करें, फिर से कोशिश करें।"
+  },
+  "appRetry": {
+    "message": "फिर से कोशिश करें"
+  },
+  "appConnectionLost": {
+    "message": "Lurkloot से कनेक्शन टूट गया। फिर से कोशिश हो रही है…"
+  },
+  "appDismiss": {
+    "message": "बंद करें"
+  },
+  "appTokenTitle": {
+    "message": "एक्सेस टोकन"
+  },
+  "appTokenBody": {
+    "message": "इस Lurkloot को अपना एक्सेस टोकन चाहिए, जो LURKLOOT_SERVE_TOKEN का मान है। यह केवल इस ब्राउज़र टैब में रखा जाता है।"
+  },
+  "appTokenRejected": {
+    "message": "वह टोकन अस्वीकार कर दिया गया। जाँचें और फिर से कोशिश करें।"
+  },
+  "appTokenLabel": {
+    "message": "एक्सेस टोकन"
+  },
+  "appTokenSubmit": {
+    "message": "जारी रखें"
+  }
+}
