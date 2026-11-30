@@ -4,7 +4,7 @@ import type { SupportedLocale } from "@moonly-farm/shared/models";
 export interface StoreArtworkCopy {
   tagline: string;
   stories: {
-    // The opening shot: what Moonly Farm does for you, beside the full popup.
+    // The opening shot: what Moonly Stream does for you, beside the full popup.
     queue: StoreArtworkStory & { steps: string[] };
     games: StoreArtworkStory & { description: string };
     kick: StoreArtworkStory;
@@ -17,7 +17,7 @@ export interface StoreArtworkCopy {
     };
     free: StoreArtworkStory & { description: string };
   };
-  // What Moonly Farm supports: on both platforms, then on each one alone.
+  // What Moonly Stream supports: on both platforms, then on each one alone.
   platforms: { both: string[]; twitch: string[]; kick: string[] };
   promo: { lines: string[]; steps: [string, string][] };
 }
@@ -43,7 +43,7 @@ export const STORE_ARTWORK_COPY: Record<SupportedLocale, StoreArtworkCopy> = {
       "games": {
         "number": "02",
         "title": "Your games.\nYour priorities.",
-        "description": "Moonly Farm farms every game by default. Want only some? Tick them, star favourites, block the rest."
+        "description": "Moonly Stream farms every game by default. Want only some? Tick them, star favourites, block the rest."
       },
       "kick": {
         "number": "03",
@@ -126,7 +126,7 @@ export const STORE_ARTWORK_COPY: Record<SupportedLocale, StoreArtworkCopy> = {
       "games": {
         "number": "02",
         "title": "Tus juegos.\nTus prioridades.",
-        "description": "Moonly Farm farmea todos los juegos por defecto. ¿Solo algunos? Márcalos, destaca favoritos y bloquea el resto."
+        "description": "Moonly Stream farmea todos los juegos por defecto. ¿Solo algunos? Márcalos, destaca favoritos y bloquea el resto."
       },
       "kick": {
         "number": "03",
@@ -209,7 +209,7 @@ export const STORE_ARTWORK_COPY: Record<SupportedLocale, StoreArtworkCopy> = {
       "games": {
         "number": "02",
         "title": "Vos jeux.\nVos priorités.",
-        "description": "Moonly Farm farme tous les jeux par défaut. Certains seulement ? Cochez, étoilez vos favoris, bloquez le reste."
+        "description": "Moonly Stream farme tous les jeux par défaut. Certains seulement ? Cochez, étoilez vos favoris, bloquez le reste."
       },
       "kick": {
         "number": "03",
@@ -292,7 +292,7 @@ export const STORE_ARTWORK_COPY: Record<SupportedLocale, StoreArtworkCopy> = {
       "games": {
         "number": "02",
         "title": "I tuoi giochi.\nLe tue priorità.",
-        "description": "Moonly Farm farma tutti i giochi di default. Solo alcuni? Selezionali, segna i preferiti, blocca il resto."
+        "description": "Moonly Stream farma tutti i giochi di default. Solo alcuni? Selezionali, segna i preferiti, blocca il resto."
       },
       "kick": {
         "number": "03",
@@ -375,7 +375,7 @@ export const STORE_ARTWORK_COPY: Record<SupportedLocale, StoreArtworkCopy> = {
       "games": {
         "number": "02",
         "title": "Deine Spiele.\nDeine Prioritäten.",
-        "description": "Moonly Farm farmt standardmäßig alle Spiele. Nur bestimmte? Auswählen, Favoriten markieren, den Rest blockieren."
+        "description": "Moonly Stream farmt standardmäßig alle Spiele. Nur bestimmte? Auswählen, Favoriten markieren, den Rest blockieren."
       },
       "kick": {
         "number": "03",
@@ -458,7 +458,7 @@ export const STORE_ARTWORK_COPY: Record<SupportedLocale, StoreArtworkCopy> = {
       "games": {
         "number": "02",
         "title": "Seus jogos.\nSuas prioridades.",
-        "description": "Moonly Farm farma todos os jogos por padrão. Quer só alguns? Marque, favorite e bloqueie o resto."
+        "description": "Moonly Stream farma todos os jogos por padrão. Quer só alguns? Marque, favorite e bloqueie o resto."
       },
       "kick": {
         "number": "03",
@@ -541,7 +541,7 @@ export const STORE_ARTWORK_COPY: Record<SupportedLocale, StoreArtworkCopy> = {
       "games": {
         "number": "02",
         "title": "Oyunların.\nÖnceliklerin.",
-        "description": "Moonly Farm tüm oyunları varsayılan farmlar. Sadece bazıları mı? İşaretle, favorile, kalanı engelle."
+        "description": "Moonly Stream tüm oyunları varsayılan farmlar. Sadece bazıları mı? İşaretle, favorile, kalanı engelle."
       },
       "kick": {
         "number": "03",
@@ -624,7 +624,7 @@ export const STORE_ARTWORK_COPY: Record<SupportedLocale, StoreArtworkCopy> = {
       "games": {
         "number": "02",
         "title": "Ваши игры.\nВаши приоритеты.",
-        "description": "Moonly Farm по умолчанию фармит все игры. Нужны не все? Отметьте, добавьте в избранное, заблокируйте остальные."
+        "description": "Moonly Stream по умолчанию фармит все игры. Нужны не все? Отметьте, добавьте в избранное, заблокируйте остальные."
       },
       "kick": {
         "number": "03",
@@ -707,7 +707,7 @@ export const STORE_ARTWORK_COPY: Record<SupportedLocale, StoreArtworkCopy> = {
       "games": {
         "number": "02",
         "title": "你的游戏。\n你的优先级。",
-        "description": "Moonly Farm 默认挂机所有游戏。只挂部分？勾选、收藏，其余屏蔽即可。"
+        "description": "Moonly Stream 默认挂机所有游戏。只挂部分？勾选、收藏，其余屏蔽即可。"
       },
       "kick": {
         "number": "03",
@@ -790,7 +790,7 @@ export const STORE_ARTWORK_COPY: Record<SupportedLocale, StoreArtworkCopy> = {
       "games": {
         "number": "02",
         "title": "आपके गेम।\nआपकी प्राथमिकताएँ।",
-        "description": "Moonly Farm डिफ़ॉल्ट रूप से हर गेम फ़ार्म करता है। सिर्फ़ कुछ चाहिए? चुनें, पसंदीदा स्टार करें, बाकी ब्लॉक करें।"
+        "description": "Moonly Stream डिफ़ॉल्ट रूप से हर गेम फ़ार्म करता है। सिर्फ़ कुछ चाहिए? चुनें, पसंदीदा स्टार करें, बाकी ब्लॉक करें।"
       },
       "kick": {
         "number": "03",
@@ -873,7 +873,7 @@ export const STORE_ARTWORK_COPY: Record<SupportedLocale, StoreArtworkCopy> = {
       "games": {
         "number": "02",
         "title": "ألعابك.\nأولوياتك.",
-        "description": "يفارم Moonly Farm كل الألعاب افتراضيًا. تريد بعضها فقط؟ حدّدها، ثبّت المفضلة، واحظر الباقي."
+        "description": "يفارم Moonly Stream كل الألعاب افتراضيًا. تريد بعضها فقط؟ حدّدها، ثبّت المفضلة، واحظر الباقي."
       },
       "kick": {
         "number": "03",
@@ -956,7 +956,7 @@ export const STORE_ARTWORK_COPY: Record<SupportedLocale, StoreArtworkCopy> = {
       "games": {
         "number": "02",
         "title": "あなたのゲーム。\nあなたの優先度。",
-        "description": "Moonly Farm は既定で全ゲームをファーム。一部だけなら選択し、お気に入りに星、残りはブロック。"
+        "description": "Moonly Stream は既定で全ゲームをファーム。一部だけなら選択し、お気に入りに星、残りはブロック。"
       },
       "kick": {
         "number": "03",
@@ -1039,7 +1039,7 @@ export const STORE_ARTWORK_COPY: Record<SupportedLocale, StoreArtworkCopy> = {
       "games": {
         "number": "02",
         "title": "Game Anda.\nPrioritas Anda.",
-        "description": "Moonly Farm secara default farming semua game. Hanya sebagian? Centang, beri bintang favorit, blokir sisanya."
+        "description": "Moonly Stream secara default farming semua game. Hanya sebagian? Centang, beri bintang favorit, blokir sisanya."
       },
       "kick": {
         "number": "03",
@@ -1122,7 +1122,7 @@ export const STORE_ARTWORK_COPY: Record<SupportedLocale, StoreArtworkCopy> = {
       "games": {
         "number": "02",
         "title": "Twoje gry.\nTwoje priorytety.",
-        "description": "Moonly Farm farmi domyślnie wszystkie gry. Tylko wybrane? Zaznacz je, oznacz ulubione, zablokuj resztę."
+        "description": "Moonly Stream farmi domyślnie wszystkie gry. Tylko wybrane? Zaznacz je, oznacz ulubione, zablokuj resztę."
       },
       "kick": {
         "number": "03",
@@ -1205,7 +1205,7 @@ export const STORE_ARTWORK_COPY: Record<SupportedLocale, StoreArtworkCopy> = {
       "games": {
         "number": "02",
         "title": "내 게임.\n내 우선순위.",
-        "description": "Moonly Farm은 기본으로 모든 게임을 파밍합니다. 일부만? 선택·즐겨찾기하고 나머지는 차단하세요."
+        "description": "Moonly Stream은 기본으로 모든 게임을 파밍합니다. 일부만? 선택·즐겨찾기하고 나머지는 차단하세요."
       },
       "kick": {
         "number": "03",
@@ -1288,7 +1288,7 @@ export const STORE_ARTWORK_COPY: Record<SupportedLocale, StoreArtworkCopy> = {
       "games": {
         "number": "02",
         "title": "Ваші ігри.\nВаші пріоритети.",
-        "description": "Moonly Farm за замовчуванням фармить усі ігри. Лише деякі? Позначте їх, додайте улюблені, решту заблокуйте."
+        "description": "Moonly Stream за замовчуванням фармить усі ігри. Лише деякі? Позначте їх, додайте улюблені, решту заблокуйте."
       },
       "kick": {
         "number": "03",
@@ -1371,7 +1371,7 @@ export const STORE_ARTWORK_COPY: Record<SupportedLocale, StoreArtworkCopy> = {
       "games": {
         "number": "02",
         "title": "Vaše hry.\nVaše priority.",
-        "description": "Moonly Farm ve výchozím stavu farmí všechny hry. Jen některé? Zaškrtni je, označ oblíbené a zbytek zablokuj."
+        "description": "Moonly Stream ve výchozím stavu farmí všechny hry. Jen některé? Zaškrtni je, označ oblíbené a zbytek zablokuj."
       },
       "kick": {
         "number": "03",
@@ -1455,7 +1455,7 @@ export const STORE_ARTWORK_COPY: Record<SupportedLocale, StoreArtworkCopy> = {
       "games": {
         "number": "02",
         "title": "بازی‌های تو.\nاولویت‌های تو.",
-        "description": "Moonly Farm به‌طور پیش‌فرض همه بازی‌ها را فارم می‌کند. فقط چندتا را می‌خواهی؟ انتخابشان کن، به محبوب‌ها ستاره بده و بقیه را مسدود کن."
+        "description": "Moonly Stream به‌طور پیش‌فرض همه بازی‌ها را فارم می‌کند. فقط چندتا را می‌خواهی؟ انتخابشان کن، به محبوب‌ها ستاره بده و بقیه را مسدود کن."
       },
       "kick": {
         "number": "03",

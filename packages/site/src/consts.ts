@@ -2,12 +2,12 @@
 import rootPackage from "../../../package.json" with { type: "json" };
 
 export const SITE = {
-  name: "Moonly Farm",
+  name: "Moonly Stream",
   tagline: "Farm Twitch & Kick drops on autopilot.",
   // Used for canonical/OG absolute URLs. Mirrors astro.config `site`.
   url: "https://tvalejo.github.io",
   description:
-    "Moonly Farm is a free, open-source farmer for Twitch and Kick drops that runs through your own logged-in session. Use it as a browser extension, or run it headless with the prebuilt Docker image — lightweight tabless mode, auto-claim, smart channel switching, and a private, no-password design. Works with Rust, Valorant, and any drops campaign.",
+    "Moonly Stream is a free, open-source farmer for Twitch and Kick drops that runs through your own logged-in session. Use it as a browser extension, or run it headless with the prebuilt Docker image — lightweight tabless mode, auto-claim, smart channel switching, and a private, no-password design. Works with Rust, Valorant, and any drops campaign.",
   // Released application version. The root package.json is the only manifest
   // that declares it (scripts/release.mjs guards that), and the browser
   // manifests are built from it. Surfaced in the SoftwareApplication structured

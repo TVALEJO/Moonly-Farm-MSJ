@@ -1,9 +1,9 @@
 {
   "extensionName": {
-    "message": "Moonly Farm"
+    "message": "Moonly Stream"
   },
   "extensionStoreName": {
-    "message": "Moonly Farm - فارم Drops على Twitch وKick"
+    "message": "Moonly Stream - فارم Drops على Twitch وKick"
   },
   "extensionDescription": {
     "message": "فارم Drops على Twitch وKick عبر جلسات المتصفح العادية، وعلامات تبويب مرئية مكتومة، ووضع اختياري منخفض الموارد."
@@ -153,7 +153,7 @@
     "message": "يلزم إجراء"
   },
   "queueActionRequiredHint": {
-    "message": "يحتاج إلى اشتراك أو خطوة أخرى خارج Moonly Farm. التثبيت والتفضيل يغيّران الترتيب فقط."
+    "message": "يحتاج إلى اشتراك أو خطوة أخرى خارج Moonly Stream. التثبيت والتفضيل يغيّران الترتيب فقط."
   },
   "queueUpcoming": {
     "message": "قادمة"
@@ -222,7 +222,7 @@
     "message": "إجراءات متقدمة"
   },
   "settingsSectionAdvancedActionsDescription": {
-    "message": "استورد إعدادات Moonly Farm أو صدّرها أو أعد تعيينها."
+    "message": "استورد إعدادات Moonly Stream أو صدّرها أو أعد تعيينها."
   },
   "activityTitle": {
     "message": "النشاط"
@@ -303,7 +303,7 @@
     "message": "إظهار اللوحة على Twitch وKick"
   },
   "inPagePanelDescription": {
-    "message": "يضيف زر Moonly Farm إلى twitch.tv وkick.com لفتح هذه النافذة كلوحة داخل الصفحة."
+    "message": "يضيف زر Moonly Stream إلى twitch.tv وkick.com لفتح هذه النافذة كلوحة داخل الصفحة."
   },
   "tipCampaignPriority": {
     "message": "اسحب حملة لتثبيتها أولًا، أو ضع نجمة على لعبة لتبقى حملاتها في الأعلى. والباقي يتبع الترتيب الذي تختاره في قائمة الانتظار."
@@ -321,7 +321,7 @@
     "message": "يستهلك الوضع بلا تبويبات موارد أقل ويفتح تبويبًا مكتومًا عند الحاجة."
   },
   "tipCli": {
-    "message": "تفضّل العمل بلا إضافة؟ يتوفر Moonly Farm أيضًا كواجهة CLI عبر Docker."
+    "message": "تفضّل العمل بلا إضافة؟ يتوفر Moonly Stream أيضًا كواجهة CLI عبر Docker."
   },
   "tipCliAction": {
     "message": "اقرأ دليل CLI"
@@ -342,13 +342,13 @@
     "message": "اقرأ دليل الترجمة"
   },
   "tourWelcomeTitle": {
-    "message": "مرحبًا بك في Moonly Farm"
+    "message": "مرحبًا بك في Moonly Stream"
   },
   "tourWelcomeBody": {
-    "message": "يفارم Moonly Farm جوائز Twitch وKick لك في الخلفية. هل تريد جولة سريعة لمعرفة طريقة عمله؟ نصيحة: استخدم مفاتيح الأسهم للتنقل خلال الجولة."
+    "message": "يفارم Moonly Stream جوائز Twitch وKick لك في الخلفية. هل تريد جولة سريعة لمعرفة طريقة عمله؟ نصيحة: استخدم مفاتيح الأسهم للتنقل خلال الجولة."
   },
   "tourWelcomeReturningTitle": {
-    "message": "Moonly Farm الجديد: جولة سريعة"
+    "message": "Moonly Stream الجديد: جولة سريعة"
   },
   "tourWelcomeReturningBody": {
     "message": "اكتشف ما الجديد وما قد يكون فاتك في أقل من دقيقة. نصيحة: استخدم مفاتيح الأسهم للتنقل خلال الجولة."
@@ -408,7 +408,7 @@
     "message": "قائمة المشاهدة"
   },
   "tourWatchlistBody": {
-    "message": "عندما لا تكون هناك جوائز لتُفارَم، يشاهد Moonly Farm هذه القنوات، فتواصل كسب نقاط القناة على Twitch، وجوائزك اليومية وسلسلة المشاهدة على Kick. ويحدد ترتيب أولوية المصادر في الإعدادات متى تُشاهَد."
+    "message": "عندما لا تكون هناك جوائز لتُفارَم، يشاهد Moonly Stream هذه القنوات، فتواصل كسب نقاط القناة على Twitch، وجوائزك اليومية وسلسلة المشاهدة على Kick. ويحدد ترتيب أولوية المصادر في الإعدادات متى تُشاهَد."
   },
   "tourExtensionsTitle": {
     "message": "إضافات Twitch"
@@ -426,10 +426,10 @@
     "message": "التحديات اليومية"
   },
   "tourKickChallengesBody": {
-    "message": "يستطيع Moonly Farm أن يطالب بمكافآت تحديات Kick اليومية لك. شغّلها أو أوقفها من هنا."
+    "message": "يستطيع Moonly Stream أن يطالب بمكافآت تحديات Kick اليومية لك. شغّلها أو أوقفها من هنا."
   },
   "tourActivityTitle": {
-    "message": "ما الذي فعله Moonly Farm"
+    "message": "ما الذي فعله Moonly Stream"
   },
   "tourActivityBody": {
     "message": "يسرد النشاط كل مطالبة وتبديل للقنوات وكل حملة منتهية، لترى ما حدث أثناء غيابك."
@@ -438,13 +438,13 @@
     "message": "إعدادات مفيدة"
   },
   "tourSettingsBody": {
-    "message": "Moonly Farm قابل للتخصيص بدرجة كبيرة ومتاح بـ 17 لغة. استخدم شريط البحث للعثور على إعداد معين. ومن هنا أيضًا يمكنك إعادة ضبط Moonly Farm، أو تصدير إعداداتك واستيرادها لمشاركتها بين الحواسيب والمتصفحات."
+    "message": "Moonly Stream قابل للتخصيص بدرجة كبيرة ومتاح بـ 17 لغة. استخدم شريط البحث للعثور على إعداد معين. ومن هنا أيضًا يمكنك إعادة ضبط Moonly Stream، أو تصدير إعداداتك واستيرادها لمشاركتها بين الحواسيب والمتصفحات."
   },
   "tourDoneTitle": {
     "message": "أنت جاهز! هيا نفارم هذه الجوائز!"
   },
   "tourDoneBody": {
-    "message": "سجّل الدخول إلى Twitch أو Kick عبر موقعيهما الرسميين في هذا المتصفح. لن يطلب Moonly Farm بيانات اعتمادك أبدًا. ثم فعّل المنصة التي تريد فارمها (أو كلتيهما)."
+    "message": "سجّل الدخول إلى Twitch أو Kick عبر موقعيهما الرسميين في هذا المتصفح. لن يطلب Moonly Stream بيانات اعتمادك أبدًا. ثم فعّل المنصة التي تريد فارمها (أو كلتيهما)."
   },
   "tourFinish": {
     "message": "هيا بنا!"
@@ -834,10 +834,10 @@
     "message": "أولوية المصادر والتحديات اليومية والفئات والقنوات المستبعدة وتوافق Kick."
   },
   "twitchAdvancedDescription": {
-    "message": "توفّر الحملات، إضافة إلى وسائل نقل النبض والمخزون التي يستخدمها Moonly Farm. لا تغيّرها إلا إذا توقف Twitch عن العمل."
+    "message": "توفّر الحملات، إضافة إلى وسائل نقل النبض والمخزون التي يستخدمها Moonly Stream. لا تغيّرها إلا إذا توقف Twitch عن العمل."
   },
   "kickAdvancedDescription": {
-    "message": "طريقة فتح Moonly Farm لروابط استلام مكافآت Kick وملف السلوك المرتبط بها. لا تغيّرها إلا إذا توقف Kick عن العمل."
+    "message": "طريقة فتح Moonly Stream لروابط استلام مكافآت Kick وملف السلوك المرتبط بها. لا تغيّرها إلا إذا توقف Kick عن العمل."
   },
   "schedulerIntervalTitle": {
     "message": "فاصل المجدول"
@@ -1011,7 +1011,7 @@
     "message": "ميزانية سلسلة المشاهدة"
   },
   "watchStreakBudgetDescription": {
-    "message": "المدة التي يُشاهد فيها صف السلسلة قبل أن ينتقل Moonly Farm إذا لم تؤكد Twitch السلسلة."
+    "message": "المدة التي يُشاهد فيها صف السلسلة قبل أن ينتقل Moonly Stream إذا لم تؤكد Twitch السلسلة."
   },
   "watchStreakRetryCooldownTitle": {
     "message": "تأخير إعادة محاولة سلسلة المشاهدة"
@@ -1107,7 +1107,7 @@
     "message": "إلغاء تحديد الكل لـ $1"
   },
   "rewardFilterDescription": {
-    "message": "ما يفارمه Moonly Farm على $1. قائمة التصفية في قائمة الانتظار تغيّر الإعداد نفسه."
+    "message": "ما يفارمه Moonly Stream على $1. قائمة التصفية في قائمة الانتظار تغيّر الإعداد نفسه."
   },
   "rewardKindsTitle": {
     "message": "أنواع المكافآت"
@@ -1362,25 +1362,25 @@
     "message": "روابط النسبة"
   },
   "githubAttribution": {
-    "message": "Moonly Farm على GitHub"
+    "message": "Moonly Stream على GitHub"
   },
   "githubAttributionShort": {
     "message": "GitHub"
   },
   "chromeWebStoreAttribution": {
-    "message": "Moonly Farm على متجر Chrome الإلكتروني"
+    "message": "Moonly Stream على متجر Chrome الإلكتروني"
   },
   "chromeWebStoreAttributionShort": {
     "message": "Chrome"
   },
   "siteAttribution": {
-    "message": "موقع Moonly Farm"
+    "message": "موقع Moonly Stream"
   },
   "siteAttributionShort": {
     "message": "الموقع"
   },
   "updateNoticeTitle": {
-    "message": "تم تحديث Moonly Farm إلى الإصدار $1"
+    "message": "تم تحديث Moonly Stream إلى الإصدار $1"
   },
   "updateNoticeBody": {
     "message": "تعرّف على الميزات الجديدة والتغييرات."
@@ -1392,7 +1392,7 @@
     "message": "تجاهل إشعار التحديث"
   },
   "rateNudgeTitle": {
-    "message": "هل يعجبك Moonly Farm؟"
+    "message": "هل يعجبك Moonly Stream؟"
   },
   "rateNudgeBody": {
     "message": "تقييم سريع على متجر Chrome يساعد كثيرًا."
@@ -1407,7 +1407,7 @@
     "message": "ليس الآن"
   },
   "githubStarNudgeTitle": {
-    "message": "Moonly Farm مفتوح المصدر"
+    "message": "Moonly Stream مفتوح المصدر"
   },
   "githubStarNudgeBody": {
     "message": "إذا كان مفيدًا، فإن نجمة على GitHub تساعد الآخرين على العثور عليه. المساهمات مرحب بها، خاصة الميزات والترجمات."
@@ -1422,7 +1422,7 @@
     "message": "واجهة سطر الأوامر بدون متصفح"
   },
   "cliExportDescription": {
-    "message": "شغّل جمع المكافآت (drops) على خادم أو في Docker باستخدام أداة Moonly Farm CLI، مستعينًا بجلسة تسجيل الدخول في هذا المتصفح."
+    "message": "شغّل جمع المكافآت (drops) على خادم أو في Docker باستخدام أداة Moonly Stream CLI، مستعينًا بجلسة تسجيل الدخول في هذا المتصفح."
   },
   "cliExportHint": {
     "message": "يُصدّر رموز جلسات Twitch وKick لكي يتمكن الأمر «login --import» في الأداة من إعادة استخدامها. احتفظ بالملف خاصًا — فأي شخص يملكه يمكنه استخدام جلساتك."
@@ -1461,22 +1461,22 @@
     "message": "اختر ملفًا واستورد"
   },
   "settingsImportFailed": {
-    "message": "هذا الملف ليس تصديرًا صالحًا لإعدادات Moonly Farm."
+    "message": "هذا الملف ليس تصديرًا صالحًا لإعدادات Moonly Stream."
   },
   "settingsExportFailed": {
-    "message": "تعذّر على Moonly Farm تصدير إعداداتك. حاول مرة أخرى."
+    "message": "تعذّر على Moonly Stream تصدير إعداداتك. حاول مرة أخرى."
   },
   "factoryResetTitle": {
-    "message": "إعادة ضبط Moonly Farm"
+    "message": "إعادة ضبط Moonly Stream"
   },
   "factoryResetHint": {
-    "message": "يمسح جميع إعدادات Moonly Farm وتقدم التجميع وسجل النشاط. ستبقى مسجّلًا في Twitch وKick."
+    "message": "يمسح جميع إعدادات Moonly Stream وتقدم التجميع وسجل النشاط. ستبقى مسجّلًا في Twitch وKick."
   },
   "factoryResetButton": {
-    "message": "إعادة ضبط Moonly Farm"
+    "message": "إعادة ضبط Moonly Stream"
   },
   "factoryResetConfirm": {
-    "message": "يؤدي هذا إلى إيقاف التجميع وإغلاق علامات التبويب التي فتحها Moonly Farm ومسح جميع بياناته نهائيًا. ستبقى مسجّلًا في Twitch وKick."
+    "message": "يؤدي هذا إلى إيقاف التجميع وإغلاق علامات التبويب التي فتحها Moonly Stream ومسح جميع بياناته نهائيًا. ستبقى مسجّلًا في Twitch وKick."
   },
   "factoryResetCancel": {
     "message": "إلغاء"
@@ -1488,7 +1488,7 @@
     "message": "جارٍ إعادة الضبط…"
   },
   "factoryResetFailed": {
-    "message": "تعذّرت إعادة ضبط Moonly Farm بالكامل. حاول مرة أخرى."
+    "message": "تعذّرت إعادة ضبط Moonly Stream بالكامل. حاول مرة أخرى."
   },
   "factoryResetRetry": {
     "message": "حاول إعادة الضبط مجددًا"
@@ -1629,7 +1629,7 @@
     "message": "ظلّت علامة تبويب تُعاد فتحها باستمرار"
   },
   "criticalFailureTitle": {
-    "message": "توقف Moonly Farm عن العمل"
+    "message": "توقف Moonly Stream عن العمل"
   },
   "criticalFailureBodyNoProgress": {
     "message": "أخطاء متكررة ولا يوجد أي تقدم في الدروبس منذ وقت طويل. على الأرجح تغيّر شيء في هذه المنصة ولم يعد بإمكان الإضافة كسب الدروبس."
@@ -1770,13 +1770,13 @@
     "message": "ملف توافق Twitch"
   },
   "compatibilityTwitchProfileDescription": {
-    "message": "اختر ملف Twitch مضمنًا أو دع Moonly Farm يختاره تلقائيًا."
+    "message": "اختر ملف Twitch مضمنًا أو دع Moonly Stream يختاره تلقائيًا."
   },
   "compatibilityKickProfileTitle": {
     "message": "ملف توافق Kick"
   },
   "compatibilityKickProfileDescription": {
-    "message": "اختر ملف Kick مضمنًا أو دع Moonly Farm يختاره تلقائيًا."
+    "message": "اختر ملف Kick مضمنًا أو دع Moonly Stream يختاره تلقائيًا."
   },
   "compatibilitySectionTitle": {
     "message": "التوافق"
@@ -1902,19 +1902,19 @@
     "message": "رفض Kick ملف تعريف المتصفح هذا. قد لا يكفي تسجيل الدخول وحده لحل المشكلة."
   },
   "authCredentialCheckUnavailable": {
-    "message": "تعذر التحقق من جلسة المتصفح. سيعيد Moonly Farm المحاولة تلقائيًا."
+    "message": "تعذر التحقق من جلسة المتصفح. سيعيد Moonly Stream المحاولة تلقائيًا."
   },
   "authNetworkTemporarilyUnavailable": {
-    "message": "الشبكة غير متاحة مؤقتًا. سيعيد Moonly Farm المحاولة تلقائيًا."
+    "message": "الشبكة غير متاحة مؤقتًا. سيعيد Moonly Stream المحاولة تلقائيًا."
   },
   "authPlatformTemporarilyUnavailable": {
-    "message": "المنصة غير متاحة مؤقتًا. سيعيد Moonly Farm المحاولة تلقائيًا."
+    "message": "المنصة غير متاحة مؤقتًا. سيعيد Moonly Stream المحاولة تلقائيًا."
   },
   "automationPausedTabClosed": {
     "message": "متوقّف مؤقتًا — أُغلقت علامة التبويب"
   },
   "watchTabClosedPauseDetail": {
-    "message": "لقد أغلقت علامة تبويب الزراعة، لذا أوقف Moonly Farm الزراعة هنا."
+    "message": "لقد أغلقت علامة تبويب الزراعة، لذا أوقف Moonly Stream الزراعة هنا."
   },
   "resumeFarming": {
     "message": "استئناف الزراعة"
@@ -2127,7 +2127,7 @@
     "message": "لا توجد حملات $1 نشطة الآن."
   },
   "inPageOpenPanel": {
-    "message": "فتح Moonly Farm"
+    "message": "فتح Moonly Stream"
   },
   "inPageAddToWatchlist": {
     "message": "أضف $1 إلى قائمة المشاهدة"
@@ -2412,7 +2412,7 @@
     "message": "لا يوجد سجل نشاط هنا"
   },
   "activityNoHistoryBody": {
-    "message": "يكتب Moonly Farm ما يفعله في سجله هنا، وليس في سجل يمكنك تصفحه. أدناه ما يفعله الآن."
+    "message": "يكتب Moonly Stream ما يفعله في سجله هنا، وليس في سجل يمكنك تصفحه. أدناه ما يفعله الآن."
   },
   "activityLastCheck": {
     "message": "آخر فحص"
@@ -2430,7 +2430,7 @@
     "message": "إدارة الحسابات"
   },
   "appAccountsIntro": {
-    "message": "سجّل دخول Moonly Farm إلى Twitch وKick. يُحفظ تسجيل دخولك في المخزن الخاص بـ Moonly Farm على الجهاز الذي يعمل عليه. هذه الصفحة لا تعرض أي رمز ولا تحتفظ به."
+    "message": "سجّل دخول Moonly Stream إلى Twitch وKick. يُحفظ تسجيل دخولك في المخزن الخاص بـ Moonly Stream على الجهاز الذي يعمل عليه. هذه الصفحة لا تعرض أي رمز ولا تحتفظ به."
   },
   "appAccountSignedIn": {
     "message": "مسجّل الدخول"
@@ -2448,13 +2448,13 @@
     "message": "تعذّر التحقق الآن"
   },
   "appAccountSourceStored": {
-    "message": "محفوظ بواسطة Moonly Farm"
+    "message": "محفوظ بواسطة Moonly Stream"
   },
   "appAccountSourceEnvironment": {
     "message": "من متغير بيئة"
   },
   "appAccountEnvironmentNote": {
-    "message": "ما زال متغير البيئة SA_* يوفّر تسجيل الدخول هذا، لذا يواصل Moonly Farm استخدامه مهما سجّلت الدخول أو خرجت هنا. احذف المتغير وأعد تشغيل Moonly Farm لاستخدام تسجيل الدخول من هذه الصفحة."
+    "message": "ما زال متغير البيئة SA_* يوفّر تسجيل الدخول هذا، لذا يواصل Moonly Stream استخدامه مهما سجّلت الدخول أو خرجت هنا. احذف المتغير وأعد تشغيل Moonly Stream لاستخدام تسجيل الدخول من هذه الصفحة."
   },
   "appAccountSignOut": {
     "message": "تسجيل الخروج"
@@ -2463,7 +2463,7 @@
     "message": "تم تسجيل الخروج."
   },
   "appAccountSignedOutEnvironment": {
-    "message": "تم تسجيل الخروج، لكن متغير البيئة SA_* ما زال يسجّل دخول Moonly Farm."
+    "message": "تم تسجيل الخروج، لكن متغير البيئة SA_* ما زال يسجّل دخول Moonly Stream."
   },
   "appAccountNothingToForget": {
     "message": "لم يكن هناك تسجيل دخول محفوظ ليُنسى."
@@ -2562,7 +2562,7 @@
     "message": "تعذّر الوصول إلى $1. حاول مرة أخرى بعد قليل."
   },
   "appErrorNetwork": {
-    "message": "تعذّر الوصول إلى Moonly Farm. هل ما زال moonly-farm serve يعمل؟"
+    "message": "تعذّر الوصول إلى Moonly Stream. هل ما زال moonly-farm serve يعمل؟"
   },
   "appErrorUnauthorized": {
     "message": "رُفض رمز الوصول."
@@ -2571,22 +2571,22 @@
     "message": "فشل الطلب ($1)."
   },
   "appErrorSettingsUnrepresentable": {
-    "message": "لا يستطيع Moonly Farm حفظ هذا الإعداد في ملف الإعدادات الخاص به: $1"
+    "message": "لا يستطيع Moonly Stream حفظ هذا الإعداد في ملف الإعدادات الخاص به: $1"
   },
   "appErrorSettingsInvalid": {
-    "message": "رفض Moonly Farm هذه القيمة: $1"
+    "message": "رفض Moonly Stream هذه القيمة: $1"
   },
   "appErrorSettingsNotSaved": {
-    "message": "تعذّر على Moonly Farm تحديث ملف الإعدادات. لم يتغير شيء."
+    "message": "تعذّر على Moonly Stream تحديث ملف الإعدادات. لم يتغير شيء."
   },
   "appErrorUnsupported": {
-    "message": "لا يستطيع Moonly Farm تنفيذ ذلك هنا."
+    "message": "لا يستطيع Moonly Stream تنفيذ ذلك هنا."
   },
   "appConnecting": {
-    "message": "جارٍ الاتصال بـ Moonly Farm…"
+    "message": "جارٍ الاتصال بـ Moonly Stream…"
   },
   "appUnreachableTitle": {
-    "message": "تعذّر الوصول إلى Moonly Farm"
+    "message": "تعذّر الوصول إلى Moonly Stream"
   },
   "appUnreachableBody": {
     "message": "شغّله بالأمر moonly-farm serve، ثم حاول مرة أخرى."
@@ -2595,7 +2595,7 @@
     "message": "حاول مرة أخرى"
   },
   "appConnectionLost": {
-    "message": "انقطع الاتصال بـ Moonly Farm. جارٍ إعادة المحاولة…"
+    "message": "انقطع الاتصال بـ Moonly Stream. جارٍ إعادة المحاولة…"
   },
   "appDismiss": {
     "message": "إغلاق"
@@ -2604,7 +2604,7 @@
     "message": "رمز الوصول"
   },
   "appTokenBody": {
-    "message": "يحتاج هذا Moonly Farm إلى رمز الوصول الخاص به، أي قيمة MOONLY_FARM_SERVE_TOKEN. يُحفظ في تبويب المتصفح هذا فقط."
+    "message": "يحتاج هذا Moonly Stream إلى رمز الوصول الخاص به، أي قيمة MOONLY_FARM_SERVE_TOKEN. يُحفظ في تبويب المتصفح هذا فقط."
   },
   "appTokenRejected": {
     "message": "رُفض هذا الرمز. تحقق منه وحاول مرة أخرى."

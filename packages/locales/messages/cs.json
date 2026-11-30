@@ -1,9 +1,9 @@
 {
   "extensionName": {
-    "message": "Moonly Farm"
+    "message": "Moonly Stream"
   },
   "extensionStoreName": {
-    "message": "Moonly Farm – Twitch a Kick drop farmer"
+    "message": "Moonly Stream – Twitch a Kick drop farmer"
   },
   "extensionDescription": {
     "message": "Farmí drops na Twitchi a Kicku přes běžné relace prohlížeče, viditelné ztlumené záložky a volitelný úsporný režim."
@@ -153,7 +153,7 @@
     "message": "Vyžaduje akci"
   },
   "queueActionRequiredHint": {
-    "message": "Potřebuje předplatné nebo krok mimo Moonly Farm. Připnutí a oblíbené mění jen pořadí."
+    "message": "Potřebuje předplatné nebo krok mimo Moonly Stream. Připnutí a oblíbené mění jen pořadí."
   },
   "queueUpcoming": {
     "message": "Nadcházející"
@@ -222,7 +222,7 @@
     "message": "Pokročilé akce"
   },
   "settingsSectionAdvancedActionsDescription": {
-    "message": "Importovat, exportovat nebo resetovat nastavení Moonly Farm."
+    "message": "Importovat, exportovat nebo resetovat nastavení Moonly Stream."
   },
   "activityTitle": {
     "message": "Aktivita"
@@ -303,7 +303,7 @@
     "message": "Zobrazit panel na Twitchi a Kicku"
   },
   "inPagePanelDescription": {
-    "message": "Přidá tlačítko Moonly Farm na twitch.tv a kick.com, které otevře toto vyskakovací okno v panelu na stránce."
+    "message": "Přidá tlačítko Moonly Stream na twitch.tv a kick.com, které otevře toto vyskakovací okno v panelu na stránce."
   },
   "tipCampaignPriority": {
     "message": "Přetáhněte kampaň, abyste ji připnuli jako první, nebo označte hru hvězdičkou, aby její kampaně byly vysoko. Vše ostatní následuje pořadí ve Frontě."
@@ -321,7 +321,7 @@
     "message": "Režim bez záložek spotřebuje méně prostředků a v případě potřeby přejde na ztlumenou záložku."
   },
   "tipCli": {
-    "message": "Raději bez rozšíření? Moonly Farm je k dispozici i jako CLI v Dockeru."
+    "message": "Raději bez rozšíření? Moonly Stream je k dispozici i jako CLI v Dockeru."
   },
   "tipCliAction": {
     "message": "Přečíst průvodce CLI"
@@ -345,7 +345,7 @@
     "message": "Vítejte v MoonlyFarmu"
   },
   "tourWelcomeBody": {
-    "message": "Moonly Farm na pozadí farmí drops na Twitchi a Kicku za vás. Chcete rychlý přehled, jak to funguje? Tip: šipkami se můžete v prohlídce pohybovat."
+    "message": "Moonly Stream na pozadí farmí drops na Twitchi a Kicku za vás. Chcete rychlý přehled, jak to funguje? Tip: šipkami se můžete v prohlídce pohybovat."
   },
   "tourWelcomeReturningTitle": {
     "message": "Co je nového v MoonlyFarmu: rychlá prohlídka"
@@ -408,7 +408,7 @@
     "message": "Seznam sledování"
   },
   "tourWatchlistBody": {
-    "message": "Když nejsou žádné drops k farmení, Moonly Farm sleduje tyto kanály, takže na Twitchi dál získáváte body kanálu a na Kicku denní odměny a sérii sledování. Priorita zdrojů sledování v Nastavení určuje, kdy se sledují."
+    "message": "Když nejsou žádné drops k farmení, Moonly Stream sleduje tyto kanály, takže na Twitchi dál získáváte body kanálu a na Kicku denní odměny a sérii sledování. Priorita zdrojů sledování v Nastavení určuje, kdy se sledují."
   },
   "tourExtensionsTitle": {
     "message": "Twitch Extensions"
@@ -426,10 +426,10 @@
     "message": "Denní výzvy"
   },
   "tourKickChallengesBody": {
-    "message": "Moonly Farm může za vás vyzvedávat denní odměny za výzvy na Kicku. Zapněte nebo vypněte je zde."
+    "message": "Moonly Stream může za vás vyzvedávat denní odměny za výzvy na Kicku. Zapněte nebo vypněte je zde."
   },
   "tourActivityTitle": {
-    "message": "Co Moonly Farm udělal"
+    "message": "Co Moonly Stream udělal"
   },
   "tourActivityBody": {
     "message": "Aktivita vypisuje každé vyzvednutí, přepnutí kanálu i dokončenou kampaň, abyste viděli, co se dělo, když jste byli pryč."
@@ -438,13 +438,13 @@
     "message": "Užitečná nastavení"
   },
   "tourSettingsBody": {
-    "message": "MoonlyFarmu lze velmi dobře nastavit a je dostupný ve 17 jazycích. Vyhledávacím polem najdete konkrétní nastavení. Zde také můžete Moonly Farm resetovat, nebo exportovat a importovat nastavení a sdílet je mezi počítači a prohlížeči."
+    "message": "MoonlyFarmu lze velmi dobře nastavit a je dostupný ve 17 jazycích. Vyhledávacím polem najdete konkrétní nastavení. Zde také můžete Moonly Stream resetovat, nebo exportovat a importovat nastavení a sdílet je mezi počítači a prohlížeči."
   },
   "tourDoneTitle": {
     "message": "Hotovo! Pojďme farmit tyto drops!"
   },
   "tourDoneBody": {
-    "message": "Přihlaste se na Twitch nebo Kick na jejich oficiálních webech v tomto prohlížeči. Moonly Farm nikdy nežádá o přihlašovací údaje. Pak zapněte platformu, na které chcete farmit (nebo obě)."
+    "message": "Přihlaste se na Twitch nebo Kick na jejich oficiálních webech v tomto prohlížeči. Moonly Stream nikdy nežádá o přihlašovací údaje. Pak zapněte platformu, na které chcete farmit (nebo obě)."
   },
   "tourFinish": {
     "message": "Jdeme na to!"
@@ -834,10 +834,10 @@
     "message": "Priorita zdrojů sledování, denní výzvy, kategorie, vyloučené kanály a kompatibilita Kick."
   },
   "twitchAdvancedDescription": {
-    "message": "Dostupnost kampaní a transporty heartbeat a inventáře, které Moonly Farm používá. Měňte jen když Twitch přestane fungovat."
+    "message": "Dostupnost kampaní a transporty heartbeat a inventáře, které Moonly Stream používá. Měňte jen když Twitch přestane fungovat."
   },
   "kickAdvancedDescription": {
-    "message": "Jak Moonly Farm otevírá propojovací odkazy Kick a profil chování za tím. Měňte jen když Kick přestane fungovat."
+    "message": "Jak Moonly Stream otevírá propojovací odkazy Kick a profil chování za tím. Měňte jen když Kick přestane fungovat."
   },
   "schedulerIntervalTitle": {
     "message": "Interval plánovače"
@@ -1011,7 +1011,7 @@
     "message": "Časový limit série sledování"
   },
   "watchStreakBudgetDescription": {
-    "message": "Jak dlouho se řádek série sleduje, než Moonly Farm pokračuje dál, pokud Twitch sérii nepotvrdí."
+    "message": "Jak dlouho se řádek série sleduje, než Moonly Stream pokračuje dál, pokud Twitch sérii nepotvrdí."
   },
   "watchStreakRetryCooldownTitle": {
     "message": "Prodleva opakování série sledování"
@@ -1107,7 +1107,7 @@
     "message": "Odškrtnout vše pro $1"
   },
   "rewardFilterDescription": {
-    "message": "Co Moonly Farm farmí na $1. Filtr ve Frontě mění stejné nastavení."
+    "message": "Co Moonly Stream farmí na $1. Filtr ve Frontě mění stejné nastavení."
   },
   "rewardKindsTitle": {
     "message": "Typy odměn"
@@ -1362,25 +1362,25 @@
     "message": "Odkazy na atribuci"
   },
   "githubAttribution": {
-    "message": "Moonly Farm na GitHubu"
+    "message": "Moonly Stream na GitHubu"
   },
   "githubAttributionShort": {
     "message": "GitHub"
   },
   "chromeWebStoreAttribution": {
-    "message": "Moonly Farm v Chrome Web Store"
+    "message": "Moonly Stream v Chrome Web Store"
   },
   "chromeWebStoreAttributionShort": {
     "message": "Chrome"
   },
   "siteAttribution": {
-    "message": "Web Moonly Farm"
+    "message": "Web Moonly Stream"
   },
   "siteAttributionShort": {
     "message": "Web"
   },
   "updateNoticeTitle": {
-    "message": "Moonly Farm byl aktualizován na $1"
+    "message": "Moonly Stream byl aktualizován na $1"
   },
   "updateNoticeBody": {
     "message": "Podívejte se, co je nového a co se změnilo."
@@ -1392,7 +1392,7 @@
     "message": "Skrýt upozornění na aktualizaci"
   },
   "rateNudgeTitle": {
-    "message": "Líbí se vám Moonly Farm?"
+    "message": "Líbí se vám Moonly Stream?"
   },
   "rateNudgeBody": {
     "message": "Krátké hodnocení v Chrome Web Store hodně pomůže."
@@ -1407,7 +1407,7 @@
     "message": "Teď ne"
   },
   "githubStarNudgeTitle": {
-    "message": "Moonly Farm je open source"
+    "message": "Moonly Stream je open source"
   },
   "githubStarNudgeBody": {
     "message": "Pokud vám pomohl, hvězdička na GitHubu pomůže ostatním ho najít. Příspěvky vítány, zejména funkce a překlady."
@@ -1422,7 +1422,7 @@
     "message": "CLI bez prohlížeče"
   },
   "cliExportDescription": {
-    "message": "Spusťte farmení drops na serveru nebo v Dockeru pomocí CLI Moonly Farm s přihlášenou relací tohoto prohlížeče."
+    "message": "Spusťte farmení drops na serveru nebo v Dockeru pomocí CLI Moonly Stream s přihlášenou relací tohoto prohlížeče."
   },
   "cliExportHint": {
     "message": "Exportuje tokeny relace Twitch a Kick, aby CLI „login --import“ mohlo je znovu použít. Soubor držte v soukromí — kdokoli s ním může používat vaše relace."
@@ -1461,22 +1461,22 @@
     "message": "Vybrat soubor a importovat"
   },
   "settingsImportFailed": {
-    "message": "Tento soubor není platný export nastavení Moonly Farm."
+    "message": "Tento soubor není platný export nastavení Moonly Stream."
   },
   "settingsExportFailed": {
-    "message": "Moonly Farm nemohl exportovat nastavení. Zkuste to znovu."
+    "message": "Moonly Stream nemohl exportovat nastavení. Zkuste to znovu."
   },
   "factoryResetTitle": {
-    "message": "Resetovat Moonly Farm"
+    "message": "Resetovat Moonly Stream"
   },
   "factoryResetHint": {
-    "message": "Smaže všechna nastavení Moonly Farm, průběh farmení a historii aktivity. Účty Twitch a Kick zůstanou přihlášené."
+    "message": "Smaže všechna nastavení Moonly Stream, průběh farmení a historii aktivity. Účty Twitch a Kick zůstanou přihlášené."
   },
   "factoryResetButton": {
-    "message": "Resetovat Moonly Farm"
+    "message": "Resetovat Moonly Stream"
   },
   "factoryResetConfirm": {
-    "message": "Zastaví farmení, zavře záložky otevřené MoonlyFarmem a trvale smaže všechna data Moonly Farm. Twitch a Kick zůstanou přihlášené."
+    "message": "Zastaví farmení, zavře záložky otevřené MoonlyFarmem a trvale smaže všechna data Moonly Stream. Twitch a Kick zůstanou přihlášené."
   },
   "factoryResetCancel": {
     "message": "Zrušit"
@@ -1488,7 +1488,7 @@
     "message": "Resetování…"
   },
   "factoryResetFailed": {
-    "message": "Moonly Farm se nepodařilo úplně resetovat. Zkuste to znovu."
+    "message": "Moonly Stream se nepodařilo úplně resetovat. Zkuste to znovu."
   },
   "factoryResetRetry": {
     "message": "Zkusit reset znovu"
@@ -1629,7 +1629,7 @@
     "message": "záložka se pořád znovu otevírala"
   },
   "criticalFailureTitle": {
-    "message": "Moonly Farm přestal fungovat"
+    "message": "Moonly Stream přestal fungovat"
   },
   "criticalFailureBodyNoProgress": {
     "message": "Opakované chyby a dlouho žádný průběh drops. Na této platformě se pravděpodobně něco změnilo a rozšíření už nemůže drops získávat."
@@ -1770,13 +1770,13 @@
     "message": "Profil kompatibility Twitch"
   },
   "compatibilityTwitchProfileDescription": {
-    "message": "Zvolte dodávaný profil Twitch nebo nechte Moonly Farm vybrat automaticky."
+    "message": "Zvolte dodávaný profil Twitch nebo nechte Moonly Stream vybrat automaticky."
   },
   "compatibilityKickProfileTitle": {
     "message": "Profil kompatibility Kick"
   },
   "compatibilityKickProfileDescription": {
-    "message": "Zvolte dodávaný profil Kick nebo nechte Moonly Farm vybrat automaticky."
+    "message": "Zvolte dodávaný profil Kick nebo nechte Moonly Stream vybrat automaticky."
   },
   "compatibilitySectionTitle": {
     "message": "Kompatibilita"
@@ -1902,19 +1902,19 @@
     "message": "Kick odmítl tento profil prohlížeče. Samotné přihlášení to nemusí vyřešit."
   },
   "authCredentialCheckUnavailable": {
-    "message": "Relaci prohlížeče se nepodařilo zkontrolovat. Moonly Farm to zkusí automaticky znovu."
+    "message": "Relaci prohlížeče se nepodařilo zkontrolovat. Moonly Stream to zkusí automaticky znovu."
   },
   "authNetworkTemporarilyUnavailable": {
-    "message": "Síť je dočasně nedostupná. Moonly Farm to zkusí automaticky znovu."
+    "message": "Síť je dočasně nedostupná. Moonly Stream to zkusí automaticky znovu."
   },
   "authPlatformTemporarilyUnavailable": {
-    "message": "Platforma je dočasně nedostupná. Moonly Farm to zkusí automaticky znovu."
+    "message": "Platforma je dočasně nedostupná. Moonly Stream to zkusí automaticky znovu."
   },
   "automationPausedTabClosed": {
     "message": "Pozastaveno — záložka zavřena"
   },
   "watchTabClosedPauseDetail": {
-    "message": "Zavřeli jste záložku pro farmení, takže Moonly Farm tu farmení zastavil."
+    "message": "Zavřeli jste záložku pro farmení, takže Moonly Stream tu farmení zastavil."
   },
   "resumeFarming": {
     "message": "Obnovit farmení"
@@ -2127,7 +2127,7 @@
     "message": "Teď neběží žádné kampaně $1."
   },
   "inPageOpenPanel": {
-    "message": "Otevřít Moonly Farm"
+    "message": "Otevřít Moonly Stream"
   },
   "inPageAddToWatchlist": {
     "message": "Přidat $1 do seznamu sledování"
@@ -2412,7 +2412,7 @@
     "message": "Tady není žádná historie aktivity"
   },
   "activityNoHistoryBody": {
-    "message": "Moonly Farm sem zapisuje, co dělá, do logu, ne do historie k prohlížení. Níže je vidět, co právě dělá."
+    "message": "Moonly Stream sem zapisuje, co dělá, do logu, ne do historie k prohlížení. Níže je vidět, co právě dělá."
   },
   "activityLastCheck": {
     "message": "Poslední kontrola"
@@ -2430,7 +2430,7 @@
     "message": "Spravovat účty"
   },
   "appAccountsIntro": {
-    "message": "Přihlaste Moonly Farm k Twitchi a Kicku. Vaše přihlášení se ukládá do soukromého úložiště Moonly Farm na počítači, kde běží. Tato stránka nikdy token nezobrazuje ani neukládá."
+    "message": "Přihlaste Moonly Stream k Twitchi a Kicku. Vaše přihlášení se ukládá do soukromého úložiště Moonly Stream na počítači, kde běží. Tato stránka nikdy token nezobrazuje ani neukládá."
   },
   "appAccountSignedIn": {
     "message": "Přihlášeno"
@@ -2448,13 +2448,13 @@
     "message": "Teď nelze zkontrolovat"
   },
   "appAccountSourceStored": {
-    "message": "Uloženo Moonly Farm"
+    "message": "Uloženo Moonly Stream"
   },
   "appAccountSourceEnvironment": {
     "message": "Z proměnné prostředí"
   },
   "appAccountEnvironmentNote": {
-    "message": "Proměnná prostředí SA_* stále poskytuje toto přihlášení, takže ho Moonly Farm bude používat bez ohledu na to, co zde přihlásíte nebo odhlásíte. Chcete-li použít přihlášení z této stránky, odstraňte proměnnou a restartujte Moonly Farm."
+    "message": "Proměnná prostředí SA_* stále poskytuje toto přihlášení, takže ho Moonly Stream bude používat bez ohledu na to, co zde přihlásíte nebo odhlásíte. Chcete-li použít přihlášení z této stránky, odstraňte proměnnou a restartujte Moonly Stream."
   },
   "appAccountSignOut": {
     "message": "Odhlásit"
@@ -2463,7 +2463,7 @@
     "message": "Odhlášeno."
   },
   "appAccountSignedOutEnvironment": {
-    "message": "Odhlášeno, ale proměnná prostředí SA_* stále přihlašuje Moonly Farm."
+    "message": "Odhlášeno, ale proměnná prostředí SA_* stále přihlašuje Moonly Stream."
   },
   "appAccountNothingToForget": {
     "message": "Nebylo co zapomenout, žádné uložené přihlášení neexistovalo."
@@ -2562,7 +2562,7 @@
     "message": "Nepodařilo se spojit se službou $1. Zkuste to za chvíli."
   },
   "appErrorNetwork": {
-    "message": "Nelze se spojit s Moonly Farm. Běží ještě moonly-farm serve?"
+    "message": "Nelze se spojit s Moonly Stream. Běží ještě moonly-farm serve?"
   },
   "appErrorUnauthorized": {
     "message": "Přístupový token byl odmítnut."
@@ -2571,22 +2571,22 @@
     "message": "Požadavek selhal ($1)."
   },
   "appErrorSettingsUnrepresentable": {
-    "message": "Moonly Farm nemůže toto nastavení uložit do konfiguračního souboru: $1"
+    "message": "Moonly Stream nemůže toto nastavení uložit do konfiguračního souboru: $1"
   },
   "appErrorSettingsInvalid": {
-    "message": "Moonly Farm odmítl tuto hodnotu: $1"
+    "message": "Moonly Stream odmítl tuto hodnotu: $1"
   },
   "appErrorSettingsNotSaved": {
-    "message": "Moonly Farm nemohl aktualizovat konfigurační soubor. Nic se nezměnilo."
+    "message": "Moonly Stream nemohl aktualizovat konfigurační soubor. Nic se nezměnilo."
   },
   "appErrorUnsupported": {
-    "message": "Moonly Farm to tady nemůže udělat."
+    "message": "Moonly Stream to tady nemůže udělat."
   },
   "appConnecting": {
-    "message": "Připojování k Moonly Farm…"
+    "message": "Připojování k Moonly Stream…"
   },
   "appUnreachableTitle": {
-    "message": "Nelze se spojit s Moonly Farm"
+    "message": "Nelze se spojit s Moonly Stream"
   },
   "appUnreachableBody": {
     "message": "Spusťte jej příkazem moonly-farm serve a zkuste to znovu."
@@ -2595,7 +2595,7 @@
     "message": "Zkusit znovu"
   },
   "appConnectionLost": {
-    "message": "Spojení s Moonly Farm bylo ztraceno. Opakuji…"
+    "message": "Spojení s Moonly Stream bylo ztraceno. Opakuji…"
   },
   "appDismiss": {
     "message": "Zavřít"
@@ -2604,7 +2604,7 @@
     "message": "Přístupový token"
   },
   "appTokenBody": {
-    "message": "Tento Moonly Farm potřebuje svůj přístupový token, tedy hodnotu MOONLY_FARM_SERVE_TOKEN. Uchovává se pouze v této záložce prohlížeče."
+    "message": "Tento Moonly Stream potřebuje svůj přístupový token, tedy hodnotu MOONLY_FARM_SERVE_TOKEN. Uchovává se pouze v této záložce prohlížeče."
   },
   "appTokenRejected": {
     "message": "Tento token byl odmítnut. Zkontrolujte ho a zkuste to znovu."

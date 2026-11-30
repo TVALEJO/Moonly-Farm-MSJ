@@ -2,7 +2,7 @@
   <img src="docs/assets/readme/logo.png" width="96" height="96" alt="">
 </p>
 
-<h1 align="center">Moonly Farm MSJ</h1>
+<h1 align="center">Moonly Stream</h1>
 
 <p align="center">
   Farmea drops y recompensas de Twitch y Kick solo, y comenta en el chat de Kick con IA según lo que pasa en el live.<br>
@@ -20,13 +20,13 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/popup-dark.png">
-    <img src="docs/assets/readme/popup-light.png" width="720" alt="Popup de Moonly Farm con la cola de drops">
+    <img src="docs/assets/readme/popup-light.png" width="720" alt="Popup de Moonly Stream con la cola de drops">
   </picture>
 </p>
 
 ## Versiones
 
-- **v2 — Moonly Farm MSJ** (actual): farmeo de Twitch y Kick + Chat IA en una sola extensión.
+- **v2 — Moonly Stream** (actual): farmeo de Twitch y Kick + Chat IA en una sola extensión. Antes se llamaba Moonly Farm MSJ.
 - **v1 — Kick AI Chat**: el bot de chat para Kick. Su historial sigue en este mismo repo.
 
 ## Qué farmea
@@ -39,7 +39,7 @@ Cada plataforma tiene su propio interruptor, juegos y canales. Con **«Mismos ju
 
 ## Cómo funciona
 
-Inicias sesión en Twitch o Kick como siempre, activas la plataforma y lo dejas corriendo. Moonly Farm ve qué puedes ganar, elige un canal en vivo que cuente, cambia solo cuando el stream se apaga o el drop termina, y reclama lo que ganas.
+Inicias sesión en Twitch o Kick como siempre, activas la plataforma y lo dejas corriendo. Moonly Stream ve qué puedes ganar, elige un canal en vivo que cuente, cambia solo cuando el stream se apaga o el drop termina, y reclama lo que ganas.
 
 Casi todo pasa en segundo plano, sin video ni anuncios. Si hace falta, abre una pestaña silenciada de ese canal.
 

@@ -20,7 +20,7 @@ const labels: Record<string, string> = {
   settingsPlatformSettings: "$1",
   settingsShowAdvancedTitle: "Show advanced settings",
   settingsSectionAdvancedActions: "Advanced actions",
-  settingsSectionAdvancedActionsDescription: "Import, export, or reset Moonly Farm settings.",
+  settingsSectionAdvancedActionsDescription: "Import, export, or reset Moonly Stream settings.",
   settingsExportTitle: "Import and export",
   settingsExportHint: "Save or restore your settings.",
   settingsExportButton: "Export settings",
@@ -42,8 +42,8 @@ const labels: Record<string, string> = {
     "Channel points, category filter, excluded channels, and Twitch compatibility.",
   kickSectionDescription:
     "Daily challenges, category filter, excluded channels, and Kick compatibility.",
-  twitchAdvancedDescription: "Campaign availability and the transports Moonly Farm uses.",
-  kickAdvancedDescription: "How Moonly Farm opens Kick claim links.",
+  twitchAdvancedDescription: "Campaign availability and the transports Moonly Stream uses.",
+  kickAdvancedDescription: "How Moonly Stream opens Kick claim links.",
   settingsGroupCategories: "Categories",
   settingsGroupExcludedChannels: "Excluded channels",
   settingsLanguageTitle: "Language",
@@ -83,7 +83,7 @@ const labels: Record<string, string> = {
   unlinkedModeIncludeHint: "Farmed with the rest. Link the account to claim their rewards.",
   rewardFilterTitle: "Rewards to farm",
   rewardFilterDescription:
-    "What Moonly Farm farms on $1. The filter menu in the Queue changes the same setting.",
+    "What Moonly Stream farms on $1. The filter menu in the Queue changes the same setting.",
   rewardKindsTitle: "Reward types",
   rewardKindsDescription: "A reward is farmed if any part of it matches.",
   subscriptionRewardsTitle: "Subscription rewards",
@@ -266,7 +266,7 @@ describe("settings search view", () => {
     expect(container.querySelector('[aria-label="Show advanced settings"]')).toBeNull();
   });
 
-  // Moonly Farm: Ajustes usa pestañas (General/Twitch/Kick/Avanzado) y "Más opciones".
+  // Moonly Stream: Ajustes usa pestañas (General/Twitch/Kick/Avanzado) y "Más opciones".
 
   it.skip("organizes the normal view into ordered collapsible settings sections", () => {
     const { container } = mountSettings();
@@ -309,7 +309,7 @@ describe("settings search view", () => {
     expect(container.querySelector('[aria-label="Search"]')).toBeNull();
   });
 
-  // Moonly Farm: Ajustes usa pestañas (General/Twitch/Kick/Avanzado) y "Más opciones".
+  // Moonly Stream: Ajustes usa pestañas (General/Twitch/Kick/Avanzado) y "Más opciones".
 
   it.skip("gives each platform its own top-level section instead of a tab switch", () => {
     const { container } = mountSettings();

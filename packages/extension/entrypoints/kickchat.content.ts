@@ -1,5 +1,5 @@
 // @ts-nocheck
-// Moonly Farm · Chat IA: envía mensajes al chat de Kick con la sesión del usuario.
+// Moonly Stream · Chat IA: envía mensajes al chat de Kick con la sesión del usuario.
 export default defineContentScript({
   matches: ["https://kick.com/*"],
   main() {

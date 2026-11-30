@@ -1,6 +1,6 @@
-# Contributing to Moonly Farm
+# Contributing to Moonly Stream
 
-Thanks for your interest in Moonly Farm. Bug reports, translation fixes, documentation, and code changes
+Thanks for your interest in Moonly Stream. Bug reports, translation fixes, documentation, and code changes
 are all welcome.
 
 This guide covers the whole contributor path: reporting an issue, setting up the repository, the
@@ -22,7 +22,7 @@ conventions a pull request has to follow, and the rules that are specific to thi
 
 ## Project layout
 
-Moonly Farm is a TypeScript pnpm monorepo. The packages under `packages/`:
+Moonly Stream is a TypeScript pnpm monorepo. The packages under `packages/`:
 
 | Package | Import name | What it is |
 | --- | --- | --- |
@@ -62,7 +62,7 @@ pnpm dev:site      # Astro site dev server
 ```
 
 WXT launches a browser profile with the extension loaded. Sign in to Twitch or Kick normally in that
-profile — Moonly Farm only ever uses an existing signed-in browser session.
+profile — Moonly Stream only ever uses an existing signed-in browser session.
 
 Production builds:
 
@@ -131,14 +131,14 @@ Project-specific rules that will otherwise send a pull request back:
 
 These are product constraints, not just style preferences:
 
-- Do not add features that store credentials, export cookies, or bypass platform detection. Moonly Farm
+- Do not add features that store credentials, export cookies, or bypass platform detection. Moonly Stream
   relies on a normal logged-in browser session and visible muted tabs. The headless CLI is the one
   narrow exception (#653): its private auth store, the user-confirmed Export credentials action
   (including Twitch's Kasada session cookie through the optional `k.twitchcdn.net` permission), and
   the CLI minting Twitch web integrity from that cookie. See the security section of `AGENTS.md`.
 - Keep `permissions` and `host_permissions` in `packages/extension/wxt.config.ts` scoped to the
   services already declared, and document any new permission in the pull request description.
-- No telemetry, no Moonly Farm account, and no routing of user activity through a Moonly Farm server.
+- No telemetry, no Moonly Stream account, and no routing of user activity through a Moonly Stream server.
 
 If you believe you have found a security vulnerability, please report it privately by email to
 [jaime@TVALEJO.name](mailto:jaime@TVALEJO.name) rather than opening a public issue, and give the maintainer a chance to ship a
@@ -209,7 +209,7 @@ above.
 
 ## Reference implementations and licensing
 
-Moonly Farm is licensed under the [Apache License 2.0](LICENSE), and your contributions are covered by
+Moonly Stream is licensed under the [Apache License 2.0](LICENSE), and your contributions are covered by
 the same license.
 
 The optional, untracked `references/` directory is used locally for snapshots of similar open-source

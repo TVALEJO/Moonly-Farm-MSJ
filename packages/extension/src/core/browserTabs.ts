@@ -804,7 +804,7 @@ export async function ensureTwitchIntegrityWithBrowser(
     diagnostic(
       acquisitionEmit,
       "warn",
-      "Twitch keeps rejecting integrity tokens this browser has just minted, so Moonly Farm stopped opening twitch.tv tabs to mint more; claims and the drops dashboard may fail until a twitch.tv tab you open yourself provides a token, or Twitch is turned off and on",
+      "Twitch keeps rejecting integrity tokens this browser has just minted, so Moonly Stream stopped opening twitch.tv tabs to mint more; claims and the drops dashboard may fail until a twitch.tv tab you open yourself provides a token, or Twitch is turned off and on",
       "twitch",
     );
   }

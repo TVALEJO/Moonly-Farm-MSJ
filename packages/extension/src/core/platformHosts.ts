@@ -37,5 +37,5 @@ export const KICK_SOCKET_ORIGIN = "wss://*.kick.com/*";
 /** Kick's realtime fallback provider, which kick.com opens with its own origin. */
 export const PUSHER_SOCKET_ORIGIN = "wss://*.pusher.com/*";
 
-/** Moonly Farm · Chat IA: Groq, la IA gratuita que transcribe el live y escribe los comentarios. */
+/** Moonly Stream · Chat IA: Groq, la IA gratuita que transcribe el live y escribe los comentarios. */
 export const GROQ_API_ORIGIN = "https://api.groq.com/*";

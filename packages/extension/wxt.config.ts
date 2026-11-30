@@ -57,7 +57,7 @@ export default defineConfig({
   manifest: ({ browser }) => ({
     default_locale: "en",
     version,
-    name: "Moonly Farm MSJ",
+    name: "Moonly Stream",
     description: "Farmea drops y recompensas de Twitch y Kick, y comenta en el chat de Kick con IA según lo que pasa en el live.",
     // declarativeNetRequestWithHostAccess (no install warning; acts only on
     // granted hosts): presents the platform's site Origin on the extension's
@@ -95,7 +95,7 @@ export default defineConfig({
       TWITCH_SOCKET_ORIGIN,
       KICK_SOCKET_ORIGIN,
       PUSHER_SOCKET_ORIGIN,
-      // Moonly Farm · Chat IA: IA gratuita (Groq) para transcribir y comentar.
+      // Moonly Stream · Chat IA: IA gratuita (Groq) para transcribir y comentar.
       GROQ_API_ORIGIN,
     ],
     // The in-page panel is an extension page the twitch/kick content scripts

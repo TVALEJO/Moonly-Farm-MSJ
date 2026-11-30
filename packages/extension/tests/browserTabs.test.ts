@@ -2952,7 +2952,7 @@ describe("twitch integrity refresh", () => {
         );
         await vi.waitFor(() => expect(browser.tabs.create).toHaveBeenCalledOnce());
 
-        // Moonly Farm's helper tab mints the replacement and wakes the waiter,
+        // Moonly Stream's helper tab mints the replacement and wakes the waiter,
         // but another already-open Twitch tab can immediately issue GQL with
         // the old bundle before the awaiting retry gets its next microtask.
         setTwitchIntegrity(registry, replacement(), { isNew: true, sourceTabId: 32 });

@@ -1,4 +1,4 @@
-# Releasing Moonly Farm
+# Releasing Moonly Stream
 
 Label a pull request into `main`, inspect the candidate, and merge that pull request normally. A
 generated release pull request carrying the version bump then opens against `main`; merging it starts
@@ -241,7 +241,7 @@ only then removes the conflicting classic protections. It refuses to run without
 - pull requests merged with `squash` only for ordinary actors;
 - the four ordinary validation/build checks and strict up-to-date policy;
 - no deletion or force push;
-- only the Moonly Farm Release Sync App as an always-allowed bypass actor.
+- only the Moonly Stream Release Sync App as an always-allowed bypass actor.
 
 The repository default workflow token remains read-only.
 

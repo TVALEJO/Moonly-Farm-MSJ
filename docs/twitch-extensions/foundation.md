@@ -119,7 +119,7 @@ The published NoPixel 1.1.2 bundles use `Authorization: Bearer ...` and expose
 `watch_time_earned` and `watch_time_required`; the giveaway hook refetches after
 joining and reads `has_user_entered_giveaway`. The initialization ping is a
 stale-forever read enabled for a linked viewer. The collection progress hook
-currently refreshes every ten seconds; Moonly Farm conservatively polls no faster
+currently refreshes every ten seconds; Moonly Stream conservatively polls no faster
 than once per minute.
 
 Public source base:
@@ -131,7 +131,7 @@ Since 1.1.3 an open giveaway carries `eligible_user_type`, which is `any`, `foll
 
 The overlay also listens on the extension's `broadcast` and `global` topics through `Twitch.ext.listen`. It parses each message as `{event, payload}` and dispatches it as `twitch.pubsub.<event>`. In 1.1.2 and 1.1.4 (`/1.1.4/6f4877431f43b6ee80531236f85b557b/`, `useGiveaway-Bn0L1YWx.js`), the giveaway hook sets the open giveaway from the `cards.giveaway.started` payload and clears it on `cards.giveaway.ended`, whose payload lists the `winners`. Its other events are `system.messages.update`, `map.event.*`, `social.posts.*` and `news.posts.*`.
 
-Moonly Farm follows the broadcast topic, `channel-ext-v1.<channelId>-nstuq90nghenyqwqme61jgvmtp253a-broadcast`, on its one Hermes connection while NoPixelV is the tabless watch source (#757). Hermes refuses that topic as an ordinary `pubsub` subscription with the user's token (seen live on 2026-10-11). Twitch's web client subscribes it as `{type: "extension", extension: {topic, token}}`, where `token` is the extension JWT for the channel, and Moonly Farm does the same with its NoPixelV session JWT. It holds the JWT in memory only, and subscribes only while that session has more than a minute left. A renewed JWT retries a refused subscription. The JWT exists only once the provider session is ready, which is a moment after the tick that chose NoPixelV commits. The runtime therefore asks the controller to re-reconcile the Hermes observer (`reconcileTwitchObservers`) as soon as a session is ready, rather than waiting a minute for the next tick. This matters for the one-minute giveaway re-probes after daily watch time is complete. On either giveaway event it refreshes the driver at once, which reads and joins the giveaway as a scheduled refresh would. It reads only the event name, never the payload. Because the refresh also reads daily watch time, and is the only path when a push is missed or Hermes refuses the topic, the once-a-minute refresh stays. A pushed refresh never runs alongside another; one arriving mid-refresh runs once that one ends. The `global` topic is not followed, and nobody has yet seen a giveaway arrive on `broadcast` live.
+Moonly Stream follows the broadcast topic, `channel-ext-v1.<channelId>-nstuq90nghenyqwqme61jgvmtp253a-broadcast`, on its one Hermes connection while NoPixelV is the tabless watch source (#757). Hermes refuses that topic as an ordinary `pubsub` subscription with the user's token (seen live on 2026-10-11). Twitch's web client subscribes it as `{type: "extension", extension: {topic, token}}`, where `token` is the extension JWT for the channel, and Moonly Stream does the same with its NoPixelV session JWT. It holds the JWT in memory only, and subscribes only while that session has more than a minute left. A renewed JWT retries a refused subscription. The JWT exists only once the provider session is ready, which is a moment after the tick that chose NoPixelV commits. The runtime therefore asks the controller to re-reconcile the Hermes observer (`reconcileTwitchObservers`) as soon as a session is ready, rather than waiting a minute for the next tick. This matters for the one-minute giveaway re-probes after daily watch time is complete. On either giveaway event it refreshes the driver at once, which reads and joins the giveaway as a scheduled refresh would. It reads only the event name, never the payload. Because the refresh also reads daily watch time, and is the only path when a push is missed or Hermes refuses the topic, the once-a-minute refresh stays. A pushed refresh never runs alongside another; one arriving mid-refresh runs once that one ends. The `global` topic is not followed, and nobody has yet seen a giveaway arrive on `broadcast` live.
 
 Daily watch time accrues only while the viewer is in the channel's chat. A 2026-10-04 live A/B test showed this: during tabless farming the counter started climbing as soon as the channel's popout chat was opened. The vendor client has no presence heartbeat, and the streamer must connect their Twitch account so the backend can read the chatter list. NoPixelV therefore declares `needsChatPresence`, and the chat presence service joins the watched channel's chat (#683).
 
@@ -175,7 +175,7 @@ console objects containing credentials, cookies or vendor session properties.
 
 NoPixelV's published client reads owned unopened packs and opens them to reveal
 cards; no separate daily reward claim command was found in its shipped API
-client. Moonly Farm now says **Watchtime complete**, displays unopened pack counts
+client. Moonly Stream now says **Watchtime complete**, displays unopened pack counts
 when readable, and distinguishes unavailable delivery reads from giveaways.
 Opted-in automatic opening consumes the user's unopened packs and cannot be
 undone. It does not assert that a particular pack was issued for today's
@@ -184,7 +184,7 @@ watchtime merely because the counter is full.
 Fortnite's shipped reward commands are `reward.list`, `participant.get`,
 `participant.getParticipantPhase`, `participant.submitCapture` and the cosmetic
 `participant.setRewardsSeen`. No separate earning claim command was found;
-Moonly Farm observes server reward state instead of inventing one, and does not
+Moonly Stream observes server reward state instead of inventing one, and does not
 send the cosmetic mutation. Actual automatic pack opening and Fortnite reward
 delivery remain live acceptance checks, not established by synthetic tests.
 

@@ -164,7 +164,7 @@ describe("popup authentication health", () => {
     expect(hero?.textContent).toContain("Starting automation...");
   });
 
-  // Moonly Farm: Fortnite/NoPixel salieron del riel; viven en Ajustes → Twitch.
+  // Moonly Stream: Fortnite/NoPixel salieron del riel; viven en Ajustes → Twitch.
   it.skip.each(["paused", "idle"] as const)(
     "does not mark a retained provider active when session is %s",
     async (status) => {

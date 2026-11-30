@@ -41,7 +41,7 @@ export type PopupView =
   | "fortnite"
   | "activity"
   | "settings"
-  // Moonly Farm · Chat IA
+  // Moonly Stream · Chat IA
   | "chat"
   | "chatMessages"
   | "chatSettings";
@@ -90,7 +90,7 @@ const EXTENSION_ITEMS: NavItem[] = [
   { view: "nopixel", labelKey: "navNoPixel", icon: Gift, platform: "twitch" },
   { view: "fortnite", labelKey: "navFortnite", icon: Sparkles, platform: "twitch" },
 ];
-// Moonly Farm · Chat IA: el bot que escucha el live de Kick y comenta.
+// Moonly Stream · Chat IA: el bot que escucha el live de Kick y comenta.
 const CHAT_ITEMS: NavItem[] = [
   { view: "chat", labelKey: "", label: "Inicio", icon: MessageSquare },
   { view: "chatMessages", labelKey: "", label: "Mensajes", icon: MessagesSquare },
@@ -213,7 +213,7 @@ export function WorkspaceRail({
   onViewChange(view: PopupView): void;
   onPlatformChange(platform: Platform): void;
   onOpenInventory(): void;
-  // Moonly Farm: abre la Bitácora del Chat IA en una pestaña.
+  // Moonly Stream: abre la Bitácora del Chat IA en una pestaña.
   onOpenJournal?(): void;
   // The release notes for this version, where the host can link to them.
   onOpenChangelog?(): void;
@@ -225,7 +225,7 @@ export function WorkspaceRail({
   // Completed and Games are part of the Queue view (a window frame's combined
   // drops page), so the rail lists Queue alone in its drops group.
   combineDropViews?: boolean;
-  // Moonly Farm: el grupo Extensiones (Fortnite, NoPixel) solo aparece si hay alguna activa.
+  // Moonly Stream: el grupo Extensiones (Fortnite, NoPixel) solo aparece si hay alguna activa.
   showExtensions?: boolean;
   // Set in a window frame: the rail is its collapsible sidebar.
   sidebar?: RailSidebar;
@@ -251,7 +251,7 @@ export function WorkspaceRail({
         className={cn(
           "rail flex shrink-0 flex-col gap-3 px-2 text-zinc-400",
           sidebar && "border-e border-[var(--rail-edge)]",
-          // Moonly Farm: en el popup la barra es un panel de cristal con esquinas curvas.
+          // Moonly Stream: en el popup la barra es un panel de cristal con esquinas curvas.
           mode === "auto" &&
             "@[560px]:w-[188px] w-[56px] rounded-[18px] border border-white/[0.08] py-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]",
           // The sidebar's brand row is as tall as the window's header beside it.
@@ -273,7 +273,7 @@ export function WorkspaceRail({
               RAIL_INLINE[mode],
             )}
           >
-            Moonly Farm
+            Moonly Stream
           </span>
         </div>
 
@@ -282,7 +282,7 @@ export function WorkspaceRail({
         )}
 
         <NavGroup
-          // Moonly Farm: un solo grupo "Farm" con los drops y la lista de visualización.
+          // Moonly Stream: un solo grupo "Farm" con los drops y la lista de visualización.
           title="Farm"
           items={[...(combineDropViews ? COMBINED_DROPS_ITEMS : DROPS_ITEMS), ...inWatchOrder(OTHER_ITEMS)]}
           view={currentView}
@@ -317,7 +317,7 @@ export function WorkspaceRail({
 
         <div className="flex-1" />
 
-        {/* Moonly Farm: inventario, actividad y ajustes en una fila de cristal. */}
+        {/* Moonly Stream: inventario, actividad y ajustes en una fila de cristal. */}
         <RailModeContext.Provider value={mode === "expanded" ? "expanded" : "collapsed"}>
           <div
             data-rail-footer

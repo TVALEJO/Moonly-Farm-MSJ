@@ -135,7 +135,7 @@ export function QueuePanel({
     () => campaigns.filter((campaign) => campaign.section === "queue"),
     [campaigns],
   );
-  // Skipped splits by who can fix it (#677): a setting in Moonly Farm, or only the
+  // Skipped splits by who can fix it (#677): a setting in Moonly Stream, or only the
   // user, outside it.
   const skipped = useMemo(
     () =>

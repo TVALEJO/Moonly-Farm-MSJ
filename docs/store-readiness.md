@@ -1,6 +1,6 @@
 # Store Readiness
 
-Moonly Farm is designed as a normal-session WebExtension:
+Moonly Stream is designed as a normal-session WebExtension:
 
 - It opens or reuses normal browser watch tabs, pins them, and mutes them. Same-origin API helper tabs, when no suitable existing tab is available, are inactive and muted but not pinned watch tabs.
 - It can optionally farm in tabless low-resource mode by sending platform watch heartbeats; if those heartbeats stop earning, it falls back to visible muted tabs.
@@ -16,13 +16,13 @@ Moonly Farm is designed as a normal-session WebExtension:
 
 ## Chrome Web Store listing
 
-- **Single purpose:** Moonly Farm automates collecting Twitch and Kick viewer drops within the user's own logged-in browser session.
+- **Single purpose:** Moonly Stream automates collecting Twitch and Kick viewer drops within the user's own logged-in browser session.
 - **Summary (≤132 chars):** Farm Twitch and Kick drops through normal browser sessions, visible muted tabs, and optional low-resource mode.
 - **Category:** Productivity.
-- **Detailed description:** Moonly Farm farms Twitch and Kick viewer drops for you using your normal, already-logged-in browser session. By default it opens a visible, pinned, muted watch tab on the channel that earns the drop you want, switches channels as campaigns complete, and claims eligible rewards automatically. An optional tabless low-resource mode sends platform watch heartbeats instead of keeping a tab open, and automatically falls back to a visible muted tab if progress stalls. It never asks for your password, never exports cookies or tokens, and keeps settings and logs on your device. Optional NoPixelV and Fortnite reward providers run without Twitch tabs and receive scoped viewer authorization directly only when enabled. The popup lets you enable each platform, prioritize campaigns and games, manage per-platform watchlists and excluded channels, and toggle auto-claim and notifications.
+- **Detailed description:** Moonly Stream farms Twitch and Kick viewer drops for you using your normal, already-logged-in browser session. By default it opens a visible, pinned, muted watch tab on the channel that earns the drop you want, switches channels as campaigns complete, and claims eligible rewards automatically. An optional tabless low-resource mode sends platform watch heartbeats instead of keeping a tab open, and automatically falls back to a visible muted tab if progress stalls. It never asks for your password, never exports cookies or tokens, and keeps settings and logs on your device. Optional NoPixelV and Fortnite reward providers run without Twitch tabs and receive scoped viewer authorization directly only when enabled. The popup lets you enable each platform, prioritize campaigns and games, manage per-platform watchlists and excluded channels, and toggle auto-claim and notifications.
 - **Privacy policy URL:** the policy in `privacy-policy.md` must be published at a public URL (e.g. GitHub Pages or a gist) and that URL entered in the dashboard. A file in the repository is not sufficient.
 - **Remote code:** No. All code ships inside the installed package.
-- **Data usage:** No user data is sold, used for purposes unrelated to the single purpose, or used to determine creditworthiness/lending. Settings and logs stay local. Normal platform authorization goes directly to its platform, and optional provider-scoped viewer authorization goes directly to the enabled reward provider; Moonly Farm operates no relay or analytics collection.
+- **Data usage:** No user data is sold, used for purposes unrelated to the single purpose, or used to determine creditworthiness/lending. Settings and logs stay local. Normal platform authorization goes directly to its platform, and optional provider-scoped viewer authorization goes directly to the enabled reward provider; Moonly Stream operates no relay or analytics collection.
 
 ## Permission justifications
 
@@ -70,7 +70,7 @@ The listing has to exist before releases can upload to it.
 2. Sign in to the [Add-on Developer Hub](https://addons.mozilla.org/developers/) with the account that will own the listing.
 3. **Submit a New Add-on** → **On this site** → upload `moonly-farm-X.Y.Z-firefox.zip` from a release that includes the workspace sources archive and the Firefox review link in the popup; 1.24.0 and earlier ship a sources archive reviewers cannot build. Select **Firefox** only, not Firefox for Android.
 4. Answer **Yes** to source code and upload `moonly-farm-X.Y.Z-firefox-sources.zip`.
-5. Listing: name **Moonly Farm**, slug `moonly-farm` (the site, README and popup link to it; it was free on 2026-11-03), the summary and description from the Chrome Web Store listing above without "never exports cookies or tokens", which the credential export contradicts, category **Games & Entertainment**, license **Apache License 2.0**, the privacy policy from `privacy-policy.md`, homepage `https://github.com/TVALEJO/Moonly-Stream`, support site `https://github.com/TVALEJO/Moonly-Stream/issues`.
+5. Listing: name **Moonly Stream**, slug `moonly-farm` (the site, README and popup link to it; it was free on 2026-11-03), the summary and description from the Chrome Web Store listing above without "never exports cookies or tokens", which the credential export contradicts, category **Games & Entertainment**, license **Apache License 2.0**, the privacy policy from `privacy-policy.md`, homepage `https://github.com/TVALEJO/Moonly-Stream`, support site `https://github.com/TVALEJO/Moonly-Stream/issues`.
 6. Notes to reviewer: the approval notes kept beside the release publisher (see RELEASING.md).
 7. Screenshots: the Chrome Web Store screenshots are 1280×800 and are accepted as they are.
 

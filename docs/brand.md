@@ -1,11 +1,11 @@
 # Brand
 
-Where Moonly Farm's colours live, what each one is allowed to mean, and what is
+Where Moonly Stream's colours live, what each one is allowed to mean, and what is
 still open.
 
 ## The rule
 
-**Moonly Farm is flat and monochrome.** Black ink is the only accent — primary
+**Moonly Stream is flat and monochrome.** Black ink is the only accent — primary
 buttons, selections, switches, links, progress and the farming state — and it
 inverts to off-white on a dark ground. Surfaces are solid fills separated by
 hairlines: no gradients, no glows, no drop shadows.
@@ -50,7 +50,7 @@ platform to belong to:
 The brand colour chosen for those surfaces does not replace the in-popup
 accent; it sits beside it, the way the platform switch already does.
 
-## Black: Moonly Farm's own look
+## Black: Moonly Stream's own look
 
 It replaces Ember, a red-orange that — with the warm beige neutrals it came
 with — read as one more generic AI-product palette, and then a glass pass that

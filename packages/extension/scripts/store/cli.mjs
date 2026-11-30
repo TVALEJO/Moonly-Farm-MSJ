@@ -7,7 +7,7 @@ import { descriptionSource, generateDescriptions } from "./generate/descriptions
 import { generatePromo } from "./generate/promo.mjs";
 import { generateScreenshots } from "./generate/screenshots.mjs";
 
-// The Moonly Farm entry point. `generate` makes the bundle from this repository;
+// The Moonly Stream entry point. `generate` makes the bundle from this repository;
 // everything else is @moonly-farm/store-sync, given this repository's bundle, the
 // command to rerun and the version the checkout is at. Wrapping it adds options
 // and nothing else.

@@ -1,6 +1,6 @@
-# Moonly Farm — landing page
+# Moonly Stream — landing page
 
-Marketing site for the [Moonly Farm](../README.md) browser extension. Built
+Marketing site for the [Moonly Stream](../README.md) browser extension. Built
 with [Astro](https://astro.build) (static, mostly zero-JS), deployed to
 **Cloudflare Pages** at **https://github.com/TVALEJO/Moonly-Stream**.
 

@@ -22,14 +22,14 @@ const labels: Record<string, string> = {
   back: "Back",
   settingsSearchPlaceholder: "Search settings…",
   settingsShowAdvancedTitle: "Show advanced settings",
-  factoryResetTitle: "Reset Moonly Farm",
-  factoryResetHint: "Erase all Moonly Farm data. Your accounts stay signed in.",
-  factoryResetButton: "Reset Moonly Farm",
-  factoryResetConfirm: "This permanently erases all Moonly Farm data.",
+  factoryResetTitle: "Reset Moonly Stream",
+  factoryResetHint: "Erase all Moonly Stream data. Your accounts stay signed in.",
+  factoryResetButton: "Reset Moonly Stream",
+  factoryResetConfirm: "This permanently erases all Moonly Stream data.",
   factoryResetCancel: "Cancel",
   factoryResetConfirmButton: "Reset everything",
   factoryResetProgress: "Resetting…",
-  factoryResetFailed: "Moonly Farm couldn't reset completely. Try again.",
+  factoryResetFailed: "Moonly Stream couldn't reset completely. Try again.",
   factoryResetRetry: "Try reset again",
 };
 
@@ -84,7 +84,7 @@ describe("settings factory reset", () => {
   it("is hidden when the host does not expose reset capability", async () => {
     const { container } = await mount();
 
-    expect(container.textContent).not.toContain("Reset Moonly Farm");
+    expect(container.textContent).not.toContain("Reset Moonly Stream");
   });
 
   it("requires confirmation and blocks duplicate reset requests", async () => {
@@ -97,7 +97,7 @@ describe("settings factory reset", () => {
     );
     const { container } = await mount(resetExtension);
 
-    act(() => byText(container, "Reset Moonly Farm").click());
+    act(() => byText(container, "Reset Moonly Stream").click());
     expect(resetExtension).not.toHaveBeenCalled();
 
     await act(async () => {
@@ -122,7 +122,7 @@ describe("settings factory reset", () => {
       .mockResolvedValueOnce({ ...freshSnapshot, settings: DEFAULT_SETTINGS });
     const { container } = await mount(resetExtension);
 
-    act(() => byText(container, "Reset Moonly Farm").click());
+    act(() => byText(container, "Reset Moonly Stream").click());
     await act(async () => byText(container, "Reset everything").click());
 
     expect(container.querySelector('[role="alert"]')?.textContent).toContain("couldn't reset");

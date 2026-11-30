@@ -51,7 +51,7 @@ export function defaultConfigJsonc(): string {
 
   "settings": {
     // Schema version of this settings block. Leave it alone unless a release
-    // note tells you otherwise; it lets Moonly Farm skip replaying old migrations.
+    // note tells you otherwise; it lets Moonly Stream skip replaying old migrations.
     "schemaVersion": ${CURRENT_SETTINGS_SCHEMA_VERSION},
 
     // Automatically claim completed drops.
@@ -85,7 +85,7 @@ export function defaultConfigJsonc(): string {
     "notifyRewardEarned": ${json(defaults.notifyRewardEarned)},
     "notifyNoDropsLeft": ${json(defaults.notifyNoDropsLeft)},
 
-    // Compatibility identifiers are bundled with this Moonly Farm release.
+    // Compatibility identifiers are bundled with this Moonly Stream release.
     // "auto" is recommended. Raw destinations and hashes cannot be supplied.
     "compatibility": {
       "twitch": {
@@ -145,7 +145,7 @@ export function defaultConfigJsonc(): string {
         // Never farmed, in either mode.
         "blockedCategories": ${json(twitch.blockedCategories)},
         // Subscription rewards you have subscribed for, as "<campaignId>:<rewardId>".
-        // Moonly Farm treats their subscription as made, like the popup's
+        // Moonly Stream treats their subscription as made, like the popup's
         // "Mark as subscribed".
         "subscribedRewardMarks": ${json(twitch.subscribedRewardMarks ?? [])},
         // Join each watched channel's chat while farming. It never sends a
@@ -185,7 +185,7 @@ export function defaultConfigJsonc(): string {
         // Never farmed, in either mode.
         "blockedCategories": ${json(kick.blockedCategories)},
         // Subscription rewards you have subscribed for, as "<campaignId>:<rewardId>".
-        // Moonly Farm treats their subscription as made, like the popup's
+        // Moonly Stream treats their subscription as made, like the popup's
         // "Mark as subscribed".
         "subscribedRewardMarks": ${json(kick.subscribedRewardMarks ?? [])},
         // Join each watched channel's chat. Not supported by the CLI yet: it

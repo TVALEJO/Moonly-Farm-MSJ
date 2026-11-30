@@ -42,7 +42,7 @@
     Menlo, monospace;
 }
 
-/* Moonly Farm is flat and monochrome. Black ink is the only accent: primary
+/* Moonly Stream is flat and monochrome. Black ink is the only accent: primary
  * buttons, selections, switches, progress and the farming state all use it, and
  * it inverts to off-white on a dark ground. Surfaces are solid fills separated
  * by hairlines — no gradients, no glows, no drop shadows.
@@ -76,7 +76,7 @@
   --surface: #ffffff;
   --surface-edge: #e4e4e7;
 
-  /* Moonly Farm: el riel es glass rosa en ambos temas. */
+  /* Moonly Stream: el riel es glass rosa en ambos temas. */
   --rail-bg: #180812;
   --rail-edge: rgb(255 156 204 / 0.16);
   --rail-selected: rgb(232 70 127 / 0.22);
