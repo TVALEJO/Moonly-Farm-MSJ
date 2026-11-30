@@ -94,6 +94,10 @@ export function SettingsView({
     setResetFailed(false);
   }, [exportConfirmationResetKey]);
 
+  const [tab, setTab] = useState<SettingsTab>(() => tabForFocus(focusGroupId));
+  useEffect(() => {
+    if (focusGroupId) setTab(tabForFocus(focusGroupId));
+  }, [focusGroupId]);
   const rootRef = React.useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!focusGroupId) return;
@@ -310,46 +314,72 @@ export function SettingsView({
         </div>
       ) : (
         <div className="space-y-4">
-          {generalSection?.groups.map((group) =>
-            group.id !== "general.advanced" ? (
-              <SettingsSection
-                key={group.id}
-                id={group.id}
-                title={t(group.titleKey)}
-                description={group.description}
-              >
-                {renderGroupContent(group, false)}
-              </SettingsSection>
-            ) : null,
-          )}
+          <SettingsTabs value={tab} onChange={setTab} />
 
-          {platformSections.map((section) => (
-            <React.Fragment key={section.id}>
-              <SettingsSection
-                id={section.id}
-                title={PLATFORMS[section.id as Platform].label}
-                description={section.description}
-              >
-                {section.rows.length > 0 ? (
-                  <div className="divide-y divide-zinc-100 dark:divide-zinc-800/70">
-                    {section.rows.map((row) => (
-                      <React.Fragment key={row.id}>{row.render()}</React.Fragment>
-                    ))}
-                  </div>
-                ) : null}
-                {section.groups.map((group) => (
-                  <SettingsGroup
+          <div hidden={tab !== "general"} className="space-y-4">
+          {(() => {
+                const groups = (generalSection?.groups ?? []).filter(
+                  (group) => group.id !== "general.advanced",
+                );
+                const renderGroup = (group: (typeof groups)[number]) => (
+                  <SettingsSection
                     key={group.id}
                     id={group.id}
                     title={t(group.titleKey)}
                     description={group.description}
-                    badge={group.badge}
                   >
-                    {group.entries.map((entry) => (
-                      <React.Fragment key={entry.id}>{entry.render()}</React.Fragment>
-                    ))}
-                  </SettingsGroup>
-                ))}
+                    {renderGroupContent(group, false)}
+                  </SettingsSection>
+                );
+                const main = groups.filter((group) => GENERAL_ESSENTIAL.includes(group.id));
+                const more = groups.filter((group) => !GENERAL_ESSENTIAL.includes(group.id));
+                return (
+                  <>
+                    {main.map(renderGroup)}
+                    <MoreOptions
+                      count={more.length}
+                      forceOpen={more.some((group) => group.id === focusGroupId)}
+                    >
+                      {more.map(renderGroup)}
+                    </MoreOptions>
+                  </>
+                );
+              })()}
+          </div>
+
+          {platformSections.map((section) => {
+              const main = section.groups.filter((group) =>
+                PLATFORM_ESSENTIAL.some((suffix) => group.id === `${section.id}.${suffix}`),
+              );
+              const more = section.groups.filter((group) => !main.includes(group));
+              const renderGroup = (group: (typeof section.groups)[number]) => (
+                <SettingsGroup
+                  key={group.id}
+                  id={group.id}
+                  title={t(group.titleKey)}
+                  description={group.description}
+                  badge={group.badge}
+                >
+                  {group.entries.map((entry) => (
+                    <React.Fragment key={entry.id}>{entry.render()}</React.Fragment>
+                  ))}
+                </SettingsGroup>
+              );
+              return (
+                <div key={section.id} hidden={section.id !== tab} className="space-y-4">
+                  <SettingsSection
+                    id={section.id}
+                    title={PLATFORMS[section.id as Platform].label}
+                    description={section.description}
+                  >
+                    {section.rows.length > 0 ? (
+                      <div className="divide-y divide-zinc-100 dark:divide-zinc-800/70">
+                        {section.rows.map((row) => (
+                          <React.Fragment key={row.id}>{row.render()}</React.Fragment>
+                        ))}
+                      </div>
+                    ) : null}
+                    {main.map(renderGroup)}
                 {section.id === "twitch" && extensionEnabledChange ? (
                   <div data-tour="settings-twitch-extensions" className="divide-y divide-zinc-100 dark:divide-zinc-800/70">
                     <SettingRow
@@ -376,12 +406,20 @@ export function SettingsView({
                     ) : null}
                   </div>
                 ) : null}
-              </SettingsSection>
-              {section.id === "twitch" ? extensionSettings : null}
-            </React.Fragment>
-          ))}
+                    <MoreOptions
+                      count={more.length}
+                      forceOpen={more.some((group) => group.id === focusGroupId)}
+                    >
+                      {more.map(renderGroup)}
+                    </MoreOptions>
+                  </SettingsSection>
+                  {section.id === "twitch" ? extensionSettings : null}
+                </div>
+              );
+            })}
 
           {generalSection?.groups.find((group) => group.id === "general.advanced") ? (
+            <div hidden={tab !== "advanced"}>
             <SettingsSection
               id="general.advanced"
               title={t("settingsGroupAdvanced")}
@@ -394,12 +432,14 @@ export function SettingsView({
                 false,
               )}
             </SettingsSection>
+            </div>
           ) : null}
         </div>
       )}
 
       {searching && !visible.some((section) => section.id === "twitch") ? extensionSettings : null}
 
+      <div hidden={!searching && tab !== "advanced"} className="space-y-3">
       {showActions ? (
         <SettingsSection
           id="actions"
@@ -534,6 +574,7 @@ export function SettingsView({
       ) : null}
 
       {version && !searching ? <AboutSection version={version} /> : null}
+      </div>
     </div>
   );
 }
@@ -631,5 +672,109 @@ function ActionButton({
     >
       {children}
     </button>
+  );
+}
+
+// Moonly Farm: Ajustes en pestañas, con lo esencial a la vista y el resto en "Más opciones".
+type SettingsTab = "general" | "twitch" | "kick" | "advanced";
+const SETTINGS_TABS: { id: SettingsTab; label: string }[] = [
+  { id: "general", label: "General" },
+  { id: "twitch", label: "Twitch" },
+  { id: "kick", label: "Kick" },
+  { id: "advanced", label: "Avanzado" },
+];
+const GENERAL_ESSENTIAL = ["general.appearance", "general.drops"];
+const PLATFORM_ESSENTIAL = ["rewards", "categories"];
+
+function tabForFocus(focus: string | undefined): SettingsTab {
+  if (!focus) return "general";
+  if (focus === "twitch" || focus.startsWith("twitch.")) return "twitch";
+  if (focus === "kick" || focus.startsWith("kick.")) return "kick";
+  if (focus === "general.advanced" || focus === "actions") return "advanced";
+  return "general";
+}
+
+function SettingsTabs(props: { value: SettingsTab; onChange(tab: SettingsTab): void }) {
+  return <GlassTabs tabs={SETTINGS_TABS} label="Secciones de ajustes" {...props} />;
+}
+
+/** Pestañas de cristal morado/azul, compartidas por Ajustes y Ajustes del bot. */
+export function GlassTabs<T extends string>({
+  tabs,
+  label,
+  value,
+  onChange,
+}: {
+  tabs: { id: T; label: string }[];
+  label: string;
+  value: T;
+  onChange(tab: T): void;
+}): React.ReactElement {
+  return (
+    <div
+      role="tablist"
+      aria-label={label}
+      style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
+      className="sticky top-0 z-20 grid gap-1 rounded-xl border border-violet-500/15 bg-white/80 p-1 shadow-[inset_0_1px_0_rgb(255_255_255/0.6)] backdrop-blur-md dark:border-violet-400/15 dark:bg-[#0d0a24]/80 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]"
+    >
+      {tabs.map((entry) => {
+        const selected = entry.id === value;
+        return (
+          <button
+            key={entry.id}
+            type="button"
+            role="tab"
+            aria-selected={selected}
+            data-settings-tab={entry.id}
+            onClick={() => onChange(entry.id)}
+            className={cn(
+              "rounded-lg px-2 py-1.5 text-[12px] font-semibold outline-none transition-[background-color,color,transform] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-violet-400/60",
+              selected
+                ? "bg-gradient-to-br from-violet-500 to-blue-500 text-white shadow-[0_4px_14px_-6px_rgb(124_58_237/0.8)]"
+                : "text-zinc-500 hover:bg-violet-500/10 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white",
+            )}
+          >
+            {entry.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function MoreOptions({
+  count,
+  forceOpen = false,
+  children,
+}: {
+  count: number;
+  forceOpen?: boolean;
+  children: React.ReactNode;
+}): React.ReactElement | null {
+  const [open, setOpen] = useState(forceOpen);
+  useEffect(() => {
+    if (forceOpen) setOpen(true);
+  }, [forceOpen]);
+  if (count === 0) return null;
+  return (
+    <div data-more-options className="pt-1">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((current) => !current)}
+        className="flex w-full items-center gap-2 rounded-lg px-1 py-2 text-[12px] font-semibold text-violet-600 outline-none hover:text-violet-500 focus-visible:ring-2 focus-visible:ring-violet-400/60 dark:text-violet-300 dark:hover:text-violet-200"
+      >
+        <span
+          aria-hidden
+          className={cn("inline-block transition-transform duration-150", open && "rotate-90")}
+        >
+          ›
+        </span>
+        {open ? "Menos opciones" : `Más opciones (${count})`}
+      </button>
+      <div hidden={!open} className="space-y-4">
+        {children}
+      </div>
+    </div>
   );
 }

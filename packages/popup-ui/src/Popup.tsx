@@ -202,7 +202,8 @@ export interface PopupWindowFrame {
 // a change inside never makes the extension popup re-lay-out and
 // re-measure the whole document to resize its window.
 export const POPUP_FRAME_CLASS =
-  "@container relative flex h-[600px] w-[720px] max-w-full overflow-clip [contain:strict] border border-zinc-200/80 bg-zinc-50 shadow-2xl shadow-black/30 dark:border-zinc-800 dark:bg-zinc-950";
+  // Moonly Farm: fondo morado profundo; barra y contenido flotan como paneles curvos.
+  "@container relative flex h-[600px] w-[720px] max-w-full gap-1.5 overflow-clip [contain:strict] bg-[#07051a] bg-[radial-gradient(90%_60%_at_0%_0%,rgb(124_58_237/0.22),transparent_60%),radial-gradient(80%_60%_at_100%_100%,rgb(59_130_246/0.16),transparent_60%)] p-1.5 shadow-2xl shadow-black/30";
 const WINDOW_FRAME_CLASS =
   "@container relative flex h-dvh w-full overflow-clip [contain:strict] bg-zinc-50 dark:bg-zinc-950";
 // In the window frame, a view's title row and body share one centred column,
@@ -1769,7 +1770,13 @@ export function PopupFrame({
                         }
                       />
 
-                      <div className="flex min-w-0 flex-1 flex-col">
+                      <div
+                        className={cn(
+                          "flex min-w-0 flex-1 flex-col",
+                          !windowFrame &&
+                            "overflow-hidden rounded-[18px] border border-zinc-200/70 bg-zinc-50 shadow-[0_8px_30px_-12px_rgb(76_29_149/0.55)] dark:border-white/[0.07] dark:bg-zinc-950",
+                        )}
+                      >
                         {/* The status strip sits above every view, so what is being farmed is
             never more than a glance away — including from Settings, where the
             old header hid it entirely. */}

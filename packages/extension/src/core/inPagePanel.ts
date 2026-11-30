@@ -27,7 +27,7 @@ const HOVER_BACKGROUND = "rgba(128,128,128,.34)";
 // frames is the popup, and the popup's stylesheet sets `color-scheme: light
 // dark` — matching Twitch instead would leave a light title bar bolted to a
 // dark popup for anyone whose site theme and OS theme disagree.
-const CHROME_SURFACE = "light-dark(#f7f7f8, #0e0e10)";
+const CHROME_SURFACE = "light-dark(#f4f2ff, #0d0a24)";
 const CHROME_TEXT = "light-dark(#18181b, #efeff1)";
 const CHROME_MUTED = "light-dark(#53535f, #adadb8)";
 const CHROME_HOVER = "light-dark(rgba(0,0,0,.08), rgba(255,255,255,.12))";
@@ -145,23 +145,18 @@ function createIcon(): SVGElement {
     "aria-hidden": "true",
     focusable: "false",
   });
+  // Moonly Farm: luna creciente dentro del aro.
   svg.append(
     svgElement("circle", {
       cx: "12",
       cy: "12",
-      r: "8.5",
+      r: "9.5",
       stroke: "currentColor",
-      "stroke-opacity": "0.35",
-      "stroke-width": "2.5",
+      "stroke-opacity": "0.45",
+      "stroke-width": "1.8",
     }),
     svgElement("path", {
-      d: "M12 3.5 A8.5 8.5 0 1 1 5.05 16.9",
-      stroke: "currentColor",
-      "stroke-width": "2.5",
-      "stroke-linecap": "round",
-    }),
-    svgElement("path", {
-      d: "M10.4 9.1 a0.7 0.7 0 0 1 1.05-0.6 l3.6 2.3 a0.7 0.7 0 0 1 0 1.2 l-3.6 2.3 a0.7 0.7 0 0 1-1.05-0.6 z",
+      d: "M13.4 8.2 A4.6 4.6 0 1 0 15.8 15.9 A3.6 3.6 0 1 1 13.4 8.2 Z",
       fill: "currentColor",
     }),
   );
@@ -412,7 +407,7 @@ function createButton(): HTMLButtonElement {
   el.id = BUTTON_ID;
   el.type = "button";
   const label = document.createElement("span");
-  label.textContent = "Lurkloot";
+  label.textContent = "Moonly Farm";
   const caret = document.createElement("span");
   caret.id = CARET_ID;
   caret.setAttribute("aria-hidden", "true");
@@ -697,9 +692,10 @@ async function openPanel(): Promise<void> {
   panel.style.cssText = [
     "position:fixed",
     "z-index:2147483647",
-    "border-radius:12px",
+    "border-radius:20px",
     "overflow:hidden",
-    "box-shadow:0 16px 48px rgba(0,0,0,.45)",
+    "border:1px solid rgba(167,139,250,.28)",
+    "box-shadow:0 20px 60px -12px rgba(76,29,149,.6),0 4px 14px rgba(0,0,0,.35)",
     // Required for light-dark() below to resolve at all.
     "color-scheme:light dark",
     `background:${PANEL_SURFACE}`,
@@ -720,7 +716,7 @@ async function openPanel(): Promise<void> {
   ].join(";");
 
   const title = document.createElement("span");
-  title.textContent = "Lurkloot";
+  title.textContent = "Moonly Farm";
   const close = document.createElement("button");
   close.type = "button";
   close.textContent = "×";
@@ -753,7 +749,7 @@ async function openPanel(): Promise<void> {
   // the user has actually asked for the panel, and it is what keeps the popup
   // bundle off every page view.
   frame = document.createElement("iframe");
-  frame.title = "Lurkloot";
+  frame.title = "Moonly Farm";
   frame.src = browser.runtime.getURL("/inpagePanel.html");
   frame.style.cssText = [
     `height:${PANEL_HEIGHT}px`,
