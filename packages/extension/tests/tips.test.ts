@@ -83,7 +83,7 @@ describe("TipsBanner", () => {
 
     expect(html).toContain("tipTranslations");
     expect(html).toContain("tipTranslationsAction");
-    expect(html).toContain("https://github.com/TVAlejo20/Moonly-Farm-MSJ/blob/main/docs/translations.md");
+    expect(html).toContain("https://github.com/TVALEJO/Moonly-Farm-MSJ/blob/main/docs/translations.md");
     expect(html).toContain('target="_blank"');
     expect(html).toContain('rel="noreferrer"');
   });

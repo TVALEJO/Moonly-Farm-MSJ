@@ -63,7 +63,7 @@ locale; see [Syncing the listing](#syncing-the-listing).
 
 - **Single purpose**, **data-usage** answers, **permission justifications**, and **host-permission
   justifications**: copy from `store-readiness.md` (paste-ready).
-- **Privacy policy URL:** `https://github.com/TVAlejo20/Moonly-Farm-MSJ/blob/main/privacy-policy.md` (live).
+- **Privacy policy URL:** `https://github.com/TVALEJO/Moonly-Farm-MSJ/blob/main/privacy-policy.md` (live).
 - **Remote code:** No.
 
 ## 4. Before clicking Publish

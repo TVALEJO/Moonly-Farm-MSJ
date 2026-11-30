@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://github.com/TVAlejo20/Moonly-Farm-MSJ
+Sitemap: https://github.com/TVALEJO/Moonly-Farm-MSJ

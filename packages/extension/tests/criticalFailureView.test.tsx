@@ -56,7 +56,7 @@ describe("critical failure panel", () => {
     expect(props.writeClipboard).toHaveBeenCalledWith(REPORT);
     expect(props.openLink).toHaveBeenCalledTimes(1);
     const opened = props.openLink.mock.calls[0][0] as string;
-    expect(opened).toContain("https://github.com/TVAlejo20/Moonly-Farm-MSJ/issues/new");
+    expect(opened).toContain("https://github.com/TVALEJO/Moonly-Farm-MSJ/issues/new");
     expect(opened).toContain("title=");
     expect(decodeURIComponent(opened)).toContain("page_context_churn");
   });

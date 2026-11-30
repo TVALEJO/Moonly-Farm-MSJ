@@ -57,15 +57,15 @@ test("renders candidate status with stable links", () => {
       version: "1.6.0",
       sha: "abcdef123456",
       state: "ready",
-      url: "https://github.com/TVAlejo20/Moonly-Farm-MSJ/releases/tag/v1.6.0",
+      url: "https://github.com/TVALEJO/Moonly-Farm-MSJ/releases/tag/v1.6.0",
     }),
     [
       "## Release candidate 1.6.0",
       "",
       "- State: **ready**",
       "- Source: `abcdef1`",
-      "- Candidate: https://github.com/TVAlejo20/Moonly-Farm-MSJ/releases/tag/v1.6.0",
-      "- Site: https://github.com/TVAlejo20/Moonly-Farm-MSJ",
+      "- Candidate: https://github.com/TVALEJO/Moonly-Farm-MSJ/releases/tag/v1.6.0",
+      "- Site: https://github.com/TVALEJO/Moonly-Farm-MSJ",
     ].join("\n"),
   );
 });

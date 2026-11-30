@@ -30,7 +30,7 @@ const deploymentFiles = {
 // Deployed to Cloudflare Pages on a root custom domain. `site` drives canonical
 // URLs and the sitemap; the base stays at "/" (root domain, no sub-path).
 export default defineConfig({
-  site: "https://tvalejo20.github.io",
+  site: "https://tvalejo.github.io",
   trailingSlash: "ignore",
   integrations: [
     react(),
