@@ -198,6 +198,7 @@ export function WorkspaceRail({
   hostView,
   onHostViewChange,
   combineDropViews = false,
+  showExtensions = true,
   sidebar,
 }: {
   view: PopupView;
@@ -224,6 +225,8 @@ export function WorkspaceRail({
   // Completed and Games are part of the Queue view (a window frame's combined
   // drops page), so the rail lists Queue alone in its drops group.
   combineDropViews?: boolean;
+  // Moonly Farm: el grupo Extensiones (Fortnite, NoPixel) solo aparece si hay alguna activa.
+  showExtensions?: boolean;
   // Set in a window frame: the rail is its collapsible sidebar.
   sidebar?: RailSidebar;
 }): React.ReactElement {
@@ -247,7 +250,7 @@ export function WorkspaceRail({
         {...(sidebar ? { "data-sidebar": mode } : {})}
         className={cn(
           "rail flex shrink-0 flex-col gap-3 border-e border-[var(--rail-edge)] px-2 text-zinc-400",
-          mode === "auto" && "@[560px]:w-[176px] w-[60px] py-3",
+          mode === "auto" && "@[560px]:w-[192px] w-[60px] py-3",
           // The sidebar's brand row is as tall as the window's header beside it.
           mode === "expanded" && "nice-scroll w-[220px] overflow-y-auto pb-3",
           mode === "collapsed" && "nice-scroll w-[60px] overflow-y-auto pb-3",
@@ -276,10 +279,9 @@ export function WorkspaceRail({
         )}
 
         <NavGroup
-          // Combined, the Queue is the whole drops page: one entry, named for
-          // it, needs no group heading.
-          labelKey={combineDropViews ? undefined : "navGroupDrops"}
-          items={combineDropViews ? COMBINED_DROPS_ITEMS : DROPS_ITEMS}
+          // Moonly Farm: un solo grupo "Farm" con los drops y la lista de visualización.
+          title="Farm"
+          items={[...(combineDropViews ? COMBINED_DROPS_ITEMS : DROPS_ITEMS), ...inWatchOrder(OTHER_ITEMS)]}
           view={currentView}
           platform={platform}
           counts={counts}
@@ -289,13 +291,14 @@ export function WorkspaceRail({
         <NavGroup
           labelKey="navExtensions"
           tourId="rail-extensions"
-          items={hostCapabilities.twitchExtensions ? inWatchOrder(EXTENSION_ITEMS) : []}
+          items={hostCapabilities.twitchExtensions && showExtensions ? inWatchOrder(EXTENSION_ITEMS) : []}
           view={currentView}
           platform={platform}
           counts={counts}
           liveView={liveView}
           onViewChange={onViewChange}
         />
+        <div aria-hidden className="mx-2 border-t border-[var(--rail-edge)]" />
         <NavGroup
           title="Chat IA"
           items={CHAT_ITEMS}
@@ -308,18 +311,10 @@ export function WorkspaceRail({
             <RailLink label="Bitácora" icon={BookOpen} linkId="journal" onClick={onOpenJournal} />
           ) : null}
         </NavGroup>
-        <NavGroup
-          labelKey="navGroupOthers"
-          items={inWatchOrder(OTHER_ITEMS)}
-          view={currentView}
-          platform={platform}
-          counts={counts}
-          liveView={liveView}
-          onViewChange={onViewChange}
-        />
 
         <div className="flex-1" />
 
+        <div aria-hidden className="mx-2 border-t border-[var(--rail-edge)]" />
         <div className="flex flex-col gap-0.5">
           {/* The platform's own inventory page: a way out of the popup rather than
             a destination in it, so it sits with the other bottom entries and

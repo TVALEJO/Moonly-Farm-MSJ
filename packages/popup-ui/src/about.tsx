@@ -1,7 +1,7 @@
 import type React from "react";
 import { ArrowUpRight, Globe } from "lucide-react";
 import { useT } from "./context";
-import { CHROME_WEB_STORE_URL, GITHUB_REPO_URL, SITE_URL } from "./constants";
+import { GITHUB_REPO_URL, SITE_URL } from "./constants";
 import { SettingsSection } from "./settingsControls";
 import { Tip } from "./tooltip";
 
@@ -10,24 +10,25 @@ import { Tip } from "./tooltip";
 export function AboutSection({ version }: { version: string }): React.ReactElement {
   const t = useT();
   return (
-    <SettingsSection id="about" title="Lurkloot" description={`v${version}`} collapsible={false}>
+    <SettingsSection
+      id="about"
+      title="Moonly Farm MSJ"
+      description={`v${version} · basado en Lurkloot (Apache-2.0)`}
+      collapsible={false}
+    >
       <nav aria-label={t("attributionLinks")} className="flex flex-wrap items-center gap-1.5 py-1">
-        <AboutLink href={SITE_URL} label={t("siteAttribution")} text={t("siteAttributionShort")}>
-          <Globe size={12} />
-        </AboutLink>
         <AboutLink
-          href={CHROME_WEB_STORE_URL}
-          label={t("chromeWebStoreAttribution")}
-          text={t("chromeWebStoreAttributionShort")}
-        >
-          <ChromeIcon />
-        </AboutLink>
-        <AboutLink
-          href={GITHUB_REPO_URL}
-          label={t("githubAttribution")}
-          text={t("githubAttributionShort")}
+          href="https://github.com/TVAlejo20/Moonly-Farm-MSJ"
+          label="Moonly Farm MSJ en GitHub"
+          text="Moonly Farm"
         >
           <GithubIcon />
+        </AboutLink>
+        <AboutLink href={GITHUB_REPO_URL} label="Lurkloot, el proyecto original, en GitHub" text="Lurkloot">
+          <GithubIcon />
+        </AboutLink>
+        <AboutLink href={SITE_URL} label={t("siteAttribution")} text={t("siteAttributionShort")}>
+          <Globe size={12} />
         </AboutLink>
       </nav>
     </SettingsSection>
