@@ -1,5 +1,4 @@
 import { browser } from "wxt/browser";
-import { CHANGELOG_URL } from "./links";
 
 const PENDING_CHANGELOG_VERSION_KEY = "pendingChangelogVersion";
 
@@ -18,6 +17,9 @@ export async function dismissPendingChangelogVersion(): Promise<void> {
   await browser.storage.local.remove(PENDING_CHANGELOG_VERSION_KEY);
 }
 
-export function changelogUrl(version: string): string {
-  return `${CHANGELOG_URL}#v${version}`;
+// Moonly Farm: por ahora las novedades viven en el GitHub del proyecto.
+export const MOONLY_GITHUB_URL = "https://github.com/TVAlejo20/Moonly-Farm-MSJ";
+
+export function changelogUrl(_version: string): string {
+  return MOONLY_GITHUB_URL;
 }
