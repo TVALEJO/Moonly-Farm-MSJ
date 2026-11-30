@@ -367,9 +367,10 @@ describe("workspace rail sources", () => {
       sourceOrder: ["watch_streaks", "watchlist", "drops", "fortnite", "nopixel"],
     });
     expect(group(container, "navExtensions")).toEqual(["fortnite", "nopixel"]);
-    expect(group(container, "navGroupOthers")).toEqual(["watchlist"]);
-    // Extensions first, then the rest, whatever the watch order.
-    expect(sources(container)).toEqual(["fortnite", "nopixel", "watchlist"]);
+    // Moonly Farm: la lista de visualización va en el grupo Farm, junto a los drops.
+    expect(group(container, "Farm")).toEqual(["queue", "completed", "games", "watchlist"]);
+    // Moonly Farm: el grupo Farm (con la lista) va primero, luego las extensiones.
+    expect(sources(container)).toEqual(["watchlist", "fortnite", "nopixel"]);
   });
 
   it("marks only the source being watched", () => {

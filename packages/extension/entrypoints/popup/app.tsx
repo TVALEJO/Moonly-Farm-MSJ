@@ -34,6 +34,8 @@ function localeFromUrl(): SupportedLocale | undefined {
 
 export const SCREENSHOT_MODE = URL_PARAMS.get("screenshot") === "store";
 export const PROMO_MODE = URL_PARAMS.get("screenshot") === "promo";
+// Moonly Farm: el popup real con datos de demostración, sin el marco de la tienda (para revisar el diseño).
+export const POPUP_PREVIEW_MODE = URL_PARAMS.get("screenshot") === "popup";
 export const PROMO_FORMAT: "small" | "marquee" =
   URL_PARAMS.get("format") === "marquee" ? "marquee" : "small";
 export const POPUP_LOCALE = localeFromUrl();
@@ -142,7 +144,7 @@ export function createExtensionPopupAdapter(): PopupAdapter {
 }
 
 export const POPUP_ADAPTER: PopupAdapter =
-  SCREENSHOT_MODE || PROMO_MODE
+  SCREENSHOT_MODE || PROMO_MODE || POPUP_PREVIEW_MODE
     ? createDemoPopupAdapter({
         locale: POPUP_LOCALE,
         version: browser.runtime.getManifest().version,
@@ -152,6 +154,15 @@ export const POPUP_ADAPTER: PopupAdapter =
 export function PopupApp(): React.ReactElement {
   if (PROMO_MODE) {
     return <StorePromo format={PROMO_FORMAT} locale={POPUP_LOCALE} />;
+  }
+
+  if (POPUP_PREVIEW_MODE) {
+    return (
+      <Popup
+        adapter={POPUP_ADAPTER}
+        initialState={{ preview: true, locale: POPUP_LOCALE, variant: screenshotVariant("drops") }}
+      />
+    );
   }
 
   if (SCREENSHOT_MODE) {

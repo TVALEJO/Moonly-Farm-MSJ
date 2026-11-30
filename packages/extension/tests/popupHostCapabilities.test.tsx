@@ -116,7 +116,9 @@ describe("popup host capabilities", () => {
       expect(text, key).toContain(`[${key}]`);
     }
     expect(container.querySelector('[id="settings-section-general.farmingTabs"]')).not.toBeNull();
-    expect(container.querySelector('[id="settings-section-twitch.extensions"]')).not.toBeNull();
+    // Moonly Farm: Fortnite y NoPixel son configuración avanzada; sus ajustes se
+    // muestran desde el interruptor "Extensiones de Twitch" de Avanzado.
+    expect(container.textContent).toContain("Extensiones de Twitch");
     expect(container.querySelector('button[data-view="nopixel"]')).not.toBeNull();
     expect(container.querySelector('button[data-view="fortnite"]')).not.toBeNull();
     expect(shownSources(container)).toEqual([

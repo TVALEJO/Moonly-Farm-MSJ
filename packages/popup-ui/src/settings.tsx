@@ -8,7 +8,7 @@ import type {
 } from "@lurkloot/shared/models";
 import type { SettingsPatch } from "@lurkloot/shared/settings";
 import { PLATFORMS } from "./constants";
-import { SettingsGroup, SettingsSearchBox, SettingsSection } from "./settingsControls";
+import { SettingsGroup, SettingsSearchBox, SettingsSection, SettingRow } from "./settingsControls";
 import { buildSettingsRegistry, type SettingsChangeOptions } from "./settingsRegistry";
 import { filterSettingsTree } from "./settingsSearch";
 import { useT } from "./context";
@@ -183,6 +183,12 @@ export function SettingsView({
     [sections, t, query],
   );
   const searching = query.trim().length > 0;
+  // Moonly Farm: Fortnite y NoPixel son configuración avanzada. Se ven al
+  // activarlas aquí o si ya hay alguna encendida.
+  const anyExtensionOn = Boolean(
+    settings.twitchExtensions?.nopixel?.enabled || settings.twitchExtensions?.fortnite?.enabled,
+  );
+  const [extensionsShown, setExtensionsShown] = useState(anyExtensionOn);
   const hasActions = Boolean(onExportSettings || onImportSettings || exportCredentials || onReset);
   // Only the actions a host offers can match a search, so a query for one it
   // lacks does not open an Actions section with nothing in it. Every action
@@ -203,7 +209,9 @@ export function SettingsView({
     .toLocaleLowerCase();
   const showExtensions =
     Boolean(extensionEnabledChange)
-    && (!searching || twitchExtensionSearchText(t).includes(query.trim().toLocaleLowerCase()));
+    && (searching
+      ? twitchExtensionSearchText(t).includes(query.trim().toLocaleLowerCase())
+      : extensionsShown || anyExtensionOn);
   const showActions =
     hasActions && (!searching || actionSearchText.includes(query.trim().toLocaleLowerCase()));
   const generalSection = visible.find((section) => section.id === "general");
@@ -341,7 +349,6 @@ export function SettingsView({
                   </SettingsGroup>
                 ))}
               </SettingsSection>
-              {section.id === "twitch" ? extensionSettings : null}
             </React.Fragment>
           ))}
 
@@ -357,8 +364,19 @@ export function SettingsView({
                 generalSection.groups.find((group) => group.id === "general.advanced")!,
                 false,
               )}
+              {extensionEnabledChange ? (
+                <SettingRow
+                  title="Extensiones de Twitch"
+                  description="Muestra los ajustes de Fortnite y NoPixel (recompensas de sus extensiones en Twitch)."
+                  checked={extensionsShown || anyExtensionOn}
+                  disabled={anyExtensionOn}
+                  disabledReason="Apaga Fortnite y NoPixel para ocultarlas."
+                  onChange={setExtensionsShown}
+                />
+              ) : null}
             </SettingsSection>
           ) : null}
+          {extensionSettings}
         </div>
       )}
 

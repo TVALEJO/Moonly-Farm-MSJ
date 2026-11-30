@@ -122,6 +122,7 @@ import { IdleWatchlistPanel } from "./idleWatchlist";
 import { AccountProgressSlot } from "./accountProgress";
 import { StatusStrip } from "./statusStrip";
 import { ChatHomeView, ChatMessagesView, ChatSettingsView, openJournal } from "./chat";
+const CHAT_VIEWS: readonly string[] = ["chat", "chatMessages", "chatSettings"];
 import { ViewToolbarSlotContext } from "./viewToolbar";
 import { CombinedDropsPage, useCombinedDropsViewport } from "./combinedDrops";
 import { AccountChip, WindowHeader, useSidebarCollapsed } from "./windowShell";
@@ -1784,7 +1785,8 @@ export function PopupFrame({
                             }
                             status={renderStatusStrip(true)}
                           />
-                        ) : (
+                        ) : CHAT_VIEWS.includes(view) ? null : (
+                          // El estado del farmeo no aplica a las vistas del Chat IA.
                           renderStatusStrip(false)
                         )}
 
@@ -1879,7 +1881,7 @@ export function PopupFrame({
                                 {hostView ? (
                                   <div data-host-view-panel={hostView.id}>{hostView.render()}</div>
                                 ) : view === "chat" ? (
-                                  <ChatHomeView onOpenMessages={() => changeView("chatMessages")} />
+                                  <ChatHomeView onOpenSettings={() => changeView("chatSettings")} />
                                 ) : view === "chatMessages" ? (
                                   <ChatMessagesView />
                                 ) : view === "chatSettings" ? (
