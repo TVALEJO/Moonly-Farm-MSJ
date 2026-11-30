@@ -54,7 +54,10 @@ export function GamesPanel({
   onFavouritesChange,
   onBlockedChange,
   onSearchCategories,
+  copyFrom,
 }: {
+  // Moonly Farm: copia la selección de juegos de la otra plataforma (por nombre).
+  copyFrom?: { label: string; run(): Promise<string> };
   platform: Platform;
   settings: ExtensionSettings;
   suggestions: GameItem[];
@@ -100,6 +103,16 @@ export function GamesPanel({
     return [...favourites, ...others].map((category, index) => ({ category, index }));
   }, [listed, favouriteCategories]);
 
+  const [copyState, setCopyState] = useState<{ busy: boolean; message?: string }>({ busy: false });
+  async function runCopy(): Promise<void> {
+    if (!copyFrom || copyState.busy) return;
+    setCopyState({ busy: true, message: "Copiando…" });
+    try {
+      setCopyState({ busy: false, message: await copyFrom.run() });
+    } catch {
+      setCopyState({ busy: false, message: "No se pudo copiar. Intenta de nuevo." });
+    }
+  }
   const [query, setQuery] = useState("");
   const [showBlocked, setShowBlocked] = useState(false);
   const needle = query.trim().toLowerCase();
@@ -299,7 +312,24 @@ export function GamesPanel({
           }))}
           onChange={(mode) => void onCategoryModeChange(mode)}
         />
+        {copyFrom ? (
+          <button
+            type="button"
+            data-games-copy
+            disabled={copyState.busy}
+            onClick={() => void runCopy()}
+            title={`Reemplaza los juegos de ${label} por los de ${copyFrom.label}`}
+            className="ms-2 shrink-0 rounded-lg border border-pink-500/30 px-2.5 py-1 text-[11px] font-semibold text-pink-600 outline-none transition-colors hover:bg-pink-500/10 focus-visible:ring-2 focus-visible:ring-pink-400/60 disabled:opacity-50 dark:text-pink-300"
+          >
+            Copiar de {copyFrom.label}
+          </button>
+        ) : null}
       </ViewToolbar>
+      {copyState.message ? (
+        <p data-games-copy-result className="px-0.5 text-[11px] text-pink-600 dark:text-pink-300">
+          {copyState.message}
+        </p>
+      ) : null}
 
       {/* What the mode does and what the row buttons mean, said once, up top. */}
       <p

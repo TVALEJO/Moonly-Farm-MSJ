@@ -1194,6 +1194,69 @@ export function PopupFrame({
     return result.categories;
   }
 
+  // Moonly Farm: copia juegos, favoritos, bloqueados y modo de una plataforma a otra.
+  // Los ids difieren entre Twitch y Kick, así que cada juego se busca por nombre.
+  async function copyGamesBetweenPlatforms(source: Platform, target: Platform): Promise<string> {
+    const from = settings.platform[source];
+    const to = settings.platform[target];
+    const key = (name: string) => name.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+    const known = new Map<string, CategorySelection>();
+    for (const entry of [
+      ...dropCategorySuggestions[target].map((game) => ({ id: game.id, name: game.name, imageUrl: game.imageUrl })),
+      ...to.categories,
+      ...to.favouriteCategories,
+      ...to.blockedCategories,
+    ]) {
+      if (!known.has(key(entry.name))) known.set(key(entry.name), entry);
+    }
+    const missing: string[] = [];
+    const resolve = async (entry: CategorySelection): Promise<CategorySelection | undefined> => {
+      const k = key(entry.name);
+      if (known.has(k)) return known.get(k);
+      try {
+        const found = (await searchCategories(target, entry.name)).find((c) => key(c.name) === k);
+        if (found) {
+          known.set(k, found);
+          return found;
+        }
+      } catch {
+        // Sin búsqueda disponible: se reporta como no encontrado.
+      }
+      if (!missing.includes(entry.name)) missing.push(entry.name);
+      return undefined;
+    };
+    const mapList = async (list: CategorySelection[]) => {
+      const out: CategorySelection[] = [];
+      for (const entry of list) {
+        const match = await resolve(entry);
+        if (match && !out.some((c) => c.id === match.id)) out.push(match);
+      }
+      return out;
+    };
+    const categories = await mapList(from.categories);
+    const favouriteCategories = await mapList(from.favouriteCategories);
+    const blockedCategories = await mapList(from.blockedCategories);
+    const total = new Set([...from.categories, ...from.favouriteCategories, ...from.blockedCategories].map((c) => key(c.name))).size;
+    const sourceLabel = PLATFORMS[source].label;
+    // Si no se encontró ninguno (p. ej. sin conexión) no se toca la lista actual.
+    if (total > 0 && missing.length >= total) {
+      return `No se encontró ningún juego de ${sourceLabel} en ${PLATFORMS[target].label}; no se cambió nada.`;
+    }
+    await updateSettings(
+      {
+        platform: {
+          [target]: { categoryMode: from.categoryMode, categories, favouriteCategories, blockedCategories },
+        },
+      },
+      { tickAfterSave: true, tickAfterSavePlatforms: [target] },
+    );
+    const copied = total - missing.length;
+    if (total === 0) return `${sourceLabel} no tiene juegos elegidos; se copió solo el modo.`;
+    return missing.length
+      ? `Copiados ${copied} de ${total} juegos de ${sourceLabel}. No existen aquí: ${missing.slice(0, 4).join(", ")}${missing.length > 4 ? "…" : ""}`
+      : `Copiados ${copied} juegos de ${sourceLabel}.`;
+  }
+
   // Exports the session credentials the headless CLI's `auth import` consumes.
   // Gated behind inline confirmation in the settings view; available only when
   // the host adapter supports credential export (the live extension, not demo).
@@ -1526,6 +1589,10 @@ export function PopupFrame({
         )
       }
       onSearchCategories={(query) => searchCategories(platform, query)}
+      copyFrom={{
+        label: PLATFORMS[platform === "twitch" ? "kick" : "twitch"].label,
+        run: () => copyGamesBetweenPlatforms(platform === "twitch" ? "kick" : "twitch", platform),
+      }}
     />
   );
   const completedPanel = (
