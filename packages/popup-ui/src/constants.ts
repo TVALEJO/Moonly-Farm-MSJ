@@ -23,22 +23,22 @@ export const SHOW_ADVANCED_SETTINGS_KEY = "popup:showAdvancedSettings";
 export const CHROME_WEB_STORE_ID = "aobaackpofkghaejdnnmpmeaiaoibhdn";
 export const CHROME_WEB_STORE_URL = `https://chromewebstore.google.com/detail/${CHROME_WEB_STORE_ID}`;
 // Moonly Farm: aún sin ficha en la tienda; las reseñas van al GitHub.
-export const CHROME_WEB_STORE_REVIEW_URL = "https://github.com/TVALEJO/Moonly-Farm-MSJ";
+export const CHROME_WEB_STORE_REVIEW_URL = "https://github.com/TVALEJO/Moonly-Stream";
 // Firefox Add-ons listing for the same nudge in the Firefox build. The slug is
 // the one the listing is created with (docs/store-readiness.md).
 export const FIREFOX_ADD_ONS_SLUG = "moonly-farm";
 export const FIREFOX_ADD_ONS_URL = `https://addons.mozilla.org/firefox/addon/${FIREFOX_ADD_ONS_SLUG}/`;
 export const FIREFOX_ADD_ONS_REVIEW_URL = `${FIREFOX_ADD_ONS_URL}reviews/`;
 // Canonical marketing/landing site for the extension.
-export const SITE_URL = "https://github.com/TVALEJO/Moonly-Farm-MSJ";
-export const GITHUB_REPO_URL = "https://github.com/TVALEJO/Moonly-Farm-MSJ";
-export const CLI_DOCS_URL = "https://github.com/TVALEJO/Moonly-Farm-MSJ/tree/main/packages/cli#readme";
-export const GITHUB_NEW_ISSUE_URL = "https://github.com/TVALEJO/Moonly-Farm-MSJ/issues/new/choose";
+export const SITE_URL = "https://github.com/TVALEJO/Moonly-Stream";
+export const GITHUB_REPO_URL = "https://github.com/TVALEJO/Moonly-Stream";
+export const CLI_DOCS_URL = "https://github.com/TVALEJO/Moonly-Stream/tree/main/packages/cli#readme";
+export const GITHUB_NEW_ISSUE_URL = "https://github.com/TVALEJO/Moonly-Stream/issues/new/choose";
 export const GITHUB_TRANSLATION_GUIDE_URL =
-  "https://github.com/TVALEJO/Moonly-Farm-MSJ/blob/main/docs/translations.md";
+  "https://github.com/TVALEJO/Moonly-Stream/blob/main/docs/translations.md";
 // The chooser URL cannot carry a prefilled title/body, so the critical-failure
 // prompt targets the raw new-issue form instead.
-export const GITHUB_NEW_ISSUE_URL_BASE = "https://github.com/TVALEJO/Moonly-Farm-MSJ/issues/new";
+export const GITHUB_NEW_ISSUE_URL_BASE = "https://github.com/TVALEJO/Moonly-Stream/issues/new";
 // How long after install before the one-time "rate it" nudge appears.
 export const RATE_NUDGE_MIN_DAYS = 3;
 // How long after install before the one-time GitHub star nudge appears.

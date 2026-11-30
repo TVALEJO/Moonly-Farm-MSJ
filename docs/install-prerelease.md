@@ -1,12 +1,12 @@
 # Installing a pre-release Chrome build
 
-Stable Moonly Farm installs come from the [GitHub Releases](https://github.com/TVALEJO/Moonly-Farm-MSJ/releases). Candidate builds are published as GitHub **Pre-release** assets while a version is still under review. Those zips are the same Chrome package the store will receive, and you can load them directly in Chrome.
+Stable Moonly Farm installs come from the [GitHub Releases](https://github.com/TVALEJO/Moonly-Stream/releases). Candidate builds are published as GitHub **Pre-release** assets while a version is still under review. Those zips are the same Chrome package the store will receive, and you can load them directly in Chrome.
 
 Do not install the `.crx` asset. Chrome blocks CRX files that did not come from the Chrome Web Store.
 
 ## Download the zip
 
-1. Open [GitHub Releases](https://github.com/TVALEJO/Moonly-Farm-MSJ/releases) and select the version marked **Pre-release**.
+1. Open [GitHub Releases](https://github.com/TVALEJO/Moonly-Stream/releases) and select the version marked **Pre-release**.
 2. Download `moonly-farm-X.Y.Z-chrome.zip`. Ignore the Firefox zips and `moonly-farm-X.Y.Z-chrome.crx`.
 3. Unzip it to a folder you will keep. Chrome reads the extension from that folder, so moving or deleting it later disables the load.
 
@@ -29,4 +29,4 @@ The same steps work in other Chromium browsers, using that browser's extensions 
 
 To update, unzip the newer `moonly-farm-X.Y.Z-chrome.zip` over the same folder and click **Reload** on `chrome://extensions`.
 
-To go back to the store build, remove the unpacked extension on `chrome://extensions`, then install Moonly Farm from the [GitHub Releases](https://github.com/TVALEJO/Moonly-Farm-MSJ/releases). Store updates do not apply to a sideloaded copy.
+To go back to the store build, remove the unpacked extension on `chrome://extensions`, then install Moonly Farm from the [GitHub Releases](https://github.com/TVALEJO/Moonly-Stream/releases). Store updates do not apply to a sideloaded copy.

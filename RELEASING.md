@@ -71,7 +71,7 @@ Candidate pointers are deliberately mutable:
 
 - GitHub tag/release: `vX.Y.Z`, published as a prerelease
 - GHCR image: `candidate-X.Y.Z`
-- Site: `https://github.com/TVALEJO/Moonly-Farm-MSJ`
+- Site: `https://github.com/TVALEJO/Moonly-Stream`
 
 Every push to a labelled head rebuilds and refreshes those targets, as does every generated
 release-branch push, so the candidate always describes the commit that would be released rather
@@ -131,8 +131,8 @@ Stable publication operates on the exact merged commit and is idempotent:
   published the published digest stays authoritative and only the moving aliases are re-pointed.
 - Build provenance is attested during candidacy, for the signed extension assets and for the CLI
   image digest, and stable publication ships those same bytes. Verify a downloaded asset with
-  `gh attestation verify <file> --repo TVALEJO/Moonly-Farm-MSJ`, and the image with
-  `gh attestation verify oci://ghcr.io/tvalejo/moonly-farm-cli:X.Y.Z --repo TVALEJO/Moonly-Farm-MSJ`.
+  `gh attestation verify <file> --repo TVALEJO/Moonly-Stream`, and the image with
+  `gh attestation verify oci://ghcr.io/tvalejo/moonly-farm-cli:X.Y.Z --repo TVALEJO/Moonly-Stream`.
 - Chrome Web Store receives the Chrome ZIP with `DEFAULT_PUBLISH`; Google publishes it automatically
   after review approval.
 - Firefox Add-ons receives the Firefox ZIP on the listed channel, with the Firefox source ZIP, the
@@ -140,7 +140,7 @@ Stable publication operates on the exact merged commit and is idempotent:
   notes, and desktop Firefox as its only application. Mozilla signs and publishes it after its own
   review (`scripts/amo.mjs`). A version that already exists is left in place and only its notes are
   refreshed (a refused refresh is a warning, not a failure), so a rerun is safe; a version number taken by an unlisted upload stops the step.
-- The production site deploys to `https://github.com/TVALEJO/Moonly-Farm-MSJ`.
+- The production site deploys to `https://github.com/TVALEJO/Moonly-Stream`.
 - The owned mutable candidate release and tag are removed after the stable release exists.
 - `main` is merged directly into `develop` after local `pnpm verify` succeeds, in the separate
   `sync` job. The release is complete before it runs; nothing it does can unpublish anything.
@@ -204,7 +204,7 @@ authorize App registration; a workflow cannot create this identity for itself.
 1. In GitHub, open **Settings -> Developer settings -> GitHub Apps -> New GitHub App**.
 2. Use the template name and URL, disable the webhook, keep the App private, grant repository
    `Contents: Read and write`, and subscribe to no events.
-3. Install the App only on `TVALEJO/Moonly-Farm-MSJ`.
+3. Install the App only on `TVALEJO/Moonly-Stream`.
 4. Record the numeric App ID and generate one private key PEM.
 5. Store them on the protected environment:
 
@@ -216,7 +216,7 @@ authorize App registration; a workflow cannot create this identity for itself.
 6. Preview the ruleset migration, then apply it using the App ID:
 
    ```sh
-   export GITHUB_REPOSITORY=TVALEJO/Moonly-Farm-MSJ
+   export GITHUB_REPOSITORY=TVALEJO/Moonly-Stream
    export GH_TOKEN="$(gh auth token)"
    node scripts/release/cli.mjs configure-repository --sync-app-id "APP_ID"
    node scripts/release/cli.mjs configure-repository --sync-app-id "APP_ID" --apply true
