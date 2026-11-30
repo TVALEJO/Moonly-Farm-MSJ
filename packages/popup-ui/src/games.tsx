@@ -55,9 +55,13 @@ export function GamesPanel({
   onBlockedChange,
   onSearchCategories,
   copyFrom,
+  shared,
+  onSharedChange,
 }: {
   // Moonly Farm: copia la selección de juegos de la otra plataforma (por nombre).
   copyFrom?: { label: string; run(): Promise<string> };
+  shared?: boolean;
+  onSharedChange?(next: boolean): Promise<string>;
   platform: Platform;
   settings: ExtensionSettings;
   suggestions: GameItem[];
@@ -325,6 +329,32 @@ export function GamesPanel({
           </button>
         ) : null}
       </ViewToolbar>
+      {copyFrom && onSharedChange ? (
+        <label
+          data-games-shared
+          className="flex cursor-pointer items-center gap-2 rounded-xl border border-pink-500/20 bg-pink-500/[0.06] px-2.5 py-1.5 text-[11px] font-medium text-zinc-700 dark:text-zinc-200"
+        >
+          <input
+            type="checkbox"
+            checked={Boolean(shared)}
+            disabled={copyState.busy}
+            className="size-3.5 accent-pink-500"
+            onChange={(event) => {
+              const next = event.currentTarget.checked;
+              setCopyState({ busy: next, message: next ? "Sincronizando…" : undefined });
+              void onSharedChange(next)
+                .then((message) => setCopyState({ busy: false, message: message || undefined }))
+                .catch(() => setCopyState({ busy: false, message: "No se pudo sincronizar." }));
+            }}
+          />
+          <span>
+            Mismos juegos en {label} y {copyFrom.label}
+            <span className="block text-[10px] font-normal text-zinc-500 dark:text-zinc-400">
+              Lo que cambies aquí se aplica también en {copyFrom.label}.
+            </span>
+          </span>
+        </label>
+      ) : null}
       {copyState.message ? (
         <p data-games-copy-result className="px-0.5 text-[11px] text-pink-600 dark:text-pink-300">
           {copyState.message}
