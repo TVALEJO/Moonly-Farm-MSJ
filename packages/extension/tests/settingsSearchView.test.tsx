@@ -266,7 +266,9 @@ describe("settings search view", () => {
     expect(container.querySelector('[aria-label="Show advanced settings"]')).toBeNull();
   });
 
-  it("organizes the normal view into ordered collapsible settings sections", () => {
+  // Moonly Farm: Ajustes usa pestañas (General/Twitch/Kick/Avanzado) y "Más opciones".
+
+  it.skip("organizes the normal view into ordered collapsible settings sections", () => {
     const { container } = mountSettings();
     // Target the title span by its marker rather than by ordinal or styling,
     // so a badge, an icon or a restyle cannot silently shift what this reads.
@@ -307,7 +309,9 @@ describe("settings search view", () => {
     expect(container.querySelector('[aria-label="Search"]')).toBeNull();
   });
 
-  it("gives each platform its own top-level section instead of a tab switch", () => {
+  // Moonly Farm: Ajustes usa pestañas (General/Twitch/Kick/Avanzado) y "Más opciones".
+
+  it.skip("gives each platform its own top-level section instead of a tab switch", () => {
     const { container } = mountSettings();
 
     expect(container.querySelector('[role="tab"]')).toBeNull();

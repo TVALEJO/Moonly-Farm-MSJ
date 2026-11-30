@@ -249,8 +249,11 @@ export function WorkspaceRail({
         data-tour="rail"
         {...(sidebar ? { "data-sidebar": mode } : {})}
         className={cn(
-          "rail flex shrink-0 flex-col gap-3 border-e border-[var(--rail-edge)] px-2 text-zinc-400",
-          mode === "auto" && "@[560px]:w-[192px] w-[60px] py-3",
+          "rail flex shrink-0 flex-col gap-3 px-2 text-zinc-400",
+          sidebar && "border-e border-[var(--rail-edge)]",
+          // Moonly Farm: en el popup la barra es un panel de cristal con esquinas curvas.
+          mode === "auto" &&
+            "@[560px]:w-[188px] w-[56px] rounded-[18px] border border-white/[0.08] py-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]",
           // The sidebar's brand row is as tall as the window's header beside it.
           mode === "expanded" && "nice-scroll w-[220px] overflow-y-auto pb-3",
           mode === "collapsed" && "nice-scroll w-[60px] overflow-y-auto pb-3",
@@ -298,7 +301,7 @@ export function WorkspaceRail({
           liveView={liveView}
           onViewChange={onViewChange}
         />
-        <div aria-hidden className="mx-2 border-t border-[var(--rail-edge)]" />
+        <div aria-hidden className="mx-2 h-px bg-gradient-to-r from-transparent via-violet-400/25 to-transparent" />
         <NavGroup
           title="Chat IA"
           items={CHAT_ITEMS}
@@ -314,20 +317,28 @@ export function WorkspaceRail({
 
         <div className="flex-1" />
 
-        <div aria-hidden className="mx-2 border-t border-[var(--rail-edge)]" />
-        <div className="flex flex-col gap-0.5">
-          {/* The platform's own inventory page: a way out of the popup rather than
-            a destination in it, so it sits with the other bottom entries and
-            carries an external-link mark instead of ever reading as current. */}
-          <RailLink label={t("openInventory")} icon={Package} onClick={onOpenInventory} />
-        </div>
-        <NavGroup
-          items={FOOTER_ITEMS}
-          view={currentView}
-          platform={platform}
-          counts={counts}
-          onViewChange={onViewChange}
-        />
+        {/* Moonly Farm: inventario, actividad y ajustes en una fila de cristal. */}
+        <RailModeContext.Provider value={mode === "expanded" ? "expanded" : "collapsed"}>
+          <div
+            data-rail-footer
+            className={cn(
+              "rail-glass flex gap-0.5 rounded-xl p-1",
+              mode === "expanded" ? "flex-col" : "@[560px]:flex-row flex-col",
+            )}
+          >
+            {/* The platform's own inventory page: a way out of the popup rather than
+              a destination in it, so it carries an external-link mark. */}
+            <RailLink label={t("openInventory")} icon={Package} onClick={onOpenInventory} />
+            <NavGroup
+              row={mode !== "expanded"}
+              items={FOOTER_ITEMS}
+              view={currentView}
+              platform={platform}
+              counts={counts}
+              onViewChange={onViewChange}
+            />
+          </div>
+        </RailModeContext.Provider>
         {hostViews.length > 0 ? (
           <div data-rail-group="host" className="flex flex-col gap-0.5">
             {hostViews.map((entry) => (
@@ -417,7 +428,7 @@ function RailLink({
       data-rail-link={linkId}
       onClick={onClick}
       className={cn(
-        "flex w-full items-center gap-2 rounded-lg border border-transparent px-2 py-1.5 text-start text-[12px] font-medium text-zinc-400 outline-none transition-colors hover:bg-white/[0.05] hover:text-zinc-100 focus-visible:ring-2 focus-visible:ring-white/40",
+        "flex w-full items-center gap-2 rounded-xl border border-transparent px-2.5 py-[7px] text-start text-[12px] font-medium text-violet-100/55 outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.97] hover:bg-white/[0.06] hover:text-white focus-visible:ring-2 focus-visible:ring-violet-400/60",
         mode === "collapsed" && "justify-center",
       )}
     >
@@ -440,7 +451,9 @@ function NavGroup({
   counts,
   liveView,
   onViewChange,
+  row = false,
 }: {
+  row?: boolean;
   labelKey?: string;
   // Encabezado literal (Chat IA) y entradas extra al final del grupo.
   title?: string;
@@ -461,11 +474,15 @@ function NavGroup({
   // whole, heading included.
   if (visible.length === 0) return null;
   return (
-    <div data-rail-group={labelKey || title} data-tour={tourId} className="flex flex-col gap-0.5">
+    <div
+      data-rail-group={labelKey || title}
+      data-tour={tourId}
+      className={cn("flex gap-0.5", row ? "@[560px]:flex-row flex-1 flex-col" : "flex-col")}
+    >
       {labelKey || title ? (
         <div
           className={cn(
-            "px-2 pb-1 text-[10.5px] font-medium tracking-[0.01em] text-zinc-500",
+            "px-2 pb-1 text-[9.5px] font-semibold tracking-[0.12em] text-violet-200/45 uppercase",
             RAIL_BLOCK[mode],
           )}
         >
@@ -517,10 +534,10 @@ function NavButton({
       {...attributes}
       onClick={onClick}
       className={cn(
-        "flex w-full items-center gap-2 rounded-lg border px-2 py-1.5 text-start text-[12px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-white/40",
+        "flex w-full items-center gap-2 rounded-xl border px-2.5 py-[7px] text-start text-[12px] font-medium outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-violet-400/60",
         selected
           ? "rail-selected border-transparent text-white"
-          : "border-transparent text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-100",
+          : "border-transparent text-violet-100/55 hover:bg-white/[0.06] hover:text-white",
         collapsed && "justify-center",
       )}
     >
@@ -553,7 +570,7 @@ function NavButton({
           className={cn(
             "ms-auto font-mono text-[10.5px] tabular",
             RAIL_INLINE[mode],
-            selected ? "text-zinc-300" : "text-zinc-600",
+            selected ? "text-violet-100/80" : "text-violet-200/35",
           )}
         >
           {count}
@@ -588,7 +605,7 @@ function PlatformRail({
         data-tour="platform-switch"
         activateOnFocus
         aria-label={t("navPlatform")}
-        className="@[560px]:grid-cols-2 grid grid-cols-1 gap-0.5 rounded-lg border border-[var(--rail-edge)] p-0.5"
+        className="rail-glass @[560px]:grid-cols-2 grid grid-cols-1 gap-0.5 rounded-xl p-1"
       >
         {platformIds.map((id) => {
           const details = PLATFORMS[id];
@@ -601,7 +618,7 @@ function PlatformRail({
               aria-label={details.label}
               data-platform-status={id}
               data-state={status.state}
-              className="flex min-w-0 items-center justify-center gap-1.5 rounded-[7px] px-1.5 py-1 text-[12px] font-semibold text-zinc-500 outline-none transition-colors hover:text-zinc-200 focus-visible:ring-2 focus-visible:ring-white/40 data-[active]:bg-[var(--rail-selected)] data-[active]:text-white"
+              className="flex min-w-0 items-center justify-center gap-1.5 rounded-[9px] border border-transparent px-1.5 py-1 text-[12px] font-semibold text-violet-100/50 outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-violet-400/60 data-[active]:rail-selected data-[active]:text-white"
             >
               <span
                 aria-hidden

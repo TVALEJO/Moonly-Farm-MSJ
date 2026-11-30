@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="sphere" cx="40%" cy="34%" r="70%">
+      <stop offset="0" stop-color="#ff9ccc"/>
+      <stop offset="0.55" stop-color="#e8467f"/>
+      <stop offset="1" stop-color="#a3123f"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff6fa8"/>
+      <stop offset="1" stop-color="#d4134a"/>
+    </linearGradient>
+  </defs>
+  <!-- base Moonly: disco negro con aro morado -->
+  <circle cx="64" cy="64" r="60" fill="#050409"/>
+  <circle cx="64" cy="64" r="56" stroke="url(#ring)" stroke-width="7"/>
+  <!-- esfera -->
+  <circle cx="64" cy="68" r="31" fill="url(#sphere)"/>
+  <!-- luna creciente con trazos -->
+  <path d="M71 47 A22 22 0 1 0 82 84 A17 17 0 1 1 71 47 Z" fill="#ffffff" opacity="0.95"/>
+  <path d="M56 54 C48 62 49 77 60 85" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M61 50 C52 58 52 76 64 86" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.6" stroke-linecap="round"/>
+</svg>
