@@ -1,0 +1,2618 @@
+{
+  "extensionName": {
+    "message": "Lurkloot"
+  },
+  "extensionStoreName": {
+    "message": "Lurkloot - Фарм drops Twitch и Kick"
+  },
+  "extensionDescription": {
+    "message": "Фармите drops Twitch и Kick через обычные сессии браузера, видимые вкладки без звука и дополнительный режим низкого потребления."
+  },
+  "toolbarTitleOff": {
+    "message": "Фарм выключен"
+  },
+  "toolbarTitleWatching": {
+    "message": "$1: фарм идёт"
+  },
+  "toolbarTitleIdle": {
+    "message": "$1: сейчас нечего фармить"
+  },
+  "toolbarTitlePaused": {
+    "message": "$1: на паузе"
+  },
+  "toolbarTitleSignedOut": {
+    "message": "$1: вход не выполнен"
+  },
+  "toolbarTitleBlocked": {
+    "message": "$1: доступ заблокирован"
+  },
+  "toolbarTitleStuck": {
+    "message": "$1: нет прогресса"
+  },
+  "promoTagline": {
+    "message": "Фармите drops Twitch и Kick на автопилоте."
+  },
+  "languageBrowser": {
+    "message": "Использовать язык браузера"
+  },
+  "languageEnglish": {
+    "message": "Английский"
+  },
+  "languageSpanish": {
+    "message": "Испанский"
+  },
+  "languageFrench": {
+    "message": "Французский"
+  },
+  "languageItalian": {
+    "message": "Итальянский"
+  },
+  "languageRussian": {
+    "message": "Русский"
+  },
+  "languageGerman": {
+    "message": "Немецкий"
+  },
+  "languageChinese": {
+    "message": "Китайский"
+  },
+  "languageHindi": {
+    "message": "Хинди"
+  },
+  "languagePortuguese": {
+    "message": "Португальский"
+  },
+  "languageArabic": {
+    "message": "Арабский"
+  },
+  "languageTurkish": {
+    "message": "Турецкий"
+  },
+  "languageJapanese": {
+    "message": "Японский"
+  },
+  "languageIndonesian": {
+    "message": "Индонезийский"
+  },
+  "languagePolish": {
+    "message": "Польский"
+  },
+  "languageKorean": {
+    "message": "Корейский"
+  },
+  "languageUkrainian": {
+    "message": "Украинский"
+  },
+  "languageCzech": {
+    "message": "Чешский"
+  },
+  "languagePersian": {
+    "message": "персидский"
+  },
+  "settingsLanguageTitle": {
+    "message": "Язык"
+  },
+  "settingsLanguageDescription": {
+    "message": "Выберите язык всплывающего окна и уведомлений расширения."
+  },
+  "navWorkspace": {
+    "message": "Рабочая область"
+  },
+  "navPlatform": {
+    "message": "Платформа"
+  },
+  "navGroupDrops": {
+    "message": "Дропы"
+  },
+  "navSidebarCollapse": {
+    "message": "Свернуть боковую панель"
+  },
+  "navSidebarExpand": {
+    "message": "Развернуть боковую панель"
+  },
+  "navQueue": {
+    "message": "Очередь"
+  },
+  "navCompleted": {
+    "message": "Завершённые"
+  },
+  "navGames": {
+    "message": "Игры"
+  },
+  "navWatchlist": {
+    "message": "Список просмотра"
+  },
+  "navActivity": {
+    "message": "Активность"
+  },
+  "navSettings": {
+    "message": "Настройки"
+  },
+  "queueGroupPinned": {
+    "message": "Закреплённые"
+  },
+  "queueGroupPinnedHint": {
+    "message": "перетащите для сортировки или введите номер"
+  },
+  "queueGroupFavourite": {
+    "message": "Любимые игры"
+  },
+  "queueGroupStrategy": {
+    "message": "Затем по"
+  },
+  "queueNotInQueue": {
+    "message": "Не в очереди"
+  },
+  "queueSkipped": {
+    "message": "Пропущенные"
+  },
+  "queueSkippedByFilter": {
+    "message": "$1 вне фильтра наград"
+  },
+  "queueActionRequired": {
+    "message": "Требуется действие"
+  },
+  "queueActionRequiredHint": {
+    "message": "Нужна подписка или другое действие вне Lurkloot. Закрепление и избранное меняют только порядок."
+  },
+  "queueUpcoming": {
+    "message": "Скоро"
+  },
+  "queueStrategyLabel": {
+    "message": "Затем по"
+  },
+  "queueUnpinAll": {
+    "message": "Открепить все ($1)"
+  },
+  "queueUnpin": {
+    "message": "Открепить"
+  },
+  "queueFixInclude": {
+    "message": "Вернуть"
+  },
+  "queueFixPin": {
+    "message": "Закрепить"
+  },
+  "queueFixFarmAll": {
+    "message": "Фармить все"
+  },
+  "queueFixGames": {
+    "message": "Открыть игры"
+  },
+  "queueFixSettings": {
+    "message": "Открыть настройки"
+  },
+  "queueEmpty": {
+    "message": "Сейчас здесь нечего фармить."
+  },
+  "queueEmptyRewardTypes": {
+    "message": "Сейчас нечего фармить из выбранных типов."
+  },
+  "completedTabFinished": {
+    "message": "Завершённые"
+  },
+  "completedTabExpired": {
+    "message": "Истёкшие"
+  },
+  "completedEmptyFinished": {
+    "message": "Кампании попадают сюда, когда все награды получены."
+  },
+  "completedEmptyExpired": {
+    "message": "Кампании попадают сюда, если закончились незавершёнными."
+  },
+  "settingsTitle": {
+    "message": "Настройки"
+  },
+  "settingsSearchPlaceholder": {
+    "message": "Искать настройки…"
+  },
+  "settingsSearchNoResults": {
+    "message": "Настройки, соответствующие «$1», не найдены."
+  },
+  "settingsPlatformSettings": {
+    "message": "Настройки $1"
+  },
+  "settingsShowAdvancedTitle": {
+    "message": "Показать дополнительные настройки"
+  },
+  "settingsSectionJumpNavLabel": {
+    "message": "Перейти к разделу"
+  },
+  "settingsSectionAdvancedActions": {
+    "message": "Дополнительные действия"
+  },
+  "settingsSectionAdvancedActionsDescription": {
+    "message": "Импортируйте, экспортируйте или сбросьте настройки Lurkloot."
+  },
+  "activityTitle": {
+    "message": "Активность"
+  },
+  "activeStatus": {
+    "message": "Активно"
+  },
+  "pausedStatus": {
+    "message": "Пауза"
+  },
+  "refreshSchedule": {
+    "message": "Обновить расписание"
+  },
+  "openInventory": {
+    "message": "Открыть инвентарь"
+  },
+  "openActivity": {
+    "message": "Открыть активность"
+  },
+  "closeActivity": {
+    "message": "Закрыть активность"
+  },
+  "openSettings": {
+    "message": "Открыть настройки"
+  },
+  "closeSettings": {
+    "message": "Закрыть настройки"
+  },
+  "back": {
+    "message": "Назад"
+  },
+  "loading": {
+    "message": "Загрузка"
+  },
+  "dropsTab": {
+    "message": "Drops"
+  },
+  "watchlistTab": {
+    "message": "Список просмотра"
+  },
+  "automationTitle": {
+    "message": "Автоматизация $1"
+  },
+  "automationRunning": {
+    "message": "Выполняется"
+  },
+  "automationStarting": {
+    "message": "Запуск"
+  },
+  "automationStopping": {
+    "message": "Остановка"
+  },
+  "startingAutomation": {
+    "message": "Запуск автоматизации..."
+  },
+  "pausingAutomation": {
+    "message": "Пауза автоматизации..."
+  },
+  "watchingLabel": {
+    "message": "Просмотр"
+  },
+  "farmingLabel": {
+    "message": "Фарм"
+  },
+  "waitingEligibleStream": {
+    "message": "Для этой кампании сейчас нет подходящего активного стрима"
+  },
+  "watchingPausedHint": {
+    "message": "Просмотр приостановлен. Включите переключатель, чтобы продолжить фарм drops."
+  },
+  "hideTipsTitle": {
+    "message": "Скрыть советы"
+  },
+  "hideTipsDescription": {
+    "message": "Скрывает полезные советы в главном окне."
+  },
+  "inPagePanelTitle": {
+    "message": "Показывать панель на Twitch и Kick"
+  },
+  "inPagePanelDescription": {
+    "message": "Добавляет кнопку Lurkloot на twitch.tv и kick.com, которая открывает это окно в виде панели на странице."
+  },
+  "tipCampaignPriority": {
+    "message": "Перетащите кампанию, чтобы закрепить её первой, или отметьте игру звездой, чтобы её кампании всегда были высоко. Остальное следует порядку, выбранному в очереди."
+  },
+  "tipMissingCampaigns": {
+    "message": "Нет кампании? Проверьте инвентарь Drops платформы и фильтры в настройках."
+  },
+  "tipCategorySelection": {
+    "message": "Раздел «Игры» решает, какие игры фармятся, какие идут первыми и какие не фармятся никогда."
+  },
+  "tipWatchlist": {
+    "message": "Выберите, когда смотреть каналы списка просмотра, изменив приоритет источников в настройках платформы."
+  },
+  "tipTablessMode": {
+    "message": "Режим без вкладок экономит ресурсы и при необходимости открывает вкладку без звука."
+  },
+  "tipCli": {
+    "message": "Не хотите расширение? Lurkloot также доступен как CLI для Docker."
+  },
+  "tipCliAction": {
+    "message": "Открыть руководство CLI"
+  },
+  "tipFeedback": {
+    "message": "Нашли ошибку или есть идея?"
+  },
+  "tipFeedbackAction": {
+    "message": "Создать issue на GitHub"
+  },
+  "tipExcludedCampaigns": {
+    "message": "Случайно исключили кампанию? Она в разделе «Пропущенные» в очереди, с кнопкой возврата."
+  },
+  "tipTranslations": {
+    "message": "Переводы автоматически поддерживаются с помощью ИИ. Помогите улучшить их на GitHub."
+  },
+  "tipTranslationsAction": {
+    "message": "Открыть руководство по переводу"
+  },
+  "tourWelcomeTitle": {
+    "message": "Добро пожаловать в Lurkloot"
+  },
+  "tourWelcomeBody": {
+    "message": "Lurkloot фармит drops Twitch и Kick за вас в фоновом режиме. Хотите быстро посмотреть, как это работает? Совет: стрелками на клавиатуре можно перемещаться по туру."
+  },
+  "tourWelcomeReturningTitle": {
+    "message": "Новое в Lurkloot: быстрый тур"
+  },
+  "tourWelcomeReturningBody": {
+    "message": "За минуту узнайте, что нового и что вы могли пропустить. Совет: стрелками на клавиатуре можно перемещаться по туру."
+  },
+  "tourStart": {
+    "message": "Покажите всё"
+  },
+  "tourSkip": {
+    "message": "Пропустить"
+  },
+  "tourNext": {
+    "message": "Далее"
+  },
+  "tourBack": {
+    "message": "Назад"
+  },
+  "tourProgress": {
+    "message": "$1 / $2"
+  },
+  "tourStatusStripTitle": {
+    "message": "Всегда на виду"
+  },
+  "tourStatusStripBody": {
+    "message": "Здесь видно, что сейчас фармится и на каком канале. Переключатель запускает или останавливает фарм на этой платформе."
+  },
+  "tourPlatformTitle": {
+    "message": "Twitch и Kick"
+  },
+  "tourPlatformBody": {
+    "message": "Переключайте платформы здесь. У каждой своя очередь, игры и список просмотра."
+  },
+  "tourQueueOrderTitle": {
+    "message": "Как упорядочена очередь"
+  },
+  "tourQueueOrderBody": {
+    "message": "Сначала идут закреплённые кампании, затем любимые игры, а остальное — в порядке, который вы выберете в пункте «Затем по». Нажмите на кампанию, чтобы раскрыть её награды и прогресс, закрепить её или исключить."
+  },
+  "tourRewardFilterTitle": {
+    "message": "Выберите, что фармить"
+  },
+  "tourRewardFilterBody": {
+    "message": "Откройте «Награды для фарма», чтобы выбрать типы наград, которые фармят закреплённые кампании, любимые игры и остальные кампании, и что делать с кампаниями без привязанного аккаунта."
+  },
+  "tourCompletedTitle": {
+    "message": "Завершённые и истёкшие"
+  },
+  "tourCompletedBody": {
+    "message": "В завершённых кампаниях получены все награды. Истёкшие закончились раньше, чем вы их выполнили."
+  },
+  "tourGamesTitle": {
+    "message": "Выберите игры"
+  },
+  "tourGamesBody": {
+    "message": "Выберите «Все категории», чтобы фармить все игры, кроме заблокированных, или «Только выбранные», чтобы фармить только отмеченные игры. Добавьте игру в избранное, чтобы её кампании шли первыми, или заблокируйте её, чтобы она никогда не фармилась."
+  },
+  "tourWatchlistTitle": {
+    "message": "Список просмотра"
+  },
+  "tourWatchlistBody": {
+    "message": "Когда дропов для фарма нет, Lurkloot смотрит эти каналы, чтобы вы продолжали получать баллы канала на Twitch, а ежедневные награды и серию просмотров на Kick. Приоритет источников просмотра в настройках определяет, когда их смотреть."
+  },
+  "tourExtensionsTitle": {
+    "message": "Расширения Twitch"
+  },
+  "tourExtensionsBody": {
+    "message": "Некоторые игры выдают награды через расширения Twitch, например NoPixel и Fortnite. Включите каждое, чтобы фармить и эти награды."
+  },
+  "tourKickProgressTitle": {
+    "message": "Ваш уровень на Kick"
+  },
+  "tourKickProgressBody": {
+    "message": "На Kick эта плашка показывает ваш уровень зрителя, сколько осталось до следующего и серию ежедневного просмотра."
+  },
+  "tourKickChallengesTitle": {
+    "message": "Ежедневные испытания"
+  },
+  "tourKickChallengesBody": {
+    "message": "Lurkloot может забирать для вас награды за ежедневные испытания Kick. Включить или выключить можно здесь."
+  },
+  "tourActivityTitle": {
+    "message": "Что сделал Lurkloot"
+  },
+  "tourActivityBody": {
+    "message": "В разделе «Активность» видно каждое получение награды, переключение канала и завершённую кампанию, чтобы вы знали, что происходило без вас."
+  },
+  "tourSettingsTitle": {
+    "message": "Полезные настройки"
+  },
+  "tourSettingsBody": {
+    "message": "Lurkloot очень гибко настраивается и доступен на 17 языках. Чтобы найти нужную настройку, используйте строку поиска. Здесь же можно сбросить Lurkloot, а также экспортировать и импортировать настройки, чтобы перенести их между компьютерами и браузерами."
+  },
+  "tourDoneTitle": {
+    "message": "Всё готово! Пора фармить эти drops!"
+  },
+  "tourDoneBody": {
+    "message": "Войдите в Twitch или Kick на их официальных сайтах в этом браузере. Lurkloot никогда не запрашивает ваши учётные данные. Затем включите платформу, на которой хотите фармить (или обе)."
+  },
+  "tourFinish": {
+    "message": "Поехали!"
+  },
+  "noCampaigns": {
+    "message": "Кампании пока не обнаружены."
+  },
+  "campaignSearchPlaceholder": {
+    "message": "Искать кампании…"
+  },
+  "campaignSearchNoResults": {
+    "message": "Кампании, соответствующие «$1», не найдены."
+  },
+  "closeSearch": {
+    "message": "Закрыть поиск"
+  },
+  "search": {
+    "message": "Искать"
+  },
+  "noActivity": {
+    "message": "Активность пока не записана. Нажмите обновить, чтобы выполнить проверку."
+  },
+  "noDiagnostics": {
+    "message": "Диагностика пока не записана. Она появляется по мере работы расширения."
+  },
+  "searchDiagnostics": {
+    "message": "Искать диагностику"
+  },
+  "noDiagnosticsMatch": {
+    "message": "Нет диагностических записей, соответствующих \"$1\"."
+  },
+  "platformActivity": {
+    "message": "Активность $1"
+  },
+  "platformDiagnostics": {
+    "message": "Диагностика $1"
+  },
+  "lastCheck": {
+    "message": "последняя проверка $1"
+  },
+  "noChecksYet": {
+    "message": "проверок пока нет"
+  },
+  "debug": {
+    "message": "Отладка"
+  },
+  "info": {
+    "message": "Инфо"
+  },
+  "warn": {
+    "message": "Предупреждение"
+  },
+  "error": {
+    "message": "Ошибка"
+  },
+  "notLinked": {
+    "message": "Не привязано"
+  },
+  "subscriptionCampaigns": {
+    "message": "Кампании за подписку"
+  },
+  "subscriptionRequired": {
+    "message": "Требуется подписка"
+  },
+  "subscriptionRewards": {
+    "message": "Награды за подписку"
+  },
+  "qualifyingSubscriptionsRequired": {
+    "message": "Необходимое количество подходящих подписок: $1"
+  },
+  "subscriptionProgressUnknown": {
+    "message": "Данные о прогрессе недоступны"
+  },
+  "rewardBadge": {
+    "message": "Значок"
+  },
+  "rewardBadgeNamed": {
+    "message": "Значок: $1"
+  },
+  "rewardAlsoWatch": {
+    "message": "И $1 просмотра"
+  },
+  "rewardClaimable": {
+    "message": "Можно забрать"
+  },
+  "notEarnableByWatching": {
+    "message": "Нельзя получить за просмотр"
+  },
+  "subscribedRefresh": {
+    "message": "Подписка оформлена — обновить статус"
+  },
+  "subscriptionMarkSubscribed": {
+    "message": "Отметить подписку"
+  },
+  "subscriptionMarkedSubscribed": {
+    "message": "Подписка отмечена"
+  },
+  "subscriptionMarkUndo": {
+    "message": "Отменить"
+  },
+  "waitingForSubscription": {
+    "message": "Ожидание подходящей подписки"
+  },
+  "actionRequired": {
+    "message": "Требуется действие"
+  },
+  "earned": {
+    "message": "Получено"
+  },
+  "linkAccount": {
+    "message": "Привязать аккаунт"
+  },
+  "externalGameAccountRequired": {
+    "message": "Требуется внешняя игровая учётная запись"
+  },
+  "linkExternalGameAccount": {
+    "message": "Привязать внешнюю игровую учётную запись"
+  },
+  "viewDropPage": {
+    "message": "Открыть страницу дропа"
+  },
+  "campaignDropDetails": {
+    "message": "Подробности дропа"
+  },
+  "campaignCategoryDrops": {
+    "message": "Дропы категории"
+  },
+  "upcoming": {
+    "message": "Предстоящие"
+  },
+  "expired": {
+    "message": "Истекшие"
+  },
+  "excluded": {
+    "message": "Исключённые"
+  },
+  "finished": {
+    "message": "Завершённые"
+  },
+  "completedCampaigns": {
+    "message": "Завершённые"
+  },
+  "upcomingPill": {
+    "message": "Предстоящая"
+  },
+  "expiredPill": {
+    "message": "Истекшая"
+  },
+  "complete": {
+    "message": "Завершено"
+  },
+  "startsIn": {
+    "message": "Начнется через $1"
+  },
+  "endsIn": {
+    "message": "Закончится через $1"
+  },
+  "watchToGo": {
+    "message": "ещё $1 просмотра"
+  },
+  "left": {
+    "message": "Осталось"
+  },
+  "campaignFactWatchTime": {
+    "message": "Время просмотра"
+  },
+  "watchTimeLeftValue": {
+    "message": "Осталось $1"
+  },
+  "watchTimeNeeded": {
+    "message": "Нужно $1"
+  },
+  "watchTimeOfTotal": {
+    "message": "из $1 всего"
+  },
+  "done": {
+    "message": "Готово"
+  },
+  "rewards": {
+    "message": "Награды"
+  },
+  "allChannels": {
+    "message": "Все каналы"
+  },
+  "includeInFarming": {
+    "message": "Включить в фарм"
+  },
+  "excludeFromFarming": {
+    "message": "Исключить из фарма"
+  },
+  "noWatchlist": {
+    "message": "Каналы списка просмотра не настроены."
+  },
+  "channelPlaceholder": {
+    "message": "канал"
+  },
+  "add": {
+    "message": "Добавить"
+  },
+  "addChannel": {
+    "message": "Добавить канал"
+  },
+  "watchlistChannel": {
+    "message": "Не в сети"
+  },
+  "live": {
+    "message": "в эфире"
+  },
+  "viewerCount": {
+    "message": "$1 зрителей"
+  },
+  "settingsGeneralTitle": {
+    "message": "Общие настройки"
+  },
+  "settingsGeneralDescription": {
+    "message": "Язык, запуск и поведение всплывающего окна."
+  },
+  "settingsGroupAppearance": {
+    "message": "Внешний вид и поведение"
+  },
+  "pauseManualTitle": {
+    "message": "Пауза при ручном просмотре"
+  },
+  "pauseManualDescription": {
+    "message": "Останавливает фарм, пока у вас открыт стрим и вы смотрите его сами."
+  },
+  "autoStartTitle": {
+    "message": "Автозапуск при старте"
+  },
+  "autoStartDescription": {
+    "message": "Начинает фарм, как только расширение загрузится."
+  },
+  "notificationsTitle": {
+    "message": "Уведомления"
+  },
+  "notificationsDescription": {
+    "message": "Оповещения, когда награды готовы или кампании завершаются."
+  },
+  "settingsGroupNotifications": {
+    "message": "Уведомления"
+  },
+  "rewardEarnedTitle": {
+    "message": "Награда получена"
+  },
+  "rewardEarnedDescription": {
+    "message": "Уведомлять, когда награду drop можно получить."
+  },
+  "noDropsLeftTitle": {
+    "message": "Drops закончились"
+  },
+  "noDropsLeftDescription": {
+    "message": "Уведомлять, когда все активные кампании исчерпаны."
+  },
+  "dropsSettingsTitle": {
+    "message": "Drops"
+  },
+  "dropsSettingsDescription": {
+    "message": "Получение, доступность, приоритеты и видимость кампаний."
+  },
+  "settingsGroupDrops": {
+    "message": "Drops"
+  },
+  "autoClaimTitle": {
+    "message": "Автополучение drops"
+  },
+  "autoClaimDescription": {
+    "message": "Автоматически получает заработанные награды, когда они доступны."
+  },
+  "campaignPriorityTitle": {
+    "message": "Приоритет кампаний"
+  },
+  "campaignPriorityDescription": {
+    "message": "Упорядочивает кампании в очереди, которые не закреплены и не относятся к любимым играм. Это также можно изменить на разделителе «Затем по» в очереди."
+  },
+  "endingSoonest": {
+    "message": "Заканчивается раньше"
+  },
+  "lowAvailabilityFirst": {
+    "message": "Сначала низкая доступность"
+  },
+  "watchlistSettingsTitle": {
+    "message": "Список просмотра"
+  },
+  "watchlistSettingsDescription": {
+    "message": "Общее поведение резервного списка."
+  },
+  "preferKnownChannelsTitle": {
+    "message": "Отдавать предпочтение подписанным каналам и списку просмотра"
+  },
+  "preferKnownChannelsDescription": {
+    "message": "Если drop доступен на нескольких каналах, выбирает тот, на который вы подписаны или который есть в вашем списке просмотра, а не незнакомый канал."
+  },
+  "platformSettingsTitle": {
+    "message": "Настройки платформы"
+  },
+  "farmingTabsTitle": {
+    "message": "Вкладки фарма"
+  },
+  "farmingTabsDescription": {
+    "message": "Управление фармом через видеовкладки. Настройки вкладок отключены, пока активен режим без вкладки."
+  },
+  "settingsGroupFarmingTabs": {
+    "message": "Вкладки фарма"
+  },
+  "tablessTitle": {
+    "message": "Режим без вкладки с низким потреблением"
+  },
+  "tablessDescription": {
+    "message": "Фармит лёгкими сигналами просмотра вместо видеовкладки. Twitch использует heartbeats просмотра; Kick — соединение зрителя. Автоматически возвращается к вкладке, если прогресс останавливается."
+  },
+  "tablessFallbackFailureLimitTitle": {
+    "message": "Порог перехода из режима без вкладок"
+  },
+  "tablessFallbackFailureLimitDescription": {
+    "message": "Открывает вкладку с видео после указанного числа последовательных сбоев сигналов просмотра без вкладки."
+  },
+  "tablessFallbackFailureLimitDisabledReason": {
+    "message": "Включите ресурсосберегающий режим без вкладок, чтобы изменить эту настройку."
+  },
+  "failuresSuffix": {
+    "message": "сбоев"
+  },
+  "kickPageContextRecoverySuccessesTitle": {
+    "message": "Восстановление резервной страницы Kick"
+  },
+  "kickPageContextRecoverySuccessesDescription": {
+    "message": "Закрывать открытую расширением резервную страницу Kick после указанного числа успешных циклов обновления."
+  },
+  "kickPageContextRecoverySuccessesDisabledReason": {
+    "message": "Включите Kick, чтобы изменить эту настройку."
+  },
+  "cyclesSuffix": {
+    "message": "циклов"
+  },
+  "autoCloseTabsTitle": {
+    "message": "Автозакрытие вкладок фарма"
+  },
+  "autoCloseTabsDescription": {
+    "message": "Автоматически закрывает вкладки, когда расширение бездействует: нет drops или стримеров для просмотра."
+  },
+  "muteTabsTitle": {
+    "message": "Отключать звук вкладок фарма"
+  },
+  "muteTabsDescription": {
+    "message": "Оставляет вкладки Drops и списка просмотра без звука во время фарма."
+  },
+  "keepVideosUnmutedTitle": {
+    "message": "Не отключать звук видео фарма"
+  },
+  "keepVideosUnmutedDescription": {
+    "message": "Оставляет видеоплееры со звуком, пока вкладка браузера отключена."
+  },
+  "tablessDisabledReason": {
+    "message": "Отключено, пока включён режим без вкладки."
+  },
+  "adFocusTitle": {
+    "message": "Фокусировать вкладку во время рекламы"
+  },
+  "adFocusDescription": {
+    "message": "Таймеры рекламы замирают в фоновых вкладках. Кратко фокусирует вкладку фарма во время рекламы, затем возвращает предыдущую вкладку."
+  },
+  "off": {
+    "message": "Выкл"
+  },
+  "tabOnly": {
+    "message": "Только вкладка"
+  },
+  "tabAndWindow": {
+    "message": "Вкладка + окно"
+  },
+  "advancedTitle": {
+    "message": "Дополнительно"
+  },
+  "advancedDescription": {
+    "message": "Меняйте только если понимаете последствия: это низкоуровневые настройки планировщика и логов."
+  },
+  "settingsGroupAdvanced": {
+    "message": "Дополнительно"
+  },
+  "settingsGroupPlatformAdvanced": {
+    "message": "Дополнительно и совместимость"
+  },
+  "twitchSectionDescription": {
+    "message": "Приоритет источников, баллы канала, категории, исключённые каналы и совместимость Twitch."
+  },
+  "kickSectionDescription": {
+    "message": "Приоритет источников, ежедневные испытания, категории, исключённые каналы и совместимость Kick."
+  },
+  "twitchAdvancedDescription": {
+    "message": "Доступность кампаний, а также транспорты сигналов и инвентаря, которые использует Lurkloot. Меняйте их, только если Twitch перестал работать."
+  },
+  "kickAdvancedDescription": {
+    "message": "Как Lurkloot открывает ссылки получения наград Kick и связанный с этим профиль поведения. Меняйте их, только если Kick перестал работать."
+  },
+  "schedulerIntervalTitle": {
+    "message": "Интервал планировщика"
+  },
+  "schedulerIntervalDescription": {
+    "message": "Как часто обновляется статус кампаний и стримеров."
+  },
+  "postClaimHandoffTitle": {
+    "message": "Быстрая передача награды"
+  },
+  "postClaimHandoffDescription": {
+    "message": "После получения дропа ненадолго проверяет следующую награду кампании вместо ожидания следующего запланированного цикла. Только для Twitch."
+  },
+  "postClaimHandoffIntervalTitle": {
+    "message": "Интервал проверки при передаче"
+  },
+  "postClaimHandoffIntervalDescription": {
+    "message": "Сколько ждать между проверками следующей награды."
+  },
+  "postClaimHandoffMaxTitle": {
+    "message": "Ограничение времени передачи"
+  },
+  "postClaimHandoffMaxDescription": {
+    "message": "Прекратить и вернуться к обычному расписанию по истечении этого времени."
+  },
+  "secondsSuffix": {
+    "message": "с"
+  },
+  "deadlineSafetyMarginTitle": {
+    "message": "Запас времени до окончания"
+  },
+  "deadlineSafetyMarginDescription": {
+    "message": "Дополнительные минуты перед фармом награды."
+  },
+  "deadlineSafetyMarginDisabledReason": {
+    "message": "Включите фильтр сроков, чтобы изменить запас времени."
+  },
+  "skipUnfinishableRewardsTitle": {
+    "message": "Пропускать награды, которые нельзя завершить"
+  },
+  "skipUnfinishableRewardsDescription": {
+    "message": "Не фармить награды, если оставшееся время просмотра превышает доступный срок."
+  },
+  "minutesSuffix": {
+    "message": "мин"
+  },
+  "insufficientTimeRemaining": {
+    "message": "Недостаточно оставшегося времени"
+  },
+  "campaignRejectionExcluded": {
+    "message": "Эта кампания исключена из фарминга."
+  },
+  "campaignRejectionUpcoming": {
+    "message": "Эта кампания ещё не началась."
+  },
+  "campaignRejectionExpired": {
+    "message": "Эта кампания завершилась."
+  },
+  "campaignRejectionCompleted": {
+    "message": "Все награды этой кампании получены."
+  },
+  "campaignRejectionUnlinkedDisabled": {
+    "message": "Кампании без привязанного аккаунта переведены в режим «Пропускать»."
+  },
+  "campaignRejectionTwitchLinkRequired": {
+    "message": "Для этой кампании Twitch требуется привязка учётной записи."
+  },
+  "campaignRejectionCategoryFiltered": {
+    "message": "Эта кампания не соответствует выбранным категориям."
+  },
+  "campaignRejectionCategoryBlocked": {
+    "message": "Эта игра заблокирована, поэтому её кампании никогда не фармятся."
+  },
+  "campaignRejectionNotPinned": {
+    "message": "Группа очереди этой кампании не фармит ни одного типа наград. Закрепите, чтобы фармить."
+  },
+  "campaignRejectionGroupOff": {
+    "message": "Группа очереди этой кампании не фармит ни одного типа наград."
+  },
+  "campaignRejectionRewardKind": {
+    "message": "Здесь нет наград выбранных типов ($1)."
+  },
+  "campaignRejectionSubscriptionSkipped": {
+    "message": "Её награды требуют подписку, а вы их пропускаете."
+  },
+  "campaignRejectionSubscriptionOnly": {
+    "message": "В ней нет наград за подписку, а вы фармите только их."
+  },
+  "campaignRejectionRewardTypesObtained": {
+    "message": "Её награды тех типов, что вы фармите, уже получены."
+  },
+  "campaignRejectionNoRewards": {
+    "message": "В этой кампании нет доступных для фарминга наград."
+  },
+  "campaignRejectionNoUnclaimedRewards": {
+    "message": "В этой кампании нет неполученных наград."
+  },
+  "campaignRejectionPrerequisites": {
+    "message": "$1 ожидает предыдущую награду или условие."
+  },
+  "campaignRejectionRewardNotStarted": {
+    "message": "$1 пока недоступна."
+  },
+  "campaignRejectionRewardWindowEnded": {
+    "message": "$1 больше недоступна."
+  },
+  "campaignRejectionInsufficientTime": {
+    "message": "$1 нельзя завершить до окончания срока."
+  },
+  "campaignRejectionSubscriptionRequired": {
+    "message": "$1 требует подходящую подписку."
+  },
+  "campaignRejectionActionRequired": {
+    "message": "$1 требует действие помимо просмотра."
+  },
+  "campaignRejectionThen": {
+    "message": "Затем: $1"
+  },
+  "campaignRejectionNoFarmableReward": {
+    "message": "Сейчас ни одну награду этой кампании нельзя фармить."
+  },
+  "automationSectionTitle": {
+    "message": "Автоматизация"
+  },
+  "farmOnPlatform": {
+    "message": "Фармит drops и смотрит список просмотра на $1."
+  },
+  "enabled": {
+    "message": "Включено"
+  },
+  "watchlistEditHint": {
+    "message": "Редактируйте её на вкладке Список просмотра после выбора $1."
+  },
+  "autoClaimChannelPointsTitle": {
+    "message": "Автополучение баллов канала"
+  },
+  "autoClaimChannelPointsDescription": {
+    "message": "Автоматически получает бонусы баллов канала во время фарма на этой платформе."
+  },
+  "channelPointsPushClaimTitle": {
+    "message": "Получать баллы канала из событий в реальном времени"
+  },
+  "channelPointsPushClaimDescription": {
+    "message": "Получает бонус, как только Twitch делает его доступным. Отключите, чтобы проверять только раз в минуту."
+  },
+  "alwaysEnterChatTitle": {
+    "message": "Всегда заходить в чат канала"
+  },
+  "alwaysEnterChatDescription": {
+    "message": "Заходить в чат каждого просматриваемого канала. Стримеры и модераторы видят вас в списке зрителей чата. Сообщения никогда не отправляются."
+  },
+  "chatPresenceJoined": {
+    "message": "В чате"
+  },
+  "chatPresenceJoining": {
+    "message": "Вход в чат…"
+  },
+  "chatPresenceUnavailable": {
+    "message": "Чат недоступен"
+  },
+  "chatPresenceBlockedAuth": {
+    "message": "Чат недоступен: войдите в Twitch снова"
+  },
+  "strictCampaignAvailabilityTitle": {
+    "message": "Строгая проверка доступности кампаний"
+  },
+  "strictCampaignAvailabilityDescription": {
+    "message": "Фармить кампанию только на каналах, для которых её показывает Twitch. Twitch часто не указывает доступные кампании, поэтому часть дропов может остаться нефармленной."
+  },
+  "watchStreakBudgetTitle": {
+    "message": "Лимит времени серии просмотров"
+  },
+  "watchStreakBudgetDescription": {
+    "message": "Сколько времени просматривается строка серии, прежде чем LurkLoot перейдёт дальше, если Twitch не подтвердил серию."
+  },
+  "watchStreakRetryCooldownTitle": {
+    "message": "Задержка повтора серии просмотров"
+  },
+  "watchStreakRetryCooldownDescription": {
+    "message": "Сколько строка серии ждёт перед повторной попыткой, после того как её видео не воспроизвелось."
+  },
+  "watchStreakMaxRoundsTitle": {
+    "message": "Попытки серии просмотров"
+  },
+  "watchStreakMaxRoundsDescription": {
+    "message": "Сколько раз пробуется строка серии, если её видео не воспроизводится, прежде чем она будет показана как «Не просмотрено»."
+  },
+  "roundsSuffix": {
+    "message": "попыток"
+  },
+  "autoClaimChallengesTitle": {
+    "message": "Автополучение ежедневных испытаний"
+  },
+  "autoClaimChallengesDescription": {
+    "message": "Получает награду ежедневного испытания Kick, как только выполнена цель по времени просмотра."
+  },
+  "settingsGroupExcludedChannels": {
+    "message": "Исключённые каналы"
+  },
+  "excludedChannelsTitle": {
+    "message": "Исключённые каналы drops"
+  },
+  "excludedChannelsDescription": {
+    "message": "Фарм кампаний пропустит этих стримеров."
+  },
+  "excludedChannelsEmpty": {
+    "message": "Нет исключённых каналов drops."
+  },
+  "settingsGroupCategories": {
+    "message": "Категории"
+  },
+  "categoryModeTitle": {
+    "message": "Фильтр категорий"
+  },
+  "categoryModeDescription": {
+    "message": "Фармить все категории $1, включать только выбранные или исключать их."
+  },
+  "categoryModeAll": {
+    "message": "Все категории"
+  },
+  "categoryModeInclude": {
+    "message": "Только выбранные"
+  },
+  "includeCategoriesInstruction": {
+    "message": "На $1 фармятся только эти категории."
+  },
+  "categoriesToFarm": {
+    "message": "Категории для фарма"
+  },
+  "noCategoriesSelected": {
+    "message": "Категории не выбраны: на $1 ничего не будет фармиться. Добавьте категории ниже."
+  },
+  "hasActiveDrops": {
+    "message": "Есть активные drops"
+  },
+  "otherCategories": {
+    "message": "Другие категории"
+  },
+  "searchCategories": {
+    "message": "Искать категории $1"
+  },
+  "searching": {
+    "message": "Поиск…"
+  },
+  "noCategoriesFound": {
+    "message": "Категории не найдены."
+  },
+  "alreadyAdded": {
+    "message": "Уже добавлено."
+  },
+  "activityLogLevelsTitle": {
+    "message": "Уровни журнала активности"
+  },
+  "activityLogLevelsDescription": {
+    "message": "Выберите уровни для журнала активности. Ошибки всегда сохраняются."
+  },
+  "rewardFilterTitle": {
+    "message": "Награды для фарма"
+  },
+  "rewardFilterTitleCustomized": {
+    "message": "Награды для фарма (изменено)"
+  },
+  "rewardGridTickAll": {
+    "message": "Отметить все для $1"
+  },
+  "rewardGridUntickAll": {
+    "message": "Снять все для $1"
+  },
+  "rewardFilterDescription": {
+    "message": "Что Lurkloot фармит на $1. Меню фильтра в очереди меняет ту же настройку."
+  },
+  "rewardKindsTitle": {
+    "message": "Типы наград"
+  },
+  "rewardKindsDescription": {
+    "message": "Награда фармится, если подходит хотя бы её часть."
+  },
+  "rewardKindsGroupsDescription": {
+    "message": "Выберите, какие типы наград фармит каждая часть очереди."
+  },
+  "rewardGroupPinned": {
+    "message": "Закреплённые кампании"
+  },
+  "rewardGroupFavourite": {
+    "message": "Любимые игры"
+  },
+  "rewardGroupOther": {
+    "message": "Остальные кампании"
+  },
+  "rewardKindForGroup": {
+    "message": "$1 — $2"
+  },
+  "rewardKindItem": {
+    "message": "Внутриигровые предметы"
+  },
+  "rewardKindBadge": {
+    "message": "Значки"
+  },
+  "rewardKindEmote": {
+    "message": "Эмоуты"
+  },
+  "subscriptionRewardsTitle": {
+    "message": "Награды за подписку"
+  },
+  "subscriptionRewardsDescription": {
+    "message": "Награды, для которых нужна подписка на канал."
+  },
+  "subscriptionModeInclude": {
+    "message": "Учитывать"
+  },
+  "subscriptionModeSkip": {
+    "message": "Пропускать"
+  },
+  "subscriptionModeOnly": {
+    "message": "Только"
+  },
+  "subscriptionModeIncludeHint": {
+    "message": "Награды за подписку фармятся вместе с остальными."
+  },
+  "subscriptionModeSkipHint": {
+    "message": "Награды, для которых нужна подписка, не фармятся."
+  },
+  "subscriptionModeOnlyHint": {
+    "message": "Фармятся только награды, для которых нужна подписка."
+  },
+  "unlinkedCampaignsTitle": {
+    "message": "Кампании без привязанного аккаунта"
+  },
+  "unlinkedCampaignsDescription": {
+    "message": "Фармить, пропускать или фармить последними кампании, требующие привязки игрового аккаунта. Требования платформы всё равно могут требовать привязку до получения награды."
+  },
+  "unlinkedModeInclude": {
+    "message": "Учитывать"
+  },
+  "unlinkedModeSkip": {
+    "message": "Пропускать"
+  },
+  "unlinkedModeLast": {
+    "message": "В конце"
+  },
+  "unlinkedModeIncludeHint": {
+    "message": "Фармятся вместе с остальными. Привяжите аккаунт, чтобы получить награды."
+  },
+  "unlinkedModeSkipHint": {
+    "message": "Никогда не фармятся, даже закреплённые."
+  },
+  "unlinkedModeLastHint": {
+    "message": "Фармятся, только когда ни одна кампания с привязанным аккаунтом не может фармиться. Закреплённые кампании и любимые игры сохраняют своё место."
+  },
+  "queueGroupUnlinked": {
+    "message": "Без привязки · фармятся последними"
+  },
+  "rankReasonUnlinked": {
+    "message": "Аккаунт не привязан"
+  },
+  "queueFixFarmLast": {
+    "message": "Фармить последними"
+  },
+  "rewardFilterReset": {
+    "message": "Сбросить: все награды"
+  },
+  "forgetExcludedTitle": {
+    "message": "Забыть исключённые кампании"
+  },
+  "forgetExcludedDescription": {
+    "message": "Удаляет все кампании, исключённые из фарма."
+  },
+  "forget": {
+    "message": "Забыть"
+  },
+  "unknownGame": {
+    "message": "Неизвестная игра"
+  },
+  "noCategory": {
+    "message": "Без категории"
+  },
+  "dropsCampaign": {
+    "message": "Кампания drops"
+  },
+  "later": {
+    "message": "позже"
+  },
+  "ended": {
+    "message": "Завершено"
+  },
+  "notificationRewardClaimed": {
+    "message": "Награда заявлена"
+  },
+  "notificationRewardEarned": {
+    "message": "Награда получена"
+  },
+  "notificationNoDropsLeft": {
+    "message": "Drops закончились"
+  },
+  "notificationRewardFromCampaign": {
+    "message": "$1 из $2"
+  },
+  "notificationChallengeClaimed": {
+    "message": "Награда за испытание заявлена"
+  },
+  "notificationChallengeReward": {
+    "message": "Вы выиграли карту $1 за испытание $2."
+  },
+  "notificationNoDropsLeftMessage": {
+    "message": "На $1 нет подходящих drops для фарма."
+  },
+  "screenshotHeroEyebrow": {
+    "message": "Twitch + Kick"
+  },
+  "screenshotHeroHeadline": {
+    "message": "Фармите дропы, пока занимаетесь другим."
+  },
+  "screenshotHeroSubcopy": {
+    "message": "Автоклейм из уже открытой сессии. Без паролей."
+  },
+  "screenshotExtrasEyebrow": {
+    "message": "Кроме кампаний"
+  },
+  "screenshotExtrasHeadline": {
+    "message": "Больше, чем дропы."
+  },
+  "screenshotExtrasSubcopy": {
+    "message": "Баллы канала, челленджи Kick и 2-минутные дропы тоже клеймятся за вас. Список просмотра, когда фармить больше нечего."
+  },
+  "screenshotExtrasPointsName": {
+    "message": "Баллы канала"
+  },
+  "screenshotExtrasPointsMeta": {
+    "message": "Twitch · тоже клеймятся за вас"
+  },
+  "screenshotExtrasChallengesName": {
+    "message": "Ежедневные челленджи"
+  },
+  "screenshotExtrasChallengesMeta": {
+    "message": "Kick · тоже клеймятся за вас"
+  },
+  "screenshotExtrasWatchlistName": {
+    "message": "Список просмотра"
+  },
+  "screenshotExtrasWatchlistMeta": {
+    "message": "Смотрит ваших стримеров между кампаниями"
+  },
+  "screenshotExtrasFlashName": {
+    "message": "2-минутные дропы"
+  },
+  "screenshotExtrasFlashMeta": {
+    "message": "Kick · сразу как появляются"
+  },
+  "screenshotEasyEyebrow": {
+    "message": "Просто использовать"
+  },
+  "screenshotEasyHeadline": {
+    "message": "Вот так просто."
+  },
+  "screenshotEasyInstallTitle": {
+    "message": "Установить"
+  },
+  "screenshotEasyInstallSub": {
+    "message": "Chrome Web Store. Без аккаунта."
+  },
+  "screenshotEasyPinTitle": {
+    "message": "Закрепить"
+  },
+  "screenshotEasyPinSub": {
+    "message": "Попап в один клик."
+  },
+  "screenshotEasyEnableTitle": {
+    "message": "Включить платформу"
+  },
+  "screenshotEasyEnableSub": {
+    "message": "Twitch, Kick или обе."
+  },
+  "screenshotEasyProfitTitle": {
+    "message": "И фармит"
+  },
+  "screenshotEasyProfitSub": {
+    "message": "Вы занимаетесь другим."
+  },
+  "screenshotSettingsEyebrow": {
+    "message": "Ваши правила"
+  },
+  "screenshotSettingsHeadline": {
+    "message": "Фармите так, как вам нужно."
+  },
+  "screenshotSettingsSubcopy": {
+    "message": "Приоритеты, игры, режим без вкладки, автоклейм — для каждой платформы."
+  },
+  "screenshotUpdatedEyebrow": {
+    "message": "Открытый код"
+  },
+  "screenshotUpdatedHeadline": {
+    "message": "Много возможностей. Всегда обновляется."
+  },
+  "screenshotUpdatedSubcopy": {
+    "message": "Частые релизы, когда Twitch и Kick меняются — и открыты к идеям и улучшениям."
+  },
+  "screenshotUpdatedBrowsersTitle": {
+    "message": "Браузеры на базе Chromium"
+  },
+  "screenshotUpdatedBrowsersSub": {
+    "message": "Страница Chrome Web Store. То же расширение."
+  },
+  "screenshotUpdatedHeadlessTitle": {
+    "message": "CLI"
+  },
+  "screenshotUpdatedHeadlessSub": {
+    "message": "Без интерфейса. Тот же движок."
+  },
+  "screenshotUpdatedDockerTitle": {
+    "message": "Docker"
+  },
+  "screenshotUpdatedDockerSub": {
+    "message": "Тот же движок. В контейнере."
+  },
+  "screenshotUpdatedLicense": {
+    "message": "Apache-2.0"
+  },
+  "autoClaimReady": {
+    "message": "Автополучение готово"
+  },
+  "attributionLinks": {
+    "message": "Ссылки на автора"
+  },
+  "githubAttribution": {
+    "message": "Lurkloot на GitHub"
+  },
+  "githubAttributionShort": {
+    "message": "GitHub"
+  },
+  "chromeWebStoreAttribution": {
+    "message": "Lurkloot в Chrome Web Store"
+  },
+  "chromeWebStoreAttributionShort": {
+    "message": "Chrome"
+  },
+  "siteAttribution": {
+    "message": "Сайт Lurkloot"
+  },
+  "siteAttributionShort": {
+    "message": "Сайт"
+  },
+  "updateNoticeTitle": {
+    "message": "Lurkloot обновлён до версии $1"
+  },
+  "updateNoticeBody": {
+    "message": "Узнайте о новых функциях и изменениях."
+  },
+  "updateNoticeAction": {
+    "message": "Посмотреть изменения"
+  },
+  "updateNoticeDismiss": {
+    "message": "Закрыть уведомление об обновлении"
+  },
+  "rateNudgeTitle": {
+    "message": "Нравится Lurkloot?"
+  },
+  "rateNudgeBody": {
+    "message": "Короткий отзыв в Chrome Web Store очень помогает."
+  },
+  "rateNudgeBodyFirefox": {
+    "message": "Короткий отзыв в Дополнениях Firefox очень помогает."
+  },
+  "rateNudgeAction": {
+    "message": "Оценить"
+  },
+  "rateNudgeDismiss": {
+    "message": "Не сейчас"
+  },
+  "githubStarNudgeTitle": {
+    "message": "Lurkloot — проект с открытым исходным кодом"
+  },
+  "githubStarNudgeBody": {
+    "message": "Если расширение оказалось полезным, звезда на GitHub поможет другим его найти. Вклад в проект приветствуется — особенно функции и переводы."
+  },
+  "githubStarNudgeAction": {
+    "message": "Поставить звезду на GitHub"
+  },
+  "removeItem": {
+    "message": "Удалить $1"
+  },
+  "cliExportTitle": {
+    "message": "CLI без браузера"
+  },
+  "cliExportDescription": {
+    "message": "Запускайте фарм дропов на сервере или в Docker с помощью Lurkloot CLI, используя сессию, в которую выполнен вход в этом браузере."
+  },
+  "cliExportHint": {
+    "message": "Экспортирует токены сессий Twitch и Kick, чтобы команда «login --import» в CLI могла их использовать. Храните файл в секрете — любой, у кого он есть, сможет использовать ваши сессии."
+  },
+  "cliExportConfirm": {
+    "message": "Это сохранит токены сессий Twitch и Kick в файл. Любой, у кого есть этот файл, сможет действовать от вашего имени на этих сайтах. Продолжить?"
+  },
+  "cliExportCancel": {
+    "message": "Отмена"
+  },
+  "cliExportConfirmButton": {
+    "message": "Подтвердить экспорт"
+  },
+  "cliExportButton": {
+    "message": "Экспортировать учётные данные"
+  },
+  "settingsExportTitle": {
+    "message": "Импорт/экспорт настроек"
+  },
+  "settingsExportHint": {
+    "message": "Сохраните настройки в файл или загрузите их в другом браузере. Никогда не включает вход в Twitch или Kick."
+  },
+  "settingsExportButton": {
+    "message": "Экспортировать настройки"
+  },
+  "settingsImportButton": {
+    "message": "Импортировать настройки"
+  },
+  "settingsImportConfirm": {
+    "message": "Это заменит текущие настройки настройками из выбранного файла. Продолжить?"
+  },
+  "settingsImportCancel": {
+    "message": "Отмена"
+  },
+  "settingsImportConfirmButton": {
+    "message": "Выбрать файл и импортировать"
+  },
+  "settingsImportFailed": {
+    "message": "Этот файл не является допустимым экспортом настроек Lurkloot."
+  },
+  "settingsExportFailed": {
+    "message": "Lurkloot не удалось экспортировать настройки. Повторите попытку."
+  },
+  "factoryResetTitle": {
+    "message": "Сбросить Lurkloot"
+  },
+  "factoryResetHint": {
+    "message": "Удаляет все настройки Lurkloot, прогресс фарма и историю действий. Вы останетесь в своих аккаунтах Twitch и Kick."
+  },
+  "factoryResetButton": {
+    "message": "Сбросить Lurkloot"
+  },
+  "factoryResetConfirm": {
+    "message": "Фарм будет остановлен, открытые Lurkloot вкладки закрыты, а все данные Lurkloot удалены навсегда. Вход в Twitch и Kick сохранится."
+  },
+  "factoryResetCancel": {
+    "message": "Отмена"
+  },
+  "factoryResetConfirmButton": {
+    "message": "Сбросить всё"
+  },
+  "factoryResetProgress": {
+    "message": "Сброс…"
+  },
+  "factoryResetFailed": {
+    "message": "Не удалось полностью сбросить Lurkloot. Попробуйте ещё раз."
+  },
+  "factoryResetRetry": {
+    "message": "Повторить сброс"
+  },
+  "diagnosticLoggingTitle": {
+    "message": "Включить диагностические журналы"
+  },
+  "diagnosticLoggingDescription": {
+    "message": "Записывает дополнительные технические сведения для диагностики проблем. Обычная активность сохраняется всегда."
+  },
+  "activityFarmingStarted": {
+    "message": "Начат сбор $1 из кампании $2."
+  },
+  "activityFarmingStopped": {
+    "message": "Сбор $1 из кампании $2 остановлен: $3."
+  },
+  "activityRewardClaimed": {
+    "message": "Получено: $1 из кампании $2."
+  },
+  "activityChallengeClaimed": {
+    "message": "Получена карта $1 за испытание $2"
+  },
+  "activityWatchStreakCredited": {
+    "message": "Twitch подтвердил серию просмотров на $1"
+  },
+  "activityWatchStreakNotConfirmed": {
+    "message": "Серия просмотров на $1 не подтверждена вовремя; переход к следующему"
+  },
+  "activityWatchStreakPlaybackFailed": {
+    "message": "Не удалось посмотреть $1 для серии просмотров: воспроизведение снова и снова завершалось ошибкой; переход к следующему"
+  },
+  "activityAuthHealthChanged": {
+    "message": "Состояние аутентификации $1 изменилось с $2 на $3."
+  },
+  "activityCriticalFailureDetected": {
+    "message": "$1 не работает: $2."
+  },
+  "activityCriticalFailureCleared": {
+    "message": "Критический сбой $1 сброшен; повтор попытки."
+  },
+  "activitySessionCurrent": {
+    "message": "Эта сессия"
+  },
+  "activitySessionLive": {
+    "message": "с $1"
+  },
+  "activitySessionOutside": {
+    "message": "Вне сессии"
+  },
+  "activitySessionEarlier": {
+    "message": "Раньше"
+  },
+  "activitySessionEmpty": {
+    "message": "Пока ничего не получено. Награды и баллы появляются здесь по мере поступления."
+  },
+  "activitySessionSummary": {
+    "message": "Баллы: $1 · Награды: $2"
+  },
+  "activitySessionStarted": {
+    "message": "Сессия фарма начата"
+  },
+  "activitySessionEnded": {
+    "message": "Сессия фарма завершена"
+  },
+  "activityTotalPoints": {
+    "message": "баллы"
+  },
+  "activityTotalDrops": {
+    "message": "дропы"
+  },
+  "activityTotalCards": {
+    "message": "карты"
+  },
+  "activityTotalExtension": {
+    "message": "расширение"
+  },
+  "activitySectionRewards": {
+    "message": "Награды"
+  },
+  "activitySectionPoints": {
+    "message": "Баллы по каналам"
+  },
+  "activitySectionStatus": {
+    "message": "Статус ($1)"
+  },
+  "activityPointsEarned": {
+    "message": "Баллы: +$1 на $2"
+  },
+  "activityRewardObtained": {
+    "message": "Получено: $1"
+  },
+  "activityChannelId": {
+    "message": "Канал $1"
+  },
+  "pointsReasonWatch": {
+    "message": "Просмотр"
+  },
+  "pointsReasonClaim": {
+    "message": "Бонус ×$1"
+  },
+  "pointsReasonWatchStreak": {
+    "message": "Серия"
+  },
+  "pointsReasonRaid": {
+    "message": "Рейд"
+  },
+  "rewardCardTitle": {
+    "message": "Карта: $1"
+  },
+  "rewardPackTitle": {
+    "message": "Пак открыт · карт: $1"
+  },
+  "rewardCaptureTitle": {
+    "message": "Захват"
+  },
+  "rewardGiveawayTitle": {
+    "message": "Участие в розыгрыше"
+  },
+  "rewardGenericTitle": {
+    "message": "Награда"
+  },
+  "rewardConsolationMinutes": {
+    "message": "+$1 мин времени просмотра"
+  },
+  "rewardEditionNormal": {
+    "message": "$1 обычных"
+  },
+  "rewardEditionGold": {
+    "message": "$1 золотых"
+  },
+  "rewardEditionLegendary": {
+    "message": "$1 легендарных"
+  },
+  "criticalFailureReasonNoProgress": {
+    "message": "нет прогресса, несмотря на повторяющиеся ошибки"
+  },
+  "criticalFailureReasonPageContextChurn": {
+    "message": "вкладка постоянно открывалась заново"
+  },
+  "criticalFailureTitle": {
+    "message": "Lurkloot перестал работать"
+  },
+  "criticalFailureBodyNoProgress": {
+    "message": "Повторяющиеся ошибки и отсутствие прогресса дропов в течение долгого времени. Вероятно, на этой платформе что-то изменилось, и расширение больше не может получать дропы."
+  },
+  "criticalFailureBodyTabChurn": {
+    "message": "Вкладка постоянно открывалась заново. Повторное открытие остановлено, чтобы вы могли нормально пользоваться браузером; фарм на этой платформе приостановлен."
+  },
+  "criticalFailureCopyAndReport": {
+    "message": "Скопировать логи и открыть issue"
+  },
+  "criticalFailureDismiss": {
+    "message": "Закрыть и попробовать снова"
+  },
+  "criticalFailureClipboardFallback": {
+    "message": "Не удалось скопировать автоматически. Выделите и скопируйте этот текст, затем откройте issue."
+  },
+  "activityPageContextOpened": {
+    "message": "Фоновый контекст на $1 открыт, потому что $2."
+  },
+  "activityPageContextClosed": {
+    "message": "Фоновый контекст на $1 закрыт, потому что $2."
+  },
+  "activityPageContextOpenReasonBackgroundRejected": {
+    "message": "Kick отклонил запрос без вкладки"
+  },
+  "activityPageContextReasonManagedContextUnusable": {
+    "message": "предыдущий фоновый контекст был непригоден"
+  },
+  "activityPageContextCloseReasonBackgroundRecovered": {
+    "message": "запросы без вкладки снова работают"
+  },
+  "activityPageContextCloseReasonUserTabAvailable": {
+    "message": "стала доступна существующая вкладка Kick"
+  },
+  "activityInterruption": {
+    "message": "Сбор прерван: $1."
+  },
+  "activityInterruptionWithDetail": {
+    "message": "Сбор прерван: $1 ($2)."
+  },
+  "activityReasonAutomationDisabled": {
+    "message": "автоматизация отключена"
+  },
+  "activityReasonPlatformDisabled": {
+    "message": "платформа отключена"
+  },
+  "activityReasonAuthenticationUnhealthy": {
+    "message": "аутентификация недоступна"
+  },
+  "activityReasonPlatformBackoff": {
+    "message": "платформа временно ожидает"
+  },
+  "activityReasonPlatformError": {
+    "message": "произошла ошибка платформы"
+  },
+  "activityReasonCampaignIneligible": {
+    "message": "кампания больше недоступна"
+  },
+  "activityReasonChannelExcluded": {
+    "message": "канал исключён"
+  },
+  "activityReasonChannelOffline": {
+    "message": "канал отключился"
+  },
+  "activityReasonChannelMismatch": {
+    "message": "канал больше не подходит"
+  },
+  "activityReasonWatchUnhealthy": {
+    "message": "проверка воспроизведения не пройдена"
+  },
+  "activityReasonNoProgress": {
+    "message": "канал не приносил прогресса дропов"
+  },
+  "activityReasonHigherPriorityReward": {
+    "message": "выбрана награда с более высоким приоритетом"
+  },
+  "activityReasonHigherPriorityWatchlist": {
+    "message": "список просмотра получил приоритет"
+  },
+  "activityReasonWatchRequirementCompleted": {
+    "message": "требование по просмотру выполнено"
+  },
+  "activityReasonRuntimeRestart": {
+    "message": "расширение перезапущено"
+  },
+  "activityReasonTargetChanged": {
+    "message": "цель сбора изменилась"
+  },
+  "activityReasonCriticalFailure": {
+    "message": "обнаружен критический сбой"
+  },
+  "activityReasonManualWatch": {
+    "message": "включён ручной просмотр"
+  },
+  "loadMoreActivity": {
+    "message": "Загрузить ещё"
+  },
+  "clearActivityHistory": {
+    "message": "Очистить историю"
+  },
+  "confirmClearActivityHistory": {
+    "message": "Подтвердить очистку"
+  },
+  "clearActivityFailed": {
+    "message": "Не удалось очистить историю. Повторите попытку."
+  },
+  "copyActivityLog": {
+    "message": "Копировать журнал"
+  },
+  "copyLoadedActivityLog": {
+    "message": "Копировать загруженное"
+  },
+  "copyActivityLogCopied": {
+    "message": "Скопировано событий: $1"
+  },
+  "copyActivityLogFailed": {
+    "message": "Не удалось скопировать журнал. Попробуйте ещё раз."
+  },
+  "exportAllDiagnostics": {
+    "message": "Экспортировать всё"
+  },
+  "exportAllDiagnosticsDone": {
+    "message": "Экспортировано событий: $1"
+  },
+  "exportAllDiagnosticsFailed": {
+    "message": "Не удалось экспортировать журнал. Попробуйте снова."
+  },
+  "activityViewTab": {
+    "message": "Активность"
+  },
+  "diagnosticsViewTab": {
+    "message": "Диагностика"
+  },
+  "compatibilityAutomatic": {
+    "message": "Автоматически"
+  },
+  "compatibilityTwitchProfileTitle": {
+    "message": "Профиль совместимости Twitch"
+  },
+  "compatibilityTwitchProfileDescription": {
+    "message": "Выберите встроенный профиль Twitch или разрешите Lurkloot выбрать его автоматически."
+  },
+  "compatibilityKickProfileTitle": {
+    "message": "Профиль совместимости Kick"
+  },
+  "compatibilityKickProfileDescription": {
+    "message": "Выберите встроенный профиль Kick или разрешите Lurkloot выбрать его автоматически."
+  },
+  "compatibilitySectionTitle": {
+    "message": "Совместимость"
+  },
+  "compatibilitySectionDescription": {
+    "message": "Меняйте только если Twitch или Kick не работает: эти настройки могут обойти проблемы платформы."
+  },
+  "compatibilityComponentProfile": {
+    "message": "Профиль"
+  },
+  "compatibilityComponentHeartbeat": {
+    "message": "Транспорт heartbeat"
+  },
+  "compatibilityComponentInventory": {
+    "message": "Запрос инвентаря"
+  },
+  "compatibilityComponentClaim": {
+    "message": "Обработка получения наград"
+  },
+  "compatibilityFromProfile": {
+    "message": "Из профиля"
+  },
+  "compatibilityOverridden": {
+    "message": "Переопределено"
+  },
+  "compatibilityReplacedBy": {
+    "message": "Заменено на $1"
+  },
+  "compatibilityTwitchHeartbeatTitle": {
+    "message": "Передача пульса Twitch"
+  },
+  "compatibilityTwitchHeartbeatDescription": {
+    "message": "Переопределить встроенный пульс Twitch."
+  },
+  "compatibilityTwitchInventoryTitle": {
+    "message": "Запрос инвентаря Twitch"
+  },
+  "compatibilityTwitchInventoryDescription": {
+    "message": "Переопределить встроенный запрос инвентаря Twitch."
+  },
+  "compatibilityKickClaimTitle": {
+    "message": "Обработка ссылок Kick"
+  },
+  "compatibilityKickClaimDescription": {
+    "message": "Переопределить встроенную обработку ссылок Kick."
+  },
+  "compatibilityLifecycleRecommended": {
+    "message": "Рекомендуется"
+  },
+  "compatibilityLifecycleLegacy": {
+    "message": "Устаревшее"
+  },
+  "compatibilityLifecycleExperimental": {
+    "message": "Экспериментальное"
+  },
+  "compatibilityOverrideWarning": {
+    "message": "Включены ручные настройки. Они могут перестать работать после изменений платформ."
+  },
+  "compatibilityRestoreAutomatic": {
+    "message": "Восстановить автоматическую совместимость"
+  },
+  "compatibilityOptionTwitchProfile202607": {
+    "message": "Twitch, июль 2026"
+  },
+  "compatibilityOptionTwitchProfile202610": {
+    "message": "Twitch, октябрь 2026"
+  },
+  "compatibilityOptionTwitchHeartbeatGqlV1": {
+    "message": "Пульс GraphQL v1"
+  },
+  "compatibilityOptionTwitchHeartbeatSpadeV1": {
+    "message": "Пульс Spade v1"
+  },
+  "compatibilityOptionTwitchHeartbeatHlsV1": {
+    "message": "Пульс HLS + Spade v1"
+  },
+  "compatibilityOptionTwitchHeartbeatTrowelV1": {
+    "message": "Пульс Trowel v1"
+  },
+  "compatibilityOptionTwitchInventoryV1": {
+    "message": "Запрос инвентаря v1"
+  },
+  "compatibilityOptionTwitchInventoryV2": {
+    "message": "Запрос инвентаря v2"
+  },
+  "compatibilityOptionKickProfile202607": {
+    "message": "Kick, июль 2026"
+  },
+  "compatibilityOptionKickClaimV1": {
+    "message": "Обработка ссылок v1"
+  },
+  "compatibilityOptionKickClaimV2": {
+    "message": "Обработка ссылок v2"
+  },
+  "automationChecking": {
+    "message": "Проверка"
+  },
+  "automationNeedsSignIn": {
+    "message": "Требуется вход"
+  },
+  "automationBlocked": {
+    "message": "Заблокировано"
+  },
+  "automationUnavailable": {
+    "message": "Недоступно"
+  },
+  "authCheckingDetail": {
+    "message": "Проверяем активный сеанс…"
+  },
+  "authSignInMissing": {
+    "message": "Войдите, чтобы продолжить получать награды."
+  },
+  "authSignInRejected": {
+    "message": "Сеанс больше недействителен. Войдите снова, чтобы продолжить."
+  },
+  "signInToTwitch": {
+    "message": "Войти в Twitch"
+  },
+  "signInToKick": {
+    "message": "Войти в Kick"
+  },
+  "authBrowserProfileBlocked": {
+    "message": "Kick отклонил этот профиль браузера. Одного входа может быть недостаточно для решения проблемы."
+  },
+  "authCredentialCheckUnavailable": {
+    "message": "Не удалось проверить сеанс браузера. Lurkloot повторит попытку автоматически."
+  },
+  "authNetworkTemporarilyUnavailable": {
+    "message": "Сеть временно недоступна. Lurkloot повторит попытку автоматически."
+  },
+  "authPlatformTemporarilyUnavailable": {
+    "message": "Платформа временно недоступна. Lurkloot повторит попытку автоматически."
+  },
+  "automationPausedTabClosed": {
+    "message": "Пауза — вкладка закрыта"
+  },
+  "watchTabClosedPauseDetail": {
+    "message": "Вы закрыли вкладку фарма, поэтому Lurkloot остановил фарм здесь."
+  },
+  "resumeFarming": {
+    "message": "Возобновить фарм"
+  },
+  "activityReasonManualTabClose": {
+    "message": "вкладка фарма закрыта"
+  },
+  "activityReasonPermissionMissing": {
+    "message": "не хватает нужного разрешения браузера; снова включите платформу, чтобы выдать его"
+  },
+  "automationPausedManualWatch": {
+    "message": "Ручной просмотр"
+  },
+  "manualWatchPauseDetail": {
+    "message": "Фарм приостановлен, пока вы сами смотрите трансляцию. Поставьте её на паузу, закройте или перейдите на другую вкладку, чтобы фарм автоматически возобновился при следующей проверке."
+  },
+  "manualWatchPauseDetailNamed": {
+    "message": "Фарм на паузе, пока вы сами смотрите стрим."
+  },
+  "manualWatchPauseDetailNamedSuffix": {
+    "message": "— поставьте на паузу, закройте или перейдите в другую вкладку, чтобы продолжить."
+  },
+  "reorderItem": {
+    "message": "Изменить порядок: $1"
+  },
+  "scrollRewardsLeft": {
+    "message": "Прокрутить награды влево"
+  },
+  "scrollRewardsRight": {
+    "message": "Прокрутить награды вправо"
+  },
+  "activityExtensionGiveawayJoined": {
+    "message": "Участие в розыгрыше $1 на канале $2."
+  },
+  "activityExtensionSpriteCaptured": {
+    "message": "Спрайт $1 пойман на канале $2."
+  },
+  "activityExtensionTakeoverStarted": {
+    "message": "Атака $1 начата с канала $2."
+  },
+  "extensionSettingsTitle": {
+    "message": "Расширения Twitch"
+  },
+  "extensionDropsTitle": {
+    "message": "Расширения"
+  },
+  "extensionSettingsHint": {
+    "message": "Получайте награды без вкладок Twitch. Учитываются автоматизация Twitch, исключения и ручная пауза."
+  },
+  "extensionNoPixelHint": {
+    "message": "Получайте ежедневные наборы и участвуйте в розыгрышах. Чтобы засчитывалось время просмотра, Lurkloot заходит в чат просматриваемого канала, поэтому вы появляетесь в списке его зрителей."
+  },
+  "extensionChatPresenceBlocked": {
+    "message": "Не в чате: время просмотра NoPixel не засчитывается, пока присутствие в чате не восстановится"
+  },
+  "extensionFortniteHint": {
+    "message": "Собирайте спрайты и получайте награды этапов."
+  },
+  "extensionIdentityRequired": {
+    "message": "Привяжите аккаунт расширения"
+  },
+  "extensionPermissionRequired": {
+    "message": "Разрешите доступ к сервису"
+  },
+  "extensionAuthRequired": {
+    "message": "Войдите в Twitch"
+  },
+  "extensionChannelRequired": {
+    "message": "Поиск подходящего канала"
+  },
+  "extensionComplete": {
+    "message": "Награды получены"
+  },
+  "extensionFarming": {
+    "message": "Сбор наград"
+  },
+  "extensionPhaseClosed": {
+    "message": "Нет открытого интерактивного этапа"
+  },
+  "extensionConnecting": {
+    "message": "Подключение"
+  },
+  "extensionUnavailable": {
+    "message": "Временно недоступно"
+  },
+  "extensionIdle": {
+    "message": "Ожидание"
+  },
+  "extensionDailyPackProgress": {
+    "message": "Ежедневный набор: $1/$2 минут"
+  },
+  "extensionCaptureProgress": {
+    "message": "Коллекция: $1/$2"
+  },
+  "extensionTakeoversTitle": {
+    "message": "Разрешить атаки Fortnite"
+  },
+  "extensionTakeoversHint": {
+    "message": "Начинайте допустимые атаки во время интерактивных этапов. По умолчанию выключено."
+  },
+  "extensionAccountSetup": {
+    "message": "Настроить аккаунт"
+  },
+  "extensionGiveawayUnavailable": {
+    "message": "Проверка розыгрыша недоступна"
+  },
+  "extensionGiveawayEntered": {
+    "message": "Участие в розыгрыше подтверждено"
+  },
+  "extensionGiveawayOpen": {
+    "message": "Розыгрыш открыт"
+  },
+  "extensionRewardProgress": {
+    "message": "Награды: $1/$2"
+  },
+  "extensionTakeoverActive": {
+    "message": "Захват активен"
+  },
+  "extensionWatchtimeComplete": {
+    "message": "Время просмотра выполнено"
+  },
+  "extensionUnopenedPacks": {
+    "message": "Неоткрытые наборы: $1"
+  },
+  "extensionPackCheckUnavailable": {
+    "message": "Проверка выдачи недоступна"
+  },
+  "extensionAutoOpenPacksTitle": {
+    "message": "Автоматически открывать наборы NoPixelV"
+  },
+  "extensionAutoOpenPacksHint": {
+    "message": "Раскрывает карты в неоткрытых наборах. Каждый набор расходуется; отменить это нельзя."
+  },
+  "activityExtensionPackOpened": {
+    "message": "$1 открыл набор карт на $2"
+  },
+  "watchSourcePriorityTitle": {
+    "message": "Приоритет источников"
+  },
+  "watchSourcePriorityDescription": {
+    "message": "Просматривается первый доступный источник. Отключённые и недоступные источники пропускаются."
+  },
+  "watchSourcePriorityMoveUp": {
+    "message": "Поднять $1"
+  },
+  "watchSourcePriorityMoveDown": {
+    "message": "Опустить $1"
+  },
+  "watchSourcePriorityReset": {
+    "message": "Сбросить приоритет"
+  },
+  "watchSourcePriorityMoved": {
+    "message": "$1 теперь имеет приоритет $2."
+  },
+  "watchSourcePriorityResetDone": {
+    "message": "Приоритет источников сброшен."
+  },
+  "watchSourceDrops": {
+    "message": "Drops"
+  },
+  "watchSourceWatchlist": {
+    "message": "Список просмотра"
+  },
+  "watchSourceNoPixel": {
+    "message": "NoPixelV"
+  },
+  "watchSourceFortnite": {
+    "message": "Fortnite"
+  },
+  "watchSourceWatchStreaks": {
+    "message": "Серии просмотра"
+  },
+  "gamesStarHint": {
+    "message": "★ ставит игру выше стратегии"
+  },
+  "gamesFavourite": {
+    "message": "Поднять $1 выше стратегии"
+  },
+  "gamesUnfavourite": {
+    "message": "Больше не поднимать $1"
+  },
+  "gamesBlock": {
+    "message": "Никогда не фармить $1"
+  },
+  "gamesUnblock": {
+    "message": "Разблокировать"
+  },
+  "gamesBlocked": {
+    "message": "Заблокированы"
+  },
+  "gamesBlockedHint": {
+    "message": "не фармится ни в одном режиме"
+  },
+  "gamesBlockedKeepsStar": {
+    "message": "не фармится · звезда сохранена"
+  },
+  "gamesCampaignCount": {
+    "message": "Активных кампаний: $1"
+  },
+  "gamesCampaignCountOne": {
+    "message": "1 активная кампания"
+  },
+  "gamesNoCampaigns": {
+    "message": "сейчас нет кампаний"
+  },
+  "gamesFarmGame": {
+    "message": "Фармить $1"
+  },
+  "gamesEmpty": {
+    "message": "Сейчас нет активных кампаний $1."
+  },
+  "inPageOpenPanel": {
+    "message": "Открыть Lurkloot"
+  },
+  "inPageAddToWatchlist": {
+    "message": "Добавить $1 в список просмотра"
+  },
+  "inPageRemoveFromWatchlist": {
+    "message": "Убрать $1 из списка просмотра"
+  },
+  "navNoPixel": {
+    "message": "NoPixel V"
+  },
+  "navFortnite": {
+    "message": "Fortnite"
+  },
+  "gamesBlockedEmpty": {
+    "message": "Ничего не заблокировано. Нажмите ⊘ у игры, чтобы её не фармили ни в одном режиме."
+  },
+  "campaignRewardsProgress": {
+    "message": "$1 из $2 наград"
+  },
+  "campaignTimeLeft": {
+    "message": "Осталось $1"
+  },
+  "campaignFactStarts": {
+    "message": "Начало"
+  },
+  "campaignFactStarted": {
+    "message": "Началась"
+  },
+  "campaignFactEnds": {
+    "message": "Конец"
+  },
+  "relativeIn": {
+    "message": "через $1"
+  },
+  "relativeAgo": {
+    "message": "$1 назад"
+  },
+  "campaignLasts": {
+    "message": "Длится $1"
+  },
+  "campaignFactEnded": {
+    "message": "Завершена"
+  },
+  "campaignFactWatching": {
+    "message": "Смотрим"
+  },
+  "campaignFactChannels": {
+    "message": "Каналы"
+  },
+  "campaignFactNextReward": {
+    "message": "Следующая награда"
+  },
+  "campaignFactWhyRank": {
+    "message": "Почему такое место"
+  },
+  "campaignMoreChannels": {
+    "message": "ещё $1"
+  },
+  "campaignFewerChannels": {
+    "message": "Свернуть"
+  },
+  "campaignExclude": {
+    "message": "Исключить"
+  },
+  "campaignCategoryBlocked": {
+    "message": "$1 заблокирована"
+  },
+  "campaignPinToTop": {
+    "message": "Закрепить наверху"
+  },
+  "campaignPinnedAt": {
+    "message": "Закреплена · $1"
+  },
+  "campaignFavourite": {
+    "message": "В избранное: $1"
+  },
+  "campaignFavouriteOn": {
+    "message": "$1 в избранном"
+  },
+  "campaignExcludeThis": {
+    "message": "Только эта кампания"
+  },
+  "campaignExcludeThisHint": {
+    "message": "Другие кампании $1 продолжат фармиться"
+  },
+  "campaignExcludeThisUndo": {
+    "message": "Выберите снова, чтобы вернуть кампанию в очередь"
+  },
+  "campaignExcludeCategory": {
+    "message": "Категория «$1»"
+  },
+  "campaignExcludeCategoryHint": {
+    "message": "Блокирует все кампании $1, сейчас и в будущем"
+  },
+  "campaignExcludeCategoryUndo": {
+    "message": "Выберите снова, чтобы разблокировать игру"
+  },
+  "rewardMissed": {
+    "message": "Не получена вовремя"
+  },
+  "rankReasonPinned": {
+    "message": "Закреплена на месте $1"
+  },
+  "rankReasonFavourite": {
+    "message": "$1 — избранное №$2"
+  },
+  "rankReasonEnding": {
+    "message": "Заканчивается раньше нижних"
+  },
+  "rankReasonAvailability": {
+    "message": "Меньше каналов, чем у нижних"
+  },
+  "queueEditFavourites": {
+    "message": "Изменить"
+  },
+  "navWatchingNow": {
+    "message": "Сейчас просматривается"
+  },
+  "gamesFavouritesGroup": {
+    "message": "Избранное"
+  },
+  "gamesFavouritesGroupHint": {
+    "message": "в этом порядке, выше стратегии"
+  },
+  "gamesOtherGroup": {
+    "message": "Другие игры"
+  },
+  "gamesOtherGroupAllHint": {
+    "message": "фармятся все, кроме заблокированных"
+  },
+  "gamesOtherGroupIncludeHint": {
+    "message": "фармятся только отмеченные"
+  },
+  "watchSourcePlace": {
+    "message": "Место в порядке просмотра: $1 из $2"
+  },
+  "watchSourcePlaceFirst": {
+    "message": "Просматривается раньше всех других источников."
+  },
+  "watchSourcePlaceAfter": {
+    "message": "Просматривается, когда в $1 нечего смотреть."
+  },
+  "watchSourceChangeOrderShort": {
+    "message": "Изменить порядок"
+  },
+  "railWhatsNew": {
+    "message": "Что нового"
+  },
+  "campaignShowDetails": {
+    "message": "Показать подробности"
+  },
+  "campaignHideDetails": {
+    "message": "Скрыть подробности"
+  },
+  "settingsGamesPointerTitle": {
+    "message": "Игры и категории"
+  },
+  "settingsGamesPointerDescription": {
+    "message": "Выберите, какие игры $1 фармить, отметьте те, что должны идти первыми, или заблокируйте их."
+  },
+  "settingsGamesPointerAction": {
+    "message": "Открыть «Игры»"
+  },
+  "watchlistAddPlaceholder": {
+    "message": "Имя или ссылка на канал"
+  },
+  "watchlistFull": {
+    "message": "Список заполнен ($1 каналов). Удалите один, чтобы добавить другой."
+  },
+  "watchlistInvalid": {
+    "message": "Введите имя канала или ссылку на него."
+  },
+  "watchlistDuplicate": {
+    "message": "$1 уже в списке."
+  },
+  "watchlistOrderTitle": {
+    "message": "Порядок просмотра"
+  },
+  "watchlistOrderHint": {
+    "message": "смотрится первый канал в эфире"
+  },
+  "watchlistStreakHint": {
+    "message": "Строки с серией обрабатываются на месте «Серии просмотра» в порядке просмотра, каждая до подтверждения серии Twitch или $1 минут."
+  },
+  "watchlistStreakToggle": {
+    "message": "Поддерживать серию просмотров на $1"
+  },
+  "watchStreakPending": {
+    "message": "Серия ожидается"
+  },
+  "watchStreakWatching": {
+    "message": "Серия продолжается"
+  },
+  "watchStreakCredited": {
+    "message": "Серия подтверждена"
+  },
+  "watchStreakNotConfirmed": {
+    "message": "Не подтверждена"
+  },
+  "watchStreakPlaybackFailed": {
+    "message": "Не просмотрено"
+  },
+  "watchStreakUnavailable": {
+    "message": "Серия недоступна"
+  },
+  "gamesModeAllDescription": {
+    "message": "Фармятся все игры с активными дропсами, кроме заблокированных."
+  },
+  "gamesModeIncludeDescription": {
+    "message": "Фармятся только отмеченные игры."
+  },
+  "gamesStarLegend": {
+    "message": "ставит игру выше стратегии"
+  },
+  "gamesBlockLegend": {
+    "message": "никогда её не фармит"
+  },
+  "gamesSearchPlaceholder": {
+    "message": "Найти или добавить игру $1"
+  },
+  "gamesAddGroup": {
+    "message": "Добавить из $1"
+  },
+  "gamesAddIncludeHint": {
+    "message": "добавление отмечает игру"
+  },
+  "gamesAddAllHint": {
+    "message": "добавление делает игру избранной"
+  },
+  "gamesAddActionFarm": {
+    "message": "Фармить"
+  },
+  "gamesAddActionFavourite": {
+    "message": "В избранное"
+  },
+  "gamesNoMoreResults": {
+    "message": "Других игр не найдено."
+  },
+  "navBeta": {
+    "message": "Бета"
+  },
+  "navExtensions": {
+    "message": "Расширения"
+  },
+  "navGroupOthers": {
+    "message": "Другое"
+  },
+  "kickLevelSummary": {
+    "message": "Уровень Kick $1 · $2% до уровня $3"
+  },
+  "kickLevelShort": {
+    "message": "Ур. $1"
+  },
+  "kickLevelXp": {
+    "message": "$1 / $2 XP"
+  },
+  "kickStreakDays": {
+    "message": "Серия просмотров: $1 дн."
+  },
+  "rewardRepeatProgress": {
+    "message": "День $1 из $2"
+  },
+  "rewardNextWindow": {
+    "message": "Следующее окно $1"
+  },
+  "rewardLaneNotEquipped": {
+    "message": "Линия не выбрана"
+  },
+  "rewardLanesTitle": {
+    "message": "Линия, которую вы зарабатываете"
+  },
+  "rewardLanesPick": {
+    "message": "Выберите линию для получения"
+  },
+  "rewardLaneEquipped": {
+    "message": "Выбрана"
+  },
+  "rewardLanesOwnedOnly": {
+    "message": "Линия развивает только значок, который у вас уже есть. Без него просмотр ничего не даёт."
+  },
+  "activityNoHistoryTitle": {
+    "message": "Истории активности здесь нет"
+  },
+  "activityNoHistoryBody": {
+    "message": "Lurkloot записывает свои действия в журнал здесь, а не в историю для просмотра. Ниже показано, что он делает сейчас."
+  },
+  "activityLastCheck": {
+    "message": "Последняя проверка"
+  },
+  "activityNoCheckYet": {
+    "message": "Пока нет"
+  },
+  "appNavAccounts": {
+    "message": "Аккаунты"
+  },
+  "windowAccountTitle": {
+    "message": "Аккаунт $1"
+  },
+  "windowAccountManage": {
+    "message": "Управление аккаунтами"
+  },
+  "appAccountsIntro": {
+    "message": "Войдите в Lurkloot в Twitch и Kick. Вход сохраняется в собственном закрытом хранилище Lurkloot на машине, где он работает. Эта страница никогда не показывает и не хранит токены."
+  },
+  "appAccountSignedIn": {
+    "message": "Вход выполнен"
+  },
+  "appAccountChecking": {
+    "message": "Проверка…"
+  },
+  "appAccountSignedOut": {
+    "message": "Вход не выполнен"
+  },
+  "appAccountRejected": {
+    "message": "Вход больше не действителен"
+  },
+  "appAccountUnavailable": {
+    "message": "Сейчас не удаётся проверить"
+  },
+  "appAccountSourceStored": {
+    "message": "Сохранено Lurkloot"
+  },
+  "appAccountSourceEnvironment": {
+    "message": "Из переменной окружения"
+  },
+  "appAccountEnvironmentNote": {
+    "message": "Переменная окружения SA_* по-прежнему задаёт этот вход, поэтому Lurkloot продолжает использовать её, что бы вы ни делали здесь со входом и выходом. Чтобы использовать вход с этой страницы, удалите переменную и перезапустите Lurkloot."
+  },
+  "appAccountSignOut": {
+    "message": "Выйти"
+  },
+  "appAccountSignedOutDone": {
+    "message": "Вы вышли."
+  },
+  "appAccountSignedOutEnvironment": {
+    "message": "Вы вышли, но переменная окружения SA_* по-прежнему выполняет вход в Lurkloot."
+  },
+  "appAccountNothingToForget": {
+    "message": "Сохранённого входа для удаления не было."
+  },
+  "appRecommended": {
+    "message": "Рекомендуется"
+  },
+  "appTwitchBrowserLoginTitle": {
+    "message": "Войти через браузер"
+  },
+  "appTwitchBrowserLoginDescription": {
+    "message": "Видит все кампании дропов."
+  },
+  "appTwitchBrowserLoginStepOpen": {
+    "message": "Откройте страницу входа в Twitch и войдите."
+  },
+  "appTwitchBrowserLoginOpen": {
+    "message": "Открыть вход в Twitch"
+  },
+  "appTwitchBrowserLoginStepCopy": {
+    "message": "Затем Twitch перенаправит вас на $1. Скопируйте весь этот адрес из адресной строки."
+  },
+  "appTwitchBrowserLoginAddressLabel": {
+    "message": "Вставьте адрес, на который Twitch вас перенаправил"
+  },
+  "appTwitchBrowserLoginSubmit": {
+    "message": "Завершить вход"
+  },
+  "appTwitchBrowserLoginDone": {
+    "message": "Вход в Twitch выполнен."
+  },
+  "appTwitchBrowserLoginDoneAs": {
+    "message": "Вход в Twitch выполнен как $1."
+  },
+  "appTwitchBrowserLoginFallbackTitle": {
+    "message": "В адресе нет части #access_token?"
+  },
+  "appTwitchBrowserLoginFallbackBody": {
+    "message": "twitch.tv может убрать её из адресной строки почти сразу. Перед входом откройте инструменты разработчика браузера на вкладке Network и включите Preserve log. Затем войдите, отфильтруйте по access_token и скопируйте заголовок location из перенаправления id.twitch.tv. Вставьте его сюда."
+  },
+  "appTwitchDeviceLoginTitle": {
+    "message": "Войти по коду"
+  },
+  "appTwitchDeviceLoginDescription": {
+    "message": "Здесь не нужен вход в браузере, но Twitch показывает этот вход только для кампаний, которые вы уже начали."
+  },
+  "appKickDeviceLoginTitle": {
+    "message": "Привязать по коду с ТВ"
+  },
+  "appKickDeviceLoginDescription": {
+    "message": "Отсканируйте код телефоном в приложении Kick, где вы вошли в аккаунт, и подтвердите его там."
+  },
+  "appDeviceLoginStart": {
+    "message": "Получить код"
+  },
+  "appDeviceLoginOpen": {
+    "message": "Открыть ссылку"
+  },
+  "appDeviceLoginQrLabel": {
+    "message": "QR-код ссылки для входа"
+  },
+  "appKickDeviceLoginScan": {
+    "message": "Отсканируйте камерой телефона. Ссылка откроется в приложении Kick, а не в браузере компьютера."
+  },
+  "appDeviceLoginCode": {
+    "message": "Код"
+  },
+  "appDeviceLoginWaiting": {
+    "message": "Ожидание подтверждения кода…"
+  },
+  "appDeviceLoginCancel": {
+    "message": "Отмена"
+  },
+  "appDeviceLoginApproved": {
+    "message": "Вход выполнен."
+  },
+  "appDeviceLoginExpired": {
+    "message": "Срок действия кода истёк. Получите новый код, чтобы попробовать снова."
+  },
+  "appDeviceLoginFailed": {
+    "message": "Не удалось войти. Получите новый код, чтобы попробовать снова."
+  },
+  "appDeviceLoginCancelled": {
+    "message": "Вход отменён."
+  },
+  "appErrorInvalidRedirect": {
+    "message": "В этом адресе нет токена входа. Скопируйте полный адрес, на который вас перенаправил Twitch."
+  },
+  "appErrorLoginRejected": {
+    "message": "Twitch отклонил этот вход. Начните заново со страницы входа."
+  },
+  "appErrorUpstreamUnavailable": {
+    "message": "Не удалось связаться с Twitch или Kick. Попробуйте через минуту."
+  },
+  "appErrorPlatformUnavailable": {
+    "message": "Не удалось связаться с сервисом $1. Попробуйте через минуту."
+  },
+  "appErrorNetwork": {
+    "message": "Не удаётся связаться с Lurkloot. Работает ли ещё lurkloot serve?"
+  },
+  "appErrorUnauthorized": {
+    "message": "Токен доступа отклонён."
+  },
+  "appErrorGeneric": {
+    "message": "Запрос не выполнен ($1)."
+  },
+  "appErrorSettingsUnrepresentable": {
+    "message": "Lurkloot не может сохранить эту настройку в свой файл конфигурации: $1"
+  },
+  "appErrorSettingsInvalid": {
+    "message": "Lurkloot отклонил это значение: $1"
+  },
+  "appErrorSettingsNotSaved": {
+    "message": "Lurkloot не смог обновить файл конфигурации. Ничего не изменено."
+  },
+  "appErrorUnsupported": {
+    "message": "Lurkloot не может этого сделать здесь."
+  },
+  "appConnecting": {
+    "message": "Подключение к Lurkloot…"
+  },
+  "appUnreachableTitle": {
+    "message": "Не удаётся связаться с Lurkloot"
+  },
+  "appUnreachableBody": {
+    "message": "Запустите его командой lurkloot serve и попробуйте снова."
+  },
+  "appRetry": {
+    "message": "Повторить"
+  },
+  "appConnectionLost": {
+    "message": "Соединение с Lurkloot потеряно. Повторная попытка…"
+  },
+  "appDismiss": {
+    "message": "Закрыть"
+  },
+  "appTokenTitle": {
+    "message": "Токен доступа"
+  },
+  "appTokenBody": {
+    "message": "Этому Lurkloot нужен токен доступа, то есть значение LURKLOOT_SERVE_TOKEN. Он хранится только в этой вкладке браузера."
+  },
+  "appTokenRejected": {
+    "message": "Токен отклонён. Проверьте его и попробуйте снова."
+  },
+  "appTokenLabel": {
+    "message": "Токен доступа"
+  },
+  "appTokenSubmit": {
+    "message": "Продолжить"
+  }
+}

@@ -1,0 +1,2618 @@
+{
+  "extensionName": {
+    "message": "Lurkloot"
+  },
+  "extensionStoreName": {
+    "message": "Lurkloot - Twitch 与 Kick 掉宝挂机助手"
+  },
+  "extensionDescription": {
+    "message": "通过正常的浏览器登录会话、可见的静音标签页和可选的低资源模式，在 Twitch 与 Kick 上挂机获取掉宝。"
+  },
+  "toolbarTitleOff": {
+    "message": "挂机已关闭"
+  },
+  "toolbarTitleWatching": {
+    "message": "$1：挂机中"
+  },
+  "toolbarTitleIdle": {
+    "message": "$1：目前没有可挂机的内容"
+  },
+  "toolbarTitlePaused": {
+    "message": "$1：已暂停"
+  },
+  "toolbarTitleSignedOut": {
+    "message": "$1：未登录"
+  },
+  "toolbarTitleBlocked": {
+    "message": "$1：访问被阻止"
+  },
+  "toolbarTitleStuck": {
+    "message": "$1：没有进展"
+  },
+  "promoTagline": {
+    "message": "自动挂机获取 Twitch 与 Kick 掉宝。"
+  },
+  "languageBrowser": {
+    "message": "使用浏览器语言"
+  },
+  "languageEnglish": {
+    "message": "英语"
+  },
+  "languageSpanish": {
+    "message": "西班牙语"
+  },
+  "languageFrench": {
+    "message": "法语"
+  },
+  "languageItalian": {
+    "message": "意大利语"
+  },
+  "languageRussian": {
+    "message": "俄语"
+  },
+  "languageGerman": {
+    "message": "德语"
+  },
+  "languageChinese": {
+    "message": "中文"
+  },
+  "languageHindi": {
+    "message": "印地语"
+  },
+  "languagePortuguese": {
+    "message": "葡萄牙语"
+  },
+  "languageArabic": {
+    "message": "阿拉伯语"
+  },
+  "languageTurkish": {
+    "message": "土耳其语"
+  },
+  "languageJapanese": {
+    "message": "日语"
+  },
+  "languageIndonesian": {
+    "message": "印尼语"
+  },
+  "languagePolish": {
+    "message": "波兰语"
+  },
+  "languageKorean": {
+    "message": "韩语"
+  },
+  "languageUkrainian": {
+    "message": "乌克兰语"
+  },
+  "languageCzech": {
+    "message": "捷克语"
+  },
+  "languagePersian": {
+    "message": "波斯语"
+  },
+  "settingsLanguageTitle": {
+    "message": "语言"
+  },
+  "settingsLanguageDescription": {
+    "message": "选择弹窗和扩展通知使用的语言。"
+  },
+  "navWorkspace": {
+    "message": "工作区"
+  },
+  "navPlatform": {
+    "message": "平台"
+  },
+  "navGroupDrops": {
+    "message": "掉宝"
+  },
+  "navSidebarCollapse": {
+    "message": "收起侧边栏"
+  },
+  "navSidebarExpand": {
+    "message": "展开侧边栏"
+  },
+  "navQueue": {
+    "message": "队列"
+  },
+  "navCompleted": {
+    "message": "已完成"
+  },
+  "navGames": {
+    "message": "游戏"
+  },
+  "navWatchlist": {
+    "message": "观看列表"
+  },
+  "navActivity": {
+    "message": "活动"
+  },
+  "navSettings": {
+    "message": "设置"
+  },
+  "queueGroupPinned": {
+    "message": "已置顶"
+  },
+  "queueGroupPinnedHint": {
+    "message": "拖动以排序，或输入名次"
+  },
+  "queueGroupFavourite": {
+    "message": "收藏的游戏"
+  },
+  "queueGroupStrategy": {
+    "message": "然后按"
+  },
+  "queueNotInQueue": {
+    "message": "不在队列中"
+  },
+  "queueSkipped": {
+    "message": "已跳过"
+  },
+  "queueSkippedByFilter": {
+    "message": "$1 不在你的奖励筛选范围内"
+  },
+  "queueActionRequired": {
+    "message": "需要操作"
+  },
+  "queueActionRequiredHint": {
+    "message": "需要订阅或在 Lurkloot 之外完成其他步骤。置顶和收藏只会改变顺序。"
+  },
+  "queueUpcoming": {
+    "message": "即将开始"
+  },
+  "queueStrategyLabel": {
+    "message": "然后按"
+  },
+  "queueUnpinAll": {
+    "message": "取消全部置顶（$1）"
+  },
+  "queueUnpin": {
+    "message": "取消置顶"
+  },
+  "queueFixInclude": {
+    "message": "重新加入"
+  },
+  "queueFixPin": {
+    "message": "置顶"
+  },
+  "queueFixFarmAll": {
+    "message": "全部挂机"
+  },
+  "queueFixGames": {
+    "message": "打开游戏"
+  },
+  "queueFixSettings": {
+    "message": "打开设置"
+  },
+  "queueEmpty": {
+    "message": "目前没有可挂机的内容。"
+  },
+  "queueEmptyRewardTypes": {
+    "message": "目前没有可挂机的所选类型奖励。"
+  },
+  "completedTabFinished": {
+    "message": "已完成"
+  },
+  "completedTabExpired": {
+    "message": "已过期"
+  },
+  "completedEmptyFinished": {
+    "message": "领取全部奖励后，活动会出现在这里。"
+  },
+  "completedEmptyExpired": {
+    "message": "活动未完成即结束时会出现在这里。"
+  },
+  "settingsTitle": {
+    "message": "设置"
+  },
+  "settingsSearchPlaceholder": {
+    "message": "搜索设置…"
+  },
+  "settingsSearchNoResults": {
+    "message": "未找到与“$1”匹配的设置。"
+  },
+  "settingsPlatformSettings": {
+    "message": "$1 设置"
+  },
+  "settingsShowAdvancedTitle": {
+    "message": "显示高级设置"
+  },
+  "settingsSectionJumpNavLabel": {
+    "message": "跳转到设置分组"
+  },
+  "settingsSectionAdvancedActions": {
+    "message": "高级操作"
+  },
+  "settingsSectionAdvancedActionsDescription": {
+    "message": "导入、导出或重置 Lurkloot 设置。"
+  },
+  "activityTitle": {
+    "message": "运行记录"
+  },
+  "activeStatus": {
+    "message": "活动中"
+  },
+  "pausedStatus": {
+    "message": "已暂停"
+  },
+  "refreshSchedule": {
+    "message": "刷新状态"
+  },
+  "openInventory": {
+    "message": "打开掉宝库存"
+  },
+  "openActivity": {
+    "message": "打开运行记录"
+  },
+  "closeActivity": {
+    "message": "关闭运行记录"
+  },
+  "openSettings": {
+    "message": "打开设置"
+  },
+  "closeSettings": {
+    "message": "关闭设置"
+  },
+  "back": {
+    "message": "返回"
+  },
+  "loading": {
+    "message": "加载中"
+  },
+  "dropsTab": {
+    "message": "掉宝"
+  },
+  "watchlistTab": {
+    "message": "观看列表"
+  },
+  "automationTitle": {
+    "message": "$1 自动挂机"
+  },
+  "automationRunning": {
+    "message": "运行中"
+  },
+  "automationStarting": {
+    "message": "正在启动"
+  },
+  "automationStopping": {
+    "message": "正在停止"
+  },
+  "startingAutomation": {
+    "message": "正在启动挂机..."
+  },
+  "pausingAutomation": {
+    "message": "正在暂停挂机..."
+  },
+  "watchingLabel": {
+    "message": "正在观看"
+  },
+  "farmingLabel": {
+    "message": "挂机中"
+  },
+  "waitingEligibleStream": {
+    "message": "当前没有符合此掉宝活动条件的直播"
+  },
+  "watchingPausedHint": {
+    "message": "观看已暂停。打开开关即可恢复挂机。"
+  },
+  "hideTipsTitle": {
+    "message": "隐藏提示"
+  },
+  "hideTipsDescription": {
+    "message": "在主弹窗中隐藏实用提示。"
+  },
+  "inPagePanelTitle": {
+    "message": "在 Twitch 和 Kick 上显示面板"
+  },
+  "inPagePanelDescription": {
+    "message": "在 twitch.tv 和 kick.com 上添加 Lurkloot 按钮，点击后可在页面内打开此弹窗。"
+  },
+  "tipCampaignPriority": {
+    "message": "拖动掉宝活动可将其置顶，给游戏加星可让它的活动始终靠前。其余按队列中选择的顺序排列。"
+  },
+  "tipMissingCampaigns": {
+    "message": "找不到某个掉宝活动？请先查看相应平台的掉宝库存，再检查设置中的活动筛选条件。"
+  },
+  "tipCategorySelection": {
+    "message": "“游戏”页面决定挂机哪些游戏、哪些优先，以及哪些永不挂机。"
+  },
+  "tipWatchlist": {
+    "message": "在平台设置中调整观看来源优先级，选择何时观看观看列表中的频道。"
+  },
+  "tipTablessMode": {
+    "message": "无标签页模式占用更少资源，必要时会改用静音标签页。"
+  },
+  "tipCli": {
+    "message": "不想使用扩展？Lurkloot 也提供基于 Docker 的 CLI。"
+  },
+  "tipCliAction": {
+    "message": "阅读 CLI 指南"
+  },
+  "tipFeedback": {
+    "message": "发现错误或有建议？"
+  },
+  "tipFeedbackAction": {
+    "message": "提交 GitHub issue"
+  },
+  "tipExcludedCampaigns": {
+    "message": "误排除了某个活动？它在队列的“已跳过”里，有按钮可以放回。"
+  },
+  "tipTranslations": {
+    "message": "翻译由 AI 自动维护。欢迎在 GitHub 上帮助改进。"
+  },
+  "tipTranslationsAction": {
+    "message": "阅读翻译指南"
+  },
+  "tourWelcomeTitle": {
+    "message": "欢迎使用 Lurkloot"
+  },
+  "tourWelcomeBody": {
+    "message": "Lurkloot 会在后台为你挂机获取 Twitch 和 Kick 掉宝。想快速了解它的工作方式吗？提示：使用方向键可以浏览导览。"
+  },
+  "tourWelcomeReturningTitle": {
+    "message": "Lurkloot 新功能：快速导览"
+  },
+  "tourWelcomeReturningBody": {
+    "message": "一分钟内了解有哪些新内容，以及你可能错过的更新。提示：使用方向键可以浏览导览。"
+  },
+  "tourStart": {
+    "message": "带我看看"
+  },
+  "tourSkip": {
+    "message": "跳过"
+  },
+  "tourNext": {
+    "message": "下一步"
+  },
+  "tourBack": {
+    "message": "上一步"
+  },
+  "tourProgress": {
+    "message": "$1 / $2"
+  },
+  "tourStatusStripTitle": {
+    "message": "始终可见"
+  },
+  "tourStatusStripBody": {
+    "message": "此栏显示当前正在挂机的内容及所在频道。开关用于开始或停止该平台的挂机。"
+  },
+  "tourPlatformTitle": {
+    "message": "Twitch 和 Kick"
+  },
+  "tourPlatformBody": {
+    "message": "在这里切换平台。每个平台都有自己的队列、游戏和观看列表。"
+  },
+  "tourQueueOrderTitle": {
+    "message": "队列的排序方式"
+  },
+  "tourQueueOrderBody": {
+    "message": "先是已置顶的活动，然后是收藏的游戏，其余活动按你在“然后按”下选择的顺序排列。点击某个活动可展开查看其奖励和进度，或将其置顶或排除。"
+  },
+  "tourRewardFilterTitle": {
+    "message": "选择要挂机的内容"
+  },
+  "tourRewardFilterBody": {
+    "message": "打开“要挂机的奖励”，可选择置顶活动、收藏的游戏和其他活动各自挂机的奖励类型，以及如何处理未关联账号的活动。"
+  },
+  "tourCompletedTitle": {
+    "message": "已完成与已过期"
+  },
+  "tourCompletedBody": {
+    "message": "已完成的活动所有奖励都已领取。已过期的活动则在完成前就已结束。"
+  },
+  "tourGamesTitle": {
+    "message": "选择游戏"
+  },
+  "tourGamesBody": {
+    "message": "选择“所有分类”会挂机你屏蔽之外的所有游戏，选择“仅所选分类”则只挂机你勾选的游戏。收藏某个游戏可将其活动排在最前，屏蔽则让它永远不会被挂机。"
+  },
+  "tourWatchlistTitle": {
+    "message": "观看列表"
+  },
+  "tourWatchlistBody": {
+    "message": "没有可挂机的掉宝时，Lurkloot 会观看这些频道，让你在 Twitch 上继续赚取频道点数，在 Kick 上继续获得每日奖励和观看连续天数。设置中的观看来源优先级决定何时观看它们。"
+  },
+  "tourExtensionsTitle": {
+    "message": "Twitch 扩展"
+  },
+  "tourExtensionsBody": {
+    "message": "一些游戏通过 Twitch 扩展发放奖励，例如 NoPixel 和 Fortnite。开启每一项，即可也挂机获取这些奖励。"
+  },
+  "tourKickProgressTitle": {
+    "message": "你的 Kick 等级"
+  },
+  "tourKickProgressBody": {
+    "message": "在 Kick 上，这个标签会显示你的观众等级、距离下一级的进度以及每日观看连续天数。"
+  },
+  "tourKickChallengesTitle": {
+    "message": "每日挑战"
+  },
+  "tourKickChallengesBody": {
+    "message": "Lurkloot 可以替你领取 Kick 每日挑战的奖励。可在此开启或关闭。"
+  },
+  "tourActivityTitle": {
+    "message": "Lurkloot 做了什么"
+  },
+  "tourActivityBody": {
+    "message": "活动会列出每次领取、频道切换和已完成的活动，让你了解离开期间发生了什么。"
+  },
+  "tourSettingsTitle": {
+    "message": "实用设置"
+  },
+  "tourSettingsBody": {
+    "message": "Lurkloot 高度可配置，并提供 17 种语言。使用搜索栏可以快速找到特定设置。这里还可以重置 Lurkloot，或导出和导入设置，以便在不同电脑和浏览器之间共享。"
+  },
+  "tourDoneTitle": {
+    "message": "准备就绪！开始挂这些掉宝吧！"
+  },
+  "tourDoneBody": {
+    "message": "请在此浏览器中通过 Twitch 或 Kick 官网登录。Lurkloot 从不索要你的凭据。然后开启你想挂机的平台（或两者都开）。"
+  },
+  "tourFinish": {
+    "message": "出发！"
+  },
+  "noCampaigns": {
+    "message": "尚未发现掉宝活动。"
+  },
+  "campaignSearchPlaceholder": {
+    "message": "搜索掉宝活动…"
+  },
+  "campaignSearchNoResults": {
+    "message": "未找到与“$1”匹配的掉宝活动。"
+  },
+  "closeSearch": {
+    "message": "关闭搜索"
+  },
+  "search": {
+    "message": "搜索"
+  },
+  "noActivity": {
+    "message": "尚无运行记录。点击刷新即可检查。"
+  },
+  "noDiagnostics": {
+    "message": "尚无诊断记录。扩展运行时会自动记录。"
+  },
+  "searchDiagnostics": {
+    "message": "搜索诊断信息"
+  },
+  "noDiagnosticsMatch": {
+    "message": "没有与“$1”匹配的诊断信息。"
+  },
+  "platformActivity": {
+    "message": "$1 运行记录"
+  },
+  "platformDiagnostics": {
+    "message": "$1 诊断信息"
+  },
+  "lastCheck": {
+    "message": "上次检查：$1"
+  },
+  "noChecksYet": {
+    "message": "尚未检查"
+  },
+  "debug": {
+    "message": "调试"
+  },
+  "info": {
+    "message": "信息"
+  },
+  "warn": {
+    "message": "警告"
+  },
+  "error": {
+    "message": "错误"
+  },
+  "notLinked": {
+    "message": "未关联"
+  },
+  "subscriptionCampaigns": {
+    "message": "订阅活动"
+  },
+  "subscriptionRequired": {
+    "message": "需要订阅"
+  },
+  "subscriptionRewards": {
+    "message": "订阅奖励"
+  },
+  "qualifyingSubscriptionsRequired": {
+    "message": "需要 $1 个符合条件的订阅"
+  },
+  "subscriptionProgressUnknown": {
+    "message": "无法获取进度"
+  },
+  "rewardBadge": {
+    "message": "徽章"
+  },
+  "rewardBadgeNamed": {
+    "message": "徽章：$1"
+  },
+  "rewardAlsoWatch": {
+    "message": "另需观看 $1"
+  },
+  "rewardClaimable": {
+    "message": "可领取"
+  },
+  "notEarnableByWatching": {
+    "message": "无法通过观看获得"
+  },
+  "subscribedRefresh": {
+    "message": "我已订阅——刷新状态"
+  },
+  "subscriptionMarkSubscribed": {
+    "message": "标记为已订阅"
+  },
+  "subscriptionMarkedSubscribed": {
+    "message": "已标记为已订阅"
+  },
+  "subscriptionMarkUndo": {
+    "message": "撤销"
+  },
+  "waitingForSubscription": {
+    "message": "正在等待符合条件的订阅"
+  },
+  "actionRequired": {
+    "message": "需要操作"
+  },
+  "earned": {
+    "message": "已获得"
+  },
+  "linkAccount": {
+    "message": "关联账号"
+  },
+  "externalGameAccountRequired": {
+    "message": "需要外部游戏账号"
+  },
+  "linkExternalGameAccount": {
+    "message": "关联外部游戏账号"
+  },
+  "viewDropPage": {
+    "message": "查看掉宝页面"
+  },
+  "campaignDropDetails": {
+    "message": "掉宝详情"
+  },
+  "campaignCategoryDrops": {
+    "message": "分类掉宝"
+  },
+  "upcoming": {
+    "message": "即将开始"
+  },
+  "expired": {
+    "message": "已过期"
+  },
+  "excluded": {
+    "message": "已排除"
+  },
+  "finished": {
+    "message": "已完成"
+  },
+  "completedCampaigns": {
+    "message": "已完成"
+  },
+  "upcomingPill": {
+    "message": "即将开始"
+  },
+  "expiredPill": {
+    "message": "已过期"
+  },
+  "complete": {
+    "message": "完成"
+  },
+  "startsIn": {
+    "message": "$1 后开始"
+  },
+  "endsIn": {
+    "message": "$1 后结束"
+  },
+  "watchToGo": {
+    "message": "还需看 $1"
+  },
+  "left": {
+    "message": "剩余"
+  },
+  "campaignFactWatchTime": {
+    "message": "观看时长"
+  },
+  "watchTimeLeftValue": {
+    "message": "剩余 $1"
+  },
+  "watchTimeNeeded": {
+    "message": "需要 $1"
+  },
+  "watchTimeOfTotal": {
+    "message": "共 $1"
+  },
+  "done": {
+    "message": "完成"
+  },
+  "rewards": {
+    "message": "奖励"
+  },
+  "allChannels": {
+    "message": "所有频道"
+  },
+  "includeInFarming": {
+    "message": "加入挂机"
+  },
+  "excludeFromFarming": {
+    "message": "从挂机中排除"
+  },
+  "noWatchlist": {
+    "message": "观看列表中尚未添加频道。"
+  },
+  "channelPlaceholder": {
+    "message": "频道"
+  },
+  "add": {
+    "message": "添加"
+  },
+  "addChannel": {
+    "message": "添加频道"
+  },
+  "watchlistChannel": {
+    "message": "离线"
+  },
+  "live": {
+    "message": "直播"
+  },
+  "viewerCount": {
+    "message": "$1 名观众"
+  },
+  "settingsGeneralTitle": {
+    "message": "常规设置"
+  },
+  "settingsGeneralDescription": {
+    "message": "语言、启动和弹窗行为。"
+  },
+  "settingsGroupAppearance": {
+    "message": "外观和行为"
+  },
+  "pauseManualTitle": {
+    "message": "手动观看时暂停挂机"
+  },
+  "pauseManualDescription": {
+    "message": "当你亲自观看直播时暂停挂机。"
+  },
+  "autoStartTitle": {
+    "message": "启动时自动挂机"
+  },
+  "autoStartDescription": {
+    "message": "扩展加载后立即开始挂机。"
+  },
+  "notificationsTitle": {
+    "message": "通知"
+  },
+  "notificationsDescription": {
+    "message": "奖励可领取或掉宝活动结束时提醒你。"
+  },
+  "settingsGroupNotifications": {
+    "message": "通知"
+  },
+  "rewardEarnedTitle": {
+    "message": "已获得奖励"
+  },
+  "rewardEarnedDescription": {
+    "message": "掉宝奖励可领取时通知你。"
+  },
+  "noDropsLeftTitle": {
+    "message": "没有剩余掉宝"
+  },
+  "noDropsLeftDescription": {
+    "message": "所有进行中的掉宝活动都已无奖励可挂机时通知你。"
+  },
+  "dropsSettingsTitle": {
+    "message": "掉宝"
+  },
+  "dropsSettingsDescription": {
+    "message": "领取、参与资格、优先级和掉宝活动显示设置。"
+  },
+  "settingsGroupDrops": {
+    "message": "掉宝"
+  },
+  "autoClaimTitle": {
+    "message": "自动领取掉宝"
+  },
+  "autoClaimDescription": {
+    "message": "掉宝奖励可领取时自动领取。"
+  },
+  "campaignPriorityTitle": {
+    "message": "掉宝活动优先级"
+  },
+  "campaignPriorityDescription": {
+    "message": "决定队列中未置顶、也不属于收藏游戏的活动如何排序。你也可以在队列的“然后按”分隔处更改。"
+  },
+  "endingSoonest": {
+    "message": "即将结束的优先"
+  },
+  "lowAvailabilityFirst": {
+    "message": "可用频道较少的优先"
+  },
+  "watchlistSettingsTitle": {
+    "message": "观看列表"
+  },
+  "watchlistSettingsDescription": {
+    "message": "没有符合条件的掉宝时使用的备用频道。"
+  },
+  "preferKnownChannelsTitle": {
+    "message": "优先选择已关注和观看列表中的频道"
+  },
+  "preferKnownChannelsDescription": {
+    "message": "当某个掉宝可在多个频道获取时，优先选择你已关注或已加入观看列表的频道，而非陌生频道。"
+  },
+  "platformSettingsTitle": {
+    "message": "平台设置"
+  },
+  "farmingTabsTitle": {
+    "message": "挂机标签页"
+  },
+  "farmingTabsDescription": {
+    "message": "视频标签页挂机相关设置。启用无标签页低资源模式时，标签页专用设置将不可用。"
+  },
+  "settingsGroupFarmingTabs": {
+    "message": "挂机标签页"
+  },
+  "tablessTitle": {
+    "message": "无标签页低资源模式"
+  },
+  "tablessDescription": {
+    "message": "无需打开视频标签页，而是通过轻量级观看信号挂机。Twitch 使用观看心跳，Kick 使用观看连接；若无法继续累积掉宝进度，会自动改用标签页。"
+  },
+  "tablessFallbackFailureLimitTitle": {
+    "message": "改用标签页的失败次数"
+  },
+  "tablessFallbackFailureLimitDescription": {
+    "message": "无标签页观看信号连续失败达到该次数后，打开视频标签页。"
+  },
+  "tablessFallbackFailureLimitDisabledReason": {
+    "message": "启用无标签页低资源模式以更改此设置。"
+  },
+  "failuresSuffix": {
+    "message": "次失败"
+  },
+  "kickPageContextRecoverySuccessesTitle": {
+    "message": "Kick 后备页面恢复"
+  },
+  "kickPageContextRecoverySuccessesDescription": {
+    "message": "在达到此成功刷新周期数后，关闭扩展打开的 Kick 后备页面。"
+  },
+  "kickPageContextRecoverySuccessesDisabledReason": {
+    "message": "启用 Kick 后可更改此设置。"
+  },
+  "cyclesSuffix": {
+    "message": "个周期"
+  },
+  "autoCloseTabsTitle": {
+    "message": "自动关闭挂机标签页"
+  },
+  "autoCloseTabsDescription": {
+    "message": "扩展进入空闲状态时（没有掉宝可挂机或没有主播可观看），自动关闭挂机标签页。"
+  },
+  "muteTabsTitle": {
+    "message": "将挂机标签页静音"
+  },
+  "muteTabsDescription": {
+    "message": "挂机时，掉宝标签页和观看列表标签页始终保持静音。"
+  },
+  "keepVideosUnmutedTitle": {
+    "message": "保持挂机播放器不静音"
+  },
+  "keepVideosUnmutedDescription": {
+    "message": "浏览器标签页静音时，保持页面内的视频播放器不静音。"
+  },
+  "tablessDisabledReason": {
+    "message": "启用无标签页低资源模式时不可用。"
+  },
+  "adFocusTitle": {
+    "message": "广告期间切换到挂机标签页"
+  },
+  "adFocusDescription": {
+    "message": "后台标签页中的广告倒计时可能停止。广告播放时，Lurkloot 会短暂切换到挂机标签页，让倒计时继续，随后返回你之前的标签页。"
+  },
+  "off": {
+    "message": "关闭"
+  },
+  "tabOnly": {
+    "message": "仅标签页"
+  },
+  "tabAndWindow": {
+    "message": "标签页 + 窗口"
+  },
+  "advancedTitle": {
+    "message": "高级"
+  },
+  "advancedDescription": {
+    "message": "只有在了解其作用时才更改这些设置——它们控制底层调度和日志行为。"
+  },
+  "settingsGroupAdvanced": {
+    "message": "高级"
+  },
+  "settingsGroupPlatformAdvanced": {
+    "message": "高级与兼容性"
+  },
+  "twitchSectionDescription": {
+    "message": "观看来源优先级、频道点数、分类、排除的频道及 Twitch 兼容性。"
+  },
+  "kickSectionDescription": {
+    "message": "观看来源优先级、每日挑战、分类、排除的频道及 Kick 兼容性。"
+  },
+  "twitchAdvancedDescription": {
+    "message": "活动可用性，以及 Lurkloot 使用的心跳和库存传输方式。仅在 Twitch 无法正常工作时才更改。"
+  },
+  "kickAdvancedDescription": {
+    "message": "Lurkloot 打开 Kick 领取链接的方式，以及其背后的行为配置。仅在 Kick 无法正常工作时才更改。"
+  },
+  "schedulerIntervalTitle": {
+    "message": "定时检查间隔"
+  },
+  "schedulerIntervalDescription": {
+    "message": "掉宝活动和主播状态的刷新频率。"
+  },
+  "postClaimHandoffTitle": {
+    "message": "领取后快速检查"
+  },
+  "postClaimHandoffDescription": {
+    "message": "领取掉宝后，在短时间内按设定间隔检查该活动的下一个奖励，无需等待下次常规定时检查。仅适用于 Twitch。"
+  },
+  "postClaimHandoffIntervalTitle": {
+    "message": "后续奖励检查间隔"
+  },
+  "postClaimHandoffIntervalDescription": {
+    "message": "两次检查下一个奖励之间的等待时间。"
+  },
+  "postClaimHandoffMaxTitle": {
+    "message": "后续奖励检查时限"
+  },
+  "postClaimHandoffMaxDescription": {
+    "message": "超过该时限后，停止额外检查并恢复常规定时检查。"
+  },
+  "secondsSuffix": {
+    "message": "秒"
+  },
+  "deadlineSafetyMarginTitle": {
+    "message": "额外预留时间"
+  },
+  "deadlineSafetyMarginDescription": {
+    "message": "判断是否来得及完成奖励时，在所需观看时长之外额外预留的分钟数。"
+  },
+  "deadlineSafetyMarginDisabledReason": {
+    "message": "启用“跳过无法按时完成的奖励”后才能更改预留时间。"
+  },
+  "skipUnfinishableRewardsTitle": {
+    "message": "跳过无法按时完成的奖励"
+  },
+  "skipUnfinishableRewardsDescription": {
+    "message": "如果剩余观看时长超过截止前的可用时间，则不挂机获取该奖励。"
+  },
+  "minutesSuffix": {
+    "message": "分钟"
+  },
+  "insufficientTimeRemaining": {
+    "message": "剩余时间不足"
+  },
+  "campaignRejectionExcluded": {
+    "message": "此掉宝活动已从挂机中排除。"
+  },
+  "campaignRejectionUpcoming": {
+    "message": "此掉宝活动尚未开始。"
+  },
+  "campaignRejectionExpired": {
+    "message": "此掉宝活动已结束。"
+  },
+  "campaignRejectionCompleted": {
+    "message": "此活动的所有奖励均已完成。"
+  },
+  "campaignRejectionUnlinkedDisabled": {
+    "message": "未关联账号的活动已设为跳过。"
+  },
+  "campaignRejectionTwitchLinkRequired": {
+    "message": "此 Twitch 掉宝活动要求关联账号。"
+  },
+  "campaignRejectionCategoryFiltered": {
+    "message": "此掉宝活动不属于所选分类。"
+  },
+  "campaignRejectionCategoryBlocked": {
+    "message": "此游戏已被屏蔽，其掉宝活动不会被挂机。"
+  },
+  "campaignRejectionNotPinned": {
+    "message": "其所在队列分组不挂机任何奖励类型。置顶后即可挂机。"
+  },
+  "campaignRejectionGroupOff": {
+    "message": "其所在队列分组不挂机任何奖励类型。"
+  },
+  "campaignRejectionRewardKind": {
+    "message": "这里没有符合你奖励类型（$1）的内容。"
+  },
+  "campaignRejectionSubscriptionSkipped": {
+    "message": "其奖励需要订阅，而你设置了跳过这些奖励。"
+  },
+  "campaignRejectionSubscriptionOnly": {
+    "message": "它没有订阅奖励，而你只挂机这些奖励。"
+  },
+  "campaignRejectionRewardTypesObtained": {
+    "message": "其属于你挂机类型的奖励已获得。"
+  },
+  "campaignRejectionNoRewards": {
+    "message": "此掉宝活动没有可挂机获取的奖励。"
+  },
+  "campaignRejectionNoUnclaimedRewards": {
+    "message": "此掉宝活动没有尚未领取的奖励。"
+  },
+  "campaignRejectionPrerequisites": {
+    "message": "获取 $1 前，需要先完成前置奖励或满足其他条件。"
+  },
+  "campaignRejectionRewardNotStarted": {
+    "message": "$1 尚不可获取。"
+  },
+  "campaignRejectionRewardWindowEnded": {
+    "message": "$1 已无法获取。"
+  },
+  "campaignRejectionInsufficientTime": {
+    "message": "$1 无法在截止时间前完成。"
+  },
+  "campaignRejectionSubscriptionRequired": {
+    "message": "$1 需要符合条件的订阅。"
+  },
+  "campaignRejectionActionRequired": {
+    "message": "$1 需要执行观看以外的操作。"
+  },
+  "campaignRejectionThen": {
+    "message": "之后：$1"
+  },
+  "campaignRejectionNoFarmableReward": {
+    "message": "此掉宝活动目前没有可挂机获取的奖励。"
+  },
+  "automationSectionTitle": {
+    "message": "自动挂机"
+  },
+  "farmOnPlatform": {
+    "message": "在 $1 上挂机获取掉宝，并观看观看列表中的频道。"
+  },
+  "enabled": {
+    "message": "已启用"
+  },
+  "watchlistEditHint": {
+    "message": "选择 $1 后，可在“观看列表”标签页中编辑。"
+  },
+  "autoClaimChannelPointsTitle": {
+    "message": "自动领取频道点数"
+  },
+  "autoClaimChannelPointsDescription": {
+    "message": "在该平台挂机时自动领取频道点数奖励。"
+  },
+  "channelPointsPushClaimTitle": {
+    "message": "从实时事件领取频道点数"
+  },
+  "channelPointsPushClaimDescription": {
+    "message": "一旦 Twitch 提供奖励即领取。关闭后每分钟只检查一次。"
+  },
+  "alwaysEnterChatTitle": {
+    "message": "始终进入频道聊天室"
+  },
+  "alwaysEnterChatDescription": {
+    "message": "加入每个正在观看的频道的聊天室。主播和管理员可以在聊天室观众列表中看到你。不会发送任何消息。"
+  },
+  "chatPresenceJoined": {
+    "message": "在聊天室中"
+  },
+  "chatPresenceJoining": {
+    "message": "正在加入聊天室…"
+  },
+  "chatPresenceUnavailable": {
+    "message": "聊天室不可用"
+  },
+  "chatPresenceBlockedAuth": {
+    "message": "聊天室不可用：请重新登录 Twitch"
+  },
+  "strictCampaignAvailabilityTitle": {
+    "message": "严格限制掉宝活动频道"
+  },
+  "strictCampaignAvailabilityDescription": {
+    "message": "只在 Twitch 为该掉宝活动列出的频道中挂机。Twitch 经常漏列实际可挂机的活动，启用后可能因此错过掉宝。"
+  },
+  "watchStreakBudgetTitle": {
+    "message": "观看连续记录时长上限"
+  },
+  "watchStreakBudgetDescription": {
+    "message": "如果 Twitch 未确认连续记录，每行连续记录观看的时长上限，超时后 LurkLoot 将继续下一项。"
+  },
+  "watchStreakRetryCooldownTitle": {
+    "message": "观看连续记录重试延迟"
+  },
+  "watchStreakRetryCooldownDescription": {
+    "message": "视频无法播放后，每行连续记录再次尝试前的等待时长。"
+  },
+  "watchStreakMaxRoundsTitle": {
+    "message": "观看连续记录尝试次数"
+  },
+  "watchStreakMaxRoundsDescription": {
+    "message": "视频无法播放时，每行连续记录的尝试次数，超过后显示为“无法观看”。"
+  },
+  "roundsSuffix": {
+    "message": "次"
+  },
+  "autoClaimChallengesTitle": {
+    "message": "自动领取每日挑战"
+  },
+  "autoClaimChallengesDescription": {
+    "message": "达到观看时长目标后自动领取 Kick 每日挑战奖励。"
+  },
+  "settingsGroupExcludedChannels": {
+    "message": "排除的频道"
+  },
+  "excludedChannelsTitle": {
+    "message": "排除的掉宝频道"
+  },
+  "excludedChannelsDescription": {
+    "message": "挂机获取掉宝时会跳过这些主播。"
+  },
+  "excludedChannelsEmpty": {
+    "message": "没有排除的掉宝频道。"
+  },
+  "settingsGroupCategories": {
+    "message": "分类"
+  },
+  "categoryModeTitle": {
+    "message": "分类筛选"
+  },
+  "categoryModeDescription": {
+    "message": "挂机 $1 的所有分类、仅包含所选分类，或排除所选分类。"
+  },
+  "categoryModeAll": {
+    "message": "所有分类"
+  },
+  "categoryModeInclude": {
+    "message": "仅所选分类"
+  },
+  "includeCategoriesInstruction": {
+    "message": "在 $1 上只挂机这些分类。"
+  },
+  "categoriesToFarm": {
+    "message": "要挂机的分类"
+  },
+  "noCategoriesSelected": {
+    "message": "未选择分类：不会在 $1 上挂机获取掉宝。请在下方添加分类。"
+  },
+  "hasActiveDrops": {
+    "message": "有进行中的掉宝"
+  },
+  "otherCategories": {
+    "message": "其他分类"
+  },
+  "searchCategories": {
+    "message": "搜索 $1 分类"
+  },
+  "searching": {
+    "message": "正在搜索…"
+  },
+  "noCategoriesFound": {
+    "message": "未找到分类。"
+  },
+  "alreadyAdded": {
+    "message": "已添加。"
+  },
+  "activityLogLevelsTitle": {
+    "message": "运行记录级别"
+  },
+  "activityLogLevelsDescription": {
+    "message": "选择运行记录中保存哪些级别；错误记录始终保留。"
+  },
+  "rewardFilterTitle": {
+    "message": "要挂机的奖励"
+  },
+  "rewardFilterTitleCustomized": {
+    "message": "要挂机的奖励（已自定义）"
+  },
+  "rewardGridTickAll": {
+    "message": "全选 $1"
+  },
+  "rewardGridUntickAll": {
+    "message": "全不选 $1"
+  },
+  "rewardFilterDescription": {
+    "message": "Lurkloot 在 $1 上挂机的奖励。队列中的筛选菜单会更改同一设置。"
+  },
+  "rewardKindsTitle": {
+    "message": "奖励类型"
+  },
+  "rewardKindsDescription": {
+    "message": "奖励的任一部分符合时即会挂机。"
+  },
+  "rewardKindsGroupsDescription": {
+    "message": "选择队列各部分要挂机的奖励类型。"
+  },
+  "rewardGroupPinned": {
+    "message": "已置顶的活动"
+  },
+  "rewardGroupFavourite": {
+    "message": "收藏的游戏"
+  },
+  "rewardGroupOther": {
+    "message": "其他活动"
+  },
+  "rewardKindForGroup": {
+    "message": "$2的$1"
+  },
+  "rewardKindItem": {
+    "message": "游戏内物品"
+  },
+  "rewardKindBadge": {
+    "message": "徽章"
+  },
+  "rewardKindEmote": {
+    "message": "表情"
+  },
+  "subscriptionRewardsTitle": {
+    "message": "订阅奖励"
+  },
+  "subscriptionRewardsDescription": {
+    "message": "需要频道订阅的奖励。"
+  },
+  "subscriptionModeInclude": {
+    "message": "包含"
+  },
+  "subscriptionModeSkip": {
+    "message": "跳过"
+  },
+  "subscriptionModeOnly": {
+    "message": "仅限"
+  },
+  "subscriptionModeIncludeHint": {
+    "message": "订阅奖励与其他奖励一同挂机。"
+  },
+  "subscriptionModeSkipHint": {
+    "message": "需要订阅的奖励不会挂机。"
+  },
+  "subscriptionModeOnlyHint": {
+    "message": "仅挂机需要订阅的奖励。"
+  },
+  "unlinkedCampaignsTitle": {
+    "message": "未关联账号的活动"
+  },
+  "unlinkedCampaignsDescription": {
+    "message": "选择挂机、跳过或最后挂机需要关联游戏账号的活动。平台要求仍可能需要先关联账号才能领取奖励。"
+  },
+  "unlinkedModeInclude": {
+    "message": "包含"
+  },
+  "unlinkedModeSkip": {
+    "message": "跳过"
+  },
+  "unlinkedModeLast": {
+    "message": "最后挂机"
+  },
+  "unlinkedModeIncludeHint": {
+    "message": "与其他活动一同挂机。关联账号后即可领取奖励。"
+  },
+  "unlinkedModeSkipHint": {
+    "message": "即使置顶也不会挂机。"
+  },
+  "unlinkedModeLastHint": {
+    "message": "仅在没有已关联活动可挂机时才挂机。置顶活动和收藏的游戏保持原有顺序。"
+  },
+  "queueGroupUnlinked": {
+    "message": "未关联 · 最后挂机"
+  },
+  "rankReasonUnlinked": {
+    "message": "未关联账号"
+  },
+  "queueFixFarmLast": {
+    "message": "最后挂机"
+  },
+  "rewardFilterReset": {
+    "message": "重置为所有奖励"
+  },
+  "forgetExcludedTitle": {
+    "message": "恢复已排除的活动"
+  },
+  "forgetExcludedDescription": {
+    "message": "取消所有掉宝活动的排除状态，允许它们重新参与挂机。"
+  },
+  "forget": {
+    "message": "恢复"
+  },
+  "unknownGame": {
+    "message": "未知游戏"
+  },
+  "noCategory": {
+    "message": "无分类"
+  },
+  "dropsCampaign": {
+    "message": "掉宝活动"
+  },
+  "later": {
+    "message": "稍后"
+  },
+  "ended": {
+    "message": "已结束"
+  },
+  "notificationRewardClaimed": {
+    "message": "已领取奖励"
+  },
+  "notificationRewardEarned": {
+    "message": "已获得奖励"
+  },
+  "notificationNoDropsLeft": {
+    "message": "没有剩余掉宝"
+  },
+  "notificationRewardFromCampaign": {
+    "message": "$1 来自 $2"
+  },
+  "notificationChallengeClaimed": {
+    "message": "已领取挑战奖励"
+  },
+  "notificationChallengeReward": {
+    "message": "你从 $2 挑战中赢得了一张 $1 卡片。"
+  },
+  "notificationNoDropsLeftMessage": {
+    "message": "$1 没有符合条件的掉宝可供挂机。"
+  },
+  "screenshotHeroEyebrow": {
+    "message": "Twitch + Kick"
+  },
+  "screenshotHeroHeadline": {
+    "message": "一边做别的，一边挂机拿掉宝。"
+  },
+  "screenshotHeroSubcopy": {
+    "message": "使用你自己的登录会话自动领取，无需提供密码。"
+  },
+  "screenshotExtrasEyebrow": {
+    "message": "不只掉宝活动"
+  },
+  "screenshotExtrasHeadline": {
+    "message": "不只是掉宝。"
+  },
+  "screenshotExtrasSubcopy": {
+    "message": "频道点数、Kick 每日挑战和两分钟掉落也会自动领取。没有掉宝可挂机时，自动观看观看列表中的频道。"
+  },
+  "screenshotExtrasPointsName": {
+    "message": "频道点数"
+  },
+  "screenshotExtrasPointsMeta": {
+    "message": "Twitch · 也会帮你领取"
+  },
+  "screenshotExtrasChallengesName": {
+    "message": "每日挑战"
+  },
+  "screenshotExtrasChallengesMeta": {
+    "message": "Kick · 也会帮你领取"
+  },
+  "screenshotExtrasWatchlistName": {
+    "message": "观看列表"
+  },
+  "screenshotExtrasWatchlistMeta": {
+    "message": "掉宝活动间隙，自动观看选定的主播"
+  },
+  "screenshotExtrasFlashName": {
+    "message": "两分钟掉落"
+  },
+  "screenshotExtrasFlashMeta": {
+    "message": "Kick · 一出现就跟上"
+  },
+  "screenshotEasyEyebrow": {
+    "message": "上手很简单"
+  },
+  "screenshotEasyHeadline": {
+    "message": "就这么简单。"
+  },
+  "screenshotEasyInstallTitle": {
+    "message": "安装"
+  },
+  "screenshotEasyInstallSub": {
+    "message": "从 Chrome 应用商店安装，无需注册 Lurkloot 账号。"
+  },
+  "screenshotEasyPinTitle": {
+    "message": "固定图标"
+  },
+  "screenshotEasyPinSub": {
+    "message": "弹窗一键打开。"
+  },
+  "screenshotEasyEnableTitle": {
+    "message": "开启平台"
+  },
+  "screenshotEasyEnableSub": {
+    "message": "Twitch、Kick，或两个都开。"
+  },
+  "screenshotEasyProfitTitle": {
+    "message": "开始挂机"
+  },
+  "screenshotEasyProfitSub": {
+    "message": "它负责挂机，你去做别的。"
+  },
+  "screenshotSettingsEyebrow": {
+    "message": "你的规则"
+  },
+  "screenshotSettingsHeadline": {
+    "message": "按你的方式挂机。"
+  },
+  "screenshotSettingsSubcopy": {
+    "message": "优先级、游戏、无标签页模式、自动领取——各平台分别设置。"
+  },
+  "screenshotUpdatedEyebrow": {
+    "message": "开源"
+  },
+  "screenshotUpdatedHeadline": {
+    "message": "功能丰富，持续更新。"
+  },
+  "screenshotUpdatedSubcopy": {
+    "message": "持续跟进 Twitch 和 Kick 的变化，欢迎提出建议和参与改进。"
+  },
+  "screenshotUpdatedBrowsersTitle": {
+    "message": "基于 Chromium 的浏览器"
+  },
+  "screenshotUpdatedBrowsersSub": {
+    "message": "Chrome Web Store 上架。同一扩展。"
+  },
+  "screenshotUpdatedHeadlessTitle": {
+    "message": "CLI"
+  },
+  "screenshotUpdatedHeadlessSub": {
+    "message": "无界面。同一引擎。"
+  },
+  "screenshotUpdatedDockerTitle": {
+    "message": "Docker"
+  },
+  "screenshotUpdatedDockerSub": {
+    "message": "同一引擎。在容器中运行。"
+  },
+  "screenshotUpdatedLicense": {
+    "message": "Apache-2.0"
+  },
+  "autoClaimReady": {
+    "message": "自动领取就绪"
+  },
+  "attributionLinks": {
+    "message": "署名链接"
+  },
+  "githubAttribution": {
+    "message": "GitHub 上的 Lurkloot"
+  },
+  "githubAttributionShort": {
+    "message": "GitHub"
+  },
+  "chromeWebStoreAttribution": {
+    "message": "Chrome 应用商店中的 Lurkloot"
+  },
+  "chromeWebStoreAttributionShort": {
+    "message": "Chrome"
+  },
+  "siteAttribution": {
+    "message": "Lurkloot 网站"
+  },
+  "siteAttributionShort": {
+    "message": "网站"
+  },
+  "updateNoticeTitle": {
+    "message": "Lurkloot 已更新至 $1"
+  },
+  "updateNoticeBody": {
+    "message": "查看新增内容和改动。"
+  },
+  "updateNoticeAction": {
+    "message": "查看改动"
+  },
+  "updateNoticeDismiss": {
+    "message": "关闭更新通知"
+  },
+  "rateNudgeTitle": {
+    "message": "喜欢 Lurkloot 吗？"
+  },
+  "rateNudgeBody": {
+    "message": "在 Chrome 应用商店留下简短评价会很有帮助。"
+  },
+  "rateNudgeBodyFirefox": {
+    "message": "在 Firefox 附加组件商店留下简短评价会很有帮助。"
+  },
+  "rateNudgeAction": {
+    "message": "去评价"
+  },
+  "rateNudgeDismiss": {
+    "message": "暂不"
+  },
+  "githubStarNudgeTitle": {
+    "message": "Lurkloot 是开源的"
+  },
+  "githubStarNudgeBody": {
+    "message": "如果它对你有帮助，在 GitHub 上点一颗星能让更多人发现它。欢迎贡献，尤其是新功能和翻译。"
+  },
+  "githubStarNudgeAction": {
+    "message": "在 GitHub 上加星"
+  },
+  "removeItem": {
+    "message": "移除 $1"
+  },
+  "cliExportTitle": {
+    "message": "无界面 CLI"
+  },
+  "cliExportDescription": {
+    "message": "使用 Lurkloot CLI 在服务器或 Docker 中挂机获取掉宝，并复用此浏览器的登录会话。"
+  },
+  "cliExportHint": {
+    "message": "导出你的 Twitch 和 Kick 会话令牌，供 CLI 的“login --import”命令使用。请妥善保管文件——任何获得文件的人都能使用你的登录会话。"
+  },
+  "cliExportConfirm": {
+    "message": "这会将你的 Twitch 和 Kick 会话令牌下载为一个文件。任何拥有该文件的人都能在这些网站上以你的身份操作。是否继续？"
+  },
+  "cliExportCancel": {
+    "message": "取消"
+  },
+  "cliExportConfirmButton": {
+    "message": "确认导出"
+  },
+  "cliExportButton": {
+    "message": "导出登录凭据"
+  },
+  "settingsExportTitle": {
+    "message": "导入/导出设置"
+  },
+  "settingsExportHint": {
+    "message": "将设置保存到文件，或导入到其他浏览器。文件中绝不会包含你的 Twitch 或 Kick 登录信息。"
+  },
+  "settingsExportButton": {
+    "message": "导出设置"
+  },
+  "settingsImportButton": {
+    "message": "导入设置"
+  },
+  "settingsImportConfirm": {
+    "message": "这会用所选文件中的设置替换你当前的设置。是否继续？"
+  },
+  "settingsImportCancel": {
+    "message": "取消"
+  },
+  "settingsImportConfirmButton": {
+    "message": "选择文件并导入"
+  },
+  "settingsImportFailed": {
+    "message": "该文件不是有效的 Lurkloot 设置导出文件。"
+  },
+  "settingsExportFailed": {
+    "message": "Lurkloot 无法导出你的设置。请重试。"
+  },
+  "factoryResetTitle": {
+    "message": "重置 Lurkloot"
+  },
+  "factoryResetHint": {
+    "message": "清除所有 Lurkloot 设置、挂机进度和运行记录。你的 Twitch 和 Kick 账号仍会保持登录。"
+  },
+  "factoryResetButton": {
+    "message": "重置 Lurkloot"
+  },
+  "factoryResetConfirm": {
+    "message": "此操作会停止挂机、关闭 Lurkloot 打开的标签页，并永久清除所有 Lurkloot 数据。Twitch 和 Kick 仍会保持登录。"
+  },
+  "factoryResetCancel": {
+    "message": "取消"
+  },
+  "factoryResetConfirmButton": {
+    "message": "全部重置"
+  },
+  "factoryResetProgress": {
+    "message": "正在重置…"
+  },
+  "factoryResetFailed": {
+    "message": "Lurkloot 未能完全重置，请重试。"
+  },
+  "factoryResetRetry": {
+    "message": "重新尝试重置"
+  },
+  "diagnosticLoggingTitle": {
+    "message": "包含诊断日志"
+  },
+  "diagnosticLoggingDescription": {
+    "message": "记录可帮助诊断问题的额外技术信息。常规运行记录始终保留。"
+  },
+  "activityFarmingStarted": {
+    "message": "已开始挂机，目标为 $2 中的 $1。"
+  },
+  "activityFarmingStopped": {
+    "message": "已停止挂机，目标为 $2 中的 $1：$3。"
+  },
+  "activityRewardClaimed": {
+    "message": "已领取 $2 中的 $1。"
+  },
+  "activityChallengeClaimed": {
+    "message": "已领取 $2 挑战的 $1 卡片"
+  },
+  "activityWatchStreakCredited": {
+    "message": "Twitch 已确认 $1 的观看连续记录"
+  },
+  "activityWatchStreakNotConfirmed": {
+    "message": "$1 的观看连续记录未及时确认，已跳过"
+  },
+  "activityWatchStreakPlaybackFailed": {
+    "message": "无法为 $1 观看连续记录：播放反复失败，已跳过"
+  },
+  "activityAuthHealthChanged": {
+    "message": "$1 的身份验证状态从 $2 变为 $3。"
+  },
+  "activityCriticalFailureDetected": {
+    "message": "$1 无法正常工作：$2。"
+  },
+  "activityCriticalFailureCleared": {
+    "message": "已忽略 $1 的严重故障，正在重试。"
+  },
+  "activitySessionCurrent": {
+    "message": "本次挂机"
+  },
+  "activitySessionLive": {
+    "message": "自 $1 起"
+  },
+  "activitySessionOutside": {
+    "message": "不在挂机期间"
+  },
+  "activitySessionEarlier": {
+    "message": "更早"
+  },
+  "activitySessionEmpty": {
+    "message": "尚未获得任何内容。奖励和点数会在获得后显示在这里。"
+  },
+  "activitySessionSummary": {
+    "message": "$1 点数 · $2 项奖励"
+  },
+  "activitySessionStarted": {
+    "message": "开始了一次挂机"
+  },
+  "activitySessionEnded": {
+    "message": "结束了本次挂机"
+  },
+  "activityTotalPoints": {
+    "message": "点数"
+  },
+  "activityTotalDrops": {
+    "message": "掉宝"
+  },
+  "activityTotalCards": {
+    "message": "卡片"
+  },
+  "activityTotalExtension": {
+    "message": "扩展"
+  },
+  "activitySectionRewards": {
+    "message": "奖励"
+  },
+  "activitySectionPoints": {
+    "message": "按频道统计点数"
+  },
+  "activitySectionStatus": {
+    "message": "状态（$1）"
+  },
+  "activityPointsEarned": {
+    "message": "在 $2 获得 +$1 点数"
+  },
+  "activityRewardObtained": {
+    "message": "已获得 $1"
+  },
+  "activityChannelId": {
+    "message": "频道 $1"
+  },
+  "pointsReasonWatch": {
+    "message": "观看"
+  },
+  "pointsReasonClaim": {
+    "message": "加成 ×$1"
+  },
+  "pointsReasonWatchStreak": {
+    "message": "连续观看"
+  },
+  "pointsReasonRaid": {
+    "message": "突袭"
+  },
+  "rewardCardTitle": {
+    "message": "$1 卡片"
+  },
+  "rewardPackTitle": {
+    "message": "已打开卡包 · $1 张卡片"
+  },
+  "rewardCaptureTitle": {
+    "message": "捕获"
+  },
+  "rewardGiveawayTitle": {
+    "message": "已参加抽奖"
+  },
+  "rewardGenericTitle": {
+    "message": "奖励"
+  },
+  "rewardConsolationMinutes": {
+    "message": "+$1 分钟观看时长"
+  },
+  "rewardEditionNormal": {
+    "message": "$1 普通"
+  },
+  "rewardEditionGold": {
+    "message": "$1 金色"
+  },
+  "rewardEditionLegendary": {
+    "message": "$1 传说"
+  },
+  "criticalFailureReasonNoProgress": {
+    "message": "反复出错且一直没有进度"
+  },
+  "criticalFailureReasonPageContextChurn": {
+    "message": "某个标签页反复重新打开"
+  },
+  "criticalFailureTitle": {
+    "message": "Lurkloot 已停止工作"
+  },
+  "criticalFailureBodyNoProgress": {
+    "message": "长时间反复出错，且掉宝进度没有变化。平台可能发生了变化，导致扩展无法继续挂机获取掉宝。"
+  },
+  "criticalFailureBodyTabChurn": {
+    "message": "某个标签页不断重新打开。Lurkloot 已停止重新打开它，以免影响你正常使用浏览器，并已暂停该平台的挂机。"
+  },
+  "criticalFailureCopyAndReport": {
+    "message": "复制日志并提交问题"
+  },
+  "criticalFailureDismiss": {
+    "message": "忽略并重试"
+  },
+  "criticalFailureClipboardFallback": {
+    "message": "无法自动复制。请选中并复制以下内容，然后提交问题。"
+  },
+  "activityPageContextOpened": {
+    "message": "由于 $2，已在 $1 打开后台页面。"
+  },
+  "activityPageContextClosed": {
+    "message": "由于 $2，已关闭 $1 的后台页面。"
+  },
+  "activityPageContextOpenReasonBackgroundRejected": {
+    "message": "Kick 拒绝了无标签页请求"
+  },
+  "activityPageContextReasonManagedContextUnusable": {
+    "message": "先前的后台页面无法使用"
+  },
+  "activityPageContextCloseReasonBackgroundRecovered": {
+    "message": "无标签页请求已恢复"
+  },
+  "activityPageContextCloseReasonUserTabAvailable": {
+    "message": "已有 Kick 标签页可用"
+  },
+  "activityInterruption": {
+    "message": "挂机已中断：$1。"
+  },
+  "activityInterruptionWithDetail": {
+    "message": "挂机已中断：$1（$2）。"
+  },
+  "activityReasonAutomationDisabled": {
+    "message": "自动挂机已关闭"
+  },
+  "activityReasonPlatformDisabled": {
+    "message": "平台已停用"
+  },
+  "activityReasonAuthenticationUnhealthy": {
+    "message": "身份验证不可用"
+  },
+  "activityReasonPlatformBackoff": {
+    "message": "已暂缓该平台的操作，等待重试"
+  },
+  "activityReasonPlatformError": {
+    "message": "平台发生错误"
+  },
+  "activityReasonCampaignIneligible": {
+    "message": "掉宝活动已不再符合条件"
+  },
+  "activityReasonChannelExcluded": {
+    "message": "频道已被排除"
+  },
+  "activityReasonChannelOffline": {
+    "message": "频道已离线"
+  },
+  "activityReasonChannelMismatch": {
+    "message": "频道已不再符合条件"
+  },
+  "activityReasonWatchUnhealthy": {
+    "message": "观看状态检查失败"
+  },
+  "activityReasonNoProgress": {
+    "message": "该频道没有增加掉宝进度"
+  },
+  "activityReasonHigherPriorityReward": {
+    "message": "已切换到更高优先级的奖励"
+  },
+  "activityReasonHigherPriorityWatchlist": {
+    "message": "观看列表中出现了优先级更高的频道"
+  },
+  "activityReasonWatchRequirementCompleted": {
+    "message": "已满足观看时长要求"
+  },
+  "activityReasonRuntimeRestart": {
+    "message": "扩展程序已重新启动"
+  },
+  "activityReasonTargetChanged": {
+    "message": "挂机目标已更改"
+  },
+  "activityReasonCriticalFailure": {
+    "message": "检测到严重故障"
+  },
+  "activityReasonManualWatch": {
+    "message": "已切换为手动观看"
+  },
+  "loadMoreActivity": {
+    "message": "加载更多"
+  },
+  "clearActivityHistory": {
+    "message": "清除历史记录"
+  },
+  "confirmClearActivityHistory": {
+    "message": "确认清除"
+  },
+  "clearActivityFailed": {
+    "message": "无法清除活动历史记录，请重试。"
+  },
+  "copyActivityLog": {
+    "message": "复制记录"
+  },
+  "copyLoadedActivityLog": {
+    "message": "复制已加载的记录"
+  },
+  "copyActivityLogCopied": {
+    "message": "已复制 $1 条记录"
+  },
+  "copyActivityLogFailed": {
+    "message": "无法复制日志，请重试。"
+  },
+  "exportAllDiagnostics": {
+    "message": "全部导出"
+  },
+  "exportAllDiagnosticsDone": {
+    "message": "已导出 $1 条记录"
+  },
+  "exportAllDiagnosticsFailed": {
+    "message": "无法导出日志。请重试。"
+  },
+  "activityViewTab": {
+    "message": "运行记录"
+  },
+  "diagnosticsViewTab": {
+    "message": "诊断信息"
+  },
+  "compatibilityAutomatic": {
+    "message": "自动"
+  },
+  "compatibilityTwitchProfileTitle": {
+    "message": "Twitch 兼容性方案"
+  },
+  "compatibilityTwitchProfileDescription": {
+    "message": "选择内置的 Twitch 兼容性方案，或让 Lurkloot 自动选择。"
+  },
+  "compatibilityKickProfileTitle": {
+    "message": "Kick 兼容性方案"
+  },
+  "compatibilityKickProfileDescription": {
+    "message": "选择内置的 Kick 兼容性方案，或让 Lurkloot 自动选择。"
+  },
+  "compatibilitySectionTitle": {
+    "message": "兼容性"
+  },
+  "compatibilitySectionDescription": {
+    "message": "仅当 Twitch 或 Kick 无法正常工作时再更改；这些设置可帮助应对平台兼容问题。"
+  },
+  "compatibilityComponentProfile": {
+    "message": "配置方案"
+  },
+  "compatibilityComponentHeartbeat": {
+    "message": "心跳传输方式"
+  },
+  "compatibilityComponentInventory": {
+    "message": "库存查询"
+  },
+  "compatibilityComponentClaim": {
+    "message": "领取处理"
+  },
+  "compatibilityFromProfile": {
+    "message": "来自配置方案"
+  },
+  "compatibilityOverridden": {
+    "message": "已覆盖"
+  },
+  "compatibilityReplacedBy": {
+    "message": "已由 $1 取代"
+  },
+  "compatibilityTwitchHeartbeatTitle": {
+    "message": "Twitch 心跳传输方式"
+  },
+  "compatibilityTwitchHeartbeatDescription": {
+    "message": "手动指定 Twitch 观看心跳的传输方式。"
+  },
+  "compatibilityTwitchInventoryTitle": {
+    "message": "Twitch 掉宝库存查询"
+  },
+  "compatibilityTwitchInventoryDescription": {
+    "message": "手动指定 Twitch 掉宝库存的查询方式。"
+  },
+  "compatibilityKickClaimTitle": {
+    "message": "Kick 领取与账号关联处理"
+  },
+  "compatibilityKickClaimDescription": {
+    "message": "手动指定 Kick 账号关联要求的处理方式。"
+  },
+  "compatibilityLifecycleRecommended": {
+    "message": "推荐"
+  },
+  "compatibilityLifecycleLegacy": {
+    "message": "旧版"
+  },
+  "compatibilityLifecycleExperimental": {
+    "message": "实验性"
+  },
+  "compatibilityOverrideWarning": {
+    "message": "已启用手动兼容性设置。平台变化后，这些设置可能失效。"
+  },
+  "compatibilityRestoreAutomatic": {
+    "message": "恢复自动选择"
+  },
+  "compatibilityOptionTwitchProfile202607": {
+    "message": "Twitch 2026 年 7 月版"
+  },
+  "compatibilityOptionTwitchProfile202610": {
+    "message": "Twitch 2026 年 10 月版"
+  },
+  "compatibilityOptionTwitchHeartbeatGqlV1": {
+    "message": "GraphQL 心跳 v1"
+  },
+  "compatibilityOptionTwitchHeartbeatSpadeV1": {
+    "message": "Spade 心跳 v1"
+  },
+  "compatibilityOptionTwitchHeartbeatHlsV1": {
+    "message": "HLS + Spade 心跳 v1"
+  },
+  "compatibilityOptionTwitchHeartbeatTrowelV1": {
+    "message": "Trowel 心跳 v1"
+  },
+  "compatibilityOptionTwitchInventoryV1": {
+    "message": "库存查询 v1"
+  },
+  "compatibilityOptionTwitchInventoryV2": {
+    "message": "库存查询 v2"
+  },
+  "compatibilityOptionKickProfile202607": {
+    "message": "Kick 2026 年 7 月版"
+  },
+  "compatibilityOptionKickClaimV1": {
+    "message": "领取处理 v1"
+  },
+  "compatibilityOptionKickClaimV2": {
+    "message": "领取处理 v2"
+  },
+  "automationChecking": {
+    "message": "正在检查"
+  },
+  "automationNeedsSignIn": {
+    "message": "需要登录"
+  },
+  "automationBlocked": {
+    "message": "受阻"
+  },
+  "automationUnavailable": {
+    "message": "暂时不可用"
+  },
+  "authCheckingDetail": {
+    "message": "正在检查你的登录会话…"
+  },
+  "authSignInMissing": {
+    "message": "请登录以继续挂机获取掉宝。"
+  },
+  "authSignInRejected": {
+    "message": "你的会话已失效。请重新登录以继续。"
+  },
+  "signInToTwitch": {
+    "message": "登录 Twitch"
+  },
+  "signInToKick": {
+    "message": "登录 Kick"
+  },
+  "authBrowserProfileBlocked": {
+    "message": "Kick 拒绝了此浏览器配置文件。仅重新登录可能无法解决问题。"
+  },
+  "authCredentialCheckUnavailable": {
+    "message": "无法检查浏览器会话。Lurkloot 将自动重试。"
+  },
+  "authNetworkTemporarilyUnavailable": {
+    "message": "网络暂时不可用。Lurkloot 将自动重试。"
+  },
+  "authPlatformTemporarilyUnavailable": {
+    "message": "平台暂时不可用。Lurkloot 将自动重试。"
+  },
+  "automationPausedTabClosed": {
+    "message": "已暂停——标签页已关闭"
+  },
+  "watchTabClosedPauseDetail": {
+    "message": "你关闭了挂机标签页，因此 Lurkloot 已停止在此平台挂机。"
+  },
+  "resumeFarming": {
+    "message": "恢复挂机"
+  },
+  "activityReasonManualTabClose": {
+    "message": "挂机标签页已关闭"
+  },
+  "activityReasonPermissionMissing": {
+    "message": "缺少所需的浏览器权限；重新开启该平台以授予权限"
+  },
+  "automationPausedManualWatch": {
+    "message": "手动观看"
+  },
+  "manualWatchPauseDetail": {
+    "message": "你亲自观看直播期间，挂机已暂停。暂停播放、关闭直播或切换到其他标签页后，挂机会在下次检查时自动恢复。"
+  },
+  "manualWatchPauseDetailNamed": {
+    "message": "你自己在看直播时，挂机会暂停。"
+  },
+  "manualWatchPauseDetailNamedSuffix": {
+    "message": "— 暂停、关闭或切换到其他标签页即可恢复。"
+  },
+  "reorderItem": {
+    "message": "调整 $1 的顺序"
+  },
+  "scrollRewardsLeft": {
+    "message": "向左滚动奖励列表"
+  },
+  "scrollRewardsRight": {
+    "message": "向右滚动奖励列表"
+  },
+  "activityExtensionGiveawayJoined": {
+    "message": "已参加 $2 频道的 $1 抽奖。"
+  },
+  "activityExtensionSpriteCaptured": {
+    "message": "已在 $2 频道捕获 $1 精灵。"
+  },
+  "activityExtensionTakeoverStarted": {
+    "message": "已从 $2 频道发起 $1 攻击。"
+  },
+  "extensionSettingsTitle": {
+    "message": "Twitch 扩展"
+  },
+  "extensionDropsTitle": {
+    "message": "扩展"
+  },
+  "extensionSettingsHint": {
+    "message": "无需 Twitch 标签页即可获取扩展奖励。遵循 Twitch 自动化、排除频道和手动暂停设置。"
+  },
+  "extensionNoPixelHint": {
+    "message": "获取每日卡包并参加抽奖。累计观看时长需要加入正在观看的频道的聊天室，因此你会出现在其观众列表中。"
+  },
+  "extensionChatPresenceBlocked": {
+    "message": "不在聊天室中：恢复聊天室在线前，NoPixel 观看时长不会累计"
+  },
+  "extensionFortniteHint": {
+    "message": "收集精灵并获取阶段奖励。"
+  },
+  "extensionIdentityRequired": {
+    "message": "关联扩展账户"
+  },
+  "extensionPermissionRequired": {
+    "message": "请允许访问服务商"
+  },
+  "extensionAuthRequired": {
+    "message": "请登录 Twitch"
+  },
+  "extensionChannelRequired": {
+    "message": "正在寻找符合条件的频道"
+  },
+  "extensionComplete": {
+    "message": "已获得奖励"
+  },
+  "extensionFarming": {
+    "message": "正在收集"
+  },
+  "extensionPhaseClosed": {
+    "message": "当前没有开放的互动阶段"
+  },
+  "extensionConnecting": {
+    "message": "正在连接"
+  },
+  "extensionUnavailable": {
+    "message": "暂时不可用"
+  },
+  "extensionIdle": {
+    "message": "等待中"
+  },
+  "extensionDailyPackProgress": {
+    "message": "每日卡包：$1/$2 分钟"
+  },
+  "extensionCaptureProgress": {
+    "message": "收集进度：$1/$2"
+  },
+  "extensionTakeoversTitle": {
+    "message": "允许 Fortnite 攻占"
+  },
+  "extensionTakeoversHint": {
+    "message": "在互动阶段发起符合条件的攻占。默认关闭。"
+  },
+  "extensionAccountSetup": {
+    "message": "账户设置"
+  },
+  "extensionGiveawayUnavailable": {
+    "message": "暂时无法检查抽奖"
+  },
+  "extensionGiveawayEntered": {
+    "message": "已确认参加抽奖"
+  },
+  "extensionGiveawayOpen": {
+    "message": "抽奖开放中"
+  },
+  "extensionRewardProgress": {
+    "message": "奖励：$1/$2"
+  },
+  "extensionTakeoverActive": {
+    "message": "接管进行中"
+  },
+  "extensionWatchtimeComplete": {
+    "message": "观看时长已完成"
+  },
+  "extensionUnopenedPacks": {
+    "message": "未打开的卡包：$1"
+  },
+  "extensionPackCheckUnavailable": {
+    "message": "暂时无法检查卡包发放"
+  },
+  "extensionAutoOpenPacksTitle": {
+    "message": "自动打开 NoPixelV 卡包"
+  },
+  "extensionAutoOpenPacksHint": {
+    "message": "揭示未打开卡包中的卡牌。每个卡包都会被消耗，且无法撤销。"
+  },
+  "activityExtensionPackOpened": {
+    "message": "$1 在 $2 打开了一个卡包"
+  },
+  "watchSourcePriorityTitle": {
+    "message": "观看来源优先级"
+  },
+  "watchSourcePriorityDescription": {
+    "message": "观看第一个可用来源。已禁用或不可用的来源会被跳过。"
+  },
+  "watchSourcePriorityMoveUp": {
+    "message": "上移$1"
+  },
+  "watchSourcePriorityMoveDown": {
+    "message": "下移$1"
+  },
+  "watchSourcePriorityReset": {
+    "message": "重置优先级"
+  },
+  "watchSourcePriorityMoved": {
+    "message": "$1的优先级现为$2。"
+  },
+  "watchSourcePriorityResetDone": {
+    "message": "观看来源优先级已重置。"
+  },
+  "watchSourceDrops": {
+    "message": "掉宝"
+  },
+  "watchSourceWatchlist": {
+    "message": "观看列表"
+  },
+  "watchSourceNoPixel": {
+    "message": "NoPixelV"
+  },
+  "watchSourceFortnite": {
+    "message": "Fortnite"
+  },
+  "watchSourceWatchStreaks": {
+    "message": "观看连续记录"
+  },
+  "gamesStarHint": {
+    "message": "★ 让游戏排在策略之上"
+  },
+  "gamesFavourite": {
+    "message": "让 $1 排在策略之上"
+  },
+  "gamesUnfavourite": {
+    "message": "不再让 $1 优先"
+  },
+  "gamesBlock": {
+    "message": "永不挂机 $1"
+  },
+  "gamesUnblock": {
+    "message": "取消屏蔽"
+  },
+  "gamesBlocked": {
+    "message": "已屏蔽"
+  },
+  "gamesBlockedHint": {
+    "message": "两种模式下都不会挂机"
+  },
+  "gamesBlockedKeepsStar": {
+    "message": "不会挂机 · 收藏已保留"
+  },
+  "gamesCampaignCount": {
+    "message": "$1 个进行中的活动"
+  },
+  "gamesCampaignCountOne": {
+    "message": "1 个进行中的活动"
+  },
+  "gamesNoCampaigns": {
+    "message": "目前没有活动"
+  },
+  "gamesFarmGame": {
+    "message": "挂机 $1"
+  },
+  "gamesEmpty": {
+    "message": "目前没有 $1 的进行中活动。"
+  },
+  "inPageOpenPanel": {
+    "message": "打开 Lurkloot"
+  },
+  "inPageAddToWatchlist": {
+    "message": "将 $1 加入观看列表"
+  },
+  "inPageRemoveFromWatchlist": {
+    "message": "将 $1 移出观看列表"
+  },
+  "navNoPixel": {
+    "message": "NoPixel V"
+  },
+  "navFortnite": {
+    "message": "Fortnite"
+  },
+  "gamesBlockedEmpty": {
+    "message": "没有已屏蔽的游戏。点击游戏上的 ⊘ 可让它在两种模式下都不被挂机。"
+  },
+  "campaignRewardsProgress": {
+    "message": "$1/$2 个奖励"
+  },
+  "campaignTimeLeft": {
+    "message": "剩余 $1"
+  },
+  "campaignFactStarts": {
+    "message": "开始"
+  },
+  "campaignFactStarted": {
+    "message": "已开始"
+  },
+  "campaignFactEnds": {
+    "message": "结束"
+  },
+  "relativeIn": {
+    "message": "$1后"
+  },
+  "relativeAgo": {
+    "message": "$1前"
+  },
+  "campaignLasts": {
+    "message": "持续 $1"
+  },
+  "campaignFactEnded": {
+    "message": "已结束"
+  },
+  "campaignFactWatching": {
+    "message": "正在观看"
+  },
+  "campaignFactChannels": {
+    "message": "频道"
+  },
+  "campaignFactNextReward": {
+    "message": "下一个奖励"
+  },
+  "campaignFactWhyRank": {
+    "message": "为何排在这里"
+  },
+  "campaignMoreChannels": {
+    "message": "另有 $1 个"
+  },
+  "campaignFewerChannels": {
+    "message": "收起"
+  },
+  "campaignExclude": {
+    "message": "排除"
+  },
+  "campaignCategoryBlocked": {
+    "message": "已屏蔽 $1"
+  },
+  "campaignPinToTop": {
+    "message": "置顶"
+  },
+  "campaignPinnedAt": {
+    "message": "已置顶 · $1"
+  },
+  "campaignFavourite": {
+    "message": "收藏 $1"
+  },
+  "campaignFavouriteOn": {
+    "message": "$1 已收藏"
+  },
+  "campaignExcludeThis": {
+    "message": "仅此活动"
+  },
+  "campaignExcludeThisHint": {
+    "message": "$1 的其他活动继续挂机"
+  },
+  "campaignExcludeThisUndo": {
+    "message": "再次选择可将活动放回队列"
+  },
+  "campaignExcludeCategory": {
+    "message": "分类“$1”"
+  },
+  "campaignExcludeCategoryHint": {
+    "message": "屏蔽 $1 的所有活动，包括以后的"
+  },
+  "campaignExcludeCategoryUndo": {
+    "message": "再次选择可取消屏蔽该游戏"
+  },
+  "rewardMissed": {
+    "message": "未能及时获得"
+  },
+  "rankReasonPinned": {
+    "message": "置顶第 $1 位"
+  },
+  "rankReasonFavourite": {
+    "message": "$1 是第 $2 个收藏"
+  },
+  "rankReasonEnding": {
+    "message": "比下方的更早结束"
+  },
+  "rankReasonAvailability": {
+    "message": "频道比下方的更少"
+  },
+  "queueEditFavourites": {
+    "message": "编辑"
+  },
+  "navWatchingNow": {
+    "message": "正在观看"
+  },
+  "gamesFavouritesGroup": {
+    "message": "收藏"
+  },
+  "gamesFavouritesGroupHint": {
+    "message": "按此顺序，排在策略之前"
+  },
+  "gamesOtherGroup": {
+    "message": "其他游戏"
+  },
+  "gamesOtherGroupAllHint": {
+    "message": "除已屏蔽的外全部挂机"
+  },
+  "gamesOtherGroupIncludeHint": {
+    "message": "仅挂机已勾选的"
+  },
+  "watchSourcePlace": {
+    "message": "观看顺序中的位置：第 $1/$2 位"
+  },
+  "watchSourcePlaceFirst": {
+    "message": "先于其他所有来源观看。"
+  },
+  "watchSourcePlaceAfter": {
+    "message": "当 $1 没有可观看的内容时观看。"
+  },
+  "watchSourceChangeOrderShort": {
+    "message": "更改顺序"
+  },
+  "railWhatsNew": {
+    "message": "新功能"
+  },
+  "campaignShowDetails": {
+    "message": "显示详情"
+  },
+  "campaignHideDetails": {
+    "message": "隐藏详情"
+  },
+  "settingsGamesPointerTitle": {
+    "message": "游戏与分类"
+  },
+  "settingsGamesPointerDescription": {
+    "message": "选择挂机哪些 $1 游戏，为应优先的游戏加星，或屏蔽它们。"
+  },
+  "settingsGamesPointerAction": {
+    "message": "打开游戏"
+  },
+  "watchlistAddPlaceholder": {
+    "message": "频道名称或链接"
+  },
+  "watchlistFull": {
+    "message": "列表已满（$1 个频道）。请先移除一个再添加。"
+  },
+  "watchlistInvalid": {
+    "message": "请输入频道名称或频道链接。"
+  },
+  "watchlistDuplicate": {
+    "message": "$1 已在列表中。"
+  },
+  "watchlistOrderTitle": {
+    "message": "观看顺序"
+  },
+  "watchlistOrderHint": {
+    "message": "观看第一个正在直播的频道"
+  },
+  "watchlistStreakHint": {
+    "message": "连续记录行会在观看顺序中的“观看连续记录”位置处理，每行直到 Twitch 确认连续记录或过去 $1 分钟。"
+  },
+  "watchlistStreakToggle": {
+    "message": "维持 $1 的观看连续记录"
+  },
+  "watchStreakPending": {
+    "message": "等待连续记录"
+  },
+  "watchStreakWatching": {
+    "message": "保持连续记录"
+  },
+  "watchStreakCredited": {
+    "message": "连续记录已确认"
+  },
+  "watchStreakNotConfirmed": {
+    "message": "未确认"
+  },
+  "watchStreakPlaybackFailed": {
+    "message": "无法观看"
+  },
+  "watchStreakUnavailable": {
+    "message": "连续记录不可用"
+  },
+  "gamesModeAllDescription": {
+    "message": "所有有进行中掉宝的游戏都会挂机，已屏蔽的除外。"
+  },
+  "gamesModeIncludeDescription": {
+    "message": "只挂机你勾选的游戏。"
+  },
+  "gamesStarLegend": {
+    "message": "让游戏排在策略之前"
+  },
+  "gamesBlockLegend": {
+    "message": "永不挂机"
+  },
+  "gamesSearchPlaceholder": {
+    "message": "查找或添加 $1 游戏"
+  },
+  "gamesAddGroup": {
+    "message": "从 $1 添加"
+  },
+  "gamesAddIncludeHint": {
+    "message": "添加游戏会勾选它"
+  },
+  "gamesAddAllHint": {
+    "message": "添加游戏会将其收藏"
+  },
+  "gamesAddActionFarm": {
+    "message": "挂机"
+  },
+  "gamesAddActionFavourite": {
+    "message": "收藏"
+  },
+  "gamesNoMoreResults": {
+    "message": "未找到其他游戏。"
+  },
+  "navBeta": {
+    "message": "测试版"
+  },
+  "navExtensions": {
+    "message": "扩展"
+  },
+  "navGroupOthers": {
+    "message": "其他"
+  },
+  "kickLevelSummary": {
+    "message": "Kick 等级 $1 · 距离 $3 级 $2%"
+  },
+  "kickLevelShort": {
+    "message": "Lv $1"
+  },
+  "kickLevelXp": {
+    "message": "$1 / $2 XP"
+  },
+  "kickStreakDays": {
+    "message": "连续观看 $1 天"
+  },
+  "rewardRepeatProgress": {
+    "message": "第 $1 天，共 $2 天"
+  },
+  "rewardNextWindow": {
+    "message": "下一个时段 $1"
+  },
+  "rewardLaneNotEquipped": {
+    "message": "未装备该线路"
+  },
+  "rewardLanesTitle": {
+    "message": "正在获取的线路"
+  },
+  "rewardLanesPick": {
+    "message": "选择要获取的线路"
+  },
+  "rewardLaneEquipped": {
+    "message": "已装备"
+  },
+  "rewardLanesOwnedOnly": {
+    "message": "进化线只会进化你已拥有的徽章。没有该徽章时，观看不会获得任何奖励。"
+  },
+  "activityNoHistoryTitle": {
+    "message": "这里没有活动历史"
+  },
+  "activityNoHistoryBody": {
+    "message": "Lurkloot 会把它所做的事记录到这里的日志中，而不是一份可以浏览的历史。下面是它现在正在做的事。"
+  },
+  "activityLastCheck": {
+    "message": "上次检查"
+  },
+  "activityNoCheckYet": {
+    "message": "尚未"
+  },
+  "appNavAccounts": {
+    "message": "账号"
+  },
+  "windowAccountTitle": {
+    "message": "$1 账号"
+  },
+  "windowAccountManage": {
+    "message": "管理账号"
+  },
+  "appAccountsIntro": {
+    "message": "让 Lurkloot 登录 Twitch 和 Kick。你的登录信息保存在运行 Lurkloot 的机器上 Lurkloot 自己的私有存储中。此页面从不显示或保存令牌。"
+  },
+  "appAccountSignedIn": {
+    "message": "已登录"
+  },
+  "appAccountChecking": {
+    "message": "正在检查…"
+  },
+  "appAccountSignedOut": {
+    "message": "未登录"
+  },
+  "appAccountRejected": {
+    "message": "登录已失效"
+  },
+  "appAccountUnavailable": {
+    "message": "暂时无法检查"
+  },
+  "appAccountSourceStored": {
+    "message": "由 Lurkloot 保存"
+  },
+  "appAccountSourceEnvironment": {
+    "message": "来自环境变量"
+  },
+  "appAccountEnvironmentNote": {
+    "message": "一个 SA_* 环境变量仍在提供此登录，因此无论你在此处登录还是退出，Lurkloot 都会继续使用它。请移除该变量并重启 Lurkloot，才能使用此页面的登录。"
+  },
+  "appAccountSignOut": {
+    "message": "退出登录"
+  },
+  "appAccountSignedOutDone": {
+    "message": "已退出登录。"
+  },
+  "appAccountSignedOutEnvironment": {
+    "message": "已退出登录，但仍有一个 SA_* 环境变量让 Lurkloot 保持登录。"
+  },
+  "appAccountNothingToForget": {
+    "message": "没有需要清除的已保存登录。"
+  },
+  "appRecommended": {
+    "message": "推荐"
+  },
+  "appTwitchBrowserLoginTitle": {
+    "message": "使用浏览器登录"
+  },
+  "appTwitchBrowserLoginDescription": {
+    "message": "可以看到所有掉宝活动。"
+  },
+  "appTwitchBrowserLoginStepOpen": {
+    "message": "打开 Twitch 登录页面并登录。"
+  },
+  "appTwitchBrowserLoginOpen": {
+    "message": "打开 Twitch 登录页面"
+  },
+  "appTwitchBrowserLoginStepCopy": {
+    "message": "Twitch 随后会把你带到 $1。请从地址栏复制完整地址。"
+  },
+  "appTwitchBrowserLoginAddressLabel": {
+    "message": "粘贴 Twitch 发送你到的地址"
+  },
+  "appTwitchBrowserLoginSubmit": {
+    "message": "完成登录"
+  },
+  "appTwitchBrowserLoginDone": {
+    "message": "已登录 Twitch。"
+  },
+  "appTwitchBrowserLoginDoneAs": {
+    "message": "已以 $1 的身份登录 Twitch。"
+  },
+  "appTwitchBrowserLoginFallbackTitle": {
+    "message": "地址中没有 #access_token 部分？"
+  },
+  "appTwitchBrowserLoginFallbackBody": {
+    "message": "twitch.tv 可能几乎立刻就把它从地址栏中移除。登录前，请打开浏览器的开发者工具，切换到 Network 标签页并开启 Preserve log。然后登录，按 access_token 过滤，并复制 id.twitch.tv 重定向的 location 响应头，改为将其粘贴到这里。"
+  },
+  "appTwitchDeviceLoginTitle": {
+    "message": "使用代码登录"
+  },
+  "appTwitchDeviceLoginDescription": {
+    "message": "无需在此浏览器登录，但 Twitch 只会在这种登录下显示你已经开始的掉宝活动。"
+  },
+  "appKickDeviceLoginTitle": {
+    "message": "用电视代码关联"
+  },
+  "appKickDeviceLoginDescription": {
+    "message": "用手机在已登录的 Kick 应用中扫描代码，并在应用中确认。"
+  },
+  "appDeviceLoginStart": {
+    "message": "获取代码"
+  },
+  "appDeviceLoginOpen": {
+    "message": "打开链接"
+  },
+  "appDeviceLoginQrLabel": {
+    "message": "登录链接的二维码"
+  },
+  "appKickDeviceLoginScan": {
+    "message": "用手机相机扫描此码。链接会在 Kick 应用中打开，而不会在电脑浏览器中打开。"
+  },
+  "appDeviceLoginCode": {
+    "message": "代码"
+  },
+  "appDeviceLoginWaiting": {
+    "message": "等待你确认代码…"
+  },
+  "appDeviceLoginCancel": {
+    "message": "取消"
+  },
+  "appDeviceLoginApproved": {
+    "message": "已登录。"
+  },
+  "appDeviceLoginExpired": {
+    "message": "代码已过期。请获取新代码后重试。"
+  },
+  "appDeviceLoginFailed": {
+    "message": "登录失败。请获取新代码后重试。"
+  },
+  "appDeviceLoginCancelled": {
+    "message": "登录已取消。"
+  },
+  "appErrorInvalidRedirect": {
+    "message": "该地址中没有登录令牌。请复制 Twitch 发送你到的完整地址。"
+  },
+  "appErrorLoginRejected": {
+    "message": "Twitch 拒绝了此次登录。请从登录页面重新开始。"
+  },
+  "appErrorUpstreamUnavailable": {
+    "message": "无法连接到 Twitch 或 Kick。请稍后再试。"
+  },
+  "appErrorPlatformUnavailable": {
+    "message": "无法连接到 $1。请稍后再试。"
+  },
+  "appErrorNetwork": {
+    "message": "无法连接到 Lurkloot。lurkloot serve 是否仍在运行？"
+  },
+  "appErrorUnauthorized": {
+    "message": "访问令牌被拒绝。"
+  },
+  "appErrorGeneric": {
+    "message": "请求失败（$1）。"
+  },
+  "appErrorSettingsUnrepresentable": {
+    "message": "Lurkloot 无法将此设置保存到其配置文件：$1"
+  },
+  "appErrorSettingsInvalid": {
+    "message": "Lurkloot 拒绝了此值：$1"
+  },
+  "appErrorSettingsNotSaved": {
+    "message": "Lurkloot 无法更新其配置文件。未做任何更改。"
+  },
+  "appErrorUnsupported": {
+    "message": "Lurkloot 无法在此处完成该操作。"
+  },
+  "appConnecting": {
+    "message": "正在连接 Lurkloot…"
+  },
+  "appUnreachableTitle": {
+    "message": "无法连接 Lurkloot"
+  },
+  "appUnreachableBody": {
+    "message": "请使用 lurkloot serve 启动它，然后重试。"
+  },
+  "appRetry": {
+    "message": "重试"
+  },
+  "appConnectionLost": {
+    "message": "与 Lurkloot 的连接已断开。正在重试…"
+  },
+  "appDismiss": {
+    "message": "关闭"
+  },
+  "appTokenTitle": {
+    "message": "访问令牌"
+  },
+  "appTokenBody": {
+    "message": "此 Lurkloot 需要它的访问令牌，即 LURKLOOT_SERVE_TOKEN 的值。该令牌仅保存在此浏览器标签页中。"
+  },
+  "appTokenRejected": {
+    "message": "该令牌被拒绝。请检查后重试。"
+  },
+  "appTokenLabel": {
+    "message": "访问令牌"
+  },
+  "appTokenSubmit": {
+    "message": "继续"
+  }
+}

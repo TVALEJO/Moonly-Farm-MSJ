@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/SitePage.astro";
+import { changelog, type ChangeKind } from "../changelog";
+const dateFmt = new Intl.DateTimeFormat("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
+const formatDate = (iso: string) => dateFmt.format(new Date(`${iso}T00:00:00Z`));
+const kindLabel: Record<ChangeKind, string> = { new: "New", improved: "Improved", fixed: "Fixed" };
+---
+<Base title="Changelog — Lurkloot" description="What's new in Lurkloot — release notes for every version of the Twitch and Kick drops farming extension.">
+  <main id="content">
+    <header class="document-hero sg-wrap"><p class="document-label">CHANGELOG</p><h1>A little better.<br /><span>Every release.</span></h1><p>New features, thoughtful improvements, and the fixes in between.</p></header>
+    <section class="document-section">
+      <div class="sg-wrap document-layout">
+        <nav class="document-toc" aria-label="Recent releases"><p>RECENT RELEASES</p>{changelog.slice(0, 10).map(entry => <a href={`#v${entry.version}`}>v{entry.version}<span>{entry.date ?? "Unreleased"}</span></a>)}</nav>
+        <div class="release-list">
+          {changelog.map(entry => <section class="release" id={`v${entry.version}`} aria-labelledby={`title-v${entry.version}`}>
+            <header><h2 id={`title-v${entry.version}`}>v{entry.version}</h2>{entry.date ? <time datetime={entry.date}>{formatDate(entry.date)}</time> : <span>Unreleased</span>}</header>
+            <ul>{entry.changes.map(change => <li><span class={`release-kind release-kind--${change.kind}`}>{kindLabel[change.kind]}</span><p>{change.text}</p></li>)}</ul>
+          </section>)}
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

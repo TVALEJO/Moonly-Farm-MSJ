@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Bitácora · Moonly Farm</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* Moonly Farm · Bitácora — mismo lenguaje visual que el popup: plano, monocromo, tinta como único acento */
+  :root { --ink:#0a0a0a; --ink-contrast:#fff; --ink-soft:rgb(10 10 10/.06); --ring:rgb(10 10 10/.35);
+    --bg:#fafafa; --surface:#fff; --edge:#e4e4e7; --txt:#18181b; --mut:#71717a; --dim:#a1a1aa;
+    --rail:#0a0a0a; --rail-edge:#1f1f1f; --rail-sel:#1f1f1f; --kick:#2f9e12; color-scheme:light dark; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#fafafa; --ink-contrast:#0a0a0a; --ink-soft:rgb(255 255 255/.08); --ring:rgb(255 255 255/.4);
+    --bg:#0a0a0a; --surface:#111; --edge:#262626; --txt:#f4f4f5; --mut:#a1a1aa; --dim:#71717a; --rail:#000; --rail-edge:#1a1a1a; --rail-sel:#1c1c1c; --kick:#7bfd49; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:13.5px/1.6 "Geist Variable","Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
+  button, input { font:inherit; color:inherit; }
+  .wrap { display:grid; grid-template-columns:248px 1fr; min-height:100vh; }
+  nav { background:var(--rail); border-right:1px solid var(--rail-edge); padding:14px 10px; color:#a1a1aa; position:sticky; top:0; height:100vh; overflow:auto; }
+  .brand { display:flex; align-items:center; gap:9px; padding:2px 8px 16px; color:#fff; font:700 15px/1 "Archivo Variable","Archivo",ui-sans-serif,system-ui,sans-serif; letter-spacing:-.02em; }
+  .logo { width:26px; height:26px; border-radius:8px; background:#fff; color:#000; display:grid; place-items:center; font-size:13px; font-weight:800; }
+  nav .lbl { font-size:10.5px; color:#71717a; font-weight:500; margin:2px 8px 6px; }
+  nav button { display:flex; gap:9px; align-items:center; width:100%; text-align:left; background:none; border:0; border-radius:8px; padding:7px 8px; cursor:pointer; color:#a1a1aa; transition:background .15s,color .15s; }
+  nav button:hover { background:rgb(255 255 255/.05); color:#f4f4f5; }
+  nav button.on { background:var(--rail-sel); color:#fff; }
+  nav small { color:#71717a; display:block; font-size:11px; }
+  .av { width:30px; height:30px; border-radius:8px; background:rgb(255 255 255/.08); display:grid; place-items:center; font-weight:700; color:#e4e4e7; flex:0 0 auto; font-family:"Archivo",ui-sans-serif,system-ui,sans-serif; }
+  .av.big { width:52px; height:52px; border-radius:12px; font-size:21px; background:var(--ink-soft); color:var(--txt); }
+  main { padding:28px 36px 64px; max-width:900px; animation:in .25s cubic-bezier(.2,.8,.2,1); }
+  @keyframes in { from { opacity:0; transform:translateY(3px); } to { opacity:1; transform:none; } }
+  header.top { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+  #msg { color:var(--mut); font-size:12.5px; }
+  .who { display:flex; gap:14px; align-items:center; margin-bottom:4px; }
+  h2 { margin:0; font:700 24px/1.15 "Archivo Variable","Archivo",ui-sans-serif,system-ui,sans-serif; letter-spacing:-.02em; }
+  h3 { font-size:10.5px; margin:0 0 10px; color:var(--mut); font-weight:600; letter-spacing:.02em; }
+  h4 { font-size:13.5px; margin:16px 0 4px; }
+  .mut { color:var(--mut); font-size:12.5px; }
+  .card { background:var(--surface); border:1px solid var(--edge); border-radius:12px; padding:16px 18px; margin:12px 0; }
+  .story { font-size:15.5px; line-height:1.7; }
+  .story p { margin:0; }
+  .btns { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0; }
+  button.b { background:var(--ink); color:var(--ink-contrast); border:1px solid transparent; border-radius:8px; padding:7px 13px; font-size:12.5px; font-weight:600; cursor:pointer; transition:opacity .15s,transform .12s; }
+  button.b:hover { opacity:.9; } button.b:active { transform:scale(.97); }
+  button.g { background:var(--surface); color:var(--txt); border-color:var(--edge); }
+  button.g:hover { border-color:var(--mut); opacity:1; }
+  .ask { display:flex; gap:8px; }
+  .ask input { flex:1; background:var(--surface); border:1px solid var(--edge); border-radius:8px; padding:8px 11px; outline:none; font-size:13px; }
+  .ask input:focus { border-color:var(--ring); box-shadow:0 0 0 3px var(--ink-soft); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .chips button { background:none; border:1px solid var(--edge); color:var(--mut); border-radius:99px; padding:3px 10px; font-size:12px; cursor:pointer; }
+  .chips button:hover { color:var(--txt); border-color:var(--mut); }
+  .answer { margin-top:12px; }
+  .sess { cursor:pointer; padding:11px 14px; border-radius:10px; border:1px solid var(--edge); margin:6px 0; background:var(--surface); transition:border-color .15s; }
+  .sess:hover { border-color:var(--mut); }
+  .tag { display:inline-block; font-size:10.5px; font-weight:600; padding:1px 7px; border-radius:99px; background:var(--ink-soft); color:var(--mut); margin-left:6px; }
+  .tag.live { color:var(--kick); }
+  .md ul { margin:4px 0; padding-left:20px; }
+  .md p { margin:6px 0; }
+  .md h3, .md h4 { color:var(--txt); font-size:13.5px; letter-spacing:0; margin:16px 0 4px; font-weight:650; }
+  details summary { cursor:pointer; color:var(--mut); }
+  .tx { white-space:pre-wrap; font:12.5px/1.6 "Geist Mono",ui-monospace,Menlo,monospace; color:var(--mut); max-height:420px; overflow:auto; }
+  @media (max-width:760px) { .wrap { grid-template-columns:1fr; } nav { position:static; height:auto; } main { padding:18px; } }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div id="msg" style="position:fixed;top:12px;right:18px;z-index:5"></div>
+<div class="wrap">
+  <nav><div class="brand"><span class="logo">M</span>Moonly Farm</div><div id="nav"></div></nav>
+  <main id="main"><p class="mut">Aún no hay streams guardados. Se guardan solos mientras el bot está conectado a un live.</p></main>
+</div>
+<script src="kstore.js"></script><script src="notes.js"></script>
+</body>
+</html>

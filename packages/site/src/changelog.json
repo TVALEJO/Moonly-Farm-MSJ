@@ -1,0 +1,1060 @@
+[
+  {
+    "version": "1.25.0",
+    "changes": [
+      {
+        "kind": "new",
+        "text": "The CLI has a new command, lurkloot serve. It farms like lurkloot run and also serves a Lurkloot app you open in your browser, with the same views as the extension popup in a full window. From there you can turn platforms on and off, change settings, which are saved to config.json, and sign in to Twitch and Kick without a terminal. The Docker image includes it, and the new compose.yaml runs it at http://127.0.0.1:8420 behind an access token."
+      },
+      {
+        "kind": "improved",
+        "text": "On Firefox, the request to rate Lurkloot now links to Firefox Add-ons instead of the Chrome Web Store."
+      },
+      {
+        "kind": "fixed",
+        "text": "Lurkloot no longer keeps opening and closing twitch.tv tabs when Twitch rejects every integrity token they give it. After two rejected tokens it stops opening tabs and logs a warning. Opening twitch.tv yourself, or turning Twitch off and on, lets it try again."
+      },
+      {
+        "kind": "fixed",
+        "text": "When you are signed out of Twitch, Lurkloot shows Needs sign-in straight away instead of first opening a twitch.tv tab and waiting about 30 seconds."
+      },
+      {
+        "kind": "fixed",
+        "text": "With 7TV installed, its settings badge no longer ends up inside the Lurkloot button in Twitch's top bar, so clicking the button no longer opens both."
+      }
+    ],
+    "date": "2026-11-12"
+  },
+  {
+    "version": "1.24.0",
+    "changes": [
+      {
+        "kind": "new",
+        "text": "The CLI has a new Twitch login, auth twitch browser-login. Sign in to Twitch in any browser and paste back the address Twitch sends you to. Unlike auth twitch device-login, it sees every drop campaign, not just the ones you have already started."
+      },
+      {
+        "kind": "fixed",
+        "text": "The CLI earns Twitch drop progress again when it is signed in with Twitch's Android app login."
+      },
+      {
+        "kind": "fixed",
+        "text": "A Twitch drop whose game account isn't linked is no longer reported as claimed when Twitch granted nothing. Lurkloot asks you to link the account and claims the drop once you have."
+      }
+    ],
+    "date": "2026-11-03"
+  },
+  {
+    "version": "1.23.0",
+    "changes": [
+      {
+        "kind": "new",
+        "text": "Lurkloot now farms Twitch's sitewide reward campaigns, such as the Pokémon watch-time events that award Pichu, Pikachu and Gastly badges. They appear in the Drops queue grouped under their brand. Rewards earned once a day show which day you're on and when the next one opens. When a campaign makes you pick a lane, its card lets you choose one, and it waits under Action required until you do."
+      },
+      {
+        "kind": "improved",
+        "text": "NoPixel V and Fortnite are no longer marked Beta in the popup."
+      }
+    ],
+    "date": "2026-11-02"
+  },
+  {
+    "version": "1.22.0",
+    "changes": [
+      {
+        "kind": "new",
+        "text": "Activity now sums up what each farming session got you. A session runs from turning a platform on until you turn it off, and carries on across browser restarts. It lists the drops you claimed with their game, art and channel, Kick daily cards, NoPixel packs and giveaways, Fortnite captures, and the Twitch channel points you earned by channel. Sessions are grouped under Today, Yesterday and then by date, and past sessions fold into one line."
+      },
+      {
+        "kind": "new",
+        "text": "Three new Twitch settings under Advanced & compatibility tune watch streaks: how long Lurkloot watches a channel for its streak (5 to 60 minutes, 15 by default), how long it waits before trying again when the stream won't play (10 to 240 minutes, 30 by default), and how many times it tries (1 to 5, 3 by default). The CLI accepts them too."
+      },
+      {
+        "kind": "improved",
+        "text": "Hover a game or reward image in the popup to see a larger copy of it."
+      },
+      {
+        "kind": "fixed",
+        "text": "A Twitch watch streak is no longer used up when the stream won't play. Lurkloot sets the channel aside for a while, keeps farming everything else, and tries again later. Only when playback fails on every try is the channel marked Couldn't watch."
+      },
+      {
+        "kind": "fixed",
+        "text": "Watch streaks now work when the check interval in Advanced settings is longer than a minute. A streak could take far longer than its budget, miss a payout that arrived between checks, or count it toward an earlier broadcast."
+      },
+      {
+        "kind": "fixed",
+        "text": "Lurkloot no longer claims Twitch drops from campaigns whose game account isn't linked. Twitch accepted those claims but granted nothing, and the same drops showed up as claimed again each time Twitch farming was turned back on. Once you link the account, they are claimed as usual."
+      }
+    ],
+    "date": "2026-10-31"
+  },
+  {
+    "version": "1.21.0",
+    "changes": [
+      {
+        "kind": "new",
+        "text": "Rewards to farm now lets you choose reward types separately for pinned campaigns, campaigns of your favourite games, and every other campaign, in a grid in the Queue and in Settings. Click a row or column heading to tick or untick the whole line. Farm pinned campaigns only is now part of the grid: leave the Favourite games and Other campaigns columns empty. Your current choices carry over. Because each group can farm different types, pinning a campaign or starring a game can now change which rewards are farmed."
+      },
+      {
+        "kind": "improved",
+        "text": "The Rewards to farm button in the Queue always reads Rewards to farm, and shows a dot while you have narrowed what it farms. Each skipped campaign in the Queue still says why it is skipped."
+      },
+      {
+        "kind": "improved",
+        "text": "The Watchlist now holds up to 30 channels per platform, up from 20."
+      },
+      {
+        "kind": "improved",
+        "text": "CLI: campaignPins and excludedCampaignIds now go under each platform block, and farmPinnedOnly is replaced by the per-group reward types. Configs with the old keys still load and print a warning at startup."
+      },
+      {
+        "kind": "fixed",
+        "text": "Unpin all on one platform's Queue no longer clears your pins on the other platform. Pins and excluded campaigns are now kept separately for Twitch and Kick, and the ones you already have carry over."
+      },
+      {
+        "kind": "fixed",
+        "text": "A Watchlist channel with Maintain watch streak turned on is watched again after its streak for the broadcast is done, as before 1.20.0, instead of leaving nothing to watch. If the Watchlist comes before Drops in your watch order, that channel now keeps playing like any other live Watchlist channel."
+      }
+    ],
+    "date": "2026-10-29"
+  },
+  {
+    "version": "1.20.0",
+    "changes": [
+      {
+        "kind": "new",
+        "text": "Lurkloot can now keep your Twitch watch streaks going. Turn on Maintain watch streak for a Twitch channel in the Watchlist, and when that channel goes live Lurkloot watches it long enough for the stream to count toward your streak, up to 15 minutes per broadcast, then goes back to what it was farming. Watch streaks come first in the Twitch watch order by default, and you can move them in Settings. Nothing changes until you turn it on for a channel."
+      },
+      {
+        "kind": "new",
+        "text": "The toolbar icon now shows what Lurkloot is doing. It gets a green dot while watching, a pause symbol while paused, and a red ! when a platform needs attention, such as being signed out. It turns grey when every platform is off. Hover it to see each platform's status."
+      },
+      {
+        "kind": "new",
+        "text": "Lurkloot is now available in Persian."
+      },
+      {
+        "kind": "improved",
+        "text": "The Idle Watchlist is now called the Watchlist, since it can rank above Drops and isn't only used when there is nothing else to watch. Your channels and watch order carry over."
+      },
+      {
+        "kind": "fixed",
+        "text": "Updating from 1.18.0 no longer narrows what Lurkloot farms. If you had picked several reward types, such as badges and subscriptions, Lurkloot could end up farming only rewards that were all of them at once. Selections that can't be carried over exactly now farm everything. If you already updated to 1.18.1 or later and Lurkloot farms less than you expect, check Rewards to farm."
+      },
+      {
+        "kind": "fixed",
+        "text": "Lurkloot no longer gets stuck loading after you go back to an older version. Its settings now load, and Reset everything works again."
+      },
+      {
+        "kind": "fixed",
+        "text": "In Arabic and Persian, switches no longer slide out of their track when turned on."
+      }
+    ],
+    "date": "2026-10-26"
+  },
+  {
+    "version": "1.19.0",
+    "changes": [
+      {
+        "kind": "new",
+        "text": "Lurkloot now shows a short tour the first time you open it. It walks through the queue and how it picks what to farm, the Rewards to farm filter, Completed, Games, the Idle Watchlist, Twitch extensions, your Kick level and daily challenges, Activity and Settings, using sample data so nothing you have set up changes. Move through it with the buttons or the arrow keys, or skip it at any step. If you already use Lurkloot, it is offered once after this update, and Reset everything brings it back."
+      },
+      {
+        "kind": "fixed",
+        "text": "Some Ukrainian, Korean, Indonesian and Japanese text, such as the Idle watchlist and Twitch extension labels, was still in English. It is now translated."
+      }
+    ],
+    "date": "2026-10-24"
+  },
+  {
+    "version": "1.18.1",
+    "changes": [
+      {
+        "kind": "fixed",
+        "text": "Kick tabless farming no longer falls back to a watch tab after a streamer switches category. Lurkloot was reading a copy of the channel's details that Kick lets the browser keep for hours, so it kept seeing the old category and gave up on tabless farming."
+      },
+      {
+        "kind": "fixed",
+        "text": "When tabless farming falls back to a watch tab, Lurkloot now tries tabless again after 10 minutes, then after 20, instead of keeping the tab open until the channel changes. If tabless keeps failing, it stays on the tab after the third fallback."
+      }
+    ],
+    "date": "2026-10-22"
+  },
+  {
+    "version": "1.18.0",
+    "changes": [
+      {
+        "kind": "new",
+        "text": "Choose which rewards to farm on each platform from the new Rewards to farm menu in the Queue, also found in Settings under Twitch and Kick. On Twitch, pick in-game items, badges, emotes or any mix, and set subscription rewards to Include, Skip or Only, so you can farm just free badges or only sub emotes. Campaigns outside your choice stay listed under Skipped with the reason, and Farm all resets the filter."
+      },
+      {
+        "kind": "new",
+        "text": "Campaigns without a linked account can now be farmed last. Next to Include and Skip, the new Farm last option watches them only when no linked campaign can be farmed, and switches back as soon as one can. The setting is now per platform and in the Rewards to farm menu."
+      },
+      {
+        "kind": "new",
+        "text": "Favourite games can be reordered like pinned campaigns. Drag a favourite, or click its number and type a new position. Campaigns of your favourites are farmed in that order, including ones that appear later."
+      },
+      {
+        "kind": "new",
+        "text": "The Kick tab now shows your Kick viewer level, with a bar filling toward the next level, and your daily watch streak beside the switch. Hover it for the exact XP."
+      },
+      {
+        "kind": "new",
+        "text": "Lurkloot is now available in Japanese, Indonesian, Polish, Korean, Ukrainian and Czech."
+      },
+      {
+        "kind": "improved",
+        "text": "Turning off \"Farm campaigns that require a subscription\" used to skip whole campaigns. It becomes Skip for subscription rewards, which still farms the free rewards in campaigns that have both. Farm pinned only and farming campaigns without a linked account are now set per platform, keeping your current choice on both."
+      },
+      {
+        "kind": "improved",
+        "text": "Settings headings stay pinned to the top while you scroll, so you always see which section you're in."
+      },
+      {
+        "kind": "improved",
+        "text": "The \"Drops · 1 of 4\" watch source chip is gone from the status strip. The sidebar still marks what's being watched, and each Twitch extension view still shows its place in the watch order."
+      },
+      {
+        "kind": "fixed",
+        "text": "Dropdowns in the popup, such as the Queue's Then by list, now close when you scroll the list behind them, instead of scrolling off the top of the popup."
+      },
+      {
+        "kind": "fixed",
+        "text": "Lurkloot no longer tries to claim Kick rewards every minute when the campaign needs a linked Kick account. It waits before trying again and warns once, instead of filling the activity log with failed claims."
+      }
+    ],
+    "date": "2026-10-18"
+  },
+  {
+    "version": "1.17.2",
+    "changes": [
+      {
+        "kind": "fixed",
+        "text": "Upcoming campaigns now say clearly when they start. The expanded campaign only counted down to the end, which was easy to read as the start. Both dates now show how far away they are, and campaigns that are already running show when they started too."
+      },
+      {
+        "kind": "fixed",
+        "text": "Lurkloot now decides whether a Twitch campaign needs a linked account the way Twitch does. With farming of campaigns without a linked account turned off, campaigns like Kakele Online are skipped again instead of being watched for drops you can't claim. Campaigns that only give Twitch badges or emotes never ask for a link, so they're no longer marked Not linked."
+      },
+      {
+        "kind": "improved",
+        "text": "Campaign times are easier to read. The campaign row now says \"Ends in 1d 6h\" and \"3h 16m to watch\" instead of two bare times, and hovering it shows the start, the end and how long the campaign runs. The expanded campaign shows when it starts, when it ends and the watch time side by side, including the total watch time and a warning when there isn't enough time left to finish."
+      }
+    ],
+    "date": "2026-10-16"
+  },
+  {
+    "version": "1.17.1",
+    "changes": [
+      {
+        "kind": "fixed",
+        "text": "Kick drops now show the right watch time. The time each drop needs and the time left showed about half of what Kick's own drops page says."
+      },
+      {
+        "kind": "fixed",
+        "text": "Lurkloot no longer piles up Kick tabs when Kick blocks a page with \"Request blocked by security policy\". It now waits before trying again, and if the block doesn't lift, it pauses Kick and lets you know instead of opening tab after tab. A tab that the browser refuses to close is no longer forgotten and replaced with a new one."
+      }
+    ],
+    "date": "2026-10-14"
+  },
+  {
+    "version": "1.17.0",
+    "changes": [
+      {
+        "kind": "new",
+        "text": "New Always enter channel chat setting for Twitch and Kick. Lurkloot joins the chat of the channel it is watching, without ever sending messages, which some rewards need to count your watch time. Streamers and moderators can see you in the chat's viewer list. The CLI supports it for Twitch."
+      },
+      {
+        "kind": "new",
+        "text": "NoPixel V rewards now earn daily watch time without a tab. NoPixel only counts viewers who are in the channel's chat, so Lurkloot joins it automatically while farming NoPixel V."
+      },
+      {
+        "kind": "improved",
+        "text": "Watching Twitch without a tab now earns channel points too, not just drop progress."
+      },
+      {
+        "kind": "improved",
+        "text": "NoPixel V giveaways are now joined within seconds of opening instead of on the next check, and only when you can enter them. Giveaways limited to followers or subscribers are skipped if you don't qualify."
+      },
+      {
+        "kind": "improved",
+        "text": "When a Twitch stream ends, Lurkloot now moves to another channel within about a minute instead of waiting through several checks."
+      },
+      {
+        "kind": "improved",
+        "text": "Lurkloot now asks for all the Twitch and Kick site access it needs when it is installed or updated, so Twitch no longer asks separately when you turn it on, and Export credentials no longer asks for an extra permission. After this update, Chrome may pause Lurkloot until you approve the new site access."
+      },
+      {
+        "kind": "improved",
+        "text": "Fortnite rewards now need one more site permission, for Fortnite's live connection. If you farm Fortnite, it is switched off after updating; turn it back on and allow the prompt."
+      },
+      {
+        "kind": "fixed",
+        "text": "Twitch Special Events and IRL campaigns are now farmed. Their participating channels stream other categories, so Lurkloot used to reject every one of them."
+      },
+      {
+        "kind": "fixed",
+        "text": "Watching Kick without a tab now reports watch time on the same schedule and with the same details as the Kick website, so it is counted reliably."
+      },
+      {
+        "kind": "fixed",
+        "text": "When a Twitch extension reward such as NoPixel V needs you to link your account, Lurkloot now pauses that reward and checks again later, instead of hopping between channels every minute. Channels that don't have the extension installed now show as Waiting instead of looking like an error."
+      }
+    ],
+    "date": "2026-10-13"
+  },
+  {
+    "version": "1.16.0",
+    "changes": [
+      {
+        "kind": "fixed",
+        "text": "Twitch drops progress again. A recent change on Twitch's side stopped counting the watch time Lurkloot reported, so Twitch campaigns looked active but never moved. Lurkloot now watches the way the Twitch website does, by loading the stream itself, and progress counts again. This needs access to Twitch's video servers, so after updating, Twitch is switched off until you turn it back on and allow that access."
+      },
+      {
+        "kind": "fixed",
+        "text": "Idle Watchlist channels now keep being watched without a tab on Kick and Twitch when no drop campaign is running, including after the browser puts Lurkloot to sleep. On Kick, a channel could show as watched while Kick wasn't counting it, so your channel level didn't go up."
+      }
+    ],
+    "date": "2026-10-09"
+  },
+  {
+    "version": "1.15.0",
+    "changes": [
+      {
+        "kind": "new",
+        "text": "The headless CLI can now import your Twitch browser sign-in from Export credentials and see the full Twitch campaign list without opening a browser. The export asks for one extra site permission, k.twitchcdn.net, so it can include the Twitch security cookie the CLI needs. An export without that cookie, made before this version or after declining the permission, still works for Kick, but the CLI skips its Twitch sign-in and asks you to export again."
+      },
+      {
+        "kind": "new",
+        "text": "Each Twitch reward that needs a subscription now has Mark as subscribed. If you subscribed or gifted a sub and Lurkloot did not notice, mark it and Lurkloot treats the subscription as made: the reward counts as earned, drops that need it first are farmed, and a reward that needs a subscription plus watch time is farmed for its watch time. Lurkloot still only claims what Twitch releases, and Undo removes the mark."
+      },
+      {
+        "kind": "improved",
+        "text": "Twitch campaign cards now link to both the campaign's drop details and the game's Drops directory on Twitch, labelled apart. When the drop details are on the game's own website instead of Twitch, the card names that site next to the link. A campaign open to every channel links its \"All channels\" to that directory, and a long channel list now expands in place instead of ending in a \"+N more\" you could not open."
+      },
+      {
+        "kind": "improved",
+        "text": "Claiming a reward or opening and closing a watch tab no longer holds up everything else Lurkloot is tracking, so playback, heartbeats and tab changes are recorded as they happen instead of queueing behind them. A reward claimed just before Lurkloot switched to another target is now still recorded and shown in Activity."
+      },
+      {
+        "kind": "improved",
+        "text": "When the CLI starts, it now cleans up after the previous run the same way the extension does after a browser restart. A watch that was still running is paused and picked up again by the first check, instead of resuming the old process’s heartbeat schedule."
+      },
+      {
+        "kind": "improved",
+        "text": "The CLI no longer refuses to start when its config sets tablessMode, for example in settings copied from the extension. The CLI has no browser tabs and always watches without one, so the setting is ignored with a warning."
+      },
+      {
+        "kind": "improved",
+        "text": "The CLI now checks for a Twitch channel points bonus every minute, like the extension, instead of only once per poll interval. It never sends a second claim while one is still running."
+      },
+      {
+        "kind": "improved",
+        "text": "NoPixelV and Fortnite rewards now stop as soon as a change that affects them is saved, such as pausing, signing out of Twitch or switching channel, and a stopped reward no longer adds entries to Activity. They no longer re-check their providers on every background timer, only when something relevant changes and once a minute while they are earning."
+      },
+      {
+        "kind": "improved",
+        "text": "When NoPixelV or Fortnite keeps failing to count watch time on a channel, Lurkloot now moves on to another channel or reward source for a few minutes instead of staying on it."
+      },
+      {
+        "kind": "improved",
+        "text": "The CLI now runs its checks the same way the extension does, including for a platform that is switched off, which only clears what that platform left behind. A switched-off platform is now reported once when it is switched off, instead of on every check, in the CLI and in the extension's diagnostics."
+      },
+      {
+        "kind": "fixed",
+        "text": "The Queue now lists campaigns that only you can unblock, such as ones that need a subscription or another step on Twitch or Kick, under a separate Action required group instead of Skipped. A skipped campaign also says what would still block it once you fix the first reason, so including or pinning it no longer looks like it did nothing when another reason remains."
+      },
+      {
+        "kind": "fixed",
+        "text": "A Twitch subscription reward that Twitch has credited now stays marked as earned. It could lose its earned mark on a later check, once Twitch stopped listing the campaign as in progress. When a reward can be earned either by watching or with a subscription, a reward earned by watching is no longer shown as the subscription reward too."
+      },
+      {
+        "kind": "fixed",
+        "text": "If Lurkloot keeps failing to load a platform's drop campaigns, it now counts toward the prompt that offers to report a persistent problem, as it did before campaign loading moved out of the regular check. Until now only failures later in the check counted, so a platform that could never load its campaigns never showed the prompt."
+      },
+      {
+        "kind": "fixed",
+        "text": "The scheduler interval setting no longer offers 30 to 59 seconds. Lurkloot always checked at most once a minute, so those values were quietly treated as 60 seconds. The shortest interval you can pick is now 60 seconds."
+      },
+      {
+        "kind": "fixed",
+        "text": "When Lurkloot fails to save a setting, the popup now puts the switch or value back where it was instead of showing a change that was never saved. A failed refresh or automation switch no longer leaves the popup showing an empty or broken view."
+      },
+      {
+        "kind": "fixed",
+        "text": "The CLI now warns at startup when a platform's idle watchlist in its config lists more than 20 channels, and names the channels it ignores. It already watched only the first 20, but dropped the rest without saying so."
+      },
+      {
+        "kind": "fixed",
+        "text": "The headless Twitch CLI now starts new device logins with Twitch's Smart TV client. When Twitch hides the campaign dashboard, the CLI scans live channels in configured games for drops. This is partial discovery: campaigns on offline or unscanned channels may be missed. Importing your browser sign-in gives the full campaign list instead. Kick TV device login no longer requires a CSRF cookie that Kick stopped issuing."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed headless watching in the CLI: Twitch now reads its heartbeat settings correctly, and Kick connects its viewer socket."
+      },
+      {
+        "kind": "fixed",
+        "text": "Turning off Twitch or channel points claiming, losing the Twitch sign-in, or resetting Lurkloot now also cancels a channel points claim that is still in progress, instead of letting it finish."
+      },
+      {
+        "kind": "fixed",
+        "text": "Importing settings that switch Twitch off now also stops Lurkloot from refreshing its Twitch request token in the background, the same as turning Twitch off with its switch. Importing settings that switch it back on resumes the refresh."
+      },
+      {
+        "kind": "fixed",
+        "text": "When heartbeats kept failing, the CLI tried to fall back to a watch tab it cannot open and then failed on every check. It now keeps watching without a tab, and a channel that stops earning drop progress is still switched out as before."
+      },
+      {
+        "kind": "fixed",
+        "text": "If the connection that listens for Kick flash drop announcements fails to open, Lurkloot now opens a fresh one on the next check instead of retrying the one that failed. This applies to both the extension and the CLI."
+      },
+      {
+        "kind": "fixed",
+        "text": "Closing a tab where you were watching Twitch or Kick yourself now reliably resumes farming. A playback report still on its way from the closed tab could briefly pause farming again as if you were still watching."
+      },
+      {
+        "kind": "fixed",
+        "text": "Twitch Extensions farming now judges whether you are watching Twitch by the same rule as drop farming, so a viewing record with a timestamp in the future (after the system clock was set back) no longer keeps it paused."
+      },
+      {
+        "kind": "fixed",
+        "text": "If you close the Kick tab Lurkloot keeps open for requests Kick rejects in the background, Lurkloot now forgets it straight away, and opens a fresh one the next time Kick needs it instead of first looking for the tab you closed. Closing it never pauses farming."
+      },
+      {
+        "kind": "fixed",
+        "text": "A Kick daily challenge check that happened just before Lurkloot switched to another target is now remembered, so the next check waits the usual ten minutes instead of running again at once."
+      },
+      {
+        "kind": "fixed",
+        "text": "Claiming a drop by hand while Lurkloot was already claiming it could send the claim twice and show it twice in Activity. A drop Lurkloot has just claimed is now held until the claim is saved, so it is claimed and shown once."
+      },
+      {
+        "kind": "fixed",
+        "text": "Losing your sign-in now also stops a drop claim check running while you watch by hand, and the quick switch to the next drop after a claim, instead of letting them run on with requests that could only fail. A drop that was already claimed before that is still recorded and shown in Activity."
+      },
+      {
+        "kind": "fixed",
+        "text": "NoPixelV and Fortnite now remember which rewards are finished, and which channels to avoid for a while, when the browser stops and restarts Lurkloot in the background. A finished provider is no longer checked again on every restart, where it could keep taking turns from the other one."
+      }
+    ],
+    "date": "2026-10-03"
+  },
+  {
+    "version": "1.14.2",
+    "changes": [
+      {
+        "kind": "fixed",
+        "text": "Fixed the Queue strategy picker spilling onto a second line in languages with longer names, such as German, or Spanish with Low availability first selected. The picker now sits on the Then by divider, above the campaigns it orders, so it reads as one phrase, for example “Then by Low availability first”. It is also back in Settings under Drops as Campaign priority, so you can change it even while every queued campaign is pinned or for a favourite game."
+      }
+    ],
+    "date": "2026-09-29"
+  },
+  {
+    "version": "1.14.1",
+    "changes": [
+      {
+        "kind": "fixed",
+        "text": "Fixed the Skipped section summary showing $1 instead of the reward name when a campaign could not be farmed."
+      }
+    ],
+    "date": "2026-09-26"
+  },
+  {
+    "version": "1.14.0",
+    "changes": [
+      {
+        "kind": "new",
+        "text": "Added beta support for Twitch Extensions, farmed without opening a Twitch tab. Each extension stays off until you enable it, and enabling it asks the browser for access to that extension’s site. NoPixel V earns the daily packs and joins giveaways, and can open packs for you if you turn that on; opening a pack consumes it and cannot be undone. Fortnite collects sprites and phase rewards, and can start takeovers during an interactive phase if you turn that on. Drop campaigns are still watched first unless you change the watch-source priority."
+      },
+      {
+        "kind": "new",
+        "text": "The Queue now shows the exact order Lurkloot farms in. Pinned campaigns come first, in the order you drag or type. Campaigns for games you have starred come next, in the order you starred them. Everything else follows your strategy, Ending soonest or Low availability first. A higher campaign takes over as soon as it can be farmed, even partway through a reward, and the reward it interrupted keeps its watched time until it is back on top. Changes to pins, stars, or the strategy apply immediately. When you update, your existing campaign order becomes pins, “Priority list only” becomes “Farm pinned only”, and a category list you had set to exclude becomes blocked games."
+      },
+      {
+        "kind": "new",
+        "text": "Games is now its own page. Choose between farming every game with live drops except the ones you block, or only the games you tick. A blocked game is never farmed in either mode. Search filters the list and can add a game from Twitch or Kick."
+      },
+      {
+        "kind": "new",
+        "text": "The popup has been rebuilt as a wider workspace. A rail on the left switches between Queue, Completed, Games, the other watch sources, Activity, and Settings, and a strip along the top shows what is being watched right now. In smaller windows, including the panel on Twitch and Kick, the layout shrinks to fit and the rail folds down to icons."
+      },
+      {
+        "kind": "new",
+        "text": "You can now choose which source is watched first, separately for Twitch and Kick, under Watch-source priority in each platform’s settings. Twitch defaults to Drops, then NoPixel V, then Fortnite, then the Idle Watchlist. Kick defaults to Drops, then the Idle Watchlist. Lurkloot watches the first source that has something to watch and skips any that are disabled or unavailable. If you had turned off “Prioritize drops over the Idle Watchlist”, the Idle Watchlist moves to the front. The CLI follows the same order."
+      },
+      {
+        "kind": "improved",
+        "text": "Each campaign row shows the game, when it ends, and how much watching is left, with a progress bar marking where each reward becomes claimable. Time left counts the longest watch the campaign needs, so rewards at 30 minutes, 1, 2, and 4 hours need 4 hours, not 7½. Opening a row shows its rewards, why it sits where it does, and buttons to pin it, star its game, or exclude it. An excluded campaign moves under Skipped in the Queue, with a button to put it back, and finished campaigns move under Completed."
+      },
+      {
+        "kind": "improved",
+        "text": "The Idle Watchlist’s add field now stays open. It accepts a channel name or a link, and tells you when the channel is already listed or the list is full at 20."
+      },
+      {
+        "kind": "improved",
+        "text": "The Lurkloot button on Twitch and Kick is now split in two. The button still opens the panel, and its menu adds or removes the current channel from the Idle Watchlist."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed Twitch campaigns staying on “Not linked” and being skipped even with unlinked farming turned on. Campaigns you can watch without a linked account are now farmed when that setting is on, and the link state is read from the latest inventory instead of an older answer. The link is still shown, because some game rewards need it before they can be delivered."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed farming staying paused after you stopped watching a stream yourself, until the next scheduled check. Lurkloot now pauses and resumes as soon as playback starts or stops, the tab is hidden, or you close it or leave the channel. Another stream you are still watching keeps farming paused. Settings, inventory, clips, and past broadcasts do not count as watching."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed Kick opening a background tab for claims a tab cannot fix. A claim Kick rejects outright, such as one for an account that is not linked, is now reported with account-link guidance instead of opening kick.com. Login failures, blocks, and network errors still fall back to a page."
+      }
+    ],
+    "date": "2026-09-25"
+  },
+  {
+    "version": "1.13.0",
+    "changes": [
+      {
+        "kind": "new",
+        "text": "Lurkloot now adds its own button to the top-right navigation on twitch.tv and kick.com, which opens a draggable panel on the page showing drop progress and the farming toggles. The toolbar popup is awkward to reach when the extension is not pinned, and most people do not pin it. Settings, the activity log, and import/export stay in the toolbar popup. Turn the panel off with “Show panel on Twitch and Kick”."
+      },
+      {
+        "kind": "new",
+        "text": "The category filter now has three modes instead of an all-or-nothing switch. “All categories” farms everything, “Only selected” farms just the categories you list, and “All except selected” farms everything but them, so a short blocklist can replace a long allowlist. Your list is kept when you change modes, so switching to exclude and back restores the include order you had set."
+      },
+      {
+        "kind": "new",
+        "text": "Twitch channel point bonuses are now claimed the moment Twitch announces them, over the same live connection the website itself uses, instead of waiting for the next check. The once-a-minute check remains as a fallback whenever that connection is unavailable. The new “Claim channel points from live events” setting, on by default, turns this off if you would rather stay on the minute check."
+      },
+      {
+        "kind": "improved",
+        "text": "Simplified Chinese has been reworked by a community contributor. Drops, claiming, and farming now use consistent wording throughout, drop campaigns are no longer confused with the Activity page, the Idle Watchlist has a name that explains what it does, and several literal translations were replaced with descriptions of what Lurkloot actually does. Popup labels that were still English-only are now translated."
+      },
+      {
+        "kind": "improved",
+        "text": "Settings now gives Twitch and Kick a section of their own, replacing the single combined platform section whose tab switch kept half of each platform's options off screen. Each platform ends in its own “Advanced & compatibility” group, and every section now describes its own contents instead of repeating one shared line."
+      },
+      {
+        "kind": "improved",
+        "text": "Lurkloot does considerably less work on every check. Twitch reuses campaign details across consecutive checks and stops re-searching a campaign for five minutes once it is confirmed unavailable, Kick discards campaigns you cannot earn before enumerating their channels and no longer looks up the same channel twice in one pass, overlapping checks on the same platform are merged into one instead of stacking up, and a check that changed nothing no longer rewrites saved state."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed drop claims and Kick daily challenges stalling while farming was paused because you were watching a stream yourself. Claiming now runs on its own schedule during those pauses, so a finished drop is collected instead of waiting for farming to resume."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed Twitch campaign discovery quietly freezing on an out-of-date campaign list. Two of the internal request identifiers Twitch expects had been rotated, and one of them failed silently enough that Lurkloot kept reusing the last list it had managed to read, so new campaigns never appeared."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed a burst of notifications for rewards you had already earned, which appeared after reinstalling Lurkloot or resetting its data. Rewards that are already finished the first time Lurkloot sees them are now treated as your existing inventory, and a reward claimed immediately after becoming available no longer notifies twice."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed Kick opening a background fallback page more often than necessary and occasionally leaving one behind. Recovery is now judged once per check rather than once per request, only the exact page Lurkloot opened is ever closed, and a new “Kick fallback-page recovery” advanced setting controls how many clean cycles are required first, from 1 to 10 with a default of 3."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed internal watch-session messages surfacing in the popup's automation status line, where they read as raw diagnostics instead of a plain description of what Lurkloot is doing."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed tabless watching drifting off its fixed cadence, where one slow or late heartbeat pushed the following ones back instead of each keeping its own schedule. Heartbeats now run on a lane of their own per platform, late or overlapping sends are merged rather than repeated, and the cadence is restored correctly after a restart."
+      }
+    ],
+    "date": "2026-09-12"
+  },
+  {
+    "version": "1.12.2",
+    "changes": [
+      {
+        "kind": "new",
+        "text": "You can now click the sort number next to a drag handle and type a new position. This works on Drops campaigns, Idle Watchlist rows, and Settings categories. The item moves to that rank and the others shift, the same as dragging. While Drops search is open, the number stays view-only, matching drag."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed a dragged row sometimes snapping back to its old place after you closed the popup. The list looked reordered on screen, but the saved order — including which campaign Lurkloot farms — did not change. Drops, Idle Watchlist, and category lists now keep the order you dropped."
+      }
+    ],
+    "date": "2026-08-30"
+  },
+  {
+    "version": "1.12.1",
+    "changes": [
+      {
+        "kind": "fixed",
+        "text": "Fixed drag-and-drop reordering in the popup not working. The popup window resizes itself to fit its contents, and the previous drag-and-drop library cancelled any in-progress drag whenever that happened or when you switched tabs. Reordering the Drops and Idle Watchlist sections, by pointer or keyboard, now works by using @dnd-kit/react instead of the legacy @dnd-kit/core library."
+      }
+    ],
+    "date": "2026-08-27"
+  },
+  {
+    "version": "1.12.0",
+    "changes": [
+      {
+        "kind": "new",
+        "text": "Lurkloot now picks up Kick flash drops the moment they are announced instead of waiting for the next check, so short-lived campaigns no longer lose farming time before they are even discovered. This works in both the extension and the CLI, and needs no new permissions."
+      },
+      {
+        "kind": "new",
+        "text": "Campaigns that are discovered but not farmed now explain why. Each skipped campaign shows a short warning on its card in the Drops list, with the full reason when expanded — for example a missing account link, a required subscription, or a category you have not selected — and the same reasons are summarised in Diagnostics."
+      },
+      {
+        "kind": "new",
+        "text": "Added “Export all” to Diagnostics, which downloads the complete retained history for the selected platform as a file instead of only the entries currently loaded on screen. The existing copy button stays available and is now labelled “Copy loaded”."
+      },
+      {
+        "kind": "new",
+        "text": "Added a “Strict campaign availability” advanced setting for Twitch, off by default. When on, Lurkloot only farms a campaign on channels Twitch explicitly lists it for."
+      },
+      {
+        "kind": "improved",
+        "text": "Twitch campaigns you have not started yet now appear in the Drops list, instead of only showing up once you had progress or a live channel. The Drops-list filters decide what stays visible."
+      },
+      {
+        "kind": "improved",
+        "text": "Twitch channel selection now reuses what it already learned about a channel across consecutive checks instead of asking Twitch again every time, which cuts a large number of repeated requests on accounts with many active campaigns."
+      },
+      {
+        "kind": "improved",
+        "text": "When farming pauses because you are watching a stream yourself, the popup now says so and explains that farming resumes automatically once you pause, close, or switch away from that tab, instead of telling you to turn automation back on."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed Twitch farming nothing at all on many accounts. Lurkloot re-checked every candidate channel against a Twitch endpoint that routinely omits campaigns that are in fact farmable, so hundreds of channels could be checked and every one rejected. That check is now opt-in via the new “Strict campaign availability” setting."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed Lurkloot getting stuck on a stale “not available” answer for a Twitch channel — it now rechecks when a channel starts a new broadcast, retries a negative result after 30 seconds, keeps results scoped per campaign rather than per channel, and trusts real watch-time progress when Twitch contradicts itself."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed Kick drop durations and progress being read as minutes when Kick reports them in 30-second units, which made short drops look twice as long as they are. In-progress Kick rewards also keep farming instead of being preempted when a newer campaign ranks higher, unless you prioritise another campaign yourself."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed a Twitch tab opening and closing repeatedly after an anti-bot verification token was refreshed. Another open Twitch tab could replace the fresh token with the rejected one before the retry ran, so the retry failed and the cycle started again."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed the popup still showing an active farming session for up to a minute after you started watching a Twitch stream yourself. Farming now pauses as soon as your playback is detected."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed the time shown next to the next reward being the campaign's whole remaining total, which made a 30-minute reward look like it needed the sum of every reward before it. The campaign-wide total is still shown, now labelled “Campaign left”."
+      }
+    ],
+    "date": "2026-08-20"
+  },
+  {
+    "version": "1.11.0",
+    "changes": [
+      {
+        "kind": "new",
+        "text": "Added settings import/export in both the popup and the CLI, so you can back up your configuration to a portable file and restore it later. Exported files never include credentials or session data."
+      },
+      {
+        "kind": "new",
+        "text": "When a drop is available on more than one channel, Lurkloot now prefers a channel you follow or have in your Idle Watchlist over an anonymous higher-viewer channel, on both Twitch and Kick. This can be turned off in Settings."
+      },
+      {
+        "kind": "new",
+        "text": "Added a search box to the Drops list to filter campaigns by title, category, or reward, and added search to the Diagnostics view to filter its full history."
+      },
+      {
+        "kind": "improved",
+        "text": "Reworked the popup layout: Drops and Idle Watchlist are now independent, collapsible sections with compact rows and drag-and-drop ordering, each platform gets its own tab with its own automation toggle, and Settings was reorganized with a sticky search/jump-nav bar."
+      },
+      {
+        "kind": "improved",
+        "text": "The category picker in Settings is now a single searchable dropdown instead of an always-expanded chip grid, grouping your active-drop categories separately from search results."
+      },
+      {
+        "kind": "improved",
+        "text": "The activity log now renders each event as a rich timeline card, including reward artwork and a link to the campaign it belongs to."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed a rare stall where a blocked or slow Twitch heartbeat request could hang indefinitely and hold up that platform's farming until the network gave up on its own."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed spurious diagnostics and unnecessary rechecking caused by Twitch returning the same campaign inventory in a different order on every check."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed farming staying paused, or playback health reading as fine for longer than it should, when your system clock jumps backward."
+      }
+    ],
+    "date": "2026-08-05"
+  },
+  {
+    "version": "1.10.1",
+    "changes": [
+      {
+        "kind": "fixed",
+        "text": "Fixed the Twitch inventory page opening and closing in a loop on every check. When Twitch rejected one of its anti-bot verification tokens mid-check, Lurkloot could not take delivery of the replacement it had just asked for, so it waited the full 30 seconds, gave up, and opened another tab to try again. Drop claims and progress could stall for minutes while this repeated."
+      }
+    ],
+    "date": "2026-08-03"
+  },
+  {
+    "version": "1.10.0",
+    "changes": [
+      {
+        "kind": "new",
+        "text": "Campaign filters now decide what Lurkloot farms, not just what the Drops list shows. Two new settings control farming — “Farm campaigns without a linked account” and “Farm campaigns that require a subscription”, both on by default — while the Drops list keeps its own show/hide chips. Anything being farmed always stays visible in the list."
+      },
+      {
+        "kind": "new",
+        "text": "Added a dedicated Diagnostics view with full English detail on what Lurkloot is doing, and the popup now warns you when the extension has critically failed instead of silently going idle."
+      },
+      {
+        "kind": "new",
+        "text": "Added a header button in the popup that jumps straight to your Twitch or Kick inventory page."
+      },
+      {
+        "kind": "improved",
+        "text": "Twitch and Kick now run independently, so a slowdown on one platform no longer delays farming on the other."
+      },
+      {
+        "kind": "improved",
+        "text": "Farming now pauses automatically when you close a platform's watch tab, and a new watch tab gets a short grace period before it's judged unhealthy."
+      },
+      {
+        "kind": "improved",
+        "text": "The activity log can be copied directly from the popup, and diagnostics are recorded by default."
+      },
+      {
+        "kind": "improved",
+        "text": "Drops cards in the popup stay collapsed unless their campaign is actively farming, keeping the list easier to scan."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed Twitch and Kick getting stuck on “Checking your signed-in session…” in the popup when an unrelated part of a refresh failed."
+      },
+      {
+        "kind": "fixed",
+        "text": "Campaigns no longer disappear from the popup when Twitch or Kick briefly fails to respond — your known campaigns and progress are kept until a successful refresh replaces them."
+      },
+      {
+        "kind": "fixed",
+        "text": "Finished and expired Kick campaigns now show up again, so the “Visible campaigns” settings work the same way on Kick as they do on Twitch."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed Kick's ad detection and Twitch's playback priming occasionally stealing focus from the tab you were watching."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed several Twitch drop-claiming edge cases: tiers that share a campaign benefit, benefits reused across drops with a different award window, campaigns dropping out of view during a scheduler tick, and reward progress not being trusted when it should be."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed Twitch's anti-bot integrity checks sometimes leaving farming stuck after a rejected request, including recovering rejected tokens across retries and avoiding repeated unnecessary verification work."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed automation toggles in the popup not responding promptly, and platform sign-in status not resolving as quickly as it should."
+      }
+    ],
+    "date": "2026-07-30"
+  },
+  {
+    "version": "1.9.0",
+    "changes": [
+      {
+        "kind": "new",
+        "text": "Lurkloot now tracks your Twitch and Kick sign-in status, shows each platform's authentication health in the popup, and automatically pauses farming when you are signed out or blocked so it can resume cleanly once access is restored."
+      },
+      {
+        "kind": "new",
+        "text": "Added Turkish language support, with translation refinements contributed by @canpaksoyyyyyyy-code — thank you!"
+      },
+      {
+        "kind": "new",
+        "text": "Added a factory reset action in Settings to restore all preferences to their defaults."
+      },
+      {
+        "kind": "improved",
+        "text": "Settings changes now apply immediately without pausing automation."
+      },
+      {
+        "kind": "fixed",
+        "text": "Stabilized Kick page-context tabs so they no longer get stuck in a bad state during farming."
+      }
+    ],
+    "date": "2026-07-23"
+  },
+  {
+    "version": "1.8.1",
+    "changes": [
+      {
+        "kind": "fixed",
+        "text": "Fixed Twitch tabless farming falling back to muted watch tabs because required heartbeat services could not be reached."
+      },
+      {
+        "kind": "improved",
+        "text": "Expanded Twitch and Kick site access so farming keeps working when either platform moves features between its own services. Your browser may ask you to approve the updated access after installing this update."
+      }
+    ],
+    "date": "2026-07-21"
+  },
+  {
+    "version": "1.8.0",
+    "changes": [
+      {
+        "kind": "improved",
+        "text": "Reorganized Settings to make options easier to navigate, and refreshed the footer attribution links."
+      },
+      {
+        "kind": "improved",
+        "text": "Renamed “Watch Queue” to “Idle Watchlist” to make its purpose clearer."
+      },
+      {
+        "kind": "improved",
+        "text": "Settings now migrate more reliably between version upgrades, preserving your preferences as configuration evolves."
+      }
+    ],
+    "date": "2026-07-20"
+  },
+  {
+    "version": "1.7.0",
+    "changes": [
+      {
+        "kind": "new",
+        "text": "Added automatic claiming for completed Kick daily challenges, with separate per-platform controls for Kick challenges and Twitch channel points."
+      },
+      {
+        "kind": "new",
+        "text": "Lurkloot now avoids farming rewards that cannot be completed before their deadline, with an adjustable safety margin."
+      },
+      {
+        "kind": "improved",
+        "text": "Twitch now starts progressing toward the next reward sooner after a claim instead of waiting for the next scheduled cycle."
+      }
+    ],
+    "date": "2026-07-19"
+  },
+  {
+    "version": "1.6.0",
+    "changes": [
+      {
+        "kind": "improved",
+        "text": "Compatibility settings now show what each option actually resolves to, grouped by platform, and say whether a value came from the selected profile or a manual override."
+      },
+      {
+        "kind": "fixed",
+        "text": "Long option names in settings dropdowns no longer squeeze setting titles into several lines."
+      }
+    ],
+    "date": "2026-07-19"
+  },
+  {
+    "version": "1.5.0",
+    "changes": [
+      {
+        "kind": "new",
+        "text": "Added rotating tips in the popup that point to useful settings and shortcuts, with an option to hide them."
+      },
+      {
+        "kind": "new",
+        "text": "Added Twitch and Kick compatibility profiles that keep farming working as those sites change — selected automatically, or manually with expert overrides."
+      },
+      {
+        "kind": "improved",
+        "text": "Exporting session credentials for the command-line app now confirms inline in the popup instead of through a browser dialog."
+      }
+    ],
+    "date": "2026-07-18"
+  },
+  {
+    "version": "1.4.0",
+    "changes": [
+      {
+        "kind": "new",
+        "text": "Lurkloot’s source code is now public under the Apache License 2.0."
+      },
+      {
+        "kind": "new",
+        "text": "Added a command-line app that farms drops headlessly — no browser tab or extension required."
+      },
+      {
+        "kind": "new",
+        "text": "The command-line app ships as a Docker image, so you can run it on a server or NAS."
+      },
+      {
+        "kind": "improved",
+        "text": "Redesigned the landing page around the command-line app and the now-public source."
+      },
+      {
+        "kind": "improved",
+        "text": "What’s New is now shown as a notice in the popup after meaningful updates instead of opening a browser tab automatically."
+      },
+      {
+        "kind": "improved",
+        "text": "Activity now shows localized farming events separately from diagnostic logs, with paged history for easier review."
+      },
+      {
+        "kind": "improved",
+        "text": "Selected category lists now show category artwork when available."
+      },
+      {
+        "kind": "fixed",
+        "text": "Twitch now ignores subscription, purchase, and other non-watch rewards when choosing campaigns to farm."
+      },
+      {
+        "kind": "fixed",
+        "text": "Twitch campaigns no longer appear as “Not linked” when Twitch does not provide a genuine external account-link flow."
+      },
+      {
+        "kind": "fixed",
+        "text": "Twitch now confirms that a selected live channel offers the intended campaign when that information is available."
+      }
+    ],
+    "date": "2026-07-15"
+  },
+  {
+    "version": "1.3.0",
+    "date": "2026-06-18",
+    "changes": [
+      {
+        "kind": "new",
+        "text": "Renamed to Lurkloot."
+      },
+      {
+        "kind": "new",
+        "text": "Streamer and channel names are now clickable links to their channel page — in the watch queue, on each drop's allowed channels, and in the automation view."
+      },
+      {
+        "kind": "new",
+        "text": "Added direct links to each drop's campaign page, plus a “No category” grouping for uncategorized drops."
+      },
+      {
+        "kind": "new",
+        "text": "Added a Chrome Web Store link in the settings footer."
+      },
+      {
+        "kind": "new",
+        "text": "Added a link to the Lurkloot website in the popup footer."
+      },
+      {
+        "kind": "new",
+        "text": "Added a What’s New page that opens automatically after meaningful updates."
+      },
+      {
+        "kind": "improved",
+        "text": "Clicking the campaign being farmed now jumps straight to its card on the Drops tab."
+      },
+      {
+        "kind": "improved",
+        "text": "Activity and Settings sub-pages now show a single back button instead of the full toolbar."
+      },
+      {
+        "kind": "improved",
+        "text": "Added an occasional one-time prompt to rate the extension."
+      },
+      {
+        "kind": "fixed",
+        "text": "Stopped the “no earnable drops left” notification from repeating every minute."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed a tab-close race that could overwrite in-progress farming state."
+      }
+    ]
+  },
+  {
+    "version": "1.2.0",
+    "date": "2026-06-07",
+    "changes": [
+      {
+        "kind": "new",
+        "text": "Added a “Priority list only” farming mode."
+      },
+      {
+        "kind": "new",
+        "text": "Added per-platform category filters and campaign visibility controls."
+      },
+      {
+        "kind": "new",
+        "text": "Added a per-level activity log control and a reset for excluded campaigns."
+      },
+      {
+        "kind": "new",
+        "text": "Added campaign lifecycle pills and a start countdown for upcoming campaigns."
+      },
+      {
+        "kind": "new",
+        "text": "Localized the interface and store assets."
+      },
+      {
+        "kind": "improved",
+        "text": "Tabless background farming is now enabled by default."
+      },
+      {
+        "kind": "improved",
+        "text": "Reorganized settings into collapsible, grouped sections with a platform switcher."
+      },
+      {
+        "kind": "improved",
+        "text": "Kick now tries a background fetch before falling back to a page."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed Kick reward images by resolving relative paths to the Kick CDN."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed editing automation settings while farming was paused."
+      },
+      {
+        "kind": "fixed",
+        "text": "Fixed the Twitch live-status check so it no longer stalls on a channel that has gone offline."
+      }
+    ]
+  },
+  {
+    "version": "1.1.0",
+    "date": "2026-06-06",
+    "changes": [
+      {
+        "kind": "fixed",
+        "text": "Hardened Kick drop auto-claim against the live API so claims register reliably."
+      },
+      {
+        "kind": "fixed",
+        "text": "More reliable Twitch drop claiming by replaying the page's Client-Integrity token."
+      }
+    ]
+  },
+  {
+    "version": "1.0.0",
+    "date": "2026-06-05",
+    "changes": [
+      {
+        "kind": "new",
+        "text": "First public release: automatic Twitch and Kick drop farming through your own logged-in session."
+      },
+      {
+        "kind": "new",
+        "text": "Opt-in tabless low-resource mode that farms without a visible video tab."
+      },
+      {
+        "kind": "new",
+        "text": "Automatic drop claiming, including Twitch channel points."
+      },
+      {
+        "kind": "new",
+        "text": "Activity log panel with adjustable detail levels."
+      },
+      {
+        "kind": "improved",
+        "text": "Smart channel switching and real campaign progress tracking."
+      },
+      {
+        "kind": "fixed",
+        "text": "Detect already-owned Twitch drops to avoid re-farming them."
+      }
+    ]
+  }
+]

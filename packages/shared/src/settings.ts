@@ -1,0 +1,687 @@
+import type {
+  AdFocusMode,
+  CategoryMode,
+  CategorySelection,
+  CompatibilitySettings,
+  EngineSettings,
+  ExtensionSettings,
+  GithubStarNudgeStatus,
+  KickPlatformSettings,
+  LanguageOverride,
+  Platform,
+  PriorityMode,
+  RateNudgeStatus,
+  SupportedLocale,
+  TwitchPlatformSettings,
+} from "./models";
+import { defaultRewardFilter, normalizeRewardFilter } from "./rewardFilter";
+import { DEFAULT_UNLINKED_CAMPAIGN_MODE, normalizeUnlinkedCampaignMode } from "./unlinkedCampaigns";
+import {
+  DEFAULT_WATCH_SOURCE_PRIORITY,
+  normalizePlatformWatchSourcePriority,
+} from "./watchSources";
+
+const FARMING_PLATFORMS: Platform[] = ["twitch", "kick"];
+const AD_FOCUS_MODES: AdFocusMode[] = ["none", "tab", "window"];
+const PRIORITY_MODES: PriorityMode[] = ["ending_soonest", "lowest_availability"];
+
+const RATE_NUDGE_STATUSES: RateNudgeStatus[] = ["pending", "rated", "dismissed"];
+const GITHUB_STAR_NUDGE_STATUSES: GithubStarNudgeStatus[] = ["pending", "starred", "dismissed"];
+export const CATEGORY_MODES: CategoryMode[] = ["all", "include"];
+export const SUPPORTED_LOCALES: SupportedLocale[] = [
+  "en",
+  "es",
+  "fr",
+  "it",
+  "ru",
+  "de",
+  "zh_CN",
+  "hi",
+  "pt_BR",
+  "ar",
+  "tr",
+  "ja",
+  "id",
+  "pl",
+  "ko",
+  "uk",
+  "cs",
+  "fa",
+];
+const LANGUAGE_OVERRIDES: LanguageOverride[] = ["browser", ...SUPPORTED_LOCALES];
+
+export type SettingsPatch = Partial<
+  Omit<ExtensionSettings, "platform" | "compatibility" | "twitchExtensions">
+> & {
+  twitchExtensions?: {
+    nopixel?: Partial<ExtensionSettings["twitchExtensions"]["nopixel"]>;
+    fortnite?: Partial<ExtensionSettings["twitchExtensions"]["fortnite"]>;
+  };
+  platform?: {
+    twitch?: Partial<TwitchPlatformSettings>;
+    kick?: Partial<KickPlatformSettings>;
+  };
+  compatibility?: {
+    twitch?: Partial<CompatibilitySettings["twitch"]>;
+    kick?: Partial<CompatibilitySettings["kick"]>;
+  };
+};
+
+// How watch-streak attempts are run (#897), tunable in Advanced settings. The
+// bounds keep every value finite: the round cap and the rest are what stop a
+// row that never plays from reopening forever.
+export type WatchStreakTuning = Pick<
+  TwitchPlatformSettings,
+  "watchStreakBudgetMinutes" | "watchStreakRetryCooldownMinutes" | "watchStreakMaxRounds"
+>;
+
+export const WATCH_STREAK_TUNING_BOUNDS: Record<
+  keyof WatchStreakTuning,
+  { min: number; max: number }
+> = {
+  watchStreakBudgetMinutes: { min: 5, max: 60 },
+  watchStreakRetryCooldownMinutes: { min: 10, max: 240 },
+  watchStreakMaxRounds: { min: 1, max: 5 },
+};
+
+export const DEFAULT_WATCH_STREAK_TUNING: Readonly<WatchStreakTuning> = {
+  watchStreakBudgetMinutes: 15,
+  watchStreakRetryCooldownMinutes: 30,
+  watchStreakMaxRounds: 3,
+};
+
+// Shared by every host's normalization, so the extension and the CLI clamp
+// the same way.
+export function normalizeWatchStreakTuning(
+  value: Partial<WatchStreakTuning> | undefined,
+): WatchStreakTuning {
+  const field = (key: keyof WatchStreakTuning) =>
+    clampInteger(
+      value?.[key],
+      WATCH_STREAK_TUNING_BOUNDS[key].min,
+      WATCH_STREAK_TUNING_BOUNDS[key].max,
+      DEFAULT_WATCH_STREAK_TUNING[key],
+    );
+  return {
+    watchStreakBudgetMinutes: field("watchStreakBudgetMinutes"),
+    watchStreakRetryCooldownMinutes: field("watchStreakRetryCooldownMinutes"),
+    watchStreakMaxRounds: field("watchStreakMaxRounds"),
+  };
+}
+
+// The engine-contract defaults: the universal subset every host shares.
+// chrome.alarms floors periodInMinutes at 1, so sub-minute values are inert.
+export const POLL_INTERVAL_MIN_MINUTES = 1;
+export const POLL_INTERVAL_MAX_MINUTES = 60;
+
+export const DEFAULT_ENGINE_SETTINGS: EngineSettings = {
+  autoClaim: true,
+  tablessMode: true,
+  pauseOnManualWatch: true,
+  notifyRewardEarned: true,
+  notifyNoDropsLeft: true,
+  autoStartDropFarming: true,
+  idleWatchlistFallbackOnly: true,
+  preferKnownChannels: true,
+  priorityMode: "ending_soonest",
+  platform: {
+    twitch: {
+      enabled: false,
+      watchSourcePriority: [...DEFAULT_WATCH_SOURCE_PRIORITY.twitch],
+      watchlistChannels: [],
+      excludedChannels: [],
+      categoryMode: "all",
+      rewardFilter: defaultRewardFilter("twitch"),
+      campaignPins: [],
+      excludedCampaignIds: [],
+      unlinkedCampaigns: DEFAULT_UNLINKED_CAMPAIGN_MODE,
+      categories: [],
+      favouriteCategories: [],
+      blockedCategories: [],
+      subscribedRewardMarks: [],
+      autoClaimChannelPoints: true,
+      strictCampaignAvailability: false,
+      channelPointsPushClaim: true,
+      watchlistStreakChannels: [],
+      ...DEFAULT_WATCH_STREAK_TUNING,
+      alwaysEnterChat: false,
+    },
+    kick: {
+      enabled: false,
+      watchSourcePriority: [...DEFAULT_WATCH_SOURCE_PRIORITY.kick],
+      watchlistChannels: [],
+      excludedChannels: [],
+      categoryMode: "all",
+      rewardFilter: defaultRewardFilter("kick"),
+      campaignPins: [],
+      excludedCampaignIds: [],
+      unlinkedCampaigns: DEFAULT_UNLINKED_CAMPAIGN_MODE,
+      categories: [],
+      favouriteCategories: [],
+      blockedCategories: [],
+      subscribedRewardMarks: [],
+      autoClaimChallenges: true,
+      alwaysEnterChat: false,
+    },
+  },
+  compatibility: {
+    twitch: {
+      profile: "auto",
+      heartbeatTransport: "auto",
+      inventoryQueryVersion: "auto",
+    },
+    kick: {
+      profile: "auto",
+      claimLinkHandling: "auto",
+    },
+  },
+  offlineRetryLimit: 3,
+  tablessFallbackFailureLimit: 5,
+  pollIntervalMinutes: 1,
+  postClaimHandoff: true,
+  // Nine refreshes at most, always finishing before the next one-minute watch
+  // alarm so the handoff and the alarm never contend for the same heartbeat.
+  postClaimHandoffIntervalSeconds: 5,
+  postClaimHandoffMaxSeconds: 45,
+  skipUnfinishableRewards: true,
+  deadlineSafetyMarginMinutes: 5,
+  criticalFailurePromptEnabled: true,
+};
+
+// The extension's full defaults: the engine contract plus the host-only knobs.
+export const DEFAULT_SETTINGS: ExtensionSettings = {
+  ...DEFAULT_ENGINE_SETTINGS,
+  twitchExtensions: {
+    nopixel: { enabled: false, autoOpenPacks: false },
+    fortnite: { enabled: false, allowTakeovers: false },
+  },
+  kickPageContextRecoverySuccesses: 3,
+  muteFarmingTabs: true,
+  keepFarmingVideosUnmuted: true,
+  autoCloseFinishedDrops: true,
+  adFocusMode: "window",
+  languageOverride: "browser",
+  rateNudgeStatus: "pending",
+  githubStarNudgeStatus: "pending",
+  showTips: true,
+  // On by default: diagnostics only capture after they are enabled, so leaving
+  // this off meant the first occurrence of any bug — the one being reported —
+  // was always already lost. Recording is bounded (IndexedDB, capped records,
+  // 7-day diagnostic retention, daily prune) and stays user-controllable, and
+  // recording is independent of the activity view's display toggle. Existing
+  // installs are unaffected: they have persisted an explicit value already, and
+  // no migration overrides it.
+  diagnosticLogging: true,
+  showInPagePanel: true,
+};
+
+// Normalizes the universal engine contract. The engine (packages/core) and any
+// non-extension host (CLI) merge through this; host-only fields are not touched.
+// Hosts run migrateSettings() from @lurkloot/shared/settingsSchema on the raw
+// payload first, so by the time a value reaches normalization it carries
+// current names. The one legacy input still read is idleWatchlistFallbackOnly,
+// which stays a stored setting: it decides watchSourcePriority for a platform
+// block that has none, which migration 6 materializes for every stored one.
+export function mergeEngineSettings(value: Partial<EngineSettings> | undefined): EngineSettings {
+  const platform = value?.platform;
+  const compatibility = value?.compatibility;
+  return {
+    autoClaim: booleanOr(value?.autoClaim, DEFAULT_ENGINE_SETTINGS.autoClaim),
+    tablessMode: booleanOr(value?.tablessMode, DEFAULT_ENGINE_SETTINGS.tablessMode),
+    pauseOnManualWatch: booleanOr(
+      value?.pauseOnManualWatch,
+      DEFAULT_ENGINE_SETTINGS.pauseOnManualWatch,
+    ),
+    notifyRewardEarned: booleanOr(
+      value?.notifyRewardEarned,
+      DEFAULT_ENGINE_SETTINGS.notifyRewardEarned,
+    ),
+    notifyNoDropsLeft: booleanOr(
+      value?.notifyNoDropsLeft,
+      DEFAULT_ENGINE_SETTINGS.notifyNoDropsLeft,
+    ),
+    autoStartDropFarming: booleanOr(
+      value?.autoStartDropFarming,
+      DEFAULT_ENGINE_SETTINGS.autoStartDropFarming,
+    ),
+    idleWatchlistFallbackOnly: booleanOr(
+      value?.idleWatchlistFallbackOnly,
+      DEFAULT_ENGINE_SETTINGS.idleWatchlistFallbackOnly,
+    ),
+    preferKnownChannels: booleanOr(
+      value?.preferKnownChannels,
+      DEFAULT_ENGINE_SETTINGS.preferKnownChannels,
+    ),
+    priorityMode: PRIORITY_MODES.includes(value?.priorityMode as PriorityMode)
+      ? (value!.priorityMode as PriorityMode)
+      : DEFAULT_ENGINE_SETTINGS.priorityMode,
+    platform: {
+      twitch: {
+        enabled: booleanOr(
+          platform?.twitch?.enabled,
+          DEFAULT_ENGINE_SETTINGS.platform.twitch.enabled,
+        ),
+        watchSourcePriority: normalizePlatformWatchSourcePriority(
+          "twitch",
+          platform?.twitch,
+          value?.idleWatchlistFallbackOnly,
+        ),
+        watchlistChannels: normalizeChannelList(
+          watchlistField(platform?.twitch, "watchlistChannels"),
+          IDLE_WATCHLIST_LIMIT,
+        ),
+        excludedChannels: normalizeChannelList(platform?.twitch?.excludedChannels),
+        categoryMode: normalizeCategoryMode(platform?.twitch?.categoryMode),
+        rewardFilter: normalizeRewardFilter(platform?.twitch?.rewardFilter, "twitch"),
+        campaignPins: normalizeIdList(platform?.twitch?.campaignPins),
+        excludedCampaignIds: normalizeIdList(platform?.twitch?.excludedCampaignIds),
+        unlinkedCampaigns: normalizeUnlinkedCampaignMode(platform?.twitch?.unlinkedCampaigns),
+        categories: normalizeCategorySelections(platform?.twitch?.categories),
+        favouriteCategories: normalizeCategorySelections(platform?.twitch?.favouriteCategories),
+        blockedCategories: normalizeCategorySelections(platform?.twitch?.blockedCategories),
+        subscribedRewardMarks: normalizeSubscriptionMarks(platform?.twitch?.subscribedRewardMarks),
+        alwaysEnterChat: booleanOr(platform?.twitch?.alwaysEnterChat, false),
+        autoClaimChannelPoints: booleanOr(
+          platform?.twitch?.autoClaimChannelPoints,
+          DEFAULT_ENGINE_SETTINGS.platform.twitch.autoClaimChannelPoints,
+        ),
+        strictCampaignAvailability: booleanOr(
+          platform?.twitch?.strictCampaignAvailability,
+          DEFAULT_ENGINE_SETTINGS.platform.twitch.strictCampaignAvailability,
+        ),
+        channelPointsPushClaim: booleanOr(
+          platform?.twitch?.channelPointsPushClaim,
+          DEFAULT_ENGINE_SETTINGS.platform.twitch.channelPointsPushClaim,
+        ),
+        watchlistStreakChannels: normalizeWatchStreakChannels(
+          watchlistField(platform?.twitch, "watchlistStreakChannels"),
+          normalizeChannelList(
+            watchlistField(platform?.twitch, "watchlistChannels"),
+            IDLE_WATCHLIST_LIMIT,
+          ),
+        ),
+        ...normalizeWatchStreakTuning(platform?.twitch),
+      },
+      kick: {
+        enabled: booleanOr(platform?.kick?.enabled, DEFAULT_ENGINE_SETTINGS.platform.kick.enabled),
+        watchSourcePriority: normalizePlatformWatchSourcePriority(
+          "kick",
+          platform?.kick,
+          value?.idleWatchlistFallbackOnly,
+        ),
+        watchlistChannels: normalizeChannelList(
+          watchlistField(platform?.kick, "watchlistChannels"),
+          IDLE_WATCHLIST_LIMIT,
+        ),
+        excludedChannels: normalizeChannelList(platform?.kick?.excludedChannels),
+        categoryMode: normalizeCategoryMode(platform?.kick?.categoryMode),
+        rewardFilter: normalizeRewardFilter(platform?.kick?.rewardFilter, "kick"),
+        campaignPins: normalizeIdList(platform?.kick?.campaignPins),
+        excludedCampaignIds: normalizeIdList(platform?.kick?.excludedCampaignIds),
+        unlinkedCampaigns: normalizeUnlinkedCampaignMode(platform?.kick?.unlinkedCampaigns),
+        categories: normalizeCategorySelections(platform?.kick?.categories),
+        favouriteCategories: normalizeCategorySelections(platform?.kick?.favouriteCategories),
+        blockedCategories: normalizeCategorySelections(platform?.kick?.blockedCategories),
+        subscribedRewardMarks: normalizeSubscriptionMarks(platform?.kick?.subscribedRewardMarks),
+        alwaysEnterChat: booleanOr(platform?.kick?.alwaysEnterChat, false),
+        autoClaimChallenges: booleanOr(
+          platform?.kick?.autoClaimChallenges,
+          DEFAULT_ENGINE_SETTINGS.platform.kick.autoClaimChallenges,
+        ),
+      },
+    },
+    compatibility: {
+      twitch: {
+        profile: compatibilitySelectionOrAuto(compatibility?.twitch?.profile),
+        heartbeatTransport: compatibilitySelectionOrAuto(compatibility?.twitch?.heartbeatTransport),
+        inventoryQueryVersion: compatibilitySelectionOrAuto(
+          compatibility?.twitch?.inventoryQueryVersion,
+        ),
+      },
+      kick: {
+        profile: compatibilitySelectionOrAuto(compatibility?.kick?.profile),
+        claimLinkHandling: compatibilitySelectionOrAuto(compatibility?.kick?.claimLinkHandling),
+      },
+    },
+    offlineRetryLimit: clampInteger(
+      value?.offlineRetryLimit,
+      1,
+      10,
+      DEFAULT_ENGINE_SETTINGS.offlineRetryLimit,
+    ),
+    tablessFallbackFailureLimit: clampInteger(
+      value?.tablessFallbackFailureLimit,
+      1,
+      10,
+      DEFAULT_ENGINE_SETTINGS.tablessFallbackFailureLimit,
+    ),
+    pollIntervalMinutes: clampNumber(
+      value?.pollIntervalMinutes,
+      POLL_INTERVAL_MIN_MINUTES,
+      POLL_INTERVAL_MAX_MINUTES,
+      DEFAULT_ENGINE_SETTINGS.pollIntervalMinutes,
+    ),
+    postClaimHandoff: booleanOr(value?.postClaimHandoff, DEFAULT_ENGINE_SETTINGS.postClaimHandoff),
+    postClaimHandoffIntervalSeconds: clampInteger(
+      value?.postClaimHandoffIntervalSeconds,
+      1,
+      30,
+      DEFAULT_ENGINE_SETTINGS.postClaimHandoffIntervalSeconds,
+    ),
+    postClaimHandoffMaxSeconds: clampInteger(
+      value?.postClaimHandoffMaxSeconds,
+      5,
+      120,
+      DEFAULT_ENGINE_SETTINGS.postClaimHandoffMaxSeconds,
+    ),
+    skipUnfinishableRewards: booleanOr(
+      value?.skipUnfinishableRewards,
+      DEFAULT_ENGINE_SETTINGS.skipUnfinishableRewards,
+    ),
+    deadlineSafetyMarginMinutes: clampInteger(
+      value?.deadlineSafetyMarginMinutes,
+      0,
+      60,
+      DEFAULT_ENGINE_SETTINGS.deadlineSafetyMarginMinutes,
+    ),
+    criticalFailurePromptEnabled: booleanOr(
+      value?.criticalFailurePromptEnabled,
+      DEFAULT_ENGINE_SETTINGS.criticalFailurePromptEnabled,
+    ),
+  };
+}
+
+// Normalizes the extension's full settings: the engine contract plus the
+// host-only fields the engine never reads.
+export function mergeSettings(value: Partial<ExtensionSettings> | undefined): ExtensionSettings {
+  return {
+    ...mergeEngineSettings(value),
+    twitchExtensions: {
+      nopixel: {
+        enabled: booleanOr(value?.twitchExtensions?.nopixel?.enabled, false),
+        autoOpenPacks: booleanOr(value?.twitchExtensions?.nopixel?.autoOpenPacks, false),
+      },
+      fortnite: {
+        enabled: booleanOr(value?.twitchExtensions?.fortnite?.enabled, false),
+        allowTakeovers: booleanOr(value?.twitchExtensions?.fortnite?.allowTakeovers, false),
+      },
+    },
+    kickPageContextRecoverySuccesses: clampInteger(
+      value?.kickPageContextRecoverySuccesses,
+      1,
+      10,
+      DEFAULT_SETTINGS.kickPageContextRecoverySuccesses,
+    ),
+    muteFarmingTabs: booleanOr(value?.muteFarmingTabs, DEFAULT_SETTINGS.muteFarmingTabs),
+    keepFarmingVideosUnmuted: booleanOr(
+      value?.keepFarmingVideosUnmuted,
+      DEFAULT_SETTINGS.keepFarmingVideosUnmuted,
+    ),
+    autoCloseFinishedDrops: booleanOr(
+      value?.autoCloseFinishedDrops,
+      DEFAULT_SETTINGS.autoCloseFinishedDrops,
+    ),
+    adFocusMode: AD_FOCUS_MODES.includes(value?.adFocusMode as AdFocusMode)
+      ? (value!.adFocusMode as AdFocusMode)
+      : DEFAULT_SETTINGS.adFocusMode,
+    languageOverride: normalizeLanguageOverride(value?.languageOverride),
+    rateNudgeStatus: RATE_NUDGE_STATUSES.includes(value?.rateNudgeStatus as RateNudgeStatus)
+      ? (value!.rateNudgeStatus as RateNudgeStatus)
+      : DEFAULT_SETTINGS.rateNudgeStatus,
+    githubStarNudgeStatus: GITHUB_STAR_NUDGE_STATUSES.includes(
+      value?.githubStarNudgeStatus as GithubStarNudgeStatus,
+    )
+      ? (value!.githubStarNudgeStatus as GithubStarNudgeStatus)
+      : DEFAULT_SETTINGS.githubStarNudgeStatus,
+    showTips: booleanOr(value?.showTips, DEFAULT_SETTINGS.showTips),
+    diagnosticLogging: booleanOr(value?.diagnosticLogging, DEFAULT_SETTINGS.diagnosticLogging),
+    showInPagePanel: booleanOr(value?.showInPagePanel, DEFAULT_SETTINGS.showInPagePanel),
+  };
+}
+
+function normalizeLanguageOverride(value: LanguageOverride | undefined): LanguageOverride {
+  return LANGUAGE_OVERRIDES.includes(value as LanguageOverride)
+    ? (value as LanguageOverride)
+    : DEFAULT_SETTINGS.languageOverride;
+}
+
+// Layers a patch over settings without normalizing anything: each nested
+// block (platform, compatibility, twitchExtensions) is merged one level deep, and
+// every other key replaces the current value as given. Hosts normalize or
+// validate the result their own way: the extension through applySettingsPatch
+// below, the CLI against its config schema, which rejects what this keeps
+// (an extension-only key, a wrong type) instead of dropping it.
+// twitchExtensions is layered only when either side has it, so engine-only
+// settings stay free of the extension block unless the patch adds one.
+export function overlaySettingsPatch<S extends EngineSettings>(
+  current: S,
+  patch: SettingsPatch,
+): S & SettingsPatch {
+  const merged: S & SettingsPatch = {
+    ...current,
+    ...patch,
+    platform: {
+      ...current.platform,
+      twitch: {
+        ...current.platform.twitch,
+        ...patch.platform?.twitch,
+      },
+      kick: {
+        ...current.platform.kick,
+        ...patch.platform?.kick,
+      },
+    },
+    compatibility: {
+      twitch: {
+        ...current.compatibility.twitch,
+        ...patch.compatibility?.twitch,
+      },
+      kick: {
+        ...current.compatibility.kick,
+        ...patch.compatibility?.kick,
+      },
+    },
+  };
+  const currentExtensions = (current as Partial<ExtensionSettings>).twitchExtensions;
+  if (currentExtensions || patch.twitchExtensions) {
+    merged.twitchExtensions = {
+      nopixel: { ...currentExtensions?.nopixel, ...patch.twitchExtensions?.nopixel },
+      fortnite: { ...currentExtensions?.fortnite, ...patch.twitchExtensions?.fortnite },
+    };
+  }
+  return merged;
+}
+
+export function applySettingsPatch(
+  current: ExtensionSettings,
+  patch: SettingsPatch,
+): ExtensionSettings {
+  return mergeSettings(overlaySettingsPatch(current, patch) as Partial<ExtensionSettings>);
+}
+
+function compatibilitySelectionOrAuto(value: unknown): string {
+  return typeof value === "string" && value.trim() ? value.trim() : "auto";
+}
+
+export function booleanOr(value: boolean | undefined, fallback: boolean): boolean {
+  return typeof value === "boolean" ? value : fallback;
+}
+
+export function clampInteger(
+  value: number | undefined,
+  min: number,
+  max: number,
+  fallback: number,
+): number {
+  if (value == null || !Number.isFinite(value)) return fallback;
+  return Math.min(max, Math.max(min, Math.round(value)));
+}
+
+export function clampNumber(
+  value: number | undefined,
+  min: number,
+  max: number,
+  fallback: number,
+): number {
+  if (value == null || !Number.isFinite(value)) return fallback;
+  return Math.min(max, Math.max(min, value));
+}
+
+// Ordered list, deduped by lowercased id; entries need both a non-empty id and a
+// non-empty name. The legacy `gamePriority: string[]` is intentionally NOT
+// migrated: it stored ids without display names (and was an ordering hint, not an
+// allowlist), so carrying it over would surface bare numeric ids like "13".
+// Category images render unconditionally as <img src> as soon as the settings
+// view is open — no click required — so an https-only allowlist matters here
+// the same way it does for openHttpsLink's click-through guidance: settings
+// can come from an imported file (see @lurkloot/shared/settingsExport), and a
+// crafted category with a non-https imageUrl would otherwise beacon or probe
+// the local network the instant the popup renders it.
+function httpsUrlOrUndefined(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const trimmed = value.trim();
+  if (!trimmed) return undefined;
+  try {
+    return new URL(trimmed).protocol === "https:" ? trimmed : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+// Exported so the CLI validates the mode exactly as the engine does rather than
+// duplicating the allowed values. An absent or invalid mode defaults to "all",
+// which is also what the pre-mode `farmAllCategories: true` default meant.
+export function normalizeCategoryMode(value: unknown): CategoryMode {
+  return CATEGORY_MODES.includes(value as CategoryMode) ? (value as CategoryMode) : "all";
+}
+
+export function normalizeCategorySelections(
+  value: CategorySelection[] | undefined,
+): CategorySelection[] {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set<string>();
+  const result: CategorySelection[] = [];
+  for (const entry of value) {
+    const id = typeof entry?.id === "string" ? entry.id.trim() : "";
+    const name = typeof entry?.name === "string" ? entry.name.trim() : "";
+    if (!id || !name) continue;
+    const key = id.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const imageUrl = httpsUrlOrUndefined(entry?.imageUrl);
+    result.push(imageUrl ? { id, name, imageUrl } : { id, name });
+  }
+  return result;
+}
+
+// Campaign ids are case-sensitive and matched verbatim against campaign.id in
+// the scheduler, so unlike channel/game lists they must not be lowercased. Pins
+// use this too: order is the data, so the list is kept as given.
+export function normalizeIdList(value: string[] | undefined): string[] {
+  if (!Array.isArray(value)) return [];
+  return [
+    ...new Set(
+      value
+        .filter((item): item is string => typeof item === "string")
+        .map((item) => item.trim())
+        .filter(Boolean),
+    ),
+  ];
+}
+
+// Subscription marks are "<campaignId>:<rewardId>". Ids are matched verbatim,
+// as in normalizeIdList, and an entry missing either half is dropped.
+export function normalizeSubscriptionMarks(value: string[] | undefined): string[] {
+  return normalizeIdList(value).filter((item) => {
+    const separator = item.indexOf(":");
+    return separator > 0 && separator < item.length - 1;
+  });
+}
+
+// The Watchlist's cap. The popup printed "n/20" long before anything
+// enforced it, so an in-page add could exceed a limit the UI claimed to have
+// (#563). Enforced here, where every host's writes converge, rather than in one
+// of the two surfaces that can add a channel. Raised from 20 to 30 on request.
+// Kick checks rows one at a time until one is live, so an all-offline Kick list
+// costs up to this many page fetches per selection; keep that in mind before
+// raising it again.
+export const IDLE_WATCHLIST_LIMIT = 30;
+
+export function normalizeChannelList(value: string[] | undefined, limit?: number): string[] {
+  if (!Array.isArray(value)) return [];
+  const channels = [
+    ...new Set(
+      value
+        .filter((item): item is string => typeof item === "string")
+        .map((item) => item.trim().replace(/^@+/, "").toLowerCase())
+        .filter(Boolean),
+    ),
+  ];
+  return limit === undefined ? channels : channels.slice(0, limit);
+}
+
+// Watch-streak opt-ins (#897) only name channels still on the watchlist, so
+// removing a row clears its opt-in and reordering keeps it. Kept in watchlist
+// order.
+export function normalizeWatchStreakChannels(
+  value: string[] | undefined,
+  watchlist: readonly string[],
+): string[] {
+  const optedIn = new Set(normalizeChannelList(value));
+  return watchlist.filter((channel) => optedIn.has(channel));
+}
+
+// Only Twitch maintains watch streaks; every other platform reads as none, so
+// the scheduler can ask without knowing which platform does.
+// The watchlist keys were idleWatchlistChannels and idleWatchlistStreakChannels
+// before schema 10. Migration renames them; reading the old name too means a
+// document that skipped migration still keeps its channels.
+const LEGACY_WATCHLIST_FIELDS = {
+  watchlistChannels: "idleWatchlistChannels",
+  watchlistStreakChannels: "idleWatchlistStreakChannels",
+} as const;
+
+function watchlistField(
+  block: unknown,
+  key: keyof typeof LEGACY_WATCHLIST_FIELDS,
+): string[] | undefined {
+  if (block === null || typeof block !== "object") return undefined;
+  const record = block as Record<string, unknown>;
+  // Typed as the stored shape, like the other fields; normalization validates it.
+  return (Object.hasOwn(record, key) ? record[key] : record[LEGACY_WATCHLIST_FIELDS[key]]) as
+    | string[]
+    | undefined;
+}
+
+export function watchStreakChannelsFor(settings: EngineSettings, platform: Platform): string[] {
+  return platform === "twitch" ? (settings.platform.twitch.watchlistStreakChannels ?? []) : [];
+}
+
+// A platform with no streaks reads the defaults, which nothing then uses.
+export function watchStreakTuningFor(
+  settings: EngineSettings,
+  platform: Platform,
+): WatchStreakTuning {
+  return platform === "twitch"
+    ? normalizeWatchStreakTuning(settings.platform.twitch)
+    : { ...DEFAULT_WATCH_STREAK_TUNING };
+}
+
+// The claim toggles are per-platform, so a scheduler loop holding `platform` as a
+// variable cannot read them off the union. These answer "is the toggle on for
+// this platform"; whether the platform can actually claim is decided separately
+// by the adapter's optional capability method.
+export function autoClaimChannelPointsFor(settings: EngineSettings, platform: Platform): boolean {
+  return platform === "twitch" ? settings.platform.twitch.autoClaimChannelPoints : false;
+}
+
+export function autoClaimChallengesFor(settings: EngineSettings, platform: Platform): boolean {
+  return platform === "kick" ? settings.platform.kick.autoClaimChallenges : false;
+}
+
+// Farming is active when at least one platform is enabled. This replaces the
+// former stored `running` master switch: a single source of truth cannot drift
+// out of step with the per-platform flags the way two of them could.
+export function isFarmingActive(settings: EngineSettings): boolean {
+  return FARMING_PLATFORMS.some((platform) => settings.platform[platform].enabled);
+}

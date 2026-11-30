@@ -1,0 +1,2618 @@
+{
+  "extensionName": {
+    "message": "Lurkloot"
+  },
+  "extensionStoreName": {
+    "message": "Lurkloot - Twitch ve Kick İzlenme Süresi ve Drop Kasma Aracı"
+  },
+  "extensionDescription": {
+    "message": "Tarayıcı ile oturumu açın ve düşük kaynak modunu kullanarak Twitch ile Kick droplarını otomatik olarak toplayın."
+  },
+  "toolbarTitleOff": {
+    "message": "Farmlama kapalı"
+  },
+  "toolbarTitleWatching": {
+    "message": "$1: farmlanıyor"
+  },
+  "toolbarTitleIdle": {
+    "message": "$1: şu an farmlanacak bir şey yok"
+  },
+  "toolbarTitlePaused": {
+    "message": "$1: duraklatıldı"
+  },
+  "toolbarTitleSignedOut": {
+    "message": "$1: oturum kapalı"
+  },
+  "toolbarTitleBlocked": {
+    "message": "$1: erişim engellendi"
+  },
+  "toolbarTitleStuck": {
+    "message": "$1: ilerleme yok"
+  },
+  "promoTagline": {
+    "message": "Twitch ve Kick droplarını otomatik olarak toplayın"
+  },
+  "languageBrowser": {
+    "message": "Tarayıcı dili"
+  },
+  "languageEnglish": {
+    "message": "İngilizce"
+  },
+  "languageSpanish": {
+    "message": "İspanyolca"
+  },
+  "languageFrench": {
+    "message": "Fransızca"
+  },
+  "languageItalian": {
+    "message": "İtalyanca"
+  },
+  "languageRussian": {
+    "message": "Rusça"
+  },
+  "languageGerman": {
+    "message": "Almanca"
+  },
+  "languageChinese": {
+    "message": "Çince"
+  },
+  "languageHindi": {
+    "message": "Hintçe"
+  },
+  "languagePortuguese": {
+    "message": "Portekizce"
+  },
+  "languageArabic": {
+    "message": "Arapça"
+  },
+  "languageTurkish": {
+    "message": "Türkçe"
+  },
+  "languageJapanese": {
+    "message": "Japonca"
+  },
+  "languageIndonesian": {
+    "message": "Endonezce"
+  },
+  "languagePolish": {
+    "message": "Lehçe"
+  },
+  "languageKorean": {
+    "message": "Korece"
+  },
+  "languageUkrainian": {
+    "message": "Ukraynaca"
+  },
+  "languageCzech": {
+    "message": "Çekçe"
+  },
+  "languagePersian": {
+    "message": "Farsça"
+  },
+  "settingsLanguageTitle": {
+    "message": "Dil"
+  },
+  "settingsLanguageDescription": {
+    "message": "Uygulama ve bildirim dilini seçin."
+  },
+  "navWorkspace": {
+    "message": "Çalışma alanı"
+  },
+  "navPlatform": {
+    "message": "Platform"
+  },
+  "navGroupDrops": {
+    "message": "Drop'lar"
+  },
+  "navSidebarCollapse": {
+    "message": "Kenar çubuğunu daralt"
+  },
+  "navSidebarExpand": {
+    "message": "Kenar çubuğunu genişlet"
+  },
+  "navQueue": {
+    "message": "Sıra"
+  },
+  "navCompleted": {
+    "message": "Tamamlanan"
+  },
+  "navGames": {
+    "message": "Oyunlar"
+  },
+  "navWatchlist": {
+    "message": "İzleme listesi"
+  },
+  "navActivity": {
+    "message": "Etkinlik"
+  },
+  "navSettings": {
+    "message": "Ayarlar"
+  },
+  "queueGroupPinned": {
+    "message": "Sabitlenen"
+  },
+  "queueGroupPinnedHint": {
+    "message": "sıralamak için sürükleyin veya sıra yazın"
+  },
+  "queueGroupFavourite": {
+    "message": "Favori oyunlar"
+  },
+  "queueGroupStrategy": {
+    "message": "Sonra şuna göre"
+  },
+  "queueNotInQueue": {
+    "message": "Sırada değil"
+  },
+  "queueSkipped": {
+    "message": "Atlanan"
+  },
+  "queueSkippedByFilter": {
+    "message": "$1 ödül filtrenin dışında"
+  },
+  "queueActionRequired": {
+    "message": "İşlem gerekli"
+  },
+  "queueActionRequiredHint": {
+    "message": "Abonelik veya Lurkloot dışında başka bir adım gerekir. Sabitleme ve favoriler yalnızca sırayı değiştirir."
+  },
+  "queueUpcoming": {
+    "message": "Yaklaşan"
+  },
+  "queueStrategyLabel": {
+    "message": "Sonra şuna göre"
+  },
+  "queueUnpinAll": {
+    "message": "Tümünü kaldır ($1)"
+  },
+  "queueUnpin": {
+    "message": "Kaldır"
+  },
+  "queueFixInclude": {
+    "message": "Dahil et"
+  },
+  "queueFixPin": {
+    "message": "Sabitle"
+  },
+  "queueFixFarmAll": {
+    "message": "Tümünü farm'la"
+  },
+  "queueFixGames": {
+    "message": "Oyunları aç"
+  },
+  "queueFixSettings": {
+    "message": "Ayarları aç"
+  },
+  "queueEmpty": {
+    "message": "Şu anda burada farmlanacak bir şey yok."
+  },
+  "queueEmptyRewardTypes": {
+    "message": "Şu anda seçilen türlerden farm'lanabilir bir şey yok."
+  },
+  "completedTabFinished": {
+    "message": "Tamamlanan"
+  },
+  "completedTabExpired": {
+    "message": "Süresi dolan"
+  },
+  "completedEmptyFinished": {
+    "message": "Tüm ödüller alındığında kampanyalar buraya gelir."
+  },
+  "completedEmptyExpired": {
+    "message": "Kampanyalar tamamlanmadan biterse buraya gelir."
+  },
+  "settingsTitle": {
+    "message": "Ayarlar"
+  },
+  "settingsSearchPlaceholder": {
+    "message": "Arayın…"
+  },
+  "settingsSearchNoResults": {
+    "message": "“$1” ile ilgili ayar bulunamadı."
+  },
+  "settingsPlatformSettings": {
+    "message": "$1 ayarları"
+  },
+  "settingsShowAdvancedTitle": {
+    "message": "Gelişmiş ayarlar"
+  },
+  "settingsSectionJumpNavLabel": {
+    "message": "Bölüme git"
+  },
+  "settingsSectionAdvancedActions": {
+    "message": "Gelişmiş işlemler"
+  },
+  "settingsSectionAdvancedActionsDescription": {
+    "message": "Lurkloot ayarlarını içe aktarın, dışa aktarın veya sıfırlayın."
+  },
+  "activityTitle": {
+    "message": "Geçmiş"
+  },
+  "activeStatus": {
+    "message": "Aktif"
+  },
+  "pausedStatus": {
+    "message": "Duraklatıldı"
+  },
+  "refreshSchedule": {
+    "message": "Yenile"
+  },
+  "openInventory": {
+    "message": "Envanteri aç"
+  },
+  "openActivity": {
+    "message": "Geçmişi aç"
+  },
+  "closeActivity": {
+    "message": "Geçmişi kapat"
+  },
+  "openSettings": {
+    "message": "Ayarları aç"
+  },
+  "closeSettings": {
+    "message": "Ayarları kapat"
+  },
+  "back": {
+    "message": "Geri"
+  },
+  "loading": {
+    "message": "Yükleniyor"
+  },
+  "dropsTab": {
+    "message": "Droplar"
+  },
+  "watchlistTab": {
+    "message": "İzleme Listesi"
+  },
+  "automationTitle": {
+    "message": "$1 Otomasyonu"
+  },
+  "automationRunning": {
+    "message": "Çalışıyor"
+  },
+  "automationStarting": {
+    "message": "Başlatılıyor"
+  },
+  "automationStopping": {
+    "message": "Durduruluyor"
+  },
+  "startingAutomation": {
+    "message": "Başlatılıyor..."
+  },
+  "pausingAutomation": {
+    "message": "Duraklatılıyor..."
+  },
+  "watchingLabel": {
+    "message": "İzleniyor"
+  },
+  "farmingLabel": {
+    "message": "Toplanıyor"
+  },
+  "waitingEligibleStream": {
+    "message": "Bu kampanya için şu anda uygun canlı yayın yok"
+  },
+  "watchingPausedHint": {
+    "message": "İzleme duraklatıldı. Devam etmek için tekrar başlatın."
+  },
+  "hideTipsTitle": {
+    "message": "İpuçlarını gizle"
+  },
+  "hideTipsDescription": {
+    "message": "Ana ekrandaki ipuçlarını gizler."
+  },
+  "inPagePanelTitle": {
+    "message": "Twitch ve Kick'te paneli göster"
+  },
+  "inPagePanelDescription": {
+    "message": "twitch.tv ve kick.com sitelerine, bu açılır pencereyi sayfa üzerinde bir panel olarak açan bir Lurkloot düğmesi ekler."
+  },
+  "tipCampaignPriority": {
+    "message": "Bir kampanyayı sürükleyerek başa sabitle ya da bir oyuna yıldız vererek kampanyalarının hep üstte olmasını sağla. Kalanı Sıra'da seçtiğin düzeni izler."
+  },
+  "tipMissingCampaigns": {
+    "message": "Bir kampanya görünmüyor mu? Platformun Drop sayfasını ve filtre ayarlarınızı kontrol edin."
+  },
+  "tipCategorySelection": {
+    "message": "Oyunlar görünümü hangi oyunların farmlanacağını, hangilerinin önce geleceğini ve hangilerinin hiç farmlanmayacağını belirler."
+  },
+  "tipWatchlist": {
+    "message": "İzleme Listesi kanallarının ne zaman izleneceğini platform ayarlarındaki kaynak önceliğiyle seçin."
+  },
+  "tipTablessMode": {
+    "message": "Sekmesiz mod daha az sistem kaynağı kullanır."
+  },
+  "tipCli": {
+    "message": "Uzantı olmadan mı kullanmak istiyorsunuz? Docker tabanlı CLI sürümümüzü deneyin."
+  },
+  "tipCliAction": {
+    "message": "CLI rehberine git"
+  },
+  "tipFeedback": {
+    "message": "Bir sorun mu var veya fikrinizi mi paylaşmak istiyorsunuz?"
+  },
+  "tipFeedbackAction": {
+    "message": "GitHub'da konu açın"
+  },
+  "tipExcludedCampaigns": {
+    "message": "Yanlışlıkla bir kampanyayı mı çıkardın? Sıra'daki Atlanan bölümünde, geri koyma düğmesiyle duruyor."
+  },
+  "tipTranslations": {
+    "message": "Çeviriler yapay zekâ ile otomatik olarak güncel tutulur. GitHub'da iyileştirmeye yardımcı olun."
+  },
+  "tipTranslationsAction": {
+    "message": "Çeviri rehberini okuyun"
+  },
+  "tourWelcomeTitle": {
+    "message": "Lurkloot'a hoş geldin"
+  },
+  "tourWelcomeBody": {
+    "message": "Lurkloot, Twitch ve Kick droplarını arka planda senin yerine farmlar. Nasıl çalıştığına kısaca bakmak ister misin? İpucu: turda ilerlemek için ok tuşlarını kullanabilirsin."
+  },
+  "tourWelcomeReturningTitle": {
+    "message": "Lurkloot'ta yenilikler: hızlı bir tur"
+  },
+  "tourWelcomeReturningBody": {
+    "message": "Bir dakikadan kısa sürede neler yeni olduğunu ve neleri kaçırmış olabileceğini gör. İpucu: turda ilerlemek için ok tuşlarını kullanabilirsin."
+  },
+  "tourStart": {
+    "message": "Bana göster"
+  },
+  "tourSkip": {
+    "message": "Atla"
+  },
+  "tourNext": {
+    "message": "İleri"
+  },
+  "tourBack": {
+    "message": "Geri"
+  },
+  "tourProgress": {
+    "message": "$1 / $2"
+  },
+  "tourStatusStripTitle": {
+    "message": "Her zaman görünür"
+  },
+  "tourStatusStripBody": {
+    "message": "Bu şerit, şu anda neyin hangi kanalda farmlandığını gösterir. Anahtar, bu platformda farmı başlatır veya durdurur."
+  },
+  "tourPlatformTitle": {
+    "message": "Twitch ve Kick"
+  },
+  "tourPlatformBody": {
+    "message": "Platformlar arasında buradan geçiş yap. Her birinin kendi sırası, oyunları ve izleme listesi var."
+  },
+  "tourQueueOrderTitle": {
+    "message": "Sıra nasıl belirlenir"
+  },
+  "tourQueueOrderBody": {
+    "message": "Önce sabitlenen kampanyalar, sonra favori oyunlar, ardından \"Sonra şuna göre\" altında seçtiğin sırayla diğer her şey gelir. Bir kampanyayı açıp ödüllerini ve ilerlemesini görebilir, sabitleyebilir veya dışarıda bırakabilirsin."
+  },
+  "tourRewardFilterTitle": {
+    "message": "Neyi farmlayacağını seç"
+  },
+  "tourRewardFilterBody": {
+    "message": "\"Farmlanacak ödüller\"i açarak sabitlenmiş kampanyaların, favori oyunların ve diğer kampanyaların hangi ödül türlerini farmlayacağını ve hesap bağlantısı olmayan kampanyalarla ne yapılacağını seçebilirsin."
+  },
+  "tourCompletedTitle": {
+    "message": "Tamamlanan ve süresi dolan"
+  },
+  "tourCompletedBody": {
+    "message": "Tamamlanan kampanyalarda tüm ödüller alınmış olur. Süresi dolanlar ise tamamlanmadan bitti."
+  },
+  "tourGamesTitle": {
+    "message": "Oyunlarını seç"
+  },
+  "tourGamesBody": {
+    "message": "\"Tüm kategoriler\" seçersen engellediğin oyunlar dışındaki her oyun farmlanır, \"Yalnızca seçilenler\" seçersen yalnızca işaretlediğin oyunlar farmlanır. Bir oyunu yıldızlarsan kampanyaları öne geçer, engellersen hiç farmlanmaz."
+  },
+  "tourWatchlistTitle": {
+    "message": "İzleme listesi"
+  },
+  "tourWatchlistBody": {
+    "message": "Farmlanacak drop yokken Lurkloot bu kanalları izler; böylece Twitch'te kanal puanlarını, Kick'te ise günlük ödüllerini ve izleme serini kazanmaya devam edersin. Ayarlardaki izleme kaynağı önceliği, bunların ne zaman izleneceğini belirler."
+  },
+  "tourExtensionsTitle": {
+    "message": "Twitch Eklentileri"
+  },
+  "tourExtensionsBody": {
+    "message": "Bazı oyunlar ödülleri Twitch Eklentileri üzerinden dağıtır; NoPixel ve Fortnite gibi. Bunları da farmlamak için her birini aç."
+  },
+  "tourKickProgressTitle": {
+    "message": "Kick seviyen"
+  },
+  "tourKickProgressBody": {
+    "message": "Kick'te bu hap; izleyici seviyeni, bir sonrakine ne kadar kaldığını ve günlük izleme serini gösterir."
+  },
+  "tourKickChallengesTitle": {
+    "message": "Günlük görevler"
+  },
+  "tourKickChallengesBody": {
+    "message": "Lurkloot, Kick'in günlük görev ödüllerini senin yerine alabilir. Bunu buradan açıp kapatabilirsin."
+  },
+  "tourActivityTitle": {
+    "message": "Lurkloot neler yaptı"
+  },
+  "tourActivityBody": {
+    "message": "Etkinlik; her ödül alımını, kanal değişikliğini ve biten kampanyayı listeler; böylece yokken neler olduğunu görebilirsin."
+  },
+  "tourSettingsTitle": {
+    "message": "Kullanışlı ayarlar"
+  },
+  "tourSettingsBody": {
+    "message": "Lurkloot oldukça yapılandırılabilir ve 17 dilde kullanılabilir. Belirli bir ayarı bulmak için arama çubuğunu kullan. Lurkloot'u sıfırlamak ya da ayarlarını dışa aktarıp içe aktararak bilgisayarlar ve tarayıcılar arasında paylaşmak için de burayı kullanabilirsin."
+  },
+  "tourDoneTitle": {
+    "message": "Hazırsın! Hadi bu dropları farmlayalım!"
+  },
+  "tourDoneBody": {
+    "message": "Bu tarayıcıda Twitch veya Kick'e resmi sitelerinden giriş yap. Lurkloot hiçbir zaman kimlik bilgilerini istemez. Ardından farmlamak istediğin platformu (veya ikisini) aç."
+  },
+  "tourFinish": {
+    "message": "Hadi gidelim!"
+  },
+  "noCampaigns": {
+    "message": "Aktif kampanya yok."
+  },
+  "campaignSearchPlaceholder": {
+    "message": "Kampanyalarda ara…"
+  },
+  "campaignSearchNoResults": {
+    "message": "“$1” ile ilgili kampanya bulunamadı."
+  },
+  "closeSearch": {
+    "message": "Aramayı kapat"
+  },
+  "search": {
+    "message": "Ara"
+  },
+  "noActivity": {
+    "message": "Henüz işlem kaydı yok."
+  },
+  "noDiagnostics": {
+    "message": "Henüz teknik kayıt yok. Uzantı çalıştıkça görünür."
+  },
+  "searchDiagnostics": {
+    "message": "Teknik kayıtları ara"
+  },
+  "noDiagnosticsMatch": {
+    "message": "\"$1\" ile eşleşen teknik kayıt yok."
+  },
+  "platformActivity": {
+    "message": "$1 geçmişi"
+  },
+  "platformDiagnostics": {
+    "message": "$1 teknik detayları"
+  },
+  "lastCheck": {
+    "message": "Son kontrol: $1"
+  },
+  "noChecksYet": {
+    "message": "Henüz kontrol edilmedi"
+  },
+  "debug": {
+    "message": "Hata Ayıklama"
+  },
+  "info": {
+    "message": "Bilgi"
+  },
+  "warn": {
+    "message": "Uyarı"
+  },
+  "error": {
+    "message": "Hata"
+  },
+  "notLinked": {
+    "message": "Bağlı değil"
+  },
+  "subscriptionCampaigns": {
+    "message": "Abonelik kampanyaları"
+  },
+  "subscriptionRequired": {
+    "message": "Abonelik gerekiyor"
+  },
+  "subscriptionRewards": {
+    "message": "Abonelik ödülleri"
+  },
+  "qualifyingSubscriptionsRequired": {
+    "message": "$1 abonelik gerekiyor"
+  },
+  "subscriptionProgressUnknown": {
+    "message": "İlerleme bilinmiyor"
+  },
+  "rewardBadge": {
+    "message": "Rozet"
+  },
+  "rewardBadgeNamed": {
+    "message": "Rozet: $1"
+  },
+  "rewardAlsoWatch": {
+    "message": "Artı $1 izleme"
+  },
+  "rewardClaimable": {
+    "message": "Alınmaya hazır"
+  },
+  "notEarnableByWatching": {
+    "message": "İzleyerek kazanılamaz"
+  },
+  "subscribedRefresh": {
+    "message": "Abone oldum (+ Yenile)"
+  },
+  "subscriptionMarkSubscribed": {
+    "message": "Abone oldum olarak işaretle"
+  },
+  "subscriptionMarkedSubscribed": {
+    "message": "Abone olarak işaretlendi"
+  },
+  "subscriptionMarkUndo": {
+    "message": "Geri al"
+  },
+  "waitingForSubscription": {
+    "message": "Abonelik bekleniyor"
+  },
+  "actionRequired": {
+    "message": "İşlem yapmanız gerekiyor"
+  },
+  "earned": {
+    "message": "Kazanıldı"
+  },
+  "linkAccount": {
+    "message": "Hesabı bağla"
+  },
+  "externalGameAccountRequired": {
+    "message": "Oyun hesabı bağlantısı gerekiyor"
+  },
+  "linkExternalGameAccount": {
+    "message": "Oyun hesabını bağla"
+  },
+  "viewDropPage": {
+    "message": "Drop sayfasına git"
+  },
+  "campaignDropDetails": {
+    "message": "Drop ayrıntıları"
+  },
+  "campaignCategoryDrops": {
+    "message": "Kategori dropları"
+  },
+  "upcoming": {
+    "message": "Gelecek"
+  },
+  "expired": {
+    "message": "Süresi doldu"
+  },
+  "excluded": {
+    "message": "Gizlenenler"
+  },
+  "finished": {
+    "message": "Bitti"
+  },
+  "completedCampaigns": {
+    "message": "Tamamlananlar"
+  },
+  "upcomingPill": {
+    "message": "Gelecek"
+  },
+  "expiredPill": {
+    "message": "Bitti"
+  },
+  "complete": {
+    "message": "Tamamlandı"
+  },
+  "startsIn": {
+    "message": "$1 içinde başlıyor"
+  },
+  "endsIn": {
+    "message": "$1 sonra bitiyor"
+  },
+  "watchToGo": {
+    "message": "$1 izlenecek"
+  },
+  "left": {
+    "message": "kaldı"
+  },
+  "campaignFactWatchTime": {
+    "message": "İzleme süresi"
+  },
+  "watchTimeLeftValue": {
+    "message": "$1 kaldı"
+  },
+  "watchTimeNeeded": {
+    "message": "$1 gerekli"
+  },
+  "watchTimeOfTotal": {
+    "message": "toplam $1"
+  },
+  "done": {
+    "message": "Bitti"
+  },
+  "rewards": {
+    "message": "Ödüller"
+  },
+  "allChannels": {
+    "message": "Tüm kanallar"
+  },
+  "includeInFarming": {
+    "message": "Listeye ekle"
+  },
+  "excludeFromFarming": {
+    "message": "Listeden çıkar"
+  },
+  "noWatchlist": {
+    "message": "İzleme listenize henüz kanal eklemediniz."
+  },
+  "channelPlaceholder": {
+    "message": "Kanal adı"
+  },
+  "add": {
+    "message": "Ekle"
+  },
+  "addChannel": {
+    "message": "Kanal ekle"
+  },
+  "watchlistChannel": {
+    "message": "Çevrim dışı"
+  },
+  "live": {
+    "message": "CANLI"
+  },
+  "viewerCount": {
+    "message": "$1 izleyici"
+  },
+  "settingsGeneralTitle": {
+    "message": "Genel Ayarlar"
+  },
+  "settingsGeneralDescription": {
+    "message": "Dil, başlangıç ve açılır pencere davranışı."
+  },
+  "settingsGroupAppearance": {
+    "message": "Görünüm ve Davranış"
+  },
+  "pauseManualTitle": {
+    "message": "İzleme yaparken duraklat"
+  },
+  "pauseManualDescription": {
+    "message": "Kendiniz yayın izlerken otomatik toplamayı durdurur."
+  },
+  "autoStartTitle": {
+    "message": "Otomatik başlat"
+  },
+  "autoStartDescription": {
+    "message": "Tarayıcı açıldığında otomatik olarak toplamaya başlar."
+  },
+  "notificationsTitle": {
+    "message": "Bildirimler"
+  },
+  "notificationsDescription": {
+    "message": "Ödüller hazır olduğunda veya kampanyalar bittiğinde uyarılar."
+  },
+  "settingsGroupNotifications": {
+    "message": "Bildirimler"
+  },
+  "rewardEarnedTitle": {
+    "message": "Ödül kazanıldığında"
+  },
+  "rewardEarnedDescription": {
+    "message": "Bir ödül toplanmaya hazır olduğunda haber ver."
+  },
+  "noDropsLeftTitle": {
+    "message": "Drop kalmadığında"
+  },
+  "noDropsLeftDescription": {
+    "message": "Toplanacak tüm droplar bittiğinde haber ver."
+  },
+  "dropsSettingsTitle": {
+    "message": "Drop Ayarları"
+  },
+  "dropsSettingsDescription": {
+    "message": "Talep etme, uygunluk, öncelikler ve kampanya görünürlüğü."
+  },
+  "settingsGroupDrops": {
+    "message": "Droplar"
+  },
+  "autoClaimTitle": {
+    "message": "Otomatik al"
+  },
+  "autoClaimDescription": {
+    "message": "Kazanılan ödülleri otomatik olarak hesabınıza tanımlar."
+  },
+  "campaignPriorityTitle": {
+    "message": "Kampanya Önceliği"
+  },
+  "campaignPriorityDescription": {
+    "message": "Sıradaki sabitlenmemiş ve favori oyunlara ait olmayan kampanyaları sıralar. Bunu Sıra'daki “Sonra şuna göre” ayırıcısından da değiştirebilirsiniz."
+  },
+  "endingSoonest": {
+    "message": "Önce süresi bitmek üzere olanlar"
+  },
+  "lowAvailabilityFirst": {
+    "message": "Önce nadir/süreli olanlar"
+  },
+  "watchlistSettingsTitle": {
+    "message": "İzleme Listesi"
+  },
+  "watchlistSettingsDescription": {
+    "message": "Drop yokken izlenecek kanallar."
+  },
+  "preferKnownChannelsTitle": {
+    "message": "Takip edilen ve izleme listesi kanallarını tercih et"
+  },
+  "preferKnownChannelsDescription": {
+    "message": "Bir drop birden fazla kanalda mevcut olduğunda, tanımadığınız bir kanal yerine takip ettiğiniz veya izleme listesi kanallarınızdan birini seçer."
+  },
+  "platformSettingsTitle": {
+    "message": "Platform Ayarları"
+  },
+  "farmingTabsTitle": {
+    "message": "Sekme Yönetimi"
+  },
+  "farmingTabsDescription": {
+    "message": "Arka planda açılan sekmelerin kontrolü."
+  },
+  "settingsGroupFarmingTabs": {
+    "message": "Sekme Yönetimi"
+  },
+  "tablessTitle": {
+    "message": "Sekmesiz Mod (Düşük Kaynak Modu)"
+  },
+  "tablessDescription": {
+    "message": "Sekme açmadan sessizce arka planda toplar. (İşlem takılırsa otomatik sekme açar.)"
+  },
+  "tablessFallbackFailureLimitTitle": {
+    "message": "Sekmesiz moddan geri dönüş eşiği"
+  },
+  "tablessFallbackFailureLimitDescription": {
+    "message": "Art arda bu sayıda sekmesiz izleme sinyali başarısız olduğunda bir video sekmesi açar."
+  },
+  "tablessFallbackFailureLimitDisabledReason": {
+    "message": "Bu ayarı değiştirmek için düşük kaynak kullanan sekmesiz modu etkinleştirin."
+  },
+  "failuresSuffix": {
+    "message": "hata"
+  },
+  "kickPageContextRecoverySuccessesTitle": {
+    "message": "Kick yedek sayfa kurtarma"
+  },
+  "kickPageContextRecoverySuccessesDescription": {
+    "message": "Uzantının açtığı Kick yedek sayfasını bu sayıda başarılı yenileme döngüsünden sonra kapatır."
+  },
+  "kickPageContextRecoverySuccessesDisabledReason": {
+    "message": "Bu ayarı değiştirmek için Kick’i etkinleştirin."
+  },
+  "cyclesSuffix": {
+    "message": "döngü"
+  },
+  "autoCloseTabsTitle": {
+    "message": "Gereksiz sekmeleri kapat"
+  },
+  "autoCloseTabsDescription": {
+    "message": "İş bittiğinde açılan sekmeleri otomatik olarak kapatır."
+  },
+  "muteTabsTitle": {
+    "message": "Sekmeleri sessize al"
+  },
+  "muteTabsDescription": {
+    "message": "Arka planda açılan yayınların sesini kapatır."
+  },
+  "keepVideosUnmutedTitle": {
+    "message": "Video sesini açık tut"
+  },
+  "keepVideosUnmutedDescription": {
+    "message": "Sekme sessiz olsa bile video oynatıcı sesini açık tutar."
+  },
+  "tablessDisabledReason": {
+    "message": "Sekmesiz mod açıkken bu ayar kullanılamaz."
+  },
+  "adFocusTitle": {
+    "message": "Reklamlarda sekmeye odaklan"
+  },
+  "adFocusDescription": {
+    "message": "Reklamların donmaması için reklam sırasında kısa süreliğine sekmeye geçer."
+  },
+  "off": {
+    "message": "Kapalı"
+  },
+  "tabOnly": {
+    "message": "Sadece sekme"
+  },
+  "tabAndWindow": {
+    "message": "Sekme + Pencere"
+  },
+  "advancedTitle": {
+    "message": "Gelişmiş"
+  },
+  "advancedDescription": {
+    "message": "Teknik zamanlama ve günlük ayarları."
+  },
+  "settingsGroupAdvanced": {
+    "message": "Gelişmiş"
+  },
+  "settingsGroupPlatformAdvanced": {
+    "message": "Gelişmiş ve uyumluluk"
+  },
+  "twitchSectionDescription": {
+    "message": "Kaynak önceliği, kanal puanları, kategoriler, hariç tutulan kanallar ve Twitch uyumluluğu."
+  },
+  "kickSectionDescription": {
+    "message": "Kaynak önceliği, günlük görevler, kategoriler, hariç tutulan kanallar ve Kick uyumluluğu."
+  },
+  "twitchAdvancedDescription": {
+    "message": "Kampanya uygunluğu ve Lurkloot'un kullandığı sinyal ile envanter aktarımları. Bunları yalnızca Twitch çalışmayı bıraktığında değiştirin."
+  },
+  "kickAdvancedDescription": {
+    "message": "Lurkloot'un Kick ödül bağlantılarını nasıl açtığı ve bunun ardındaki davranış profili. Bunları yalnızca Kick çalışmayı bıraktığında değiştirin."
+  },
+  "schedulerIntervalTitle": {
+    "message": "Yenileme sıklığı"
+  },
+  "schedulerIntervalDescription": {
+    "message": "Durumun ne sıklıkla kontrol edileceği."
+  },
+  "postClaimHandoffTitle": {
+    "message": "Hızlı ödül geçişi"
+  },
+  "postClaimHandoffDescription": {
+    "message": "Ödül alındıktan hemen sonra sıradakini kontrol eder (Yalnızca Twitch)."
+  },
+  "postClaimHandoffIntervalTitle": {
+    "message": "Kontrol aralığı"
+  },
+  "postClaimHandoffIntervalDescription": {
+    "message": "Geçiş kontrolleri arasındaki bekleme süresi."
+  },
+  "postClaimHandoffMaxTitle": {
+    "message": "Maksimum deneme süresi"
+  },
+  "postClaimHandoffMaxDescription": {
+    "message": "Sonuç alınamazsa normal akışa dönülür."
+  },
+  "secondsSuffix": {
+    "message": "sn"
+  },
+  "deadlineSafetyMarginTitle": {
+    "message": "Kalan süre payı"
+  },
+  "deadlineSafetyMarginDescription": {
+    "message": "Son dakikalarda risk almamak için eklenen ekstra süre."
+  },
+  "deadlineSafetyMarginDisabledReason": {
+    "message": "Bunun için son tarih filtresini açmalısınız."
+  },
+  "skipUnfinishableRewardsTitle": {
+    "message": "Süresi yetmeyecek ödülleri atla."
+  },
+  "skipUnfinishableRewardsDescription": {
+    "message": "Süre bitmeden tamamlanamayacak dropları otomatik atlar."
+  },
+  "minutesSuffix": {
+    "message": "dk"
+  },
+  "insufficientTimeRemaining": {
+    "message": "Yeterli süre kalmadı"
+  },
+  "campaignRejectionExcluded": {
+    "message": "Bu kampanya farmlamadan hariç tutuldu."
+  },
+  "campaignRejectionUpcoming": {
+    "message": "Bu kampanya henüz başlamadı."
+  },
+  "campaignRejectionExpired": {
+    "message": "Bu kampanya sona erdi."
+  },
+  "campaignRejectionCompleted": {
+    "message": "Bu kampanyadaki tüm ödüller tamamlandı."
+  },
+  "campaignRejectionUnlinkedDisabled": {
+    "message": "Bağlı hesabı olmayan kampanyalar Atla olarak ayarlandı."
+  },
+  "campaignRejectionTwitchLinkRequired": {
+    "message": "Bu Twitch kampanyası için hesap bağlamak gerekir."
+  },
+  "campaignRejectionCategoryFiltered": {
+    "message": "Bu kampanya seçili kategorilerle eşleşmiyor."
+  },
+  "campaignRejectionCategoryBlocked": {
+    "message": "Bu oyun engellendi, bu yüzden kampanyaları hiç farmlanmaz."
+  },
+  "campaignRejectionNotPinned": {
+    "message": "Sıra grubu hiçbir ödül türünü farmlamıyor. Farmlamak için sabitleyin."
+  },
+  "campaignRejectionGroupOff": {
+    "message": "Sıra grubu hiçbir ödül türünü farmlamıyor."
+  },
+  "campaignRejectionRewardKind": {
+    "message": "Burada seçtiğin ödül türlerine ($1) uyan bir şey yok."
+  },
+  "campaignRejectionSubscriptionSkipped": {
+    "message": "Ödülleri bir abonelik gerektiriyor ve bunları atlıyorsun."
+  },
+  "campaignRejectionSubscriptionOnly": {
+    "message": "Abonelik ödülü içermiyor ve yalnızca bunları farmlıyorsun."
+  },
+  "campaignRejectionRewardTypesObtained": {
+    "message": "Farm'ladığınız türlerdeki ödülleri kazanıldı."
+  },
+  "campaignRejectionNoRewards": {
+    "message": "Bu kampanyada farmlanabilir ödül yok."
+  },
+  "campaignRejectionNoUnclaimedRewards": {
+    "message": "Bu kampanyada alınmamış ödül yok."
+  },
+  "campaignRejectionPrerequisites": {
+    "message": "$1 önceki bir ödülü veya gereksinimi bekliyor."
+  },
+  "campaignRejectionRewardNotStarted": {
+    "message": "$1 henüz kullanılamıyor."
+  },
+  "campaignRejectionRewardWindowEnded": {
+    "message": "$1 artık kullanılamıyor."
+  },
+  "campaignRejectionInsufficientTime": {
+    "message": "$1 son tarihten önce tamamlanamaz."
+  },
+  "campaignRejectionSubscriptionRequired": {
+    "message": "$1 uygun bir abonelik gerektiriyor."
+  },
+  "campaignRejectionActionRequired": {
+    "message": "$1 izlemek dışında bir işlem gerektiriyor."
+  },
+  "campaignRejectionThen": {
+    "message": "Ardından: $1"
+  },
+  "campaignRejectionNoFarmableReward": {
+    "message": "Bu kampanyada şu anda farmlanabilecek ödül yok."
+  },
+  "automationSectionTitle": {
+    "message": "Otomasyon"
+  },
+  "farmOnPlatform": {
+    "message": "Drop olmadığında $1 izleme listesine eklenmiş kanalları izle."
+  },
+  "enabled": {
+    "message": "Açık"
+  },
+  "watchlistEditHint": {
+    "message": "$1 seçeneğini açtıktan sonra İzleme Listesi sekmesinden düzenleyin."
+  },
+  "autoClaimChannelPointsTitle": {
+    "message": "Kanal puanlarını otomatik al"
+  },
+  "autoClaimChannelPointsDescription": {
+    "message": "Yayın izlerken biriken kanal puanı bonuslarını otomatik toplar."
+  },
+  "channelPointsPushClaimTitle": {
+    "message": "Canlı olaylardan kanal puanı al"
+  },
+  "channelPointsPushClaimDescription": {
+    "message": "Twitch bonus kullanılabilir olur olmaz al. Kapatırsanız yalnızca dakikada bir kontrol edilir."
+  },
+  "alwaysEnterChatTitle": {
+    "message": "Kanal sohbetine her zaman katıl"
+  },
+  "alwaysEnterChatDescription": {
+    "message": "İzlenen her kanalın sohbetine katıl. Yayıncılar ve moderatörler seni sohbetin izleyici listesinde görebilir. Asla mesaj gönderilmez."
+  },
+  "chatPresenceJoined": {
+    "message": "Sohbette"
+  },
+  "chatPresenceJoining": {
+    "message": "Sohbete katılınıyor…"
+  },
+  "chatPresenceUnavailable": {
+    "message": "Sohbet kullanılamıyor"
+  },
+  "chatPresenceBlockedAuth": {
+    "message": "Sohbet kullanılamıyor: Twitch'e yeniden giriş yap"
+  },
+  "strictCampaignAvailabilityTitle": {
+    "message": "Katı kampanya uygunluğu"
+  },
+  "strictCampaignAvailabilityDescription": {
+    "message": "Bir kampanyayı yalnızca Twitch'in onu listelediği kanallarda farmla. Twitch farmlanabilir kampanyaları sıkça atlar, bu yüzden bazı droplar farmlanmadan kalabilir."
+  },
+  "watchStreakBudgetTitle": {
+    "message": "İzleme serisi süresi"
+  },
+  "watchStreakBudgetDescription": {
+    "message": "Twitch seriyi onaylamadıysa, LurkLoot'un ilerlemeden önce seri satırını ne kadar izleyeceği."
+  },
+  "watchStreakRetryCooldownTitle": {
+    "message": "İzleme serisi yeniden deneme bekleme süresi"
+  },
+  "watchStreakRetryCooldownDescription": {
+    "message": "Videosu oynatılamayan seri satırının yeniden denemeden önce ne kadar bekleyeceği."
+  },
+  "watchStreakMaxRoundsTitle": {
+    "message": "İzleme serisi denemeleri"
+  },
+  "watchStreakMaxRoundsDescription": {
+    "message": "Videosu oynatılamayan seri satırının, “İzlenemedi” olarak gösterilmeden önce kaç kez deneneceği."
+  },
+  "roundsSuffix": {
+    "message": "deneme"
+  },
+  "autoClaimChallengesTitle": {
+    "message": "Günlük görevleri otomatik al"
+  },
+  "autoClaimChallengesDescription": {
+    "message": "Kick günlük görev ödüllerini otomatik toplar."
+  },
+  "settingsGroupExcludedChannels": {
+    "message": "Gizlenen Kanallar"
+  },
+  "excludedChannelsTitle": {
+    "message": "Hariç tutulan kanallar"
+  },
+  "excludedChannelsDescription": {
+    "message": "Bu kanallardan drop toplanmaz."
+  },
+  "excludedChannelsEmpty": {
+    "message": "Hariç tutulan kanal yok."
+  },
+  "settingsGroupCategories": {
+    "message": "Kategoriler"
+  },
+  "categoryModeTitle": {
+    "message": "Kategori filtresi"
+  },
+  "categoryModeDescription": {
+    "message": "Tüm $1 kategorilerini toplayın, yalnızca seçtiklerinizi dahil edin ya da onları hariç tutun."
+  },
+  "categoryModeAll": {
+    "message": "Tüm kategoriler"
+  },
+  "categoryModeInclude": {
+    "message": "Yalnızca seçilenler"
+  },
+  "includeCategoriesInstruction": {
+    "message": "$1 üzerinde yalnızca bu kategoriler toplanır."
+  },
+  "categoriesToFarm": {
+    "message": "Seçili kategoriler"
+  },
+  "noCategoriesSelected": {
+    "message": "Kategori seçilmedi. $1 üzerinde işlem yapılmayacak."
+  },
+  "hasActiveDrops": {
+    "message": "Aktif droplar var"
+  },
+  "otherCategories": {
+    "message": "Diğer kategoriler"
+  },
+  "searchCategories": {
+    "message": "$1 kategorilerinde ara"
+  },
+  "searching": {
+    "message": "Aranıyor…"
+  },
+  "noCategoriesFound": {
+    "message": "Kategori bulunamadı."
+  },
+  "alreadyAdded": {
+    "message": "Zaten eklendi."
+  },
+  "activityLogLevelsTitle": {
+    "message": "Günlük detay seviyesi"
+  },
+  "activityLogLevelsDescription": {
+    "message": "Hangi işlemlerin geçmişe kaydedileceğini seçin."
+  },
+  "rewardFilterTitle": {
+    "message": "Farmlanacak ödüller"
+  },
+  "rewardFilterTitleCustomized": {
+    "message": "Farmlanacak ödüller (özelleştirildi)"
+  },
+  "rewardGridTickAll": {
+    "message": "$1 için tümünü işaretle"
+  },
+  "rewardGridUntickAll": {
+    "message": "$1 için tümünün işaretini kaldır"
+  },
+  "rewardFilterDescription": {
+    "message": "Lurkloot $1 üzerinde neyi farmlar. Sıra'daki filtre menüsü aynı ayarı değiştirir."
+  },
+  "rewardKindsTitle": {
+    "message": "Ödül türleri"
+  },
+  "rewardKindsDescription": {
+    "message": "Bir ödülün herhangi bir kısmı eşleşirse farmlanır."
+  },
+  "rewardKindsGroupsDescription": {
+    "message": "Sıranın her bölümünün hangi ödül türlerini farmlayacağını seçin."
+  },
+  "rewardGroupPinned": {
+    "message": "Sabitlenmiş kampanyalar"
+  },
+  "rewardGroupFavourite": {
+    "message": "Favori oyunlar"
+  },
+  "rewardGroupOther": {
+    "message": "Diğer kampanyalar"
+  },
+  "rewardKindForGroup": {
+    "message": "$2 için $1"
+  },
+  "rewardKindItem": {
+    "message": "Oyun içi eşyalar"
+  },
+  "rewardKindBadge": {
+    "message": "Rozetler"
+  },
+  "rewardKindEmote": {
+    "message": "Emote'ler"
+  },
+  "subscriptionRewardsTitle": {
+    "message": "Abonelik ödülleri"
+  },
+  "subscriptionRewardsDescription": {
+    "message": "Kanal aboneliği gerektiren ödüller."
+  },
+  "subscriptionModeInclude": {
+    "message": "Dahil"
+  },
+  "subscriptionModeSkip": {
+    "message": "Atla"
+  },
+  "subscriptionModeOnly": {
+    "message": "Yalnızca"
+  },
+  "subscriptionModeIncludeHint": {
+    "message": "Abonelik ödülleri diğerleriyle birlikte farmlanır."
+  },
+  "subscriptionModeSkipHint": {
+    "message": "Abonelik gerektiren ödüller farmlanmaz."
+  },
+  "subscriptionModeOnlyHint": {
+    "message": "Yalnızca abonelik gerektiren ödüller farmlanır."
+  },
+  "unlinkedCampaignsTitle": {
+    "message": "Hesap bağlantısı olmayan kampanyalar"
+  },
+  "unlinkedCampaignsDescription": {
+    "message": "Hesap bağlantısı gerektiren kampanyaları farmla, atla veya en son farmla. Platform kuralları ödül almadan önce yine de bağlantı isteyebilir."
+  },
+  "unlinkedModeInclude": {
+    "message": "Dahil"
+  },
+  "unlinkedModeSkip": {
+    "message": "Atla"
+  },
+  "unlinkedModeLast": {
+    "message": "En son farmla"
+  },
+  "unlinkedModeIncludeHint": {
+    "message": "Diğerleriyle birlikte farmlanır. Ödülleri almak için hesabı bağlayın."
+  },
+  "unlinkedModeSkipHint": {
+    "message": "Sabitlenmiş olsa bile hiç farmlanmaz."
+  },
+  "unlinkedModeLastHint": {
+    "message": "Yalnızca bağlı bir kampanya farmlanamadığında farmlanır. Sabitlenmiş kampanyalar ve favori oyunlar yerini korur."
+  },
+  "queueGroupUnlinked": {
+    "message": "Bağlantısız · en son farmlanır"
+  },
+  "rankReasonUnlinked": {
+    "message": "Hesap bağlı değil"
+  },
+  "queueFixFarmLast": {
+    "message": "En son farmla"
+  },
+  "rewardFilterReset": {
+    "message": "Tüm ödüllere sıfırla"
+  },
+  "forgetExcludedTitle": {
+    "message": "Gizlenen kampanyaları sıfırla"
+  },
+  "forgetExcludedDescription": {
+    "message": "Daha önce listeden gizlediğiniz tüm kampanyaları tekrar görünür yapar."
+  },
+  "forget": {
+    "message": "Sıfırla"
+  },
+  "unknownGame": {
+    "message": "Bilinmeyen oyun"
+  },
+  "noCategory": {
+    "message": "Kategori yok"
+  },
+  "dropsCampaign": {
+    "message": "Drop kampanyası"
+  },
+  "later": {
+    "message": "Daha sonra"
+  },
+  "ended": {
+    "message": "Sona erdi"
+  },
+  "notificationRewardClaimed": {
+    "message": "Ödül alındı"
+  },
+  "notificationRewardEarned": {
+    "message": "Yeni ödül kazanıldı"
+  },
+  "notificationNoDropsLeft": {
+    "message": "Drop kalmadı"
+  },
+  "notificationRewardFromCampaign": {
+    "message": "$1 ($2)"
+  },
+  "notificationChallengeClaimed": {
+    "message": "Görev ödülü alındı"
+  },
+  "notificationChallengeReward": {
+    "message": "$2 görevinizden $1 kazandınız."
+  },
+  "notificationNoDropsLeftMessage": {
+    "message": "$1 platformunda toplanacak başka drop kalmadı."
+  },
+  "screenshotHeroEyebrow": {
+    "message": "Twitch + Kick"
+  },
+  "screenshotHeroHeadline": {
+    "message": "Başka işine bak, dropları senin yerine kas."
+  },
+  "screenshotHeroSubcopy": {
+    "message": "Zaten açık oturumundan otomatik teslim. Parola yok."
+  },
+  "screenshotExtrasEyebrow": {
+    "message": "Kampanyaların ötesi"
+  },
+  "screenshotExtrasHeadline": {
+    "message": "Sadece drop değil."
+  },
+  "screenshotExtrasSubcopy": {
+    "message": "Kanal puanları, Kick görevleri ve 2 dakikalık droplar da senin için teslim. Kasacak bir şey kalmayınca izleme listesi."
+  },
+  "screenshotExtrasPointsName": {
+    "message": "Kanal puanları"
+  },
+  "screenshotExtrasPointsMeta": {
+    "message": "Twitch · senin için de teslim"
+  },
+  "screenshotExtrasChallengesName": {
+    "message": "Günlük görevler"
+  },
+  "screenshotExtrasChallengesMeta": {
+    "message": "Kick · senin için de teslim"
+  },
+  "screenshotExtrasWatchlistName": {
+    "message": "İzleme listesi"
+  },
+  "screenshotExtrasWatchlistMeta": {
+    "message": "Kampanyalar arasında yayıncılarını izler"
+  },
+  "screenshotExtrasFlashName": {
+    "message": "2 dakikalık droplar"
+  },
+  "screenshotExtrasFlashMeta": {
+    "message": "Kick · çıkar çıkmaz"
+  },
+  "screenshotEasyEyebrow": {
+    "message": "Kullanması kolay"
+  },
+  "screenshotEasyHeadline": {
+    "message": "Bu kadar kolay."
+  },
+  "screenshotEasyInstallTitle": {
+    "message": "Yükle"
+  },
+  "screenshotEasyInstallSub": {
+    "message": "Chrome Web Store. Hesap yok."
+  },
+  "screenshotEasyPinTitle": {
+    "message": "Sabitle"
+  },
+  "screenshotEasyPinSub": {
+    "message": "Popup bir tık uzağında."
+  },
+  "screenshotEasyEnableTitle": {
+    "message": "Bir platform aç"
+  },
+  "screenshotEasyEnableSub": {
+    "message": "Twitch, Kick veya ikisi."
+  },
+  "screenshotEasyProfitTitle": {
+    "message": "Kasılmaya başla"
+  },
+  "screenshotEasyProfitSub": {
+    "message": "O kasar, sen başka işine bakarsın."
+  },
+  "screenshotSettingsEyebrow": {
+    "message": "Senin kuralların"
+  },
+  "screenshotSettingsHeadline": {
+    "message": "Tam istediğin gibi kas."
+  },
+  "screenshotSettingsSubcopy": {
+    "message": "Öncelikler, oyunlar, sekmesiz mod, otomatik teslim — platforma göre."
+  },
+  "screenshotUpdatedEyebrow": {
+    "message": "Açık kaynak"
+  },
+  "screenshotUpdatedHeadline": {
+    "message": "Özellik dolu. Sürekli güncel."
+  },
+  "screenshotUpdatedSubcopy": {
+    "message": "Twitch ve Kick değişince sık sürümler — fikirlere ve iyileştirmelere açık."
+  },
+  "screenshotUpdatedBrowsersTitle": {
+    "message": "Chromium tabanlı tarayıcılar"
+  },
+  "screenshotUpdatedBrowsersSub": {
+    "message": "Chrome Web Store kaydı. Aynı eklenti."
+  },
+  "screenshotUpdatedHeadlessTitle": {
+    "message": "CLI"
+  },
+  "screenshotUpdatedHeadlessSub": {
+    "message": "Arayüzsüz. Aynı motor."
+  },
+  "screenshotUpdatedDockerTitle": {
+    "message": "Docker"
+  },
+  "screenshotUpdatedDockerSub": {
+    "message": "Aynı motor. Konteynerde."
+  },
+  "screenshotUpdatedLicense": {
+    "message": "Apache-2.0"
+  },
+  "autoClaimReady": {
+    "message": "Otomatik alma aktif"
+  },
+  "attributionLinks": {
+    "message": "Bağlantılar"
+  },
+  "githubAttribution": {
+    "message": "GitHub'da Lurkloot"
+  },
+  "githubAttributionShort": {
+    "message": "GitHub"
+  },
+  "chromeWebStoreAttribution": {
+    "message": "Chrome Mağazası'nda Lurkloot"
+  },
+  "chromeWebStoreAttributionShort": {
+    "message": "Chrome Mağazası"
+  },
+  "siteAttribution": {
+    "message": "Lurkloot Web Sitesi"
+  },
+  "siteAttributionShort": {
+    "message": "Web Sitesi"
+  },
+  "updateNoticeTitle": {
+    "message": "Lurkloot $1 sürümüne güncellendi"
+  },
+  "updateNoticeBody": {
+    "message": "Yenilikleri ve değişiklikleri inceleyin."
+  },
+  "updateNoticeAction": {
+    "message": "Yenilikleri gör"
+  },
+  "updateNoticeDismiss": {
+    "message": "Kapat"
+  },
+  "rateNudgeTitle": {
+    "message": "Lurkloot'u sevdiniz mi?"
+  },
+  "rateNudgeBody": {
+    "message": "Mağazada bize yorum ve değerlendirme bırakarak destek olabilirsiniz."
+  },
+  "rateNudgeBodyFirefox": {
+    "message": "Firefox Eklentileri mağazasında bize yorum ve değerlendirme bırakarak destek olabilirsiniz."
+  },
+  "rateNudgeAction": {
+    "message": "Değerlendir"
+  },
+  "rateNudgeDismiss": {
+    "message": "Daha sonra"
+  },
+  "githubStarNudgeTitle": {
+    "message": "Lurkloot açık kaynaklıdır"
+  },
+  "githubStarNudgeBody": {
+    "message": "İşine yaradıysa GitHub yıldızı, başkalarının onu bulmasına yardımcı olur. Katkılarınız beklenir, özellikle özellikler ve çeviriler için."
+  },
+  "githubStarNudgeAction": {
+    "message": "GitHub'da yıldızla"
+  },
+  "removeItem": {
+    "message": "$1 öğesini sil"
+  },
+  "cliExportTitle": {
+    "message": "Komut Satırı (CLI) Sürümü"
+  },
+  "cliExportDescription": {
+    "message": "Oturumunuzu aktararak sunucuda veya Docker üzerinde tarayıcısız toplama yapın."
+  },
+  "cliExportHint": {
+    "message": "Twitch ve Kick giriş bilgilerinizi dışa aktarır. Bu dosyayı güvende tutun; erişimi olan herkes hesabınızı kullanabilir."
+  },
+  "cliExportConfirm": {
+    "message": "Giriş anahtarlarınız bir dosyaya indirilecek. Bu dosya hesabınıza erişim sağlar. Devam edilsin mi?"
+  },
+  "cliExportCancel": {
+    "message": "İptal"
+  },
+  "cliExportConfirmButton": {
+    "message": "Dışa aktarmayı onayla"
+  },
+  "cliExportButton": {
+    "message": "Giriş bilgilerini indir"
+  },
+  "settingsExportTitle": {
+    "message": "Ayarları içe/dışa aktar"
+  },
+  "settingsExportHint": {
+    "message": "Ayarlarınızı bir dosyaya kaydedin veya başka bir tarayıcıya yükleyin. Twitch veya Kick giriş bilgilerinizi asla içermez."
+  },
+  "settingsExportButton": {
+    "message": "Ayarları dışa aktar"
+  },
+  "settingsImportButton": {
+    "message": "Ayarları içe aktar"
+  },
+  "settingsImportConfirm": {
+    "message": "Bu, mevcut ayarlarınızı seçilen dosyadaki ayarlarla değiştirecek. Devam edilsin mi?"
+  },
+  "settingsImportCancel": {
+    "message": "İptal"
+  },
+  "settingsImportConfirmButton": {
+    "message": "Dosya seç ve içe aktar"
+  },
+  "settingsImportFailed": {
+    "message": "Bu dosya geçerli bir Lurkloot ayar dışa aktarımı değil."
+  },
+  "settingsExportFailed": {
+    "message": "Lurkloot ayarlarınızı dışa aktaramadı. Tekrar deneyin."
+  },
+  "factoryResetTitle": {
+    "message": "Lurkloot'u Sıfırla"
+  },
+  "factoryResetHint": {
+    "message": "Tüm ayarları, toplama ilerlemesini ve geçmişi siler. Twitch/Kick oturumlarınız açık kalır."
+  },
+  "factoryResetButton": {
+    "message": "Sıfırla"
+  },
+  "factoryResetConfirm": {
+    "message": "Tüm Lurkloot verileri silinecek ve açık sekmeler kapatılacak. Hesabınızdan çıkış yapılmaz. Onaylıyor musunuz?"
+  },
+  "factoryResetCancel": {
+    "message": "İptal"
+  },
+  "factoryResetConfirmButton": {
+    "message": "Her şeyi sıfırla"
+  },
+  "factoryResetProgress": {
+    "message": "Sıfırlanıyor…"
+  },
+  "factoryResetFailed": {
+    "message": "Sıfırlama başarısız oldu. Lütfen tekrar deneyin."
+  },
+  "factoryResetRetry": {
+    "message": "Tekrar dene"
+  },
+  "diagnosticLoggingTitle": {
+    "message": "Teknik günlükleri kaydet"
+  },
+  "diagnosticLoggingDescription": {
+    "message": "Sorun çözmeye yardımcı olacak detaylı teknik verileri kaydeder."
+  },
+  "activityFarmingStarted": {
+    "message": "$2 üzerinde $1 toplanmaya başlandı."
+  },
+  "activityFarmingStopped": {
+    "message": "$2 üzerinde $1 toplanması durduruldu: $3."
+  },
+  "activityRewardClaimed": {
+    "message": "$2 kampanyasından $1 alındı."
+  },
+  "activityChallengeClaimed": {
+    "message": "$2 görevinden $1 alındı."
+  },
+  "activityWatchStreakCredited": {
+    "message": "Twitch, $1 kanalındaki izleme serisini onayladı"
+  },
+  "activityWatchStreakNotConfirmed": {
+    "message": "$1 kanalındaki izleme serisi zamanında onaylanmadı; sıradakine geçildi"
+  },
+  "activityWatchStreakPlaybackFailed": {
+    "message": "$1 kanalında izleme serisi için izleme yapılamadı: oynatma sürekli başarısız oldu; sıradakine geçildi"
+  },
+  "activityAuthHealthChanged": {
+    "message": "$1 oturum durumu değişti: $2 → $3."
+  },
+  "activityCriticalFailureDetected": {
+    "message": "$1 çalışmıyor: $2."
+  },
+  "activityCriticalFailureCleared": {
+    "message": "$1 için kritik hata yoksayıldı; yeniden deneniyor."
+  },
+  "activitySessionCurrent": {
+    "message": "Bu oturum"
+  },
+  "activitySessionLive": {
+    "message": "$1'den beri"
+  },
+  "activitySessionOutside": {
+    "message": "Bir oturumun dışında"
+  },
+  "activitySessionEarlier": {
+    "message": "Daha önce"
+  },
+  "activitySessionEmpty": {
+    "message": "Henüz bir şey kazanılmadı. Ödüller ve puanlar geldikçe burada görünür."
+  },
+  "activitySessionSummary": {
+    "message": "$1 puan · $2 ödül"
+  },
+  "activitySessionStarted": {
+    "message": "Bir farm oturumu başlattı"
+  },
+  "activitySessionEnded": {
+    "message": "Farm oturumunu bitirdi"
+  },
+  "activityTotalPoints": {
+    "message": "puan"
+  },
+  "activityTotalDrops": {
+    "message": "drop"
+  },
+  "activityTotalCards": {
+    "message": "kart"
+  },
+  "activityTotalExtension": {
+    "message": "eklenti"
+  },
+  "activitySectionRewards": {
+    "message": "Ödüller"
+  },
+  "activitySectionPoints": {
+    "message": "Kanala göre puan"
+  },
+  "activitySectionStatus": {
+    "message": "Durum ($1)"
+  },
+  "activityPointsEarned": {
+    "message": "$2 kanalında +$1 puan"
+  },
+  "activityRewardObtained": {
+    "message": "$1 alındı"
+  },
+  "activityChannelId": {
+    "message": "Kanal $1"
+  },
+  "pointsReasonWatch": {
+    "message": "İzleme"
+  },
+  "pointsReasonClaim": {
+    "message": "Bonus ×$1"
+  },
+  "pointsReasonWatchStreak": {
+    "message": "Seri"
+  },
+  "pointsReasonRaid": {
+    "message": "Baskın"
+  },
+  "rewardCardTitle": {
+    "message": "$1 kartı"
+  },
+  "rewardPackTitle": {
+    "message": "Paket açıldı · $1 kart"
+  },
+  "rewardCaptureTitle": {
+    "message": "Yakalama"
+  },
+  "rewardGiveawayTitle": {
+    "message": "Çekilişe katılındı"
+  },
+  "rewardGenericTitle": {
+    "message": "Ödül"
+  },
+  "rewardConsolationMinutes": {
+    "message": "+$1 dk izleme süresi"
+  },
+  "rewardEditionNormal": {
+    "message": "$1 normal"
+  },
+  "rewardEditionGold": {
+    "message": "$1 altın"
+  },
+  "rewardEditionLegendary": {
+    "message": "$1 efsanevi"
+  },
+  "criticalFailureReasonNoProgress": {
+    "message": "tekrarlanan hatalara rağmen ilerleme yok"
+  },
+  "criticalFailureReasonPageContextChurn": {
+    "message": "bir sekme sürekli yeniden açılıyordu"
+  },
+  "criticalFailureTitle": {
+    "message": "Lurkloot çalışmayı durdurdu"
+  },
+  "criticalFailureBodyNoProgress": {
+    "message": "Uzun süredir tekrarlanan hatalar ve drop ilerlemesi yok. Bu platformda bir şey değişmiş olabilir ve eklenti artık drop kazanamıyor."
+  },
+  "criticalFailureBodyTabChurn": {
+    "message": "Bir sekme sürekli yeniden açılıyordu. Tarayıcınızı normal kullanabilmeniz için yeniden açma durduruldu ve bu platformda farm duraklatıldı."
+  },
+  "criticalFailureCopyAndReport": {
+    "message": "Günlükleri kopyala ve konu aç"
+  },
+  "criticalFailureDismiss": {
+    "message": "Kapat ve yeniden dene"
+  },
+  "criticalFailureClipboardFallback": {
+    "message": "Otomatik kopyalanamadı. Bu metni seçip kopyalayın, ardından bir konu açın."
+  },
+  "activityPageContextOpened": {
+    "message": "$1 üzerinde arka plan işlemi başlatıldı. Neden: $2."
+  },
+  "activityPageContextClosed": {
+    "message": "$1 üzerindeki arka plan işlemi kapatıldı. Neden: $2."
+  },
+  "activityPageContextOpenReasonBackgroundRejected": {
+    "message": "Kick arka plan isteğini reddetti"
+  },
+  "activityPageContextReasonManagedContextUnusable": {
+    "message": "Önceki arka plan işlemi kullanılamıyor"
+  },
+  "activityPageContextCloseReasonBackgroundRecovered": {
+    "message": "Arka plan bağlantısı düzeldi"
+  },
+  "activityPageContextCloseReasonUserTabAvailable": {
+    "message": "Açık bir Kick sekmesi bulundu"
+  },
+  "activityInterruption": {
+    "message": "İşlem kesintiye uğradı: $1."
+  },
+  "activityInterruptionWithDetail": {
+    "message": "İşlem kesintiye uğradı: $1 ($2)."
+  },
+  "activityReasonAutomationDisabled": {
+    "message": "Otomasyon kapatıldı"
+  },
+  "activityReasonPlatformDisabled": {
+    "message": "Platform kapatıldı"
+  },
+  "activityReasonAuthenticationUnhealthy": {
+    "message": "Giriş yapılması gerekiyor"
+  },
+  "activityReasonPlatformBackoff": {
+    "message": "Platform geçici olarak bekleniyor"
+  },
+  "activityReasonPlatformError": {
+    "message": "Platform hatası oluştu"
+  },
+  "activityReasonCampaignIneligible": {
+    "message": "Kampanya artık uygun değil"
+  },
+  "activityReasonChannelExcluded": {
+    "message": "Kanal listeden çıkarıldı"
+  },
+  "activityReasonChannelOffline": {
+    "message": "Kanal yayını kapattı"
+  },
+  "activityReasonChannelMismatch": {
+    "message": "Kanal artık eşleşmiyor"
+  },
+  "activityReasonWatchUnhealthy": {
+    "message": "İzleme kontrolü başarısız"
+  },
+  "activityReasonNoProgress": {
+    "message": "kanal hiç drop ilerlemesi kazandırmadı"
+  },
+  "activityReasonHigherPriorityReward": {
+    "message": "Daha yüksek öncelikli drop geldi"
+  },
+  "activityReasonHigherPriorityWatchlist": {
+    "message": "Daha yüksek öncelikli izleme listesi kanalı açıldı"
+  },
+  "activityReasonWatchRequirementCompleted": {
+    "message": "İzleme süresi tamamlandı"
+  },
+  "activityReasonRuntimeRestart": {
+    "message": "Eklenti yeniden başlatıldı"
+  },
+  "activityReasonTargetChanged": {
+    "message": "Hedef değiştirildi"
+  },
+  "activityReasonCriticalFailure": {
+    "message": "kritik bir hata algılandı"
+  },
+  "activityReasonManualWatch": {
+    "message": "Kanalı izlediğiniz için durduruldu"
+  },
+  "loadMoreActivity": {
+    "message": "Daha fazla göster"
+  },
+  "clearActivityHistory": {
+    "message": "Geçmişi temizle"
+  },
+  "confirmClearActivityHistory": {
+    "message": "Temizlemeyi onayla"
+  },
+  "clearActivityFailed": {
+    "message": "Geçmiş temizlenemedi. Tekrar deneyin."
+  },
+  "copyActivityLog": {
+    "message": "Günlüğü kopyala"
+  },
+  "copyLoadedActivityLog": {
+    "message": "Yüklenenleri kopyala"
+  },
+  "copyActivityLogCopied": {
+    "message": "$1 olay kopyalandı"
+  },
+  "copyActivityLogFailed": {
+    "message": "Günlük kopyalanamadı. Tekrar deneyin."
+  },
+  "exportAllDiagnostics": {
+    "message": "Tümünü dışa aktar"
+  },
+  "exportAllDiagnosticsDone": {
+    "message": "$1 olay dışa aktarıldı"
+  },
+  "exportAllDiagnosticsFailed": {
+    "message": "Günlük dışa aktarılamadı. Yeniden deneyin."
+  },
+  "activityViewTab": {
+    "message": "Geçmiş"
+  },
+  "diagnosticsViewTab": {
+    "message": "Teknik detaylar"
+  },
+  "compatibilityAutomatic": {
+    "message": "Otomatik"
+  },
+  "compatibilityTwitchProfileTitle": {
+    "message": "Twitch uyumluluk profili"
+  },
+  "compatibilityTwitchProfileDescription": {
+    "message": "Twitch bağlantı profilini seçin veya otomatiğe bırakın."
+  },
+  "compatibilityKickProfileTitle": {
+    "message": "Kick uyumluluk profili"
+  },
+  "compatibilityKickProfileDescription": {
+    "message": "Kick bağlantı profilini seçin veya otomatiğe bırakın."
+  },
+  "compatibilitySectionTitle": {
+    "message": "Uyumluluk"
+  },
+  "compatibilitySectionDescription": {
+    "message": "Yalnızca Twitch veya Kick çalışmıyorsa değiştirin; platform sorunlarını aşmaya yardımcı olabilir."
+  },
+  "compatibilityComponentProfile": {
+    "message": "Profil"
+  },
+  "compatibilityComponentHeartbeat": {
+    "message": "İzleme Sinyali"
+  },
+  "compatibilityComponentInventory": {
+    "message": "Envanter Sorgusu"
+  },
+  "compatibilityComponentClaim": {
+    "message": "Ödül Alma Yönetimi"
+  },
+  "compatibilityFromProfile": {
+    "message": "Profilden"
+  },
+  "compatibilityOverridden": {
+    "message": "Özel ayar"
+  },
+  "compatibilityReplacedBy": {
+    "message": "$1 ile değiştirildi"
+  },
+  "compatibilityTwitchHeartbeatTitle": {
+    "message": "Twitch izleme sinyali"
+  },
+  "compatibilityTwitchHeartbeatDescription": {
+    "message": "Varsayılan Twitch sinyalini değiştir."
+  },
+  "compatibilityTwitchInventoryTitle": {
+    "message": "Twitch envanter sorgusu"
+  },
+  "compatibilityTwitchInventoryDescription": {
+    "message": "Varsayılan envanter sorgusunu değiştir."
+  },
+  "compatibilityKickClaimTitle": {
+    "message": "Hesap bağlama yöntemi"
+  },
+  "compatibilityKickClaimDescription": {
+    "message": "Varsayılan Kick bağlama yöntemini değiştir."
+  },
+  "compatibilityLifecycleRecommended": {
+    "message": "Önerilen"
+  },
+  "compatibilityLifecycleLegacy": {
+    "message": "Eski"
+  },
+  "compatibilityLifecycleExperimental": {
+    "message": "Deneysel"
+  },
+  "compatibilityOverrideWarning": {
+    "message": "Elle değiştirilmiş uyumluluk ayarları aktif. Platform güncellendiğinde sorun çıkabilir."
+  },
+  "compatibilityRestoreAutomatic": {
+    "message": "Otomatiğe sıfırla"
+  },
+  "compatibilityOptionTwitchProfile202607": {
+    "message": "Twitch Temmuz 2026"
+  },
+  "compatibilityOptionTwitchProfile202610": {
+    "message": "Twitch Ekim 2026"
+  },
+  "compatibilityOptionTwitchHeartbeatGqlV1": {
+    "message": "GraphQL sinyali v1"
+  },
+  "compatibilityOptionTwitchHeartbeatSpadeV1": {
+    "message": "Spade sinyali v1"
+  },
+  "compatibilityOptionTwitchHeartbeatHlsV1": {
+    "message": "HLS + Spade sinyali v1"
+  },
+  "compatibilityOptionTwitchHeartbeatTrowelV1": {
+    "message": "Trowel sinyali v1"
+  },
+  "compatibilityOptionTwitchInventoryV1": {
+    "message": "Envanter sorgusu v1"
+  },
+  "compatibilityOptionTwitchInventoryV2": {
+    "message": "Envanter sorgusu v2"
+  },
+  "compatibilityOptionKickProfile202607": {
+    "message": "Kick Temmuz 2026"
+  },
+  "compatibilityOptionKickClaimV1": {
+    "message": "Ödül yönetimi v1"
+  },
+  "compatibilityOptionKickClaimV2": {
+    "message": "Ödül yönetimi v2"
+  },
+  "automationChecking": {
+    "message": "Kontrol ediliyor"
+  },
+  "automationNeedsSignIn": {
+    "message": "Giriş yapılmalı"
+  },
+  "automationBlocked": {
+    "message": "Engellendi"
+  },
+  "automationUnavailable": {
+    "message": "Kullanılamıyor"
+  },
+  "authCheckingDetail": {
+    "message": "Oturum kontrol ediliyor…"
+  },
+  "authSignInMissing": {
+    "message": "Toplama yapabilmek için lütfen giriş yapın."
+  },
+  "authSignInRejected": {
+    "message": "Oturum süreniz doldu. Lütfen tekrar giriş yapın."
+  },
+  "signInToTwitch": {
+    "message": "Twitch'te Giriş Yap"
+  },
+  "signInToKick": {
+    "message": "Kick'te Giriş Yap"
+  },
+  "authBrowserProfileBlocked": {
+    "message": "Kick bu tarayıcı profilini engelledi."
+  },
+  "authCredentialCheckUnavailable": {
+    "message": "Oturum kontrol edilemedi. Otomatik tekrar denenecek."
+  },
+  "authNetworkTemporarilyUnavailable": {
+    "message": "Bağlantı hatası. Otomatik tekrar denenecek."
+  },
+  "authPlatformTemporarilyUnavailable": {
+    "message": "Platforma ulaşılamıyor. Otomatik tekrar denenecek."
+  },
+  "automationPausedTabClosed": {
+    "message": "Duraklatıldı — sekme kapatıldı"
+  },
+  "watchTabClosedPauseDetail": {
+    "message": "Farm sekmesini kapattınız, bu yüzden Lurkloot burada farmı durdurdu."
+  },
+  "resumeFarming": {
+    "message": "Farmı sürdür"
+  },
+  "activityReasonManualTabClose": {
+    "message": "farm sekmesi kapatıldı"
+  },
+  "activityReasonPermissionMissing": {
+    "message": "gerekli bir tarayıcı izni eksik; izni vermek için platformu yeniden açın"
+  },
+  "automationPausedManualWatch": {
+    "message": "Manuel izleme"
+  },
+  "manualWatchPauseDetail": {
+    "message": "Bir yayını kendiniz izlerken farm duraklatılır. Bir sonraki kontrolde farmın otomatik olarak devam etmesi için yayını duraklatın, kapatın veya bu sekmeden başka bir yere geçin."
+  },
+  "manualWatchPauseDetailNamed": {
+    "message": "Sen bir yayını izlerken farmlama duraklatılır."
+  },
+  "manualWatchPauseDetailNamedSuffix": {
+    "message": "— devam etmek için duraklat, kapat ya da başka sekmeye geç."
+  },
+  "reorderItem": {
+    "message": "$1 sırasını değiştir"
+  },
+  "scrollRewardsLeft": {
+    "message": "Ödülleri sola kaydır"
+  },
+  "scrollRewardsRight": {
+    "message": "Ödülleri sağa kaydır"
+  },
+  "activityExtensionGiveawayJoined": {
+    "message": "$2 kanalında bir $1 çekilişine katıldı."
+  },
+  "activityExtensionSpriteCaptured": {
+    "message": "$2 kanalında bir $1 sprite nesnesi yakaladı."
+  },
+  "activityExtensionTakeoverStarted": {
+    "message": "$2 kanalından bir $1 saldırısı başlattı."
+  },
+  "extensionSettingsTitle": {
+    "message": "Twitch uzantıları"
+  },
+  "extensionDropsTitle": {
+    "message": "Uzantılar"
+  },
+  "extensionSettingsHint": {
+    "message": "Twitch sekmeleri olmadan ödül kazanın. Twitch otomasyonu, hariç tutmalar ve manuel duraklatma geçerlidir."
+  },
+  "extensionNoPixelHint": {
+    "message": "Günlük paketler kazanın ve çekilişlere katılın. İzleme süresi kazanmak için izlenen kanalın sohbetine katılınır, bu yüzden izleyici listesinde görünürsünüz."
+  },
+  "extensionChatPresenceBlocked": {
+    "message": "Sohbette değil: sohbet varlığı geri gelene kadar NoPixel izleme süresi sayılmaz"
+  },
+  "extensionFortniteHint": {
+    "message": "Sprite toplayın ve aşama ödülleri kazanın."
+  },
+  "extensionIdentityRequired": {
+    "message": "Uzantı hesabınızı bağlayın"
+  },
+  "extensionPermissionRequired": {
+    "message": "Sağlayıcı erişimine izin verin"
+  },
+  "extensionAuthRequired": {
+    "message": "Twitch’e giriş yapın"
+  },
+  "extensionChannelRequired": {
+    "message": "Uygun kanal aranıyor"
+  },
+  "extensionComplete": {
+    "message": "Ödüller kazanıldı"
+  },
+  "extensionFarming": {
+    "message": "Toplanıyor"
+  },
+  "extensionPhaseClosed": {
+    "message": "Açık etkileşimli aşama yok"
+  },
+  "extensionConnecting": {
+    "message": "Bağlanıyor"
+  },
+  "extensionUnavailable": {
+    "message": "Geçici olarak kullanılamıyor"
+  },
+  "extensionIdle": {
+    "message": "Bekleniyor"
+  },
+  "extensionDailyPackProgress": {
+    "message": "Günlük paket: $1/$2 dakika"
+  },
+  "extensionCaptureProgress": {
+    "message": "Koleksiyon: $1/$2"
+  },
+  "extensionTakeoversTitle": {
+    "message": "Fortnite devralmalarına izin ver"
+  },
+  "extensionTakeoversHint": {
+    "message": "Etkileşimli aşamalarda uygun devralmaları başlatın. Varsayılan olarak kapalıdır."
+  },
+  "extensionAccountSetup": {
+    "message": "Hesap kurulumu"
+  },
+  "extensionGiveawayUnavailable": {
+    "message": "Çekiliş kontrolü kullanılamıyor"
+  },
+  "extensionGiveawayEntered": {
+    "message": "Çekilişe katılım onaylandı"
+  },
+  "extensionGiveawayOpen": {
+    "message": "Çekiliş açık"
+  },
+  "extensionRewardProgress": {
+    "message": "Ödüller: $1/$2"
+  },
+  "extensionTakeoverActive": {
+    "message": "Ele geçirme etkin"
+  },
+  "extensionWatchtimeComplete": {
+    "message": "İzleme süresi tamamlandı"
+  },
+  "extensionUnopenedPacks": {
+    "message": "Açılmamış paketler: $1"
+  },
+  "extensionPackCheckUnavailable": {
+    "message": "Paket teslim kontrolü kullanılamıyor"
+  },
+  "extensionAutoOpenPacksTitle": {
+    "message": "NoPixelV paketlerini otomatik aç"
+  },
+  "extensionAutoOpenPacksHint": {
+    "message": "Açılmamış paketlerin kartlarını gösterir. Her paket tüketilir ve işlem geri alınamaz."
+  },
+  "activityExtensionPackOpened": {
+    "message": "$1, $2 kanalında bir kart paketi açtı"
+  },
+  "watchSourcePriorityTitle": {
+    "message": "İzleme kaynağı önceliği"
+  },
+  "watchSourcePriorityDescription": {
+    "message": "İlk kullanılabilir kaynak izlenir. Devre dışı veya kullanılamayan kaynaklar atlanır."
+  },
+  "watchSourcePriorityMoveUp": {
+    "message": "$1 kaynağını yukarı taşı"
+  },
+  "watchSourcePriorityMoveDown": {
+    "message": "$1 kaynağını aşağı taşı"
+  },
+  "watchSourcePriorityReset": {
+    "message": "Önceliği sıfırla"
+  },
+  "watchSourcePriorityMoved": {
+    "message": "$1 artık $2. öncelikte."
+  },
+  "watchSourcePriorityResetDone": {
+    "message": "İzleme kaynağı önceliği sıfırlandı."
+  },
+  "watchSourceDrops": {
+    "message": "Drop’lar"
+  },
+  "watchSourceWatchlist": {
+    "message": "İzleme Listesi"
+  },
+  "watchSourceNoPixel": {
+    "message": "NoPixelV"
+  },
+  "watchSourceFortnite": {
+    "message": "Fortnite"
+  },
+  "watchSourceWatchStreaks": {
+    "message": "İzleme serileri"
+  },
+  "gamesStarHint": {
+    "message": "★ oyunu stratejinin üstüne koyar"
+  },
+  "gamesFavourite": {
+    "message": "$1 oyununu stratejinin üstüne koy"
+  },
+  "gamesUnfavourite": {
+    "message": "$1 önceliğini kaldır"
+  },
+  "gamesBlock": {
+    "message": "$1 asla farmlanmasın"
+  },
+  "gamesUnblock": {
+    "message": "Engeli kaldır"
+  },
+  "gamesBlocked": {
+    "message": "Engellenen"
+  },
+  "gamesBlockedHint": {
+    "message": "her iki modda da farmlanmaz"
+  },
+  "gamesBlockedKeepsStar": {
+    "message": "farmlanmaz · yıldız korunur"
+  },
+  "gamesCampaignCount": {
+    "message": "$1 kampanya etkin"
+  },
+  "gamesCampaignCountOne": {
+    "message": "1 kampanya etkin"
+  },
+  "gamesNoCampaigns": {
+    "message": "şu anda kampanya yok"
+  },
+  "gamesFarmGame": {
+    "message": "$1 farmla"
+  },
+  "gamesEmpty": {
+    "message": "Şu anda etkin $1 kampanyası yok."
+  },
+  "inPageOpenPanel": {
+    "message": "Lurkloot'u aç"
+  },
+  "inPageAddToWatchlist": {
+    "message": "$1 kanalını izleme listesine ekle"
+  },
+  "inPageRemoveFromWatchlist": {
+    "message": "$1 kanalını izleme listesinden çıkar"
+  },
+  "navNoPixel": {
+    "message": "NoPixel V"
+  },
+  "navFortnite": {
+    "message": "Fortnite"
+  },
+  "gamesBlockedEmpty": {
+    "message": "Hiçbir şey engellenmedi. Bir oyundaki ⊘ ile onu her iki modda da farm dışında tutun."
+  },
+  "campaignRewardsProgress": {
+    "message": "$1/$2 ödül"
+  },
+  "campaignTimeLeft": {
+    "message": "$1 kaldı"
+  },
+  "campaignFactStarts": {
+    "message": "Başlangıç"
+  },
+  "campaignFactStarted": {
+    "message": "Başladı"
+  },
+  "campaignFactEnds": {
+    "message": "Bitiş"
+  },
+  "relativeIn": {
+    "message": "$1 içinde"
+  },
+  "relativeAgo": {
+    "message": "$1 önce"
+  },
+  "campaignLasts": {
+    "message": "$1 sürer"
+  },
+  "campaignFactEnded": {
+    "message": "Bitti"
+  },
+  "campaignFactWatching": {
+    "message": "İzleniyor"
+  },
+  "campaignFactChannels": {
+    "message": "Kanallar"
+  },
+  "campaignFactNextReward": {
+    "message": "Sonraki ödül"
+  },
+  "campaignFactWhyRank": {
+    "message": "Neden bu sıra"
+  },
+  "campaignMoreChannels": {
+    "message": "+$1 daha"
+  },
+  "campaignFewerChannels": {
+    "message": "Daha az göster"
+  },
+  "campaignExclude": {
+    "message": "Hariç tut"
+  },
+  "campaignCategoryBlocked": {
+    "message": "$1 engellendi"
+  },
+  "campaignPinToTop": {
+    "message": "En üste sabitle"
+  },
+  "campaignPinnedAt": {
+    "message": "Sabitlendi · $1"
+  },
+  "campaignFavourite": {
+    "message": "$1 oyununu favorile"
+  },
+  "campaignFavouriteOn": {
+    "message": "$1 favori"
+  },
+  "campaignExcludeThis": {
+    "message": "Yalnızca bu kampanya"
+  },
+  "campaignExcludeThisHint": {
+    "message": "Diğer $1 kampanyaları farmlanmaya devam eder"
+  },
+  "campaignExcludeThisUndo": {
+    "message": "Kampanyayı sıraya geri almak için yeniden seçin"
+  },
+  "campaignExcludeCategory": {
+    "message": "“$1” kategorisi"
+  },
+  "campaignExcludeCategoryHint": {
+    "message": "Tüm $1 kampanyalarını şimdi ve ileride engeller"
+  },
+  "campaignExcludeCategoryUndo": {
+    "message": "Oyunun engelini kaldırmak için yeniden seçin"
+  },
+  "rewardMissed": {
+    "message": "Zamanında kazanılmadı"
+  },
+  "rankReasonPinned": {
+    "message": "$1. sıraya sabitlendi"
+  },
+  "rankReasonFavourite": {
+    "message": "$1, $2. favori"
+  },
+  "rankReasonEnding": {
+    "message": "Alttakilerden önce biter"
+  },
+  "rankReasonAvailability": {
+    "message": "Alttakilerden daha az kanal"
+  },
+  "queueEditFavourites": {
+    "message": "Düzenle"
+  },
+  "navWatchingNow": {
+    "message": "Şu anda izleniyor"
+  },
+  "gamesFavouritesGroup": {
+    "message": "Favoriler"
+  },
+  "gamesFavouritesGroupHint": {
+    "message": "bu sırayla, stratejinin önünde"
+  },
+  "gamesOtherGroup": {
+    "message": "Diğer oyunlar"
+  },
+  "gamesOtherGroupAllHint": {
+    "message": "engellenenler dışında hepsi farmlanır"
+  },
+  "gamesOtherGroupIncludeHint": {
+    "message": "yalnızca işaretliler farmlanır"
+  },
+  "watchSourcePlace": {
+    "message": "İzleme sırasındaki yeri: $1/$2"
+  },
+  "watchSourcePlaceFirst": {
+    "message": "Diğer tüm kaynaklardan önce izlenir."
+  },
+  "watchSourcePlaceAfter": {
+    "message": "$1 kaynaklarında izlenecek bir şey olmadığında izlenir."
+  },
+  "watchSourceChangeOrderShort": {
+    "message": "Sırayı değiştir"
+  },
+  "railWhatsNew": {
+    "message": "Yenilikler"
+  },
+  "campaignShowDetails": {
+    "message": "Ayrıntıları göster"
+  },
+  "campaignHideDetails": {
+    "message": "Ayrıntıları gizle"
+  },
+  "settingsGamesPointerTitle": {
+    "message": "Oyunlar ve kategoriler"
+  },
+  "settingsGamesPointerDescription": {
+    "message": "Hangi $1 oyunlarının farmlanacağını seçin, önce gelmesi gerekenleri favorileyin veya engelleyin."
+  },
+  "settingsGamesPointerAction": {
+    "message": "Oyunları aç"
+  },
+  "watchlistAddPlaceholder": {
+    "message": "Kanal adı veya bağlantısı"
+  },
+  "watchlistFull": {
+    "message": "Liste dolu ($1 kanal). Başka birini eklemek için birini kaldırın."
+  },
+  "watchlistInvalid": {
+    "message": "Bir kanal adı veya kanal bağlantısı girin."
+  },
+  "watchlistDuplicate": {
+    "message": "$1 zaten listede."
+  },
+  "watchlistOrderTitle": {
+    "message": "İzleme sırası"
+  },
+  "watchlistOrderHint": {
+    "message": "ilk canlı kanal izlenir"
+  },
+  "watchlistStreakHint": {
+    "message": "Seri kayıtları izleme sırasındaki İzleme serileri yerinde işlenir; her biri Twitch seriyi onaylayana ya da $1 dakika geçene kadar sürer."
+  },
+  "watchlistStreakToggle": {
+    "message": "$1 kanalında izleme serisini sürdür"
+  },
+  "watchStreakPending": {
+    "message": "Seri bekleniyor"
+  },
+  "watchStreakWatching": {
+    "message": "Seri sürüyor"
+  },
+  "watchStreakCredited": {
+    "message": "Seri onaylandı"
+  },
+  "watchStreakNotConfirmed": {
+    "message": "Onaylanmadı"
+  },
+  "watchStreakPlaybackFailed": {
+    "message": "İzlenemedi"
+  },
+  "watchStreakUnavailable": {
+    "message": "Seri kullanılamıyor"
+  },
+  "gamesModeAllDescription": {
+    "message": "Etkin drop'u olan her oyun farmlanır, engellenenler hariç."
+  },
+  "gamesModeIncludeDescription": {
+    "message": "Yalnızca işaretlediğiniz oyunlar farmlanır."
+  },
+  "gamesStarLegend": {
+    "message": "bir oyunu stratejinin üstüne koyar"
+  },
+  "gamesBlockLegend": {
+    "message": "onu asla farmlamaz"
+  },
+  "gamesSearchPlaceholder": {
+    "message": "$1 oyunu bul veya ekle"
+  },
+  "gamesAddGroup": {
+    "message": "$1 üzerinden ekle"
+  },
+  "gamesAddIncludeHint": {
+    "message": "eklenen oyun işaretlenir"
+  },
+  "gamesAddAllHint": {
+    "message": "eklenen oyun favorilere alınır"
+  },
+  "gamesAddActionFarm": {
+    "message": "Farmla"
+  },
+  "gamesAddActionFavourite": {
+    "message": "Favori"
+  },
+  "gamesNoMoreResults": {
+    "message": "Başka oyun bulunamadı."
+  },
+  "navBeta": {
+    "message": "Beta"
+  },
+  "navExtensions": {
+    "message": "Eklentiler"
+  },
+  "navGroupOthers": {
+    "message": "Diğer"
+  },
+  "kickLevelSummary": {
+    "message": "Kick seviyesi $1 · seviye $3 için %$2"
+  },
+  "kickLevelShort": {
+    "message": "Sv. $1"
+  },
+  "kickLevelXp": {
+    "message": "$1 / $2 XP"
+  },
+  "kickStreakDays": {
+    "message": "$1 günlük izleme serisi"
+  },
+  "rewardRepeatProgress": {
+    "message": "$2 günden $1. gün"
+  },
+  "rewardNextWindow": {
+    "message": "Sonraki pencere $1"
+  },
+  "rewardLaneNotEquipped": {
+    "message": "Hat donatılmamış"
+  },
+  "rewardLanesTitle": {
+    "message": "Kazandığın hat"
+  },
+  "rewardLanesPick": {
+    "message": "Kazanmak için bir hat seç"
+  },
+  "rewardLaneEquipped": {
+    "message": "Donatıldı"
+  },
+  "rewardLanesOwnedOnly": {
+    "message": "Bir hat yalnızca zaten sahip olduğun rozeti evrimleştirir. Bu rozet olmadan izlemek hiçbir şey kazandırmaz."
+  },
+  "activityNoHistoryTitle": {
+    "message": "Burada etkinlik geçmişi yok"
+  },
+  "activityNoHistoryBody": {
+    "message": "Lurkloot yaptıklarını burada göz atabileceğiniz bir geçmiş olarak değil, günlüğe yazar. Aşağıda şu anda ne yaptığı görünüyor."
+  },
+  "activityLastCheck": {
+    "message": "Son kontrol"
+  },
+  "activityNoCheckYet": {
+    "message": "Henüz yok"
+  },
+  "appNavAccounts": {
+    "message": "Hesaplar"
+  },
+  "windowAccountTitle": {
+    "message": "$1 hesabı"
+  },
+  "windowAccountManage": {
+    "message": "Hesapları yönet"
+  },
+  "appAccountsIntro": {
+    "message": "Lurkloot'u Twitch ve Kick'e giriş yaptırın. Oturum açma bilginiz, Lurkloot'un çalıştığı makinedeki kendi özel deposunda saklanır. Bu sayfa hiçbir zaman belirteç göstermez veya saklamaz."
+  },
+  "appAccountSignedIn": {
+    "message": "Oturum açıldı"
+  },
+  "appAccountChecking": {
+    "message": "Kontrol ediliyor…"
+  },
+  "appAccountSignedOut": {
+    "message": "Oturum açılmadı"
+  },
+  "appAccountRejected": {
+    "message": "Oturum açma artık geçerli değil"
+  },
+  "appAccountUnavailable": {
+    "message": "Şu an kontrol edilemiyor"
+  },
+  "appAccountSourceStored": {
+    "message": "Lurkloot tarafından kaydedildi"
+  },
+  "appAccountSourceEnvironment": {
+    "message": "Bir ortam değişkeninden"
+  },
+  "appAccountEnvironmentNote": {
+    "message": "Bir SA_* ortam değişkeni bu oturum açmayı hâlâ sağlıyor; bu yüzden Lurkloot, burada oturum açsanız da kapatsanız da onu kullanmaya devam eder. Bu sayfadaki oturum açmayı kullanmak için değişkeni kaldırın ve Lurkloot'u yeniden başlatın."
+  },
+  "appAccountSignOut": {
+    "message": "Oturumu kapat"
+  },
+  "appAccountSignedOutDone": {
+    "message": "Oturum kapatıldı."
+  },
+  "appAccountSignedOutEnvironment": {
+    "message": "Oturum kapatıldı, ama bir SA_* ortam değişkeni Lurkloot'u hâlâ oturum açmış tutuyor."
+  },
+  "appAccountNothingToForget": {
+    "message": "Unutulacak kayıtlı bir oturum açma yoktu."
+  },
+  "appRecommended": {
+    "message": "Önerilen"
+  },
+  "appTwitchBrowserLoginTitle": {
+    "message": "Tarayıcınızla oturum açın"
+  },
+  "appTwitchBrowserLoginDescription": {
+    "message": "Tüm drop kampanyalarını görür."
+  },
+  "appTwitchBrowserLoginStepOpen": {
+    "message": "Twitch oturum açma sayfasını açın ve oturum açın."
+  },
+  "appTwitchBrowserLoginOpen": {
+    "message": "Twitch oturum açmasını aç"
+  },
+  "appTwitchBrowserLoginStepCopy": {
+    "message": "Twitch sizi ardından $1 adresine yönlendirir. Bu adresin tamamını adres çubuğundan kopyalayın."
+  },
+  "appTwitchBrowserLoginAddressLabel": {
+    "message": "Twitch'in sizi yönlendirdiği adresi yapıştırın"
+  },
+  "appTwitchBrowserLoginSubmit": {
+    "message": "Oturum açmayı tamamla"
+  },
+  "appTwitchBrowserLoginDone": {
+    "message": "Twitch'e oturum açıldı."
+  },
+  "appTwitchBrowserLoginDoneAs": {
+    "message": "$1 olarak Twitch'e oturum açıldı."
+  },
+  "appTwitchBrowserLoginFallbackTitle": {
+    "message": "Adrese #access_token kısmı eklenmedi mi?"
+  },
+  "appTwitchBrowserLoginFallbackBody": {
+    "message": "twitch.tv bunu adres çubuğundan neredeyse hemen kaldırabilir. Oturum açmadan önce tarayıcının geliştirici araçlarını açın, Network sekmesine geçin ve Preserve log seçeneğini açın. Sonra oturum açın, access_token ile filtreleyin ve id.twitch.tv yönlendirmesinin location başlığını kopyalayıp buraya yapıştırın."
+  },
+  "appTwitchDeviceLoginTitle": {
+    "message": "Kodla oturum açın"
+  },
+  "appTwitchDeviceLoginDescription": {
+    "message": "Burada tarayıcıda oturum açmanız gerekmez, ancak Twitch bu oturum açmayı yalnızca zaten başlattığınız kampanyalar için gösterir."
+  },
+  "appKickDeviceLoginTitle": {
+    "message": "TV kodu ile bağlayın"
+  },
+  "appKickDeviceLoginDescription": {
+    "message": "Kodu telefonunuzla, oturum açtığınız Kick uygulamasında tarayın ve orada onaylayın."
+  },
+  "appDeviceLoginStart": {
+    "message": "Kod al"
+  },
+  "appDeviceLoginOpen": {
+    "message": "Bağlantıyı aç"
+  },
+  "appDeviceLoginQrLabel": {
+    "message": "Oturum açma bağlantısının QR kodu"
+  },
+  "appKickDeviceLoginScan": {
+    "message": "Telefonunuzun kamerasıyla tarayın. Bağlantı Kick uygulamasında açılır, bilgisayarın tarayıcısında değil."
+  },
+  "appDeviceLoginCode": {
+    "message": "Kod"
+  },
+  "appDeviceLoginWaiting": {
+    "message": "Kodun onaylanması bekleniyor…"
+  },
+  "appDeviceLoginCancel": {
+    "message": "İptal"
+  },
+  "appDeviceLoginApproved": {
+    "message": "Oturum açıldı."
+  },
+  "appDeviceLoginExpired": {
+    "message": "Kodun süresi doldu. Tekrar denemek için yeni bir kod alın."
+  },
+  "appDeviceLoginFailed": {
+    "message": "Oturum açma başarısız oldu. Tekrar denemek için yeni bir kod alın."
+  },
+  "appDeviceLoginCancelled": {
+    "message": "Oturum açma iptal edildi."
+  },
+  "appErrorInvalidRedirect": {
+    "message": "Bu adreste oturum açma belirteci yok. Twitch'in sizi yönlendirdiği adresin tamamını kopyalayın."
+  },
+  "appErrorLoginRejected": {
+    "message": "Twitch bu oturum açmayı reddetti. Oturum açma sayfasından yeniden başlayın."
+  },
+  "appErrorUpstreamUnavailable": {
+    "message": "Twitch veya Kick'e ulaşılamadı. Biraz sonra tekrar deneyin."
+  },
+  "appErrorPlatformUnavailable": {
+    "message": "$1 hizmetine ulaşılamadı. Biraz sonra tekrar deneyin."
+  },
+  "appErrorNetwork": {
+    "message": "Lurkloot'a ulaşılamıyor. lurkloot serve hâlâ çalışıyor mu?"
+  },
+  "appErrorUnauthorized": {
+    "message": "Erişim belirteci reddedildi."
+  },
+  "appErrorGeneric": {
+    "message": "İstek başarısız oldu ($1)."
+  },
+  "appErrorSettingsUnrepresentable": {
+    "message": "Lurkloot bu ayarı yapılandırma dosyasına kaydedemez: $1"
+  },
+  "appErrorSettingsInvalid": {
+    "message": "Lurkloot bu değeri reddetti: $1"
+  },
+  "appErrorSettingsNotSaved": {
+    "message": "Lurkloot yapılandırma dosyasını güncelleyemedi. Hiçbir şey değiştirilmedi."
+  },
+  "appErrorUnsupported": {
+    "message": "Lurkloot bunu burada yapamaz."
+  },
+  "appConnecting": {
+    "message": "Lurkloot'a bağlanılıyor…"
+  },
+  "appUnreachableTitle": {
+    "message": "Lurkloot'a ulaşılamıyor"
+  },
+  "appUnreachableBody": {
+    "message": "lurkloot serve komutuyla başlatın, sonra tekrar deneyin."
+  },
+  "appRetry": {
+    "message": "Tekrar dene"
+  },
+  "appConnectionLost": {
+    "message": "Lurkloot ile bağlantı koptu. Yeniden deneniyor…"
+  },
+  "appDismiss": {
+    "message": "Kapat"
+  },
+  "appTokenTitle": {
+    "message": "Erişim belirteci"
+  },
+  "appTokenBody": {
+    "message": "Bu Lurkloot, LURKLOOT_SERVE_TOKEN değeri olan erişim belirtecine ihtiyaç duyar. Yalnızca bu tarayıcı sekmesinde tutulur."
+  },
+  "appTokenRejected": {
+    "message": "Bu belirteç reddedildi. Kontrol edip tekrar deneyin."
+  },
+  "appTokenLabel": {
+    "message": "Erişim belirteci"
+  },
+  "appTokenSubmit": {
+    "message": "Devam et"
+  }
+}
