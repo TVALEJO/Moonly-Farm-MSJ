@@ -1,12 +1,12 @@
-import type { RuntimeSnapshot } from "@lurkloot/shared/messages";
+import type { RuntimeSnapshot } from "@moonly-farm/shared/messages";
 import type {
   EngineSettings,
   ManagedWatchTab,
   Platform,
   SchedulerState,
   WatchSession,
-} from "@lurkloot/shared/models";
-import { isFarmingActive } from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/models";
+import { isFarmingActive } from "@moonly-farm/shared/settings";
 import { registerManagedPageContextTabs } from "../core/tabRegistry";
 import { ALARM_NAME, KICK_ALARM_NAME, PLATFORMS, TWITCH_ALARM_NAME } from "./constants";
 import { type ControllerSlices, lateBound } from "./context";

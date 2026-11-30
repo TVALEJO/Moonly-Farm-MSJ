@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { DropCampaign } from "@lurkloot/shared/models";
-import type { DiagnosticEvent } from "@lurkloot/shared/events";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
-import { selectWatchTargetFromSnapshot } from "@lurkloot/core/scheduler";
+import type { DropCampaign } from "@moonly-farm/shared/models";
+import type { DiagnosticEvent } from "@moonly-farm/shared/events";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
+import { selectWatchTargetFromSnapshot } from "@moonly-farm/core/scheduler";
 import {
   allDiagnostics,
   asSnapshot,

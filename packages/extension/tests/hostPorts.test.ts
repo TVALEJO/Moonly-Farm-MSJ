@@ -13,9 +13,9 @@ import {
   TWITCH_INTEGRITY_ALARM_NAME,
   WATCH_ALARM_NAME,
   type BackgroundHostPorts,
-} from "@lurkloot/core/controller";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
-import type { ExtensionSettings } from "@lurkloot/shared/models";
+} from "@moonly-farm/core/controller";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
+import type { ExtensionSettings } from "@moonly-farm/shared/models";
 import { createAlarmJobScheduler, type AlarmsApi } from "../src/core/jobs";
 import { deferred, farming, harness } from "./helpers/backgroundController";
 import { hostPortsFromMocks } from "./helpers/hostPorts";

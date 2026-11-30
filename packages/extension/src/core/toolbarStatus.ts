@@ -3,7 +3,7 @@ import type {
   Platform,
   PlatformAuthStatus,
   SchedulerState,
-} from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/models";
 
 // The toolbar icon summarises the whole extension in one glance (#900). It is
 // derived from committed settings and state only; nothing else writes the icon.

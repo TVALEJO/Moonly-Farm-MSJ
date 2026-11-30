@@ -1,18 +1,18 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { TWITCH_INTEGRITY_ALARM_NAME } from "@lurkloot/core/controller";
-import type { DropCampaign, ExtensionSettings, SchedulerState } from "@lurkloot/shared/models";
-import type { DiagnosticEvent } from "@lurkloot/shared/events";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
+import { TWITCH_INTEGRITY_ALARM_NAME } from "@moonly-farm/core/controller";
+import type { DropCampaign, ExtensionSettings, SchedulerState } from "@moonly-farm/shared/models";
+import type { DiagnosticEvent } from "@moonly-farm/shared/events";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
 import {
   cancelTwitchIntegrityAcquisition,
   createTabRegistry,
   currentTwitchIntegrityWaiterCount,
   currentValidTwitchIntegrity,
   setTwitchIntegrity,
-} from "@lurkloot/core/tabRegistry";
+} from "@moonly-farm/core/tabRegistry";
 import { type BrowserTabApi, ensureTwitchIntegrityWithBrowser } from "../../src/core/browserTabs";
-import { TAB_CHURN_LIMIT } from "@lurkloot/core/criticalHealth";
-import { OPAQUE_INTEGRITY_CEILING_MS, type TwitchIntegrity } from "@lurkloot/core/twitchIntegrity";
+import { TAB_CHURN_LIMIT } from "@moonly-farm/core/criticalHealth";
+import { OPAQUE_INTEGRITY_CEILING_MS, type TwitchIntegrity } from "@moonly-farm/core/twitchIntegrity";
 import {
   allDiagnostics,
   asSnapshot,

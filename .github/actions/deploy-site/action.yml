@@ -31,7 +31,7 @@ runs:
       run: |
         scratch="$RUNNER_TEMP/wrangler-deploy"
         mkdir -p "$scratch"
-        printf '{"name":"lurkloot-deploy","private":true}\n' > "$scratch/package.json"
+        printf '{"name":"moonly-farm-deploy","private":true}\n' > "$scratch/package.json"
         echo "directory=$scratch" >> "$GITHUB_OUTPUT"
         # One source of truth for the version: whatever the site package pins, Renovate keeps current.
         version=$(node -p "require('$SITE_MANIFEST').devDependencies.wrangler")
@@ -43,7 +43,7 @@ runs:
         accountId: ${{ inputs.account_id }}
         wranglerVersion: ${{ steps.wrangler.outputs.version }}
         workingDirectory: ${{ steps.wrangler.outputs.directory }}
-        command: pages deploy ${{ github.workspace }}/${{ inputs.directory }} --project-name=lurkloot --branch=${{ inputs.channel == 'production' && 'main' || 'next' }}
+        command: pages deploy ${{ github.workspace }}/${{ inputs.directory }} --project-name=moonly-farm --branch=${{ inputs.channel == 'production' && 'main' || 'next' }}
     # The deploy must not have touched the repository. Catch a regression here rather than three
     # steps later, where it surfaces as an unrelated git failure.
     - shell: bash

@@ -1,5 +1,5 @@
-import type { EngineSettings } from "@lurkloot/shared/models";
-import type { DiagnosticEvent, EventEmitter } from "@lurkloot/shared/events";
+import type { EngineSettings } from "@moonly-farm/shared/models";
+import type { DiagnosticEvent, EventEmitter } from "@moonly-farm/shared/events";
 import {
   isValidTwitchIntegrity,
   noteTwitchGqlRequest,
@@ -20,7 +20,7 @@ import { correlateTickDiagnostics } from "./helpers";
 import type { BackgroundHostPorts } from "./hostPorts";
 import type { BackgroundJob } from "./jobs";
 import type { ControllerCalls, TickDiagnosticContext } from "./types";
-import { errorMessage } from "@lurkloot/shared/errors";
+import { errorMessage } from "@moonly-farm/shared/errors";
 import { withAbortSignal, withTimeout } from "../core/abort";
 
 // How long tick readiness waits for the sign-in cookie lookup before treating

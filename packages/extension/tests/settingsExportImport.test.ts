@@ -1,15 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_SETTINGS, mergeSettings } from "@lurkloot/shared/settings";
+import { DEFAULT_SETTINGS, mergeSettings } from "@moonly-farm/shared/settings";
 import {
   InvalidSettingsImportError,
   SETTINGS_EXPORT_KIND,
   buildSettingsExportPayload,
   parseSettingsImportPayload,
-} from "@lurkloot/shared/settingsExport";
+} from "@moonly-farm/shared/settingsExport";
 import {
   CURRENT_SETTINGS_SCHEMA_VERSION,
   UnsupportedSettingsVersionError,
-} from "@lurkloot/shared/settingsSchema";
+} from "@moonly-farm/shared/settingsSchema";
 
 describe("settings export/import", () => {
   it("round-trips a customized settings object", () => {
@@ -148,7 +148,7 @@ describe("settings export/import", () => {
     expect(categories.find((c) => c.id === "safe")?.imageUrl).toBe("https://cdn.example/safe.png");
   });
 
-  it("rejects a file that is not a lurkloot settings export", () => {
+  it("rejects a file that is not a moonly-farm settings export", () => {
     expect(() => parseSettingsImportPayload({ foo: "bar" })).toThrow(InvalidSettingsImportError);
     expect(() => parseSettingsImportPayload(null)).toThrow(InvalidSettingsImportError);
     expect(() => parseSettingsImportPayload("not json")).toThrow(InvalidSettingsImportError);

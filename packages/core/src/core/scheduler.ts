@@ -16,27 +16,27 @@ import type {
   WatchReasonCode,
   WatchSession,
   WatchSourceId,
-} from "@lurkloot/shared/models";
-import { campaignForWatching, campaignPassesCategoryFilter } from "@lurkloot/shared/categories";
-import { pinIndex, rankCampaigns } from "@lurkloot/shared/ranking";
+} from "@moonly-farm/shared/models";
+import { campaignForWatching, campaignPassesCategoryFilter } from "@moonly-farm/shared/categories";
+import { pinIndex, rankCampaigns } from "@moonly-farm/shared/ranking";
 import {
   campaignFilterMiss,
   campaignRewardFilter,
   farmsPinnedOnly,
-} from "@lurkloot/shared/rewardFilter";
+} from "@moonly-farm/shared/rewardFilter";
 import {
   evaluateCampaignFarming,
   farmingRewardFilter,
   rewardsInFarmingScope,
   type CampaignFarmingEvaluation,
   type CampaignFarmingRejectionCode,
-} from "@lurkloot/shared/campaignFarming";
+} from "@moonly-farm/shared/campaignFarming";
 import {
   campaignFarmable,
   campaignPassesFarmingEligibility,
   hasCampaignEnded,
-} from "@lurkloot/shared/campaignFilters";
-import { isCampaignUnlinked } from "@lurkloot/shared/unlinkedCampaigns";
+} from "@moonly-farm/shared/campaignFilters";
+import { isCampaignUnlinked } from "@moonly-farm/shared/unlinkedCampaigns";
 import {
   applySubscriptionMarks,
   canClaimReward,
@@ -47,22 +47,22 @@ import {
   isWatchReward,
   reconcileCampaignAfterClaims,
   rewardFeasibility,
-} from "@lurkloot/shared/rewards";
+} from "@moonly-farm/shared/rewards";
 import {
   autoClaimChallengesFor,
   autoClaimChannelPointsFor,
   isFarmingActive,
-} from "@lurkloot/shared/settings";
-import { normalizeWatchSourcePriority } from "@lurkloot/shared/watchSources";
+} from "@moonly-farm/shared/settings";
+import { normalizeWatchSourcePriority } from "@moonly-farm/shared/watchSources";
 import type {
   EngineEvent,
   EventEmitter,
   FarmingStopReason,
   PageContextCloseReason,
-} from "@lurkloot/shared/events";
+} from "@moonly-farm/shared/events";
 import { perform } from "./effectExecutor";
 import { challengeRewardData, claimChannel, type ClaimReadyRewardEvent } from "./rewardClaims";
-import type { LogLevel } from "@lurkloot/shared/logging";
+import type { LogLevel } from "@moonly-farm/shared/logging";
 import { authHealthFromError, isSafeFetchError } from "./fetchError";
 import { UnusableWatchTabError } from "./watchTabError";
 import { applyPlatformAuthHealth } from "./authHealth";
@@ -77,8 +77,8 @@ import { isTimestampStale, PLAYBACK_TELEMETRY_MAX_AGE_MS } from "./timestamps";
 import { pausedForManualWatch } from "./manualWatch";
 import { heartbeatContextKey, validTablessHeartbeatCadence } from "./heartbeatCadence";
 import { selectionAdapterFromDiscoverySnapshot, type DiscoverySnapshot } from "./discoverySnapshot";
-import { errorMessage } from "@lurkloot/shared/errors";
-import { watchStreakChannelsFor } from "@lurkloot/shared/settings";
+import { errorMessage } from "@moonly-farm/shared/errors";
+import { watchStreakChannelsFor } from "@moonly-farm/shared/settings";
 import {
   accrueWatchStreak,
   NO_WATCH_STREAKS,
@@ -1721,7 +1721,7 @@ export async function* decidePlatformTick(
   };
 
   try {
-    // The user closed the watch tab LurkLoot opened. That is an explicit stop
+    // The user closed the watch tab Moonly Farm opened. That is an explicit stop
     // gesture, so stay paused until they resume from the popup rather than
     // recovering on this (or any later) tick. Checked before every other gate
     // so nothing re-opens a tab behind the user's back.

@@ -1,6 +1,6 @@
 import type React from "react";
 import { Clock3, Eye, Gift, MessageSquare, Pause, Power, Sparkles } from "lucide-react";
-import type { ChatPresenceStatus, Platform } from "@lurkloot/shared/models";
+import type { ChatPresenceStatus, Platform } from "@moonly-farm/shared/models";
 import { AutomationStatusLine, LINK_CLASS } from "./automation";
 import type { AutomationPresentation } from "./automationStatus";
 import { PLATFORMS } from "./constants";

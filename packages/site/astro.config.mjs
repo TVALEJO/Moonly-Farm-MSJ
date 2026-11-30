@@ -13,7 +13,7 @@ if (!new Set(["prerelease", "production"]).has(deploymentChannel)) {
 
 /** @type {import("astro").AstroIntegration} */
 const deploymentFiles = {
-  name: "lurkloot-deployment-files",
+  name: "moonly-farm-deployment-files",
   hooks: {
     "astro:build:done": async ({ dir }) => {
       if (deploymentChannel !== "prerelease") return;
@@ -30,7 +30,7 @@ const deploymentFiles = {
 // Deployed to Cloudflare Pages on a root custom domain. `site` drives canonical
 // URLs and the sitemap; the base stays at "/" (root domain, no sub-path).
 export default defineConfig({
-  site: "https://lurkloot.jamezrin.com",
+  site: "https://tvalejo20.github.io",
   trailingSlash: "ignore",
   integrations: [
     react(),

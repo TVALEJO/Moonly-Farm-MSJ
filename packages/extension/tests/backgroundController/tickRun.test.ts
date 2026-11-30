@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
-import type { EventEmitter } from "@lurkloot/shared/events";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
-import { managedTabBreakerOpen } from "@lurkloot/core/tabRegistry";
-import { TAB_CHURN_LIMIT } from "@lurkloot/core/criticalHealth";
-import { SafeFetchError } from "@lurkloot/core/fetchError";
+import type { EventEmitter } from "@moonly-farm/shared/events";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
+import { managedTabBreakerOpen } from "@moonly-farm/core/tabRegistry";
+import { TAB_CHURN_LIMIT } from "@moonly-farm/core/criticalHealth";
+import { SafeFetchError } from "@moonly-farm/core/fetchError";
 import { campaign, farming, harness, notFarming } from "../helpers/backgroundController";
 
 // One platform tick: critical health and no-op persistence.

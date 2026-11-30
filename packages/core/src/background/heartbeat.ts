@@ -4,9 +4,9 @@ import type {
   SchedulerState,
   TablessHeartbeatCadence,
   WatchSession,
-} from "@lurkloot/shared/models";
-import type { EngineEvent, EventEmitter } from "@lurkloot/shared/events";
-import { isFarmingActive } from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/models";
+import type { EngineEvent, EventEmitter } from "@moonly-farm/shared/events";
+import { isFarmingActive } from "@moonly-farm/shared/settings";
 import {
   currentManagedPageContextTabs,
   currentManagedPageContextTabsRevision,
@@ -48,7 +48,7 @@ import type {
   HeartbeatWatcherRemovalDecision,
   WatcherPlan,
 } from "./types";
-import { errorMessage } from "@lurkloot/shared/errors";
+import { errorMessage } from "@moonly-farm/shared/errors";
 
 // How recently a heartbeat must have landed for the post-claim handoff to treat
 // the channel as already covered. Half the fixed one-minute alarm period: long

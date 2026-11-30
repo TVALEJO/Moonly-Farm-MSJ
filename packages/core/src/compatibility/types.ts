@@ -7,7 +7,7 @@ import type {
   TwitchIdentity,
   TwitchInventoryId,
   TwitchProfileId,
-} from "@lurkloot/shared/compatibility";
+} from "@moonly-farm/shared/compatibility";
 
 export type {
   CompatibilityHost,
@@ -23,7 +23,7 @@ export type {
   TwitchIdentity,
   TwitchInventoryId,
   TwitchProfileId,
-} from "@lurkloot/shared/compatibility";
+} from "@moonly-farm/shared/compatibility";
 
 export type CompatibilityLifecycle = "recommended" | "legacy" | "experimental";
 export interface CompatibilityMetadata {

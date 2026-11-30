@@ -1,4 +1,4 @@
-import type { ChannelCandidate } from "@lurkloot/shared/models";
+import type { ChannelCandidate } from "@moonly-farm/shared/models";
 import {
   PendingWatcherDiagnostics,
   type HeartbeatResult,
@@ -7,7 +7,7 @@ import {
 } from "../../core/tablessWatch";
 import type { WebSocketFactory, WebSocketLike } from "../../core/webSocket";
 import type { PageFetcher } from "../adapter";
-import { errorMessage } from "@lurkloot/shared/errors";
+import { errorMessage } from "@moonly-farm/shared/errors";
 
 // Tabless Kick farming: a viewer WebSocket that advances drop timers with no
 // video. Mirrors kickautodrops (references/kickautodrops/core/kick.py:255-436):

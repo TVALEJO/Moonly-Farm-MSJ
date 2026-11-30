@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join, resolve } from "node:path";
 
-// Guards the headless boundary: @lurkloot/core must stay browser-free so the
+// Guards the headless boundary: @moonly-farm/core must stay browser-free so the
 // extension AND any non-extension runtime (a headless CLI, tests) can reuse the
 // farming engine without faking chrome/browser globals. Any import of wxt or a
 // webextension polyfill inside core means a browser dependency leaked back in —
@@ -31,9 +31,9 @@ const EXTENSION_IMPORT =
 // guarantee would quietly break; notification copy is localized by the HOST
 // through the injected `translate` callback, never by importing a catalog here.
 const CATALOG_IMPORT =
-  /\b(?:import|require)\b[^\n]*["'](@lurkloot\/locales(?:\/[^"']*)?|@lurkloot\/shared\/i18n)["']/;
+  /\b(?:import|require)\b[^\n]*["'](@moonly-farm\/locales(?:\/[^"']*)?|@moonly-farm\/shared\/i18n)["']/;
 
-describe("@lurkloot/core browser-free boundary", () => {
+describe("@moonly-farm/core browser-free boundary", () => {
   it("never imports wxt or a webextension polyfill", () => {
     const offenders = tsFiles(coreSrc).filter((file) => FORBIDDEN.test(readFileSync(file, "utf8")));
     expect(

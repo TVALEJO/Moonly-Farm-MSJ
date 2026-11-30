@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import type { DropCampaign, DropReward } from "@lurkloot/shared/models";
-import type { PlatformAdapter } from "@lurkloot/core/adapter";
+import type { DropCampaign, DropReward } from "@moonly-farm/shared/models";
+import type { PlatformAdapter } from "@moonly-farm/core/adapter";
 import {
   campaignRewardData,
   challengeRewardData,
   claimChannel,
   claimReadyRewards,
-} from "@lurkloot/core/rewardClaims";
+} from "@moonly-farm/core/rewardClaims";
 
 function reward(overrides: Partial<DropReward> = {}): DropReward {
   return {

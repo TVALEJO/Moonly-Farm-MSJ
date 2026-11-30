@@ -1,17 +1,17 @@
 import { readFileSync } from "node:fs";
-import * as controllerModule from "@lurkloot/core/controller";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
-import type { PlatformAdapter } from "@lurkloot/core/adapter";
-import type { EventEmitter } from "@lurkloot/shared/events";
-import type { DropCampaign, ExtensionSettings, Platform } from "@lurkloot/shared/models";
-import type { WebSocketLike, WebSocketMessageEventLike } from "@lurkloot/core/webSocket";
+import * as controllerModule from "@moonly-farm/core/controller";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
+import type { PlatformAdapter } from "@moonly-farm/core/adapter";
+import type { EventEmitter } from "@moonly-farm/shared/events";
+import type { DropCampaign, ExtensionSettings, Platform } from "@moonly-farm/shared/models";
+import type { WebSocketLike, WebSocketMessageEventLike } from "@moonly-farm/core/webSocket";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const { createBackgroundController } = vi.hoisted(() => ({
   createBackgroundController: vi.fn(),
 }));
 
-vi.mock("@lurkloot/core/controller", async (importOriginal) => ({
+vi.mock("@moonly-farm/core/controller", async (importOriginal) => ({
   ...(await importOriginal()),
   createBackgroundController,
 }));
@@ -126,12 +126,12 @@ describe("background integrity alarm wiring", () => {
       },
     });
 
-    listener({ name: "lurkloot.tick.twitch" });
-    listener({ name: "lurkloot.tick.kick" });
-    listener({ name: "lurkloot.tick" });
-    listener({ name: "lurkloot.twitch-integrity" });
-    listener({ name: "lurkloot.twitch-channel-points" });
-    listener({ name: "lurkloot.account-progress" });
+    listener({ name: "moonly-farm.tick.twitch" });
+    listener({ name: "moonly-farm.tick.kick" });
+    listener({ name: "moonly-farm.tick" });
+    listener({ name: "moonly-farm.twitch-integrity" });
+    listener({ name: "moonly-farm.twitch-channel-points" });
+    listener({ name: "moonly-farm.account-progress" });
     listener({ name: "unrelated.alarm" });
 
     expect(runner.runTwitchIntegrityRefresh).toHaveBeenCalledOnce();

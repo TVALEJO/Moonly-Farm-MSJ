@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { twitchChannelFromUrl } from "@lurkloot/core/twitch/channelUrl";
+import { twitchChannelFromUrl } from "@moonly-farm/core/twitch/channelUrl";
 
 describe("Twitch channel URLs", () => {
   it.each([

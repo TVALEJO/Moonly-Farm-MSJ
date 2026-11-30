@@ -83,7 +83,7 @@ describe("TipsBanner", () => {
 
     expect(html).toContain("tipTranslations");
     expect(html).toContain("tipTranslationsAction");
-    expect(html).toContain("https://github.com/jamezrin/lurkloot/blob/main/docs/translations.md");
+    expect(html).toContain("https://github.com/TVAlejo20/Moonly-Farm-MSJ/blob/main/docs/translations.md");
     expect(html).toContain('target="_blank"');
     expect(html).toContain('rel="noreferrer"');
   });
@@ -109,7 +109,7 @@ describe("TipsBanner", () => {
     );
     expect(guide).toContain("# Improving translations");
     expect(guide).toContain("packages/locales/messages/");
-    expect(guide).toContain("pnpm --filter @lurkloot/extension test -- tips.test.ts");
+    expect(guide).toContain("pnpm --filter @moonly-farm/extension test -- tips.test.ts");
     expect(guide).toContain("base branch: `develop`");
   });
 

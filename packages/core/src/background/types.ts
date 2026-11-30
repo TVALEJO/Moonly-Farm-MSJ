@@ -3,7 +3,7 @@ import type {
   CoreRuntimeMessage,
   PlaybackControl,
   RuntimeSnapshot,
-} from "@lurkloot/shared/messages";
+} from "@moonly-farm/shared/messages";
 import type {
   ChatPresenceStatus,
   EngineSettings,
@@ -12,9 +12,9 @@ import type {
   SchedulerState,
   TablessHeartbeatCadence,
   WatchSession,
-} from "@lurkloot/shared/models";
-import type { DiagnosticEvent, EngineEvent, EventEmitter } from "@lurkloot/shared/events";
-import type { SettingsPatch } from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/models";
+import type { DiagnosticEvent, EngineEvent, EventEmitter } from "@moonly-farm/shared/events";
+import type { SettingsPatch } from "@moonly-farm/shared/settings";
 import type { SnapshotSelectionResult } from "../core/scheduler";
 import type { IntegrityHeader } from "../core/twitchIntegrity";
 import type { PlatformAdapter } from "../platforms/adapter";

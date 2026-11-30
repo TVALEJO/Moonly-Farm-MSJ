@@ -3,8 +3,8 @@ set -euo pipefail
 
 root_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 policy_file="${root_dir}/privacy-policy.md"
-gist_id="${LURKLOOT_PRIVACY_GIST_ID:-24177c19981a50c0ab3aefc70e4ffdb9}"
-gist_filename="${LURKLOOT_PRIVACY_GIST_FILENAME:-privacy-policy.md}"
+gist_id="${MOONLY_FARM_PRIVACY_GIST_ID:-24177c19981a50c0ab3aefc70e4ffdb9}"
+gist_filename="${MOONLY_FARM_PRIVACY_GIST_FILENAME:-privacy-policy.md}"
 
 if [[ ! -f "${policy_file}" ]]; then
   echo "Missing privacy policy file: ${policy_file}" >&2
@@ -33,4 +33,4 @@ process.stdout.write(JSON.stringify({
 NODE
 
 gh api --method PATCH "/gists/${gist_id}" --input "${tmp_payload}" >/dev/null
-echo "Updated https://gist.github.com/jamezrin/${gist_id}"
+echo "Updated https://gist.github.com/TVAlejo20/${gist_id}"

@@ -1,13 +1,13 @@
 import { browser } from "wxt/browser";
-import type { EventEmitter } from "@lurkloot/shared/events";
+import type { EventEmitter } from "@moonly-farm/shared/events";
 import {
   cancelTwitchIntegrityAcquisition,
   currentValidTwitchIntegrity,
   recordManagedPageContextFallback,
   type TabRegistry,
   type TwitchIntegrityRequest,
-} from "@lurkloot/core/tabRegistry";
-import { fetchKickInBackgroundWith, type CookieApi } from "@lurkloot/core/transport";
+} from "@moonly-farm/core/tabRegistry";
+import { fetchKickInBackgroundWith, type CookieApi } from "@moonly-farm/core/transport";
 import {
   ensureTwitchIntegrityWithBrowser,
   fetchJsonInPageWithBrowser,

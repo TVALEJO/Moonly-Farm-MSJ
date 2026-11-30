@@ -1,4 +1,4 @@
-import type { DiagnosticEvent } from "@lurkloot/shared/events";
+import type { DiagnosticEvent } from "@moonly-farm/shared/events";
 import {
   PendingDiscoverySignalDiagnostics,
   type DiscoverySignalController,
@@ -6,7 +6,7 @@ import {
 } from "../../core/discoverySignals";
 import type { WebSocketFactory } from "../../core/webSocket";
 import { KickRealtimeConnection } from "./realtime";
-import { errorMessage } from "@lurkloot/shared/errors";
+import { errorMessage } from "@moonly-farm/shared/errors";
 
 const CHANNEL_PREFIX = "drops_category_";
 const CAMPAIGN_STARTED_EVENT = "drops_campaign_started";

@@ -25,7 +25,7 @@ const extensionFeatures = [
   <div class="sg-wrap">
     <header class="sg-head sg-head--split" data-reveal>
       <h2 id="run-title">At your desk.<br /><span class="sg-dim">Or on your server.</span></h2>
-      <p>Two ways to run Lurkloot.<br />One shared farming engine.</p>
+      <p>Two ways to run Moonly Farm.<br />One shared farming engine.</p>
     </header>
     <div class="sg-run__grid">
       <article class="sg-runtime sg-runtime--ext" data-reveal>
@@ -36,7 +36,7 @@ const extensionFeatures = [
           {extensionFeatures.map((feature) => <li>{feature}</li>)}
         </ul>
         <div class="sg-runtime__actions">
-          <a class="sg-pill" href={LINKS.chrome} target="_blank" rel="noopener">Get Lurkloot — free</a>
+          <a class="sg-pill" href={LINKS.chrome} target="_blank" rel="noopener">Get Moonly Farm — free</a>
         </div>
       </article>
       <article class="sg-runtime sg-runtime--cli" data-reveal>
@@ -50,7 +50,7 @@ const extensionFeatures = [
           <li>Link Kick with a code; bring Twitch over from the extension</li>
         </ul>
         <div class="sg-term" data-tilt data-tilt-max="4" aria-label="Example setup commands" role="group">
-          <div class="sg-term__bar"><i></i><i></i><i></i><span>~/lurkloot</span></div>
+          <div class="sg-term__bar"><i></i><i></i><i></i><span>~/moonly-farm</span></div>
           <pre><code><span class="c"># link Kick with a code from any device</span>
 <span class="p">docker</span> run --rm -it -v <span class="s">"$PWD/data:/data"</span> \
   <span class="i">{DOCKER_IMAGE}</span> auth kick device-login
@@ -60,7 +60,7 @@ const extensionFeatures = [
   <span class="i">{DOCKER_IMAGE}</span> auth import - &lt; creds.json
 
 <span class="c"># then leave the farming loop running</span>
-<span class="p">docker</span> run -d --name lurkloot --restart unless-stopped \
+<span class="p">docker</span> run -d --name moonly-farm --restart unless-stopped \
   -v <span class="s">"$PWD/data:/data"</span> <span class="i">{DOCKER_IMAGE}</span><span class="sg-term__cursor" aria-hidden="true"></span></code></pre>
         </div>
         <div class="sg-runtime__actions">

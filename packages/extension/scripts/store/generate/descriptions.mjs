@@ -1,7 +1,7 @@
 import { copyFile, mkdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { sectionId } from "@lurkloot/store-sync";
-import { PATHS } from "../lurkloot.mjs";
+import { sectionId } from "@moonly-farm/store-sync";
+import { PATHS } from "../moonly-farm.mjs";
 import { stampGenerated } from "./sections.mjs";
 
 export const descriptionSource = (paths, locale) => join(paths.descriptions, `${locale}.txt`);

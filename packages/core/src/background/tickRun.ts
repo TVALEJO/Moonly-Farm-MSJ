@@ -3,9 +3,9 @@ import type {
   Platform,
   SchedulerState,
   WatchSession,
-} from "@lurkloot/shared/models";
-import type { EngineEvent, EventEmitter } from "@lurkloot/shared/events";
-import { isFarmingActive } from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/models";
+import type { EngineEvent, EventEmitter } from "@moonly-farm/shared/events";
+import { isFarmingActive } from "@moonly-farm/shared/settings";
 import type {
   SchedulerTickResult,
   SelectionView,
@@ -42,7 +42,7 @@ import type {
   TickDiagnosticContext,
   TickTrigger,
 } from "./types";
-import { errorMessage } from "@lurkloot/shared/errors";
+import { errorMessage } from "@moonly-farm/shared/errors";
 
 // One platform tick: selection, the scheduler tick and what runs around it.
 export function createTickRun<S extends EngineSettings>(

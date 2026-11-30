@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { DropCampaign, DropReward } from "@lurkloot/shared/models";
-import { rewardFeasibility } from "@lurkloot/shared/rewards";
+import type { DropCampaign, DropReward } from "@moonly-farm/shared/models";
+import { rewardFeasibility } from "@moonly-farm/shared/rewards";
 
 const now = Date.parse("2026-07-19T12:00:00.000Z");
 

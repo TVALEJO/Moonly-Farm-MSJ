@@ -2,7 +2,7 @@ import type {
   TwitchExtensionReport,
   TwitchExtensionReasonCode,
   TwitchExtensionStatus,
-} from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/models";
 
 const statuses: readonly TwitchExtensionStatus[] = [
   "idle",

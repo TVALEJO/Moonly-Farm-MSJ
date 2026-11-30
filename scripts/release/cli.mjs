@@ -62,7 +62,7 @@ export function candidateStatus({ version, sha = "", state, url = "" }) {
   const lines = [`## Release candidate ${version}`, "", `- State: **${state}**`];
   if (sha) lines.push(`- Source: \`${sha.slice(0, 7)}\``);
   if (url) lines.push(`- Candidate: ${url}`);
-  lines.push("- Site: https://next.lurkloot.pages.dev");
+  lines.push("- Site: https://github.com/TVAlejo20/Moonly-Farm-MSJ");
   return lines.join("\n");
 }
 
@@ -83,7 +83,7 @@ export function pendingNotesAllowed({ pending }) {
 }
 
 // The add-on's gecko id, as declared in packages/extension/wxt.config.ts.
-export const FIREFOX_ADDON_ID = "lurkloot@jamezrin.name";
+export const FIREFOX_ADDON_ID = "moonly-farm@TVAlejo20.name";
 export const FIREFOX_REVIEWER_NOTES = "packages/extension/amo/reviewer-notes.txt";
 
 // Firefox Add-ons publication starts once both credentials exist in the production environment.
@@ -257,7 +257,7 @@ const commands = {
       return;
     }
     const bytes = await readFile(values.package);
-    await waitForUpload(client, await client.upload(bytes, `lurkloot-${values.version}.zip`));
+    await waitForUpload(client, await client.upload(bytes, `moonly-farm-${values.version}.zip`));
     await client.publish();
     process.stdout.write(
       `chrome web store: submitted ${values.version} with immediate publication\n`,

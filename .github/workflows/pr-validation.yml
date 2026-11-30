@@ -29,7 +29,7 @@ jobs:
       # --with-deps: the runner image already carries every Chromium system
       # library, so it only pulls CJK font packages that these DOM-assertion
       # tests never render, at the cost of a 1-8 minute apt fetch.
-      - run: pnpm --filter @lurkloot/extension exec playwright install chromium
+      - run: pnpm --filter @moonly-farm/extension exec playwright install chromium
       - run: pnpm release:check
       - run: pnpm check
 

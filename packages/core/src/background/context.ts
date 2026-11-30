@@ -1,6 +1,6 @@
-import type { EngineSettings, Platform, SchedulerState } from "@lurkloot/shared/models";
+import type { EngineSettings, Platform, SchedulerState } from "@moonly-farm/shared/models";
 import { ObserverSlot } from "./observerSlot";
-import type { EngineEvent } from "@lurkloot/shared/events";
+import type { EngineEvent } from "@moonly-farm/shared/events";
 import type { TwitchIntegrity } from "../core/twitchIntegrity";
 import { createTabRegistry, type TabRegistry } from "../core/tabRegistry";
 import type { DiscoverySignalController } from "../core/discoverySignals";
@@ -15,7 +15,7 @@ import type {
   TickDiagnosticContext,
   TickRequest,
 } from "./types";
-import type { SettingsPatch } from "@lurkloot/shared/settings";
+import type { SettingsPatch } from "@moonly-farm/shared/settings";
 import type { PreparedSettingsCommit } from "./stateTransaction";
 
 // Mutable controller state, one slice per owner (docs/architecture.md,

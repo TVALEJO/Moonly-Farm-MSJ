@@ -12,7 +12,7 @@ import type {
   RewardKind,
   SubscriptionRewardMode,
   UnlinkedCampaignMode,
-} from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/models";
 import {
   PLATFORM_REWARD_KINDS,
   REWARD_GROUPS,
@@ -26,11 +26,11 @@ import {
   toggleRewardKind,
   withRewardGroupKinds,
   type RewardGroup,
-} from "@lurkloot/shared/rewardFilter";
+} from "@moonly-farm/shared/rewardFilter";
 import {
   DEFAULT_UNLINKED_CAMPAIGN_MODE,
   UNLINKED_CAMPAIGN_MODES,
-} from "@lurkloot/shared/unlinkedCampaigns";
+} from "@moonly-farm/shared/unlinkedCampaigns";
 import { useT } from "./context";
 import { FLOATING_POPUP_CLASS } from "./dropdown";
 import { usePortalContainer } from "./portal";

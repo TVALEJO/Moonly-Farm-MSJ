@@ -1,9 +1,9 @@
-import type { DiagnosticEvent } from "@lurkloot/shared/events";
+import type { DiagnosticEvent } from "@moonly-farm/shared/events";
 import { PendingDiscoverySignalDiagnostics } from "../../core/discoverySignals";
 import { SafeFetchError } from "../../core/fetchError";
 import type { WebSocketFactory, WebSocketLike } from "../../core/webSocket";
-import { errorMessage } from "@lurkloot/shared/errors";
-import { asRecord } from "@lurkloot/shared/records";
+import { errorMessage } from "@moonly-farm/shared/errors";
+import { asRecord } from "@moonly-farm/shared/records";
 
 // Kick's negotiated realtime connection (#754), as its web client opens it:
 // negotiate a provider, mint a token for Centrifugo, then keep the channel

@@ -2,7 +2,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 
-// `pnpm dev` proxies /v1 to a running `lurkloot serve`, so the app and the API
+// `pnpm dev` proxies /v1 to a running `moonly-farm serve`, so the app and the API
 // share one origin, as they will once serve hosts the app itself (#980).
 // The proxy forwards the request unchanged: its Host stays localhost:<vite
 // port>, a loopback name, and matches the page's Origin, so serve's Host and
@@ -10,11 +10,11 @@ import { defineConfig, type Plugin } from "vite";
 //
 // `pnpm dev:fixture` answers /v1 from fixture/controlPlane.ts instead, with
 // the popup's demo data and no serve, Twitch or Kick at all.
-const SERVE_URL = process.env.LURKLOOT_SERVE_URL ?? "http://127.0.0.1:8420";
+const SERVE_URL = process.env.MOONLY_FARM_SERVE_URL ?? "http://127.0.0.1:8420";
 
 function fixtureControlPlane(): Plugin {
   return {
-    name: "lurkloot-fixture-control-plane",
+    name: "moonly-farm-fixture-control-plane",
     configureServer(server) {
       server.middlewares.use(async (request, response, next) => {
         if (!request.url?.startsWith("/v1/")) return next();

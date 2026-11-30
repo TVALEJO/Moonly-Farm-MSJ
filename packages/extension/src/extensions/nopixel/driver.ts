@@ -6,8 +6,8 @@ import {
   parseNoPixelPackIds,
   parseNoPixelProgress,
   parseNoPixelSetup,
-} from "@lurkloot/core/extensions/nopixel/state";
-import type { TwitchExtensionReasonCode } from "@lurkloot/shared/models";
+} from "@moonly-farm/core/extensions/nopixel/state";
+import type { TwitchExtensionReasonCode } from "@moonly-farm/shared/models";
 import type { TwitchExtensionDriverFactory } from "../runtime";
 
 const backend = "https://nopixel.streamingtoolsmith.com";

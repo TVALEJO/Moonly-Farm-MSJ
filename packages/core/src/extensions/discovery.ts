@@ -1,4 +1,4 @@
-import type { ChannelCandidate } from "@lurkloot/shared/models";
+import type { ChannelCandidate } from "@moonly-farm/shared/models";
 import type { TwitchExtensionProviderDescriptor } from "./types";
 const directoryQuery = `query ExtensionDirectory($gameID: ID!, $limit: Int!) {
   game(id: $gameID) { streams(first: $limit) { edges { node { id viewersCount broadcaster { id login displayName } } } } }

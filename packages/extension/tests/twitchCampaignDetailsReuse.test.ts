@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import type { PageFetcher } from "@lurkloot/core/adapter";
-import { TwitchDiscoveryState } from "@lurkloot/core/twitch";
-import type { EngineEvent } from "@lurkloot/shared/events";
-import type { DropCampaign, DropReward, WatchSession } from "@lurkloot/shared/models";
+import type { PageFetcher } from "@moonly-farm/core/adapter";
+import { TwitchDiscoveryState } from "@moonly-farm/core/twitch";
+import type { EngineEvent } from "@moonly-farm/shared/events";
+import type { DropCampaign, DropReward, WatchSession } from "@moonly-farm/shared/models";
 import { twitchAdapter } from "./helpers/adapters";
 
 // #339: campaign details were refetched for every dashboard-listed campaign on

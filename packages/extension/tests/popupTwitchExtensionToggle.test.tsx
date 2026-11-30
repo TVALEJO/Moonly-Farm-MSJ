@@ -3,8 +3,8 @@ import React from "react";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createDemoPopupAdapter, Popup, type PopupAdapter } from "@lurkloot/popup-ui";
-import type { RuntimeMessage } from "@lurkloot/shared/messages";
+import { createDemoPopupAdapter, Popup, type PopupAdapter } from "@moonly-farm/popup-ui";
+import type { RuntimeMessage } from "@moonly-farm/shared/messages";
 
 let root: Root | undefined;
 

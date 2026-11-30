@@ -1,4 +1,4 @@
-import type { DropCampaign } from "@lurkloot/shared/models";
+import type { DropCampaign } from "@moonly-farm/shared/models";
 
 export interface TwitchInventoryCapability {
   readonly id: "twitch-inventory-v1" | "twitch-inventory-v2";

@@ -2,11 +2,11 @@ import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { parseHTML } from "linkedom";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { RuntimeMessage, RuntimeSnapshot } from "@lurkloot/shared/messages";
-import { createDemoPopupAdapter, Popup, type PopupAdapter } from "@lurkloot/popup-ui";
+import type { RuntimeMessage, RuntimeSnapshot } from "@moonly-farm/shared/messages";
+import { createDemoPopupAdapter, Popup, type PopupAdapter } from "@moonly-farm/popup-ui";
 import { catalogDelay, resetCatalogTracking, waitForCatalog } from "./helpers/popupCatalog";
 
-vi.mock("@lurkloot/locales", async (importOriginal) =>
+vi.mock("@moonly-farm/locales", async (importOriginal) =>
   (await import("./helpers/popupCatalog")).delayedLocales(importOriginal),
 );
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { CategorySelection, DropCampaign, PlatformSettings } from "@lurkloot/shared/models";
+import type { CategorySelection, DropCampaign, PlatformSettings } from "@moonly-farm/shared/models";
 import {
   NO_CATEGORY_ID,
   campaignPassesCategoryFilter,
@@ -7,7 +7,7 @@ import {
   favouriteCategoryIndex,
   isCampaignCategoryBlocked,
   isUncategorizedCampaign,
-} from "@lurkloot/shared/categories";
+} from "@moonly-farm/shared/categories";
 
 const campaign = (patch: Partial<DropCampaign> = {}): DropCampaign => ({
   id: "c",

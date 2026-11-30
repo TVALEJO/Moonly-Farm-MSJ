@@ -1,4 +1,4 @@
-import type { Platform, SchedulerState, WatchSession } from "@lurkloot/shared/models";
+import type { Platform, SchedulerState, WatchSession } from "@moonly-farm/shared/models";
 import { isPlaybackTelemetryHealthy, preserveClaimedRewards } from "../core/scheduler";
 import { jsonEquivalent, SCHEDULER_STATE_MERGE } from "./platformState";
 

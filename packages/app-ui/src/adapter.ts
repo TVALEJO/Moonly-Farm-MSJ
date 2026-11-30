@@ -1,10 +1,10 @@
-import type { PopupAdapter, PopupHostCapabilities } from "@lurkloot/popup-ui";
-import type { RuntimeMessage, RuntimeSnapshot } from "@lurkloot/shared/messages";
-import type { LanguageOverride } from "@lurkloot/shared/models";
-import { LOCALE_OPTIONS } from "@lurkloot/shared/i18n";
+import type { PopupAdapter, PopupHostCapabilities } from "@moonly-farm/popup-ui";
+import type { RuntimeMessage, RuntimeSnapshot } from "@moonly-farm/shared/messages";
+import type { LanguageOverride } from "@moonly-farm/shared/models";
+import { LOCALE_OPTIONS } from "@moonly-farm/shared/i18n";
 import type { ControlPlaneClient } from "./api";
 
-/** What the CLI host behind `lurkloot serve` supports (#977). It farms without
+/** What the CLI host behind `moonly-farm serve` supports (#977). It farms without
  * tabs, runs no Twitch Extension providers, exports no credentials and keeps
  * none of the extension's preferences or its activity history. The language
  * is the app's own: it lives in this browser, not in config.json. */
@@ -19,10 +19,10 @@ export const CLI_HOST_CAPABILITIES: Readonly<PopupHostCapabilities> = Object.fre
 
 // UI-only preferences go to localStorage under this prefix: the selected
 // platform, the language. Nothing the farming engine reads lives here.
-export const STORAGE_PREFIX = "lurkloot.app.";
+export const STORAGE_PREFIX = "moonly-farm.app.";
 // Kept outside the prefix: it is a plain string, not one of the JSON values
 // getStorage hands to the popup.
-export const LANGUAGE_STORAGE_KEY = "lurkloot.language";
+export const LANGUAGE_STORAGE_KEY = "moonly-farm.language";
 
 const LANGUAGES = new Set<string>(LOCALE_OPTIONS.map((option) => option.value));
 
@@ -58,7 +58,7 @@ export interface HttpPopupAdapterOptions {
   onLanguageChange?(language: LanguageOverride): void;
 }
 
-/** The popup's adapter over `lurkloot serve`'s control plane.
+/** The popup's adapter over `moonly-farm serve`'s control plane.
  *
  * `send` posts the popup's own RuntimeMessage to `/v1/session/messages` and
  * returns its `result`. The language is the one setting the CLI config cannot

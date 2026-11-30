@@ -1,5 +1,5 @@
 {
-  "name": "@lurkloot/popup-ui",
+  "name": "@moonly-farm/popup-ui",
   "license": "Apache-2.0",
   "type": "module",
   "private": true,
@@ -20,8 +20,8 @@
     "@fontsource-variable/archivo": "^5.3.0",
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/geist-mono": "^5.3.0",
-    "@lurkloot/locales": "workspace:*",
-    "@lurkloot/shared": "workspace:*",
+    "@moonly-farm/locales": "workspace:*",
+    "@moonly-farm/shared": "workspace:*",
     "lucide-react": "^1.0.0",
     "motion": "^14.0.0",
     "react": "^19.2.7",

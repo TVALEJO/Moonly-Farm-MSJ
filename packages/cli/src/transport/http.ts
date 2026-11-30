@@ -1,4 +1,4 @@
-import { fetchKickInBackgroundWith, fetchTwitchInBackgroundWith } from "@lurkloot/core/transport";
+import { fetchKickInBackgroundWith, fetchTwitchInBackgroundWith } from "@moonly-farm/core/transport";
 import type { PlatformCredentials } from "../authStore";
 import { kickCookieApi, twitchCookieApi } from "./cookieApi";
 import {

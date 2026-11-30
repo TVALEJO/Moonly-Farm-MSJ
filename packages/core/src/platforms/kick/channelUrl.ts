@@ -1,4 +1,4 @@
-import type { ChannelCandidate } from "@lurkloot/shared/models";
+import type { ChannelCandidate } from "@moonly-farm/shared/models";
 
 const RESERVED_ROUTES = new Set([
   "about",

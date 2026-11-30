@@ -1,4 +1,4 @@
-import type { ReviewStore } from "@lurkloot/popup-ui";
+import type { ReviewStore } from "@moonly-farm/popup-ui";
 
 // The store this build is installed from, for the rate nudge's review link.
 // Every extension surface that mounts popup-ui passes it: an adapter that left

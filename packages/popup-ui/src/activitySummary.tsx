@@ -1,6 +1,6 @@
 import type React from "react";
 import { History } from "lucide-react";
-import type { Platform, WatchSession } from "@lurkloot/shared/models";
+import type { Platform, WatchSession } from "@moonly-farm/shared/models";
 import { statusColor } from "./automation";
 import type { AutomationPresentation } from "./automationStatus";
 import { PLATFORMS } from "./constants";

@@ -1,8 +1,8 @@
 import { execFile } from "node:child_process";
 import { join } from "node:path";
 import { promisify } from "node:util";
-import { GLOBAL, PROMO_TILES, sectionId } from "@lurkloot/store-sync";
-import { DEFAULT_LOCALE, PATHS } from "../lurkloot.mjs";
+import { GLOBAL, PROMO_TILES, sectionId } from "@moonly-farm/store-sync";
+import { DEFAULT_LOCALE, PATHS } from "../moonly-farm.mjs";
 import { withPopup } from "./popup.mjs";
 import { installSection, resetStaging, stagingPath, stampGenerated } from "./sections.mjs";
 

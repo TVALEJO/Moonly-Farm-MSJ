@@ -3,7 +3,7 @@ import type {
   Platform,
   PlatformAuthHealth,
   WatchSession,
-} from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/models";
 
 export type AutomationPresentationState =
   | "starting"

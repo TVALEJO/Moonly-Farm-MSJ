@@ -1,7 +1,7 @@
 import React from "react";
-import type { CompatibilitySettings as CompatibilitySelections } from "@lurkloot/shared/models";
-import type { Platform } from "@lurkloot/shared/models";
-import type { SettingsPatch } from "@lurkloot/shared/settings";
+import type { CompatibilitySettings as CompatibilitySelections } from "@moonly-farm/shared/models";
+import type { Platform } from "@moonly-farm/shared/models";
+import type { SettingsPatch } from "@moonly-farm/shared/settings";
 import { RotateCcw, TriangleAlert } from "lucide-react";
 import { useT } from "./context";
 import { SelectControl } from "./settingsControls";

@@ -3,7 +3,7 @@
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { mergeSettings } from "@lurkloot/shared/settings";
+import { mergeSettings } from "@moonly-farm/shared/settings";
 import { I18nContext } from "../../popup-ui/src/context";
 import { TwitchExtensionView } from "../../popup-ui/src/twitchExtensions";
 import type { TFunction } from "../../popup-ui/src/types";

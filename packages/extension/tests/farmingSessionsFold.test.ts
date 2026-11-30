@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { StoredEngineEvent } from "@lurkloot/shared/events";
-import { type FarmingSessionSummary, foldSessionEvent } from "@lurkloot/shared/farmingSessions";
+import type { StoredEngineEvent } from "@moonly-farm/shared/events";
+import { type FarmingSessionSummary, foldSessionEvent } from "@moonly-farm/shared/farmingSessions";
 
 let sequence = 0;
 // Typed loosely: Omit over the event union would drop the session stamp.

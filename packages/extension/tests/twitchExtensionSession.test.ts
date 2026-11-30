@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { withTwitchExtensionSession } from "../src/extensions/session";
-import { twitchExtensionProviders } from "@lurkloot/core/extensions/registry";
+import { twitchExtensionProviders } from "@moonly-farm/core/extensions/registry";
 
 const provider = twitchExtensionProviders[0];
 const now = 1_800_000_000_000;

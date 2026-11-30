@@ -25,7 +25,7 @@ import {
 
 let dir: string;
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), "lurkloot-login-"));
+  dir = await mkdtemp(join(tmpdir(), "moonly-farm-login-"));
 });
 afterEach(async () => {
   await rm(dir, { recursive: true, force: true });

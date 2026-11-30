@@ -1,5 +1,5 @@
-import type { DiagnosticEvent } from "@lurkloot/shared/events";
-import type { ChatPresenceBlockReason, ChatPresenceStatus } from "@lurkloot/shared/models";
+import type { DiagnosticEvent } from "@moonly-farm/shared/events";
+import type { ChatPresenceBlockReason, ChatPresenceStatus } from "@moonly-farm/shared/models";
 import type { ChatPresenceClient, ChatPresenceTarget } from "../../core/chatPresence";
 import { PendingDiscoverySignalDiagnostics } from "../../core/discoverySignals";
 import { SafeFetchError } from "../../core/fetchError";
@@ -8,8 +8,8 @@ import {
   kickRealtimeNegotiation,
   parseKickRealtimeEndpoint,
 } from "./realtime";
-import { errorMessage } from "@lurkloot/shared/errors";
-import { asRecord } from "@lurkloot/shared/records";
+import { errorMessage } from "@moonly-farm/shared/errors";
+import { asRecord } from "@moonly-farm/shared/records";
 
 // Kick chat presence (#754), as Kick's web client joins a channel's chat:
 // resolve the channel and chatroom, call the channel's chat/connection as the

@@ -5,10 +5,10 @@ import type {
   PlatformAuthReasonCode,
   PlatformAuthStatus,
   SchedulerState,
-} from "@lurkloot/shared/models";
-import { normalizeCriticalHealth } from "@lurkloot/shared/criticalHealth";
-import { isRecord } from "@lurkloot/shared/records";
-import { currentReasonCode } from "@lurkloot/shared/events";
+} from "@moonly-farm/shared/models";
+import { normalizeCriticalHealth } from "@moonly-farm/shared/criticalHealth";
+import { isRecord } from "@moonly-farm/shared/records";
+import { currentReasonCode } from "@moonly-farm/shared/events";
 import { normalizeWatchStreakState } from "./watchStreaks";
 
 const AUTH_STATUSES = new Set<PlatformAuthStatus>([

@@ -7,8 +7,8 @@ const adapterConstruction = vi.hoisted(() => ({
   failKick: false,
 }));
 
-vi.mock("@lurkloot/core/kick", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@lurkloot/core/kick")>();
+vi.mock("@moonly-farm/core/kick", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@moonly-farm/core/kick")>();
   const KickAdapter = new Proxy(actual.KickAdapter, {
     construct(target, args) {
       if (adapterConstruction.failKick) throw new Error("Kick adapter construction failed");
@@ -18,8 +18,8 @@ vi.mock("@lurkloot/core/kick", async (importOriginal) => {
   return { ...actual, KickAdapter };
 });
 
-vi.mock("@lurkloot/core/twitch", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@lurkloot/core/twitch")>();
+vi.mock("@moonly-farm/core/twitch", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@moonly-farm/core/twitch")>();
   const TwitchAdapter = new Proxy(actual.TwitchAdapter, {
     construct(target, args) {
       const adapter = Reflect.construct(target, args, target) as InstanceType<
@@ -36,7 +36,7 @@ vi.mock("@lurkloot/core/twitch", async (importOriginal) => {
   return { ...actual, TwitchAdapter };
 });
 
-import type { SchedulerState } from "@lurkloot/shared/models";
+import type { SchedulerState } from "@moonly-farm/shared/models";
 import { createHttpTransport } from "../src/transport/http";
 import { createImpersonateTransport } from "../src/transport/impersonate";
 import type { TransportHandle } from "../src/transport";
@@ -84,7 +84,7 @@ const transports: Array<[string, () => Promise<TransportHandle>]> = [
 let dir: string;
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), "lurkloot-bootstrap-"));
+  dir = await mkdtemp(join(tmpdir(), "moonly-farm-bootstrap-"));
   adapterConstruction.failKick = true;
 });
 

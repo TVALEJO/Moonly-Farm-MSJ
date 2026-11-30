@@ -2,8 +2,8 @@ import type React from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { encode } from "uqr";
 import { ExternalLink, KeyRound, LogOut, MonitorSmartphone, X } from "lucide-react";
-import { accountStatusDisplay, cn, openHttpsLink, usePopupRuntime, useT } from "@lurkloot/popup-ui";
-import type { Platform } from "@lurkloot/shared/models";
+import { accountStatusDisplay, cn, openHttpsLink, usePopupRuntime, useT } from "@moonly-farm/popup-ui";
+import type { Platform } from "@moonly-farm/shared/models";
 import { isControlPlaneError } from "./api";
 import {
   isDeviceLoginFinished,
@@ -57,7 +57,7 @@ export function describeAuthError(error: unknown, t: Translate, platform?: Platf
 type Notice = { tone: "ok" | "error"; text: string };
 
 /** The Accounts view: each platform's masked sign-in status and the CLI's own
- * sign-in flows, over `lurkloot serve`'s sign-in routes. */
+ * sign-in flows, over `moonly-farm serve`'s sign-in routes. */
 export function AccountsView({ api }: { api: AuthApi }): React.ReactElement {
   const t = useT();
   const [status, setStatus] = useState<Record<Platform, PlatformAuthView> | null>(null);

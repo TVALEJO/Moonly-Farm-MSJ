@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { MessageCatalog } from "@lurkloot/shared/i18n";
+import type { MessageCatalog } from "@moonly-farm/shared/i18n";
 import { createTranslator } from "../../popup-ui/src/translator";
 
 // The popup's own catalogs, with two entries whose English text is identical to

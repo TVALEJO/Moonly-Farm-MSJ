@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import type { CommittedChange } from "@lurkloot/core/controller";
-import type { ExtensionSettings } from "@lurkloot/shared/models";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
+import type { CommittedChange } from "@moonly-farm/core/controller";
+import type { ExtensionSettings } from "@moonly-farm/shared/models";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
 import { channel, deferred, farming, harness, notFarming } from "../helpers/backgroundController";
 
 // #695: services react to a settings save through their own commit hooks,

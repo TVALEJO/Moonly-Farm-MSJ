@@ -1,7 +1,7 @@
-import type { EngineEvent } from "@lurkloot/shared/events";
-import type { EngineSettings, Platform, SchedulerState } from "@lurkloot/shared/models";
-import type { SettingsPatch } from "@lurkloot/shared/settings";
-import { normalizeRewardFilter, rewardGroupKinds } from "@lurkloot/shared/rewardFilter";
+import type { EngineEvent } from "@moonly-farm/shared/events";
+import type { EngineSettings, Platform, SchedulerState } from "@moonly-farm/shared/models";
+import type { SettingsPatch } from "@moonly-farm/shared/settings";
+import { normalizeRewardFilter, rewardGroupKinds } from "@moonly-farm/shared/rewardFilter";
 import type { PlatformAdapter } from "../platforms/adapter";
 import {
   currentManagedPageContextTabs,

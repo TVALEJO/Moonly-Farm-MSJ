@@ -1,19 +1,19 @@
-import type { ActivityPage, ActivityQuery } from "@lurkloot/shared/messages";
-import type { Platform } from "@lurkloot/shared/models";
+import type { ActivityPage, ActivityQuery } from "@moonly-farm/shared/messages";
+import type { Platform } from "@moonly-farm/shared/models";
 import type {
   ActivityHistoryRecord,
   EngineEvent,
   EventCategory,
   StoredEngineEvent,
   StoredLegacyEvent,
-} from "@lurkloot/shared/events";
+} from "@moonly-farm/shared/events";
 import {
   type FarmingSessionSummary,
   foldSessionEvent,
   tallyKey,
-} from "@lurkloot/shared/farmingSessions";
+} from "@moonly-farm/shared/farmingSessions";
 
-const DATABASE_NAME = "lurkloot-activity";
+const DATABASE_NAME = "moonly-farm-activity";
 const DATABASE_VERSION = 3;
 const EVENT_STORE = "events";
 const META_STORE = "meta";

@@ -3,7 +3,7 @@ import { latestVersion, nextVersion, parseManifestVersion } from "./version.mjs"
 export const recognizedReleaseLabels = ["release/patch", "release/minor", "release/major"];
 const recognized = new Set(recognizedReleaseLabels);
 const generatedHead = /^release\/(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/;
-const markerPattern = /<!-- lurkloot-release-candidate:([^\n]+) -->\s*$/;
+const markerPattern = /<!-- moonly-farm-release-candidate:([^\n]+) -->\s*$/;
 
 function labelNames(labels) {
   return (labels ?? []).map((label) => (typeof label === "string" ? label : label.name));
@@ -50,7 +50,7 @@ export function candidateMarker({ pr, version, head }) {
   if (!isGeneratedReleaseHead(head) || head !== `release/${version}`) {
     throw new Error(`candidate head must be release/${version}`);
   }
-  return `<!-- lurkloot-release-candidate:${JSON.stringify({ pr: Number(pr), version, head })} -->`;
+  return `<!-- moonly-farm-release-candidate:${JSON.stringify({ pr: Number(pr), version, head })} -->`;
 }
 
 export function parseCandidateMarker(body) {
@@ -80,10 +80,10 @@ export function validatePromotion({ stableVersion, version, label }) {
 export function expectedReleaseAssets(version) {
   return [
     "SHA256SUMS",
-    `lurkloot-${version}-chrome.crx`,
-    `lurkloot-${version}-chrome.zip`,
-    `lurkloot-${version}-firefox-sources.zip`,
-    `lurkloot-${version}-firefox.zip`,
+    `moonly-farm-${version}-chrome.crx`,
+    `moonly-farm-${version}-chrome.zip`,
+    `moonly-farm-${version}-firefox-sources.zip`,
+    `moonly-farm-${version}-firefox.zip`,
   ];
 }
 

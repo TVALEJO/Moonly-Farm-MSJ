@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { saveCredentials, type PlatformCredentials } from "../authStore";
 import { TWITCH_WEB_CLIENT_ID } from "../twitch";
-import { errorMessage } from "@lurkloot/shared/errors";
+import { errorMessage } from "@moonly-farm/shared/errors";
 
 interface CredentialBlob {
   // The canonical extension export: { version, credentials: { twitch, kick } }.

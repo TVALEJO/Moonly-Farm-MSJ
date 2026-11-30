@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { COMPATIBILITY_REGISTRY, resolveCompatibility } from "@lurkloot/core";
-import { DEFAULT_ENGINE_SETTINGS } from "@lurkloot/shared/settings";
-import type { CompatibilitySettings } from "@lurkloot/shared/models";
+import { COMPATIBILITY_REGISTRY, resolveCompatibility } from "@moonly-farm/core";
+import { DEFAULT_ENGINE_SETTINGS } from "@moonly-farm/shared/settings";
+import type { CompatibilitySettings } from "@moonly-farm/shared/models";
 import { readFileSync } from "node:fs";
 
 function settings(

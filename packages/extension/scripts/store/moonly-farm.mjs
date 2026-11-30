@@ -1,10 +1,10 @@
 import { fileURLToPath } from "node:url";
 
-// Everything about the Lurkloot listing that is not about uploading it. The
+// Everything about the Moonly Farm listing that is not about uploading it. The
 // generators here turn the built popup and the repository's own text into a
-// bundle; @lurkloot/store-sync reads that bundle and knows nothing of this.
+// bundle; @moonly-farm/store-sync reads that bundle and knows nothing of this.
 
-export const NAME = "lurkloot";
+export const NAME = "moonly-farm";
 
 // The store's default language. The dashboard keeps its artwork in the shared
 // "global" group and gives it no group of its own, so its screenshots and the

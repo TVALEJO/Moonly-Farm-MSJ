@@ -1,7 +1,7 @@
-import type { BrowserTabsPort } from "@lurkloot/core/controller";
-import type { KickPageContextRecoveryTracker } from "@lurkloot/core/kick";
-import type { TabRegistry } from "@lurkloot/core/tabRegistry";
-import type { ExtensionSettings, Platform } from "@lurkloot/shared/models";
+import type { BrowserTabsPort } from "@moonly-farm/core/controller";
+import type { KickPageContextRecoveryTracker } from "@moonly-farm/core/kick";
+import type { TabRegistry } from "@moonly-farm/core/tabRegistry";
+import type { ExtensionSettings, Platform } from "@moonly-farm/shared/models";
 import {
   applyAdFocusWithBrowser,
   closeManagedWatchTabsWithBrowser,

@@ -1,13 +1,13 @@
 import { vi } from "vitest";
-import { resolveCompatibility } from "@lurkloot/core";
-import type { PlatformAdapter } from "@lurkloot/core/adapter";
-import { DEFAULT_STATE } from "@lurkloot/core/defaults";
+import { resolveCompatibility } from "@moonly-farm/core";
+import type { PlatformAdapter } from "@moonly-farm/core/adapter";
+import { DEFAULT_STATE } from "@moonly-farm/core/defaults";
 import type {
   ChannelCandidate,
   ChannelCheck,
   Platform,
   SchedulerState,
-} from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/models";
 import { DEFAULT_CLI_SETTINGS } from "../../src/settings";
 import type { TransportHandle } from "../../src/transport";
 

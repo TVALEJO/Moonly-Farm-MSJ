@@ -9,9 +9,9 @@ import type {
   CliCredentialBlob,
   DiagnosticsExport,
   RuntimeSnapshot,
-} from "@lurkloot/shared/messages";
-import type { FarmingSessionSummary } from "@lurkloot/shared/farmingSessions";
-import type { ActivityHistoryRecord } from "@lurkloot/shared/events";
+} from "@moonly-farm/shared/messages";
+import type { FarmingSessionSummary } from "@moonly-farm/shared/farmingSessions";
+import type { ActivityHistoryRecord } from "@moonly-farm/shared/events";
 import type {
   CategorySelection,
   ExtensionSettings,
@@ -19,21 +19,21 @@ import type {
   Platform,
   TwitchExtensionProviderId,
   WatchSourceId,
-} from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/models";
 import {
   applySettingsPatch,
   DEFAULT_SETTINGS,
   mergeSettings,
   type SettingsPatch,
-} from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/settings";
 import {
   buildSettingsExportPayload,
   parseSettingsImportPayload,
-} from "@lurkloot/shared/settingsExport";
-import { effectiveLocale, isRtlLocale, type MessageCatalog } from "@lurkloot/shared/i18n";
-import { loadCatalog } from "@lurkloot/locales";
-import { buildFailureReport } from "@lurkloot/shared/failureReport";
-import { subscriptionMarkKey } from "@lurkloot/shared/rewards";
+} from "@moonly-farm/shared/settingsExport";
+import { effectiveLocale, isRtlLocale, type MessageCatalog } from "@moonly-farm/shared/i18n";
+import { loadCatalog } from "@moonly-farm/locales";
+import { buildFailureReport } from "@moonly-farm/shared/failureReport";
+import { subscriptionMarkKey } from "@moonly-farm/shared/rewards";
 import {
   I18nContext,
   PopupRuntimeContext,

@@ -1,14 +1,14 @@
 import { describe, expect, it, vi } from "vitest";
-import type { ActivityEvent, EngineEvent, FarmingStopReason } from "@lurkloot/shared/events";
-import type { DropCampaign, DropReward } from "@lurkloot/shared/models";
+import type { ActivityEvent, EngineEvent, FarmingStopReason } from "@moonly-farm/shared/events";
+import type { DropCampaign, DropReward } from "@moonly-farm/shared/models";
 import type { Logger } from "../src/logger";
-import { chooseCampaignDecision } from "@lurkloot/core/scheduler";
-import { activityDiagnostic } from "@lurkloot/core/activityDiagnostics";
+import { chooseCampaignDecision } from "@moonly-farm/core/scheduler";
+import { activityDiagnostic } from "@moonly-farm/core/activityDiagnostics";
 import { formatCliEvent, reportCliEvents } from "../src/events";
 import { DEFAULT_CLI_SETTINGS, toEngineSettings } from "../src/settings";
 import { createLogger } from "../src/logger";
 import { formatDiscoveredCampaign, subscriptionWaitKeys } from "../src/runtime/status";
-import { applySubscriptionMarks } from "@lurkloot/shared/rewards";
+import { applySubscriptionMarks } from "@moonly-farm/shared/rewards";
 
 function dropReward(overrides: Partial<DropReward>): DropReward {
   return {

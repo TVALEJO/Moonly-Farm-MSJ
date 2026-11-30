@@ -1,9 +1,9 @@
 {
   "extensionName": {
-    "message": "Lurkloot"
+    "message": "Moonly Farm"
   },
   "extensionStoreName": {
-    "message": "Lurkloot - Twitch और Kick drops फ़ार्मर"
+    "message": "Moonly Farm - Twitch और Kick drops फ़ार्मर"
   },
   "extensionDescription": {
     "message": "सामान्य ब्राउज़र सत्रों, दिखने वाले म्यूट टैब और वैकल्पिक लो-रिसोर्स मोड से Twitch और Kick drops फ़ार्म करें।"
@@ -153,7 +153,7 @@
     "message": "कार्रवाई आवश्यक"
   },
   "queueActionRequiredHint": {
-    "message": "सदस्यता या Lurkloot के बाहर कोई और कदम चाहिए। पिन और पसंदीदा केवल क्रम बदलते हैं।"
+    "message": "सदस्यता या Moonly Farm के बाहर कोई और कदम चाहिए। पिन और पसंदीदा केवल क्रम बदलते हैं।"
   },
   "queueUpcoming": {
     "message": "आगामी"
@@ -222,7 +222,7 @@
     "message": "उन्नत कार्रवाइयाँ"
   },
   "settingsSectionAdvancedActionsDescription": {
-    "message": "Lurkloot सेटिंग्स आयात, निर्यात या रीसेट करें।"
+    "message": "Moonly Farm सेटिंग्स आयात, निर्यात या रीसेट करें।"
   },
   "activityTitle": {
     "message": "गतिविधि"
@@ -303,7 +303,7 @@
     "message": "Twitch और Kick पर पैनल दिखाएँ"
   },
   "inPagePanelDescription": {
-    "message": "twitch.tv और kick.com पर एक Lurkloot बटन जोड़ता है जो इस पॉपअप को पेज पर एक पैनल में खोलता है।"
+    "message": "twitch.tv और kick.com पर एक Moonly Farm बटन जोड़ता है जो इस पॉपअप को पेज पर एक पैनल में खोलता है।"
   },
   "tipCampaignPriority": {
     "message": "किसी कैंपेन को खींचकर सबसे ऊपर पिन करें, या गेम को स्टार करें ताकि उसके कैंपेन हमेशा ऊपर रहें। बाक़ी क़तार में चुने क्रम से चलते हैं।"
@@ -321,7 +321,7 @@
     "message": "टैबलेस मोड कम संसाधन इस्तेमाल करता है और ज़रूरत पर म्यूट टैब खोलता है।"
   },
   "tipCli": {
-    "message": "एक्सटेंशन नहीं चाहिए? Lurkloot Docker-आधारित CLI के रूप में भी उपलब्ध है।"
+    "message": "एक्सटेंशन नहीं चाहिए? Moonly Farm Docker-आधारित CLI के रूप में भी उपलब्ध है।"
   },
   "tipCliAction": {
     "message": "CLI गाइड पढ़ें"
@@ -342,13 +342,13 @@
     "message": "अनुवाद गाइड पढ़ें"
   },
   "tourWelcomeTitle": {
-    "message": "Lurkloot में आपका स्वागत है"
+    "message": "Moonly Farm में आपका स्वागत है"
   },
   "tourWelcomeBody": {
-    "message": "Lurkloot बैकग्राउंड में आपके लिए Twitch और Kick drops फ़ार्म करता है। क्या आप जानना चाहेंगे कि यह कैसे काम करता है? सुझाव: टूर में आगे-पीछे जाने के लिए तीर कुंजियों का उपयोग करें।"
+    "message": "Moonly Farm बैकग्राउंड में आपके लिए Twitch और Kick drops फ़ार्म करता है। क्या आप जानना चाहेंगे कि यह कैसे काम करता है? सुझाव: टूर में आगे-पीछे जाने के लिए तीर कुंजियों का उपयोग करें।"
   },
   "tourWelcomeReturningTitle": {
-    "message": "Lurkloot में नया: एक त्वरित टूर"
+    "message": "Moonly Farm में नया: एक त्वरित टूर"
   },
   "tourWelcomeReturningBody": {
     "message": "एक मिनट से भी कम समय में जानें कि क्या नया है और आपसे क्या छूट गया हो सकता है। सुझाव: टूर में आगे-पीछे जाने के लिए तीर कुंजियों का उपयोग करें।"
@@ -408,7 +408,7 @@
     "message": "वॉचलिस्ट"
   },
   "tourWatchlistBody": {
-    "message": "जब फ़ार्म करने को कोई drop न हो, तब Lurkloot इन चैनलों को देखता है ताकि Twitch पर आपके चैनल पॉइंट्स और Kick पर आपके दैनिक रिवॉर्ड और वॉच स्ट्रीक जारी रहें। सेटिंग्स में स्रोत प्राथमिकता तय करती है कि इन्हें कब देखा जाए।"
+    "message": "जब फ़ार्म करने को कोई drop न हो, तब Moonly Farm इन चैनलों को देखता है ताकि Twitch पर आपके चैनल पॉइंट्स और Kick पर आपके दैनिक रिवॉर्ड और वॉच स्ट्रीक जारी रहें। सेटिंग्स में स्रोत प्राथमिकता तय करती है कि इन्हें कब देखा जाए।"
   },
   "tourExtensionsTitle": {
     "message": "Twitch एक्सटेंशन"
@@ -426,10 +426,10 @@
     "message": "दैनिक चुनौतियाँ"
   },
   "tourKickChallengesBody": {
-    "message": "Lurkloot आपके लिए Kick की दैनिक चुनौतियों के इनाम क्लेम कर सकता है। इसे यहाँ चालू या बंद करें।"
+    "message": "Moonly Farm आपके लिए Kick की दैनिक चुनौतियों के इनाम क्लेम कर सकता है। इसे यहाँ चालू या बंद करें।"
   },
   "tourActivityTitle": {
-    "message": "Lurkloot ने क्या किया"
+    "message": "Moonly Farm ने क्या किया"
   },
   "tourActivityBody": {
     "message": "गतिविधि में हर क्लेम, चैनल स्विच और पूरा हुआ कैंपेन दर्ज होता है, ताकि आप देख सकें कि आपके बाहर रहते समय क्या हुआ।"
@@ -438,13 +438,13 @@
     "message": "उपयोगी सेटिंग्स"
   },
   "tourSettingsBody": {
-    "message": "Lurkloot बहुत कॉन्फ़िगर करने योग्य है और 17 भाषाओं में उपलब्ध है। किसी खास सेटिंग को ढूँढने के लिए सर्च बार का उपयोग करें। यहीं से आप Lurkloot को रीसेट भी कर सकते हैं, या अपनी सेटिंग्स निर्यात और आयात करके उन्हें कंप्यूटरों और ब्राउज़रों के बीच साझा कर सकते हैं।"
+    "message": "Moonly Farm बहुत कॉन्फ़िगर करने योग्य है और 17 भाषाओं में उपलब्ध है। किसी खास सेटिंग को ढूँढने के लिए सर्च बार का उपयोग करें। यहीं से आप Moonly Farm को रीसेट भी कर सकते हैं, या अपनी सेटिंग्स निर्यात और आयात करके उन्हें कंप्यूटरों और ब्राउज़रों के बीच साझा कर सकते हैं।"
   },
   "tourDoneTitle": {
     "message": "तैयार हैं! चलिए ये drops फ़ार्म करते हैं!"
   },
   "tourDoneBody": {
-    "message": "इस ब्राउज़र में Twitch या Kick की आधिकारिक वेबसाइट पर साइन इन करें। Lurkloot कभी आपके क्रेडेंशियल नहीं माँगता। फिर वह प्लेटफ़ॉर्म चालू करें जिसे आप फ़ार्म करना चाहते हैं (या दोनों)।"
+    "message": "इस ब्राउज़र में Twitch या Kick की आधिकारिक वेबसाइट पर साइन इन करें। Moonly Farm कभी आपके क्रेडेंशियल नहीं माँगता। फिर वह प्लेटफ़ॉर्म चालू करें जिसे आप फ़ार्म करना चाहते हैं (या दोनों)।"
   },
   "tourFinish": {
     "message": "चलो शुरू करें!"
@@ -834,10 +834,10 @@
     "message": "स्रोतों की प्राथमिकता, दैनिक चुनौतियाँ, श्रेणियाँ, बाहर किए गए चैनल और Kick अनुकूलता।"
   },
   "twitchAdvancedDescription": {
-    "message": "अभियान उपलब्धता, साथ ही Lurkloot द्वारा उपयोग किए जाने वाले हार्टबीट और इन्वेंटरी ट्रांसपोर्ट। इन्हें तभी बदलें जब Twitch काम करना बंद कर दे।"
+    "message": "अभियान उपलब्धता, साथ ही Moonly Farm द्वारा उपयोग किए जाने वाले हार्टबीट और इन्वेंटरी ट्रांसपोर्ट। इन्हें तभी बदलें जब Twitch काम करना बंद कर दे।"
   },
   "kickAdvancedDescription": {
-    "message": "Lurkloot, Kick के क्लेम लिंक कैसे खोलता है और उसके पीछे का व्यवहार प्रोफ़ाइल। इन्हें तभी बदलें जब Kick काम करना बंद कर दे।"
+    "message": "Moonly Farm, Kick के क्लेम लिंक कैसे खोलता है और उसके पीछे का व्यवहार प्रोफ़ाइल। इन्हें तभी बदलें जब Kick काम करना बंद कर दे।"
   },
   "schedulerIntervalTitle": {
     "message": "शेड्यूलर अंतराल"
@@ -1011,7 +1011,7 @@
     "message": "वॉच स्ट्रीक बजट"
   },
   "watchStreakBudgetDescription": {
-    "message": "Twitch ने स्ट्रीक की पुष्टि न की हो तो LurkLoot आगे बढ़ने से पहले स्ट्रीक वाली पंक्ति कितनी देर देखेगा।"
+    "message": "Twitch ने स्ट्रीक की पुष्टि न की हो तो Moonly Farm आगे बढ़ने से पहले स्ट्रीक वाली पंक्ति कितनी देर देखेगा।"
   },
   "watchStreakRetryCooldownTitle": {
     "message": "वॉच स्ट्रीक पुनः प्रयास विलंब"
@@ -1107,7 +1107,7 @@
     "message": "$1 के लिए सभी हटाएँ"
   },
   "rewardFilterDescription": {
-    "message": "$1 पर Lurkloot किन रिवॉर्ड को फ़ार्म करता है। क़तार के फ़िल्टर मेनू में भी यही सेटिंग बदलती है।"
+    "message": "$1 पर Moonly Farm किन रिवॉर्ड को फ़ार्म करता है। क़तार के फ़िल्टर मेनू में भी यही सेटिंग बदलती है।"
   },
   "rewardKindsTitle": {
     "message": "रिवॉर्ड के प्रकार"
@@ -1362,25 +1362,25 @@
     "message": "श्रेय लिंक"
   },
   "githubAttribution": {
-    "message": "GitHub पर Lurkloot"
+    "message": "GitHub पर Moonly Farm"
   },
   "githubAttributionShort": {
     "message": "GitHub"
   },
   "chromeWebStoreAttribution": {
-    "message": "Chrome वेब स्टोर पर Lurkloot"
+    "message": "Chrome वेब स्टोर पर Moonly Farm"
   },
   "chromeWebStoreAttributionShort": {
     "message": "Chrome"
   },
   "siteAttribution": {
-    "message": "Lurkloot वेबसाइट"
+    "message": "Moonly Farm वेबसाइट"
   },
   "siteAttributionShort": {
     "message": "वेबसाइट"
   },
   "updateNoticeTitle": {
-    "message": "Lurkloot को $1 में अपडेट किया गया"
+    "message": "Moonly Farm को $1 में अपडेट किया गया"
   },
   "updateNoticeBody": {
     "message": "नई सुविधाएँ और बदलाव देखें।"
@@ -1392,7 +1392,7 @@
     "message": "अपडेट सूचना हटाएँ"
   },
   "rateNudgeTitle": {
-    "message": "Lurkloot पसंद आया?"
+    "message": "Moonly Farm पसंद आया?"
   },
   "rateNudgeBody": {
     "message": "Chrome Web Store पर एक छोटी समीक्षा बहुत मदद करती है।"
@@ -1407,7 +1407,7 @@
     "message": "अभी नहीं"
   },
   "githubStarNudgeTitle": {
-    "message": "Lurkloot ओपन सोर्स है"
+    "message": "Moonly Farm ओपन सोर्स है"
   },
   "githubStarNudgeBody": {
     "message": "अगर यह उपयोगी रहा, तो GitHub पर एक स्टार दूसरों को इसे खोजने में मदद करता है। योगदान स्वागत योग्य हैं, खासकर फीचर्स और अनुवाद।"
@@ -1422,7 +1422,7 @@
     "message": "हेडलेस CLI"
   },
   "cliExportDescription": {
-    "message": "Lurkloot CLI के साथ किसी सर्वर या Docker में ड्रॉप फ़ार्मिंग चलाएँ, इस ब्राउज़र के लॉग-इन सत्र का उपयोग करते हुए।"
+    "message": "Moonly Farm CLI के साथ किसी सर्वर या Docker में ड्रॉप फ़ार्मिंग चलाएँ, इस ब्राउज़र के लॉग-इन सत्र का उपयोग करते हुए।"
   },
   "cliExportHint": {
     "message": "आपके Twitch और Kick सत्र टोकन निर्यात करता है ताकि CLI का “login --import” उन्हें पुनः उपयोग कर सके। फ़ाइल को निजी रखें — जिसके पास यह होगी वह आपके सत्रों का उपयोग कर सकता है।"
@@ -1461,22 +1461,22 @@
     "message": "फ़ाइल चुनें और आयात करें"
   },
   "settingsImportFailed": {
-    "message": "वह फ़ाइल एक मान्य Lurkloot सेटिंग्स निर्यात नहीं है।"
+    "message": "वह फ़ाइल एक मान्य Moonly Farm सेटिंग्स निर्यात नहीं है।"
   },
   "settingsExportFailed": {
-    "message": "Lurkloot आपकी सेटिंग्स निर्यात नहीं कर सका। फिर से कोशिश करें।"
+    "message": "Moonly Farm आपकी सेटिंग्स निर्यात नहीं कर सका। फिर से कोशिश करें।"
   },
   "factoryResetTitle": {
-    "message": "Lurkloot रीसेट करें"
+    "message": "Moonly Farm रीसेट करें"
   },
   "factoryResetHint": {
-    "message": "Lurkloot की सभी सेटिंग, फ़ार्मिंग प्रगति और गतिविधि इतिहास मिटाता है। आपके Twitch और Kick खाते साइन इन रहेंगे।"
+    "message": "Moonly Farm की सभी सेटिंग, फ़ार्मिंग प्रगति और गतिविधि इतिहास मिटाता है। आपके Twitch और Kick खाते साइन इन रहेंगे।"
   },
   "factoryResetButton": {
-    "message": "Lurkloot रीसेट करें"
+    "message": "Moonly Farm रीसेट करें"
   },
   "factoryResetConfirm": {
-    "message": "यह फ़ार्मिंग रोकता है, Lurkloot द्वारा खोले गए टैब बंद करता है और Lurkloot का सारा डेटा स्थायी रूप से मिटाता है। Twitch और Kick साइन इन रहेंगे।"
+    "message": "यह फ़ार्मिंग रोकता है, Moonly Farm द्वारा खोले गए टैब बंद करता है और Moonly Farm का सारा डेटा स्थायी रूप से मिटाता है। Twitch और Kick साइन इन रहेंगे।"
   },
   "factoryResetCancel": {
     "message": "रद्द करें"
@@ -1488,7 +1488,7 @@
     "message": "रीसेट किया जा रहा है…"
   },
   "factoryResetFailed": {
-    "message": "Lurkloot पूरी तरह रीसेट नहीं हो सका। फिर से कोशिश करें।"
+    "message": "Moonly Farm पूरी तरह रीसेट नहीं हो सका। फिर से कोशिश करें।"
   },
   "factoryResetRetry": {
     "message": "फिर से रीसेट करें"
@@ -1629,7 +1629,7 @@
     "message": "एक टैब बार-बार फिर से खुल रहा था"
   },
   "criticalFailureTitle": {
-    "message": "Lurkloot ने काम करना बंद कर दिया है"
+    "message": "Moonly Farm ने काम करना बंद कर दिया है"
   },
   "criticalFailureBodyNoProgress": {
     "message": "लंबे समय से बार-बार त्रुटियाँ और ड्रॉप्स में कोई प्रगति नहीं। संभवतः इस प्लेटफ़ॉर्म पर कुछ बदल गया है और एक्सटेंशन अब ड्रॉप्स नहीं कमा पा रहा है।"
@@ -1770,13 +1770,13 @@
     "message": "Twitch संगतता प्रोफ़ाइल"
   },
   "compatibilityTwitchProfileDescription": {
-    "message": "शामिल Twitch प्रोफ़ाइल चुनें या Lurkloot को अपने आप चुनने दें।"
+    "message": "शामिल Twitch प्रोफ़ाइल चुनें या Moonly Farm को अपने आप चुनने दें।"
   },
   "compatibilityKickProfileTitle": {
     "message": "Kick संगतता प्रोफ़ाइल"
   },
   "compatibilityKickProfileDescription": {
-    "message": "शामिल Kick प्रोफ़ाइल चुनें या Lurkloot को अपने आप चुनने दें।"
+    "message": "शामिल Kick प्रोफ़ाइल चुनें या Moonly Farm को अपने आप चुनने दें।"
   },
   "compatibilitySectionTitle": {
     "message": "संगतता"
@@ -1902,19 +1902,19 @@
     "message": "Kick ने इस ब्राउज़र प्रोफ़ाइल को अस्वीकार कर दिया। केवल साइन इन करने से समस्या शायद हल न हो।"
   },
   "authCredentialCheckUnavailable": {
-    "message": "आपके ब्राउज़र सत्र की जाँच नहीं हो सकी। Lurkloot अपने आप फिर प्रयास करेगा।"
+    "message": "आपके ब्राउज़र सत्र की जाँच नहीं हो सकी। Moonly Farm अपने आप फिर प्रयास करेगा।"
   },
   "authNetworkTemporarilyUnavailable": {
-    "message": "नेटवर्क अस्थायी रूप से अनुपलब्ध है। Lurkloot अपने आप फिर प्रयास करेगा।"
+    "message": "नेटवर्क अस्थायी रूप से अनुपलब्ध है। Moonly Farm अपने आप फिर प्रयास करेगा।"
   },
   "authPlatformTemporarilyUnavailable": {
-    "message": "प्लेटफ़ॉर्म अस्थायी रूप से अनुपलब्ध है। Lurkloot अपने आप फिर प्रयास करेगा।"
+    "message": "प्लेटफ़ॉर्म अस्थायी रूप से अनुपलब्ध है। Moonly Farm अपने आप फिर प्रयास करेगा।"
   },
   "automationPausedTabClosed": {
     "message": "रुका हुआ — टैब बंद"
   },
   "watchTabClosedPauseDetail": {
-    "message": "आपने फ़ार्मिंग टैब बंद कर दिया, इसलिए Lurkloot ने यहाँ फ़ार्मिंग रोक दी।"
+    "message": "आपने फ़ार्मिंग टैब बंद कर दिया, इसलिए Moonly Farm ने यहाँ फ़ार्मिंग रोक दी।"
   },
   "resumeFarming": {
     "message": "फ़ार्मिंग फिर से शुरू करें"
@@ -2127,7 +2127,7 @@
     "message": "अभी कोई $1 कैंपेन चालू नहीं है।"
   },
   "inPageOpenPanel": {
-    "message": "Lurkloot खोलें"
+    "message": "Moonly Farm खोलें"
   },
   "inPageAddToWatchlist": {
     "message": "$1 को वॉचलिस्ट में जोड़ें"
@@ -2412,7 +2412,7 @@
     "message": "यहाँ गतिविधि का इतिहास नहीं है"
   },
   "activityNoHistoryBody": {
-    "message": "Lurkloot अपने काम का लॉग यहाँ लिखता है, किसी ब्राउज़ किए जा सकने वाले इतिहास में नहीं। नीचे दिखता है कि वह अभी क्या कर रहा है।"
+    "message": "Moonly Farm अपने काम का लॉग यहाँ लिखता है, किसी ब्राउज़ किए जा सकने वाले इतिहास में नहीं। नीचे दिखता है कि वह अभी क्या कर रहा है।"
   },
   "activityLastCheck": {
     "message": "पिछली जाँच"
@@ -2430,7 +2430,7 @@
     "message": "खाते प्रबंधित करें"
   },
   "appAccountsIntro": {
-    "message": "Lurkloot को Twitch और Kick में साइन इन कराएँ। आपका साइन इन उस मशीन पर, जहाँ Lurkloot चलता है, Lurkloot के अपने निजी स्टोर में सेव रहता है। यह पेज कभी कोई टोकन न दिखाता है, न रखता है।"
+    "message": "Moonly Farm को Twitch और Kick में साइन इन कराएँ। आपका साइन इन उस मशीन पर, जहाँ Moonly Farm चलता है, Moonly Farm के अपने निजी स्टोर में सेव रहता है। यह पेज कभी कोई टोकन न दिखाता है, न रखता है।"
   },
   "appAccountSignedIn": {
     "message": "साइन इन है"
@@ -2448,13 +2448,13 @@
     "message": "अभी जाँच नहीं हो सकती"
   },
   "appAccountSourceStored": {
-    "message": "Lurkloot द्वारा सेव किया गया"
+    "message": "Moonly Farm द्वारा सेव किया गया"
   },
   "appAccountSourceEnvironment": {
     "message": "एनवायरनमेंट वेरिएबल से"
   },
   "appAccountEnvironmentNote": {
-    "message": "एक SA_* एनवायरनमेंट वेरिएबल अब भी यह साइन इन दे रहा है, इसलिए आप यहाँ साइन इन या साइन आउट कुछ भी करें, Lurkloot उसी का उपयोग करता रहेगा। वेरिएबल हटाकर Lurkloot को रीस्टार्ट करें, तब इस पेज का साइन इन उपयोग होगा।"
+    "message": "एक SA_* एनवायरनमेंट वेरिएबल अब भी यह साइन इन दे रहा है, इसलिए आप यहाँ साइन इन या साइन आउट कुछ भी करें, Moonly Farm उसी का उपयोग करता रहेगा। वेरिएबल हटाकर Moonly Farm को रीस्टार्ट करें, तब इस पेज का साइन इन उपयोग होगा।"
   },
   "appAccountSignOut": {
     "message": "साइन आउट"
@@ -2463,7 +2463,7 @@
     "message": "साइन आउट हो गया।"
   },
   "appAccountSignedOutEnvironment": {
-    "message": "साइन आउट हो गया, लेकिन एक SA_* एनवायरनमेंट वेरिएबल अब भी Lurkloot को साइन इन रखता है।"
+    "message": "साइन आउट हो गया, लेकिन एक SA_* एनवायरनमेंट वेरिएबल अब भी Moonly Farm को साइन इन रखता है।"
   },
   "appAccountNothingToForget": {
     "message": "हटाने के लिए कोई सेव किया हुआ साइन इन नहीं था।"
@@ -2562,7 +2562,7 @@
     "message": "$1 तक पहुँच नहीं हो सकी। थोड़ी देर बाद फिर कोशिश करें।"
   },
   "appErrorNetwork": {
-    "message": "Lurkloot तक पहुँच नहीं हो पा रही। क्या lurkloot serve अब भी चल रहा है?"
+    "message": "Moonly Farm तक पहुँच नहीं हो पा रही। क्या moonly-farm serve अब भी चल रहा है?"
   },
   "appErrorUnauthorized": {
     "message": "एक्सेस टोकन अस्वीकार कर दिया गया।"
@@ -2571,31 +2571,31 @@
     "message": "अनुरोध विफल रहा ($1)।"
   },
   "appErrorSettingsUnrepresentable": {
-    "message": "Lurkloot इस सेटिंग को अपनी कॉन्फ़िग फ़ाइल में सेव नहीं कर सकता: $1"
+    "message": "Moonly Farm इस सेटिंग को अपनी कॉन्फ़िग फ़ाइल में सेव नहीं कर सकता: $1"
   },
   "appErrorSettingsInvalid": {
-    "message": "Lurkloot ने यह मान अस्वीकार कर दिया: $1"
+    "message": "Moonly Farm ने यह मान अस्वीकार कर दिया: $1"
   },
   "appErrorSettingsNotSaved": {
-    "message": "Lurkloot अपनी कॉन्फ़िग फ़ाइल अपडेट नहीं कर सका। कुछ भी नहीं बदला गया।"
+    "message": "Moonly Farm अपनी कॉन्फ़िग फ़ाइल अपडेट नहीं कर सका। कुछ भी नहीं बदला गया।"
   },
   "appErrorUnsupported": {
-    "message": "Lurkloot यहाँ यह काम नहीं कर सकता।"
+    "message": "Moonly Farm यहाँ यह काम नहीं कर सकता।"
   },
   "appConnecting": {
-    "message": "Lurkloot से जुड़ा जा रहा है…"
+    "message": "Moonly Farm से जुड़ा जा रहा है…"
   },
   "appUnreachableTitle": {
-    "message": "Lurkloot तक पहुँच नहीं हो पा रही"
+    "message": "Moonly Farm तक पहुँच नहीं हो पा रही"
   },
   "appUnreachableBody": {
-    "message": "इसे lurkloot serve से शुरू करें, फिर से कोशिश करें।"
+    "message": "इसे moonly-farm serve से शुरू करें, फिर से कोशिश करें।"
   },
   "appRetry": {
     "message": "फिर से कोशिश करें"
   },
   "appConnectionLost": {
-    "message": "Lurkloot से कनेक्शन टूट गया। फिर से कोशिश हो रही है…"
+    "message": "Moonly Farm से कनेक्शन टूट गया। फिर से कोशिश हो रही है…"
   },
   "appDismiss": {
     "message": "बंद करें"
@@ -2604,7 +2604,7 @@
     "message": "एक्सेस टोकन"
   },
   "appTokenBody": {
-    "message": "इस Lurkloot को अपना एक्सेस टोकन चाहिए, जो LURKLOOT_SERVE_TOKEN का मान है। यह केवल इस ब्राउज़र टैब में रखा जाता है।"
+    "message": "इस Moonly Farm को अपना एक्सेस टोकन चाहिए, जो MOONLY_FARM_SERVE_TOKEN का मान है। यह केवल इस ब्राउज़र टैब में रखा जाता है।"
   },
   "appTokenRejected": {
     "message": "वह टोकन अस्वीकार कर दिया गया। जाँचें और फिर से कोशिश करें।"

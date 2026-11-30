@@ -6,7 +6,7 @@ import {
 } from "./helpers/tickBaseline";
 
 function reportBaseline(result: unknown): void {
-  if (process.env.LURKLOOT_TICK_BASELINE === "1") {
+  if (process.env.MOONLY_FARM_TICK_BASELINE === "1") {
     console.log(`TICK_BASELINE ${JSON.stringify(result)}`);
   }
 }

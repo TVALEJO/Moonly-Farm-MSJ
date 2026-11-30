@@ -514,7 +514,7 @@ async function ensureTab(slug) {
 }
 
 // ---------- Offscreen ----------
-// El audio vive en el documento offscreen compartido con Lurkloot (socketHost)
+// El audio vive en el documento offscreen compartido con Moonly Farm (socketHost)
 const ensureOffscreen = () => host.ensureDocument();
 const sendOffscreen = (msg) => chrome.runtime.sendMessage({ ...msg, target: 'kac-offscreen', ns: 'kac' });
 

@@ -3,7 +3,7 @@ import type {
   ActivityEvent,
   ActivityHistoryRecord,
   FarmingStopReason,
-} from "@lurkloot/shared/events";
+} from "@moonly-farm/shared/events";
 import {
   advanceActivityRequestScope,
   applyActivityMutationForRequest,
@@ -21,7 +21,7 @@ import {
   isDiagnosticsExportCurrent,
   isLatestActivityMutation,
   mergeActivityPages,
-} from "@lurkloot/popup-ui";
+} from "@moonly-farm/popup-ui";
 
 const at = "2026-07-14T12:00:00.000Z";
 
@@ -712,7 +712,7 @@ describe("activity export", () => {
     );
 
     expect(text.split("\n\n")[0].split("\n")).toEqual([
-      "Lurkloot activity log",
+      "Moonly Farm activity log",
       "version: 1.9.0",
       "platform: kick",
       "locale: en",
@@ -729,7 +729,7 @@ describe("activity export", () => {
   it("labels the diagnostics view and handles an empty list", () => {
     const text = buildActivityExport({ ...exportInput, diagnostics: true, events: [] }, t);
 
-    expect(text).toContain("Lurkloot diagnostics log");
+    expect(text).toContain("Moonly Farm diagnostics log");
     expect(text).toContain("events: 0");
     expect(text.trimEnd().endsWith("(no events)")).toBe(true);
   });
@@ -764,7 +764,7 @@ describe("activity export", () => {
 
   it("builds a windows-safe diagnostics log filename", () => {
     expect(buildDiagnosticsExportFilename("twitch", new Date("2026-08-16T14:33:27.000Z"))).toBe(
-      "lurkloot-diagnostics-twitch-20260816T143327Z.log",
+      "moonly-farm-diagnostics-twitch-20260816T143327Z.log",
     );
   });
 });

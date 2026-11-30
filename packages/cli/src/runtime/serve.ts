@@ -1,9 +1,9 @@
-import type { RuntimeSnapshot } from "@lurkloot/shared/messages";
-import type { EngineSettings, Platform } from "@lurkloot/shared/models";
+import type { RuntimeSnapshot } from "@moonly-farm/shared/messages";
+import type { EngineSettings, Platform } from "@moonly-farm/shared/models";
 import type { LocalCredentialHealth } from "../authStore";
 import { createCliSettingsStore } from "../settingsStore";
 import { CLI_VERSION } from "../version";
-import { errorMessage } from "@lurkloot/shared/errors";
+import { errorMessage } from "@moonly-farm/shared/errors";
 import {
   buildSessionView,
   startControlPlane,
@@ -93,7 +93,7 @@ export async function startControllerControlPlane(
   };
 }
 
-// `lurkloot serve`: the `run` farming loop, plus the control plane started
+// `moonly-farm serve`: the `run` farming loop, plus the control plane started
 // beside it and closed first on shutdown. Unlike `run`, it saves the settings
 // the control plane changes to the config file.
 export function serveLoop(options: ServeOptions): Promise<void> {

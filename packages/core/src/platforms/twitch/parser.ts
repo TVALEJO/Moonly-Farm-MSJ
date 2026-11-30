@@ -3,13 +3,13 @@ import type {
   DropCampaign,
   DropReward,
   RewardBenefit,
-} from "@lurkloot/shared/models";
-import { twitchCategoryDropsUrl } from "@lurkloot/shared/categories";
+} from "@moonly-farm/shared/models";
+import { twitchCategoryDropsUrl } from "@moonly-farm/shared/categories";
 import {
   isSubscriptionReward,
   isWaitingSubscriptionReward,
   isWatchReward,
-} from "@lurkloot/shared/rewards";
+} from "@moonly-farm/shared/rewards";
 
 interface TwitchInventory {
   data?: {
@@ -600,7 +600,7 @@ function selfEvidence(self: TwitchReward["self"]): TwitchSelfEvidence {
 }
 
 // What every Twitch source this check read said about each of a campaign's
-// subscription rewards, for diagnosing a reward Twitch credited that Lurkloot
+// subscription rewards, for diagnosing a reward Twitch credited that Moonly Farm
 // does not show as earned (#679). Booleans and counts only: never the
 // drop-instance id, which embeds the viewer's user id.
 export function twitchSubscriptionRewardEvidence(

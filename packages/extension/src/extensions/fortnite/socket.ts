@@ -1,4 +1,4 @@
-import type { WebSocketLike, WebSocketMessageEventLike } from "@lurkloot/core/webSocket";
+import type { WebSocketLike, WebSocketMessageEventLike } from "@moonly-farm/core/webSocket";
 
 type Socket = WebSocketLike & {
   removeEventListener?(

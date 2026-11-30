@@ -3,8 +3,8 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { parseHTML } from "linkedom";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { ActivityHistoryRecord } from "@lurkloot/shared/events";
-import type { FarmingSessionSummary } from "@lurkloot/shared/farmingSessions";
+import type { ActivityHistoryRecord } from "@moonly-farm/shared/events";
+import type { FarmingSessionSummary } from "@moonly-farm/shared/farmingSessions";
 import type { PopupAdapter } from "../../popup-ui/src/types";
 import { I18nContext, PopupRuntimeContext } from "../../popup-ui/src/context";
 import { ActivityLog } from "../../popup-ui/src/activity";
@@ -280,7 +280,7 @@ describe("activity log view", () => {
 
     expect(writeClipboard).toHaveBeenCalledTimes(1);
     const text = (writeClipboard as ReturnType<typeof vi.fn>).mock.calls[0][0] as string;
-    expect(text).toContain("Lurkloot diagnostics log");
+    expect(text).toContain("Moonly Farm diagnostics log");
     expect(text).toContain("version: 1.9.0");
     expect(text).toContain(
       "2026-07-25T12:00:01.000Z [error] Kick fetch kick.com failed with HTTP 503",
@@ -297,7 +297,7 @@ describe("activity log view", () => {
     });
 
     const text = (writeClipboard as ReturnType<typeof vi.fn>).mock.calls[0][0] as string;
-    expect(text).toContain("Lurkloot activity log");
+    expect(text).toContain("Moonly Farm activity log");
     expect(text).toContain("Claimed Golden Hat from Summer Campaign");
     expect(text).not.toContain("HTTP 503");
   });

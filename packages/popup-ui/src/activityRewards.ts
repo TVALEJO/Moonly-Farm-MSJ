@@ -1,6 +1,6 @@
-import type { ActivityHistoryRecord } from "@lurkloot/shared/events";
-import type { TwitchExtensionProviderId } from "@lurkloot/shared/models";
-import type { RewardDetail, RewardObtainedData } from "@lurkloot/shared/rewardEvents";
+import type { ActivityHistoryRecord } from "@moonly-farm/shared/events";
+import type { TwitchExtensionProviderId } from "@moonly-farm/shared/models";
+import type { RewardDetail, RewardObtainedData } from "@moonly-farm/shared/rewardEvents";
 import type { TFunction } from "./types";
 
 // How a reward is drawn. A kind without its own layout is shown as "generic",

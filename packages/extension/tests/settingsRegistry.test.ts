@@ -1,16 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
-import { COMPATIBILITY_REGISTRY, resolveCompatibility } from "@lurkloot/core";
+import { COMPATIBILITY_REGISTRY, resolveCompatibility } from "@moonly-farm/core";
 import {
   DEFAULT_SETTINGS,
   mergeEngineSettings,
   POLL_INTERVAL_MAX_MINUTES,
   POLL_INTERVAL_MIN_MINUTES,
-} from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/settings";
 import { buildSettingsRegistry } from "../../popup-ui/src/settingsRegistry";
 
-const englishPath = createRequire(import.meta.url).resolve("@lurkloot/locales/messages/en.json");
+const englishPath = createRequire(import.meta.url).resolve("@moonly-farm/locales/messages/en.json");
 const english = JSON.parse(readFileSync(englishPath, "utf8")) as Record<
   string,
   { message: string }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { DropCampaign, SchedulerState, WatchSession } from "@lurkloot/shared/models";
-import { rebaseTickState, tickEffectFacts } from "@lurkloot/core/background/tickCommit";
+import type { DropCampaign, SchedulerState, WatchSession } from "@moonly-farm/shared/models";
+import { rebaseTickState, tickEffectFacts } from "@moonly-farm/core/background/tickCommit";
 import { DEFAULT_STATE } from "../src/core/storage";
 
 // The scheduler tick's commit (#599): a three-way merge of the state the tick

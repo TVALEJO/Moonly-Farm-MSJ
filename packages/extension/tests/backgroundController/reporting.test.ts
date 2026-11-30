@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { resolveCompatibility } from "@lurkloot/core";
-import type { SchedulerState } from "@lurkloot/shared/models";
-import type { DiagnosticEvent, EventEmitter } from "@lurkloot/shared/events";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
+import { resolveCompatibility } from "@moonly-farm/core";
+import type { SchedulerState } from "@moonly-farm/shared/models";
+import type { DiagnosticEvent, EventEmitter } from "@moonly-farm/shared/events";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
 import { DEFAULT_STATE } from "../../src/core/storage";
-import type { PageFetcher } from "@lurkloot/core/adapter";
-import { createKickFetcher, KickClaimState, KickDiscoveryState } from "@lurkloot/core/kick";
+import type { PageFetcher } from "@moonly-farm/core/adapter";
+import { createKickFetcher, KickClaimState, KickDiscoveryState } from "@moonly-farm/core/kick";
 import { kickAdapter } from "../helpers/adapters";
-import { KickWafBlockedError } from "@lurkloot/core/transport";
+import { KickWafBlockedError } from "@moonly-farm/core/transport";
 import {
   allDiagnostics,
   campaign,

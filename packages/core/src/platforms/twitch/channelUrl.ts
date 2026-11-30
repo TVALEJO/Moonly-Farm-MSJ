@@ -1,4 +1,4 @@
-import type { ChannelCandidate } from "@lurkloot/shared/models";
+import type { ChannelCandidate } from "@moonly-farm/shared/models";
 
 const TWITCH_HOSTS = new Set(["twitch.tv", "www.twitch.tv"]);
 const TWITCH_LOGIN = /^[a-z0-9_]{1,25}$/i;

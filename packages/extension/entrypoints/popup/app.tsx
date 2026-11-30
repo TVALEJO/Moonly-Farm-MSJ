@@ -10,11 +10,11 @@ import {
   openHttpsLink,
   screenshotVariant,
   type PopupAdapter,
-} from "@lurkloot/popup-ui";
-import { SUPPORTED_LOCALES } from "@lurkloot/shared/settings";
-import type { RuntimeSnapshot } from "@lurkloot/shared/messages";
-import type { SupportedLocale } from "@lurkloot/shared/models";
-import { COMPATIBILITY_REGISTRY, resolveCompatibility } from "@lurkloot/core";
+} from "@moonly-farm/popup-ui";
+import { SUPPORTED_LOCALES } from "@moonly-farm/shared/settings";
+import type { RuntimeSnapshot } from "@moonly-farm/shared/messages";
+import type { SupportedLocale } from "@moonly-farm/shared/models";
+import { COMPATIBILITY_REGISTRY, resolveCompatibility } from "@moonly-farm/core";
 import { dismissPendingOnboarding, loadPendingOnboarding } from "../../src/core/onboarding";
 import {
   changelogUrl,
@@ -74,7 +74,7 @@ export function createExtensionPopupAdapter(): PopupAdapter {
       );
       const anchor = document.createElement("a");
       anchor.href = url;
-      anchor.download = "lurkloot-credentials.json";
+      anchor.download = "moonly-farm-credentials.json";
       anchor.click();
       setTimeout(() => URL.revokeObjectURL(url), 0);
     },
@@ -84,7 +84,7 @@ export function createExtensionPopupAdapter(): PopupAdapter {
       );
       const anchor = document.createElement("a");
       anchor.href = url;
-      anchor.download = "lurkloot-settings.json";
+      anchor.download = "moonly-farm-settings.json";
       anchor.click();
       setTimeout(() => URL.revokeObjectURL(url), 0);
     },

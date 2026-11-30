@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   KICK_BEARER_NEAR_MISS_CASES,
   KICK_BEARER_POSITIVE_CASES,
-} from "@lurkloot/core/kickBearerCases";
+} from "@moonly-farm/core/kickBearerCases";
 import { kickHeaders } from "../src/transport/cycle";
 import type { PlatformCredentials } from "../src/authStore";
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TwitchDiscoveryState } from "@lurkloot/core/twitch";
+import { TwitchDiscoveryState } from "@moonly-farm/core/twitch";
 import { jsonFetcher, twitchAdapter } from "./helpers/adapters";
 
 // Campaign visibility coverage for #400. The reporter saw an active, unlinked

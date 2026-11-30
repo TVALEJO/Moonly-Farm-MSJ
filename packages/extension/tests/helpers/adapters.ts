@@ -1,10 +1,10 @@
 import { vi } from "vitest";
-import { ignoreEvent, type PageFetcher } from "@lurkloot/core/adapter";
-import { KickAdapter, type KickAdapterOptions } from "@lurkloot/core/kick";
-import type { WebSocketFactory } from "@lurkloot/core/webSocket";
-import type { TwitchIntegrityRequest } from "@lurkloot/core/tabRegistry";
-import { TwitchAdapter, type TwitchAdapterOptions } from "@lurkloot/core/twitch";
-import type { EventEmitter } from "@lurkloot/shared/events";
+import { ignoreEvent, type PageFetcher } from "@moonly-farm/core/adapter";
+import { KickAdapter, type KickAdapterOptions } from "@moonly-farm/core/kick";
+import type { WebSocketFactory } from "@moonly-farm/core/webSocket";
+import type { TwitchIntegrityRequest } from "@moonly-farm/core/tabRegistry";
+import { TwitchAdapter, type TwitchAdapterOptions } from "@moonly-farm/core/twitch";
+import type { EventEmitter } from "@moonly-farm/shared/events";
 import { testCompatibility } from "./compatibility";
 
 export const TWITCH_COMPAT = testCompatibility().twitch;

@@ -1,8 +1,8 @@
 import type React from "react";
 import { useState } from "react";
 import { AlertTriangle } from "lucide-react";
-import type { CriticalFailureReason } from "@lurkloot/shared/criticalHealth";
-import type { Platform } from "@lurkloot/shared/models";
+import type { CriticalFailureReason } from "@moonly-farm/shared/criticalHealth";
+import type { Platform } from "@moonly-farm/shared/models";
 import { GITHUB_NEW_ISSUE_URL_BASE } from "./constants";
 import { openHttpsLink } from "./links";
 import { useT } from "./context";

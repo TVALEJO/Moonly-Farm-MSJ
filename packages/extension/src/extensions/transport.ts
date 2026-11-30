@@ -1,4 +1,4 @@
-import { withHeartbeatTimeout } from "@lurkloot/core/twitch/heartbeat";
+import { withHeartbeatTimeout } from "@moonly-farm/core/twitch/heartbeat";
 import type { SessionSource } from "./session";
 
 // The existing browser fetcher reads auth-token locally and adds Twitch's

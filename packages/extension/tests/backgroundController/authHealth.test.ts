@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { resolveCompatibility } from "@lurkloot/core";
-import type { PlatformAuthHealth } from "@lurkloot/shared/models";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
-import { createKickFetcher } from "@lurkloot/core/kick";
+import { resolveCompatibility } from "@moonly-farm/core";
+import type { PlatformAuthHealth } from "@moonly-farm/shared/models";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
+import { createKickFetcher } from "@moonly-farm/core/kick";
 import { kickAdapter } from "../helpers/adapters";
-import { KickWafBlockedError } from "@lurkloot/core/transport";
+import { KickWafBlockedError } from "@moonly-farm/core/transport";
 import { channel, deferred, farming, harness } from "../helpers/backgroundController";
 
 // Auth health probes, refreshes and invalidation.

@@ -1,5 +1,5 @@
 import { platformSocketOrigin } from "./platformRequestOrigin";
-import { twitchExtensionProviders } from "@lurkloot/core/extensions/registry";
+import { twitchExtensionProviders } from "@moonly-farm/core/extensions/registry";
 import { KICK_SOCKET_ORIGIN, PUSHER_SOCKET_ORIGIN, TWITCH_SOCKET_ORIGIN } from "./platformHosts";
 
 // Firefox has no offscreen document, and its declarativeNetRequest leaves the

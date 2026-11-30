@@ -1,5 +1,5 @@
-import { createFortniteState } from "@lurkloot/core/extensions/fortnite/state";
-import type { TwitchExtensionReasonCode } from "@lurkloot/shared/models";
+import { createFortniteState } from "@moonly-farm/core/extensions/fortnite/state";
+import type { TwitchExtensionReasonCode } from "@moonly-farm/shared/models";
 import type { TwitchExtensionDriverFactory } from "../runtime";
 import { connectFortniteSocket } from "./socket";
 

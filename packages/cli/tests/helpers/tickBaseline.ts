@@ -1,18 +1,18 @@
 import { join } from "node:path";
 import { vi } from "vitest";
-import { resolveCompatibility } from "@lurkloot/core";
-import { heartbeatContextKey } from "@lurkloot/core/heartbeatCadence";
-import { DEFAULT_STATE } from "@lurkloot/core/defaults";
-import type { PlatformAdapter } from "@lurkloot/core/adapter";
-import type { HeartbeatResult, TablessWatchController } from "@lurkloot/core/tablessWatch";
+import { resolveCompatibility } from "@moonly-farm/core";
+import { heartbeatContextKey } from "@moonly-farm/core/heartbeatCadence";
+import { DEFAULT_STATE } from "@moonly-farm/core/defaults";
+import type { PlatformAdapter } from "@moonly-farm/core/adapter";
+import type { HeartbeatResult, TablessWatchController } from "@moonly-farm/core/tablessWatch";
 import type {
   ChannelCandidate,
   DropCampaign,
   EngineSettings,
   Platform,
   WatchSession,
-} from "@lurkloot/shared/models";
-import type { EventEmitter } from "@lurkloot/shared/events";
+} from "@moonly-farm/shared/models";
+import type { EventEmitter } from "@moonly-farm/shared/events";
 import { DEFAULT_CLI_SETTINGS, type CliSettings } from "../../src/settings";
 import type { Logger } from "../../src/logger";
 import { runLoop } from "../../src/runtime/run";

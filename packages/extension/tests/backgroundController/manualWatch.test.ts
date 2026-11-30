@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createBackgroundController } from "@lurkloot/core/controller";
-import type { DropCampaign, Platform } from "@lurkloot/shared/models";
-import type { EngineEvent } from "@lurkloot/shared/events";
-import { DEFAULT_SETTINGS, isFarmingActive } from "@lurkloot/shared/settings";
+import { createBackgroundController } from "@moonly-farm/core/controller";
+import type { DropCampaign, Platform } from "@moonly-farm/shared/models";
+import type { EngineEvent } from "@moonly-farm/shared/events";
+import { DEFAULT_SETTINGS, isFarmingActive } from "@moonly-farm/shared/settings";
 import {
   allDiagnostics,
   asSnapshot,

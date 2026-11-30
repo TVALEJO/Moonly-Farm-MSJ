@@ -1,4 +1,4 @@
-import type { CategorySelection, PlatformSettings } from "@lurkloot/shared/models";
+import type { CategorySelection, PlatformSettings } from "@moonly-farm/shared/models";
 
 // Starring and blocking a game, written once so the Games view and a campaign
 // row cannot drift apart on what those actions change.

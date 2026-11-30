@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { createRequire } from "node:module";
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import type { ActivityHistoryRecord } from "@lurkloot/shared/events";
-import type { MessageCatalog } from "@lurkloot/shared/i18n";
+import type { ActivityHistoryRecord } from "@moonly-farm/shared/events";
+import type { MessageCatalog } from "@moonly-farm/shared/i18n";
 import { formatActivityEvent } from "../../popup-ui/src/activity.logic";
 
 // Diagnostics are the surface users paste into bug reports, so they must read the
@@ -12,7 +12,7 @@ import { formatActivityEvent } from "../../popup-ui/src/activity.logic";
 const shouting = (key: string) => `TRANSLATED(${key})`;
 
 const messagesDir = dirname(
-  createRequire(import.meta.url).resolve("@lurkloot/locales/messages/en.json"),
+  createRequire(import.meta.url).resolve("@moonly-farm/locales/messages/en.json"),
 );
 const catalogs = () =>
   readdirSync(messagesDir)

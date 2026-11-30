@@ -2,8 +2,8 @@
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { IDLE_WATCHLIST_LIMIT } from "@lurkloot/shared/settings";
-import type { WatchSourceId } from "@lurkloot/shared/models";
+import { IDLE_WATCHLIST_LIMIT } from "@moonly-farm/shared/settings";
+import type { WatchSourceId } from "@moonly-farm/shared/models";
 import { I18nContext } from "../../popup-ui/src/context";
 import { IdleWatchlistPanel, channelNameFromInput } from "../../popup-ui/src/idleWatchlist";
 import type { StreamerItem, TFunction } from "../../popup-ui/src/types";

@@ -8,9 +8,9 @@ import type {
   DropReward,
   ExtensionSettings,
   WatchSession,
-} from "@lurkloot/shared/models";
-import { defaultRewardFilter } from "@lurkloot/shared/rewardFilter";
-import { mergeSettings } from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/models";
+import { defaultRewardFilter } from "@moonly-farm/shared/rewardFilter";
+import { mergeSettings } from "@moonly-farm/shared/settings";
 import {
   I18nContext,
   PopupRuntimeContext,

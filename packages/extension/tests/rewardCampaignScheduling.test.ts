@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { chooseCampaignDecision } from "@lurkloot/core/scheduler";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
+import { chooseCampaignDecision } from "@moonly-farm/core/scheduler";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
 import type {
   ChannelCandidate,
   DropCampaign,
   DropReward,
   ExtensionSettings,
   SchedulerState,
-} from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/models";
 import { runSchedulerTick, type SchedulerMockAdapter } from "./helpers/schedulerTick";
 
 // Scheduling of Twitch reward campaigns (#904): campaigns that earn in any of

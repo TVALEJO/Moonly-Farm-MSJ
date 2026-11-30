@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { PageFetcher, PlatformAdapter } from "@lurkloot/core/adapter";
+import type { PageFetcher, PlatformAdapter } from "@moonly-farm/core/adapter";
 import {
   createKickClaimCapability,
   createKickFetcher,
@@ -7,22 +7,22 @@ import {
   KickClaimState,
   KickDiscoveryState,
   KickPageContextRecoveryTracker,
-} from "@lurkloot/core/kick";
-import { fetchTwitchInBackgroundWith, KickWafBlockedError } from "@lurkloot/core/transport";
-import type { TwitchIntegrityRequest } from "@lurkloot/core/tabRegistry";
+} from "@moonly-farm/core/kick";
+import { fetchTwitchInBackgroundWith, KickWafBlockedError } from "@moonly-farm/core/transport";
+import type { TwitchIntegrityRequest } from "@moonly-farm/core/tabRegistry";
 import { readFileSync } from "node:fs";
-import { type TwitchAdapter, TwitchDiscoveryState } from "@lurkloot/core/twitch";
-import type { EngineEvent } from "@lurkloot/shared/events";
-import type { DropCampaign, DropReward, ExtensionSettings } from "@lurkloot/shared/models";
-import { chooseCampaignDecision } from "@lurkloot/core/scheduler";
+import { type TwitchAdapter, TwitchDiscoveryState } from "@moonly-farm/core/twitch";
+import type { EngineEvent } from "@moonly-farm/shared/events";
+import type { DropCampaign, DropReward, ExtensionSettings } from "@moonly-farm/shared/models";
+import { chooseCampaignDecision } from "@moonly-farm/core/scheduler";
 import {
   collectDiscoverySnapshot,
   selectionAdapterFromDiscoverySnapshot,
   type DiscoverySnapshot,
-} from "@lurkloot/core/discoverySnapshot";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
-import { resolveCompatibility } from "@lurkloot/core";
-import { SafeFetchError, type SafeFetchFailureKind } from "@lurkloot/core/fetchError";
+} from "@moonly-farm/core/discoverySnapshot";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
+import { resolveCompatibility } from "@moonly-farm/core";
+import { SafeFetchError, type SafeFetchFailureKind } from "@moonly-farm/core/fetchError";
 import { jsonFetcher, kickAdapter, twitchAdapter, TWITCH_COMPAT } from "./helpers/adapters";
 
 function operation(init?: RequestInit): string {

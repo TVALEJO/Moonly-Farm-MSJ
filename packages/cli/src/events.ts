@@ -3,9 +3,9 @@ import type {
   FarmingStopReason,
   PageContextCloseReason,
   PageContextOpenReason,
-} from "@lurkloot/shared/events";
-import type { CriticalFailureReason } from "@lurkloot/shared/criticalHealth";
-import type { RewardObtainedData } from "@lurkloot/shared/rewardEvents";
+} from "@moonly-farm/shared/events";
+import type { CriticalFailureReason } from "@moonly-farm/shared/criticalHealth";
+import type { RewardObtainedData } from "@moonly-farm/shared/rewardEvents";
 import type { Logger } from "./logger";
 
 function formatStopReason(reason: FarmingStopReason): string {

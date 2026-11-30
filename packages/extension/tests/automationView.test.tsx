@@ -3,7 +3,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { parseHTML } from "linkedom";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { Platform, PlatformAuthHealth } from "@lurkloot/shared/models";
+import type { Platform, PlatformAuthHealth } from "@moonly-farm/shared/models";
 import { AutomationStatusLine } from "../../popup-ui/src/automation";
 import type { AutomationPresentation } from "../../popup-ui/src/automationStatus";
 import { automationPresentation } from "../../popup-ui/src/automationStatus";
@@ -22,14 +22,14 @@ const messages: Record<string, string> = {
   authBrowserProfileBlocked:
     "Kick rejected this browser profile. Signing in alone may not resolve it.",
   authPlatformTemporarilyUnavailable:
-    "The platform is temporarily unavailable. Lurkloot will retry automatically.",
+    "The platform is temporarily unavailable. Moonly Farm will retry automatically.",
   signInToTwitch: "Sign in to Twitch",
   signInToKick: "Sign in to Kick",
   watchingLabel: "Watching",
   farmingLabel: "Farming",
   waitingEligibleStream: "No eligible live stream is currently available for this campaign",
   automationPausedTabClosed: "Paused — tab closed",
-  watchTabClosedPauseDetail: "You closed the farming tab, so Lurkloot stopped farming here.",
+  watchTabClosedPauseDetail: "You closed the farming tab, so Moonly Farm stopped farming here.",
   resumeFarming: "Resume farming",
   automationPausedManualWatch: "Manual watching",
   manualWatchPauseDetail:

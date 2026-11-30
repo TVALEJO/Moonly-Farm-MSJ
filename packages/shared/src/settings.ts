@@ -217,7 +217,7 @@ export const DEFAULT_SETTINGS: ExtensionSettings = {
 
 // Normalizes the universal engine contract. The engine (packages/core) and any
 // non-extension host (CLI) merge through this; host-only fields are not touched.
-// Hosts run migrateSettings() from @lurkloot/shared/settingsSchema on the raw
+// Hosts run migrateSettings() from @moonly-farm/shared/settingsSchema on the raw
 // payload first, so by the time a value reaches normalization it carries
 // current names. The one legacy input still read is idleWatchlistFallbackOnly,
 // which stays a stored setting: it decides watchSourcePriority for a platform
@@ -534,7 +534,7 @@ export function clampNumber(
 // Category images render unconditionally as <img src> as soon as the settings
 // view is open — no click required — so an https-only allowlist matters here
 // the same way it does for openHttpsLink's click-through guidance: settings
-// can come from an imported file (see @lurkloot/shared/settingsExport), and a
+// can come from an imported file (see @moonly-farm/shared/settingsExport), and a
 // crafted category with a non-https imageUrl would otherwise beacon or probe
 // the local network the instant the popup renders it.
 function httpsUrlOrUndefined(value: unknown): string | undefined {

@@ -1,6 +1,6 @@
-# @lurkloot/app-ui
+# @moonly-farm/app-ui
 
-The full-window app UI for `lurkloot serve`: the extension popup's own views
+The full-window app UI for `moonly-farm serve`: the extension popup's own views
 (Queue, Completed, Games, Watchlist, Activity, Settings) in a window-sized
 frame, plus an Accounts view for signing in, all over the CLI's HTTP control
 plane. A header across the window holds the Twitch/Kick switch, an account chip
@@ -54,13 +54,13 @@ pnpm dev:app                  # http://127.0.0.1:5173
 
 Open http://127.0.0.1:5173. Vite forwards `/v1` to serve unchanged, so the
 page and the API share an origin and serve's Host and Origin checks pass.
-Point it at another serve with `LURKLOOT_SERVE_URL`:
+Point it at another serve with `MOONLY_FARM_SERVE_URL`:
 
 ```bash
-LURKLOOT_SERVE_URL=http://127.0.0.1:8431 pnpm dev:app
+MOONLY_FARM_SERVE_URL=http://127.0.0.1:8431 pnpm dev:app
 ```
 
-If serve was started with `LURKLOOT_SERVE_TOKEN`, the app asks for the token
+If serve was started with `MOONLY_FARM_SERVE_TOKEN`, the app asks for the token
 on its first request and keeps it for the tab.
 
 To work on the UI without a CLI, Twitch or Kick:
@@ -70,7 +70,7 @@ pnpm dev:app:fixture
 ```
 
 That answers `/v1` from `fixture/controlPlane.ts`: the popup's demo campaigns
-and a simulated sign-in that stores nothing. Set `LURKLOOT_FIXTURE_TOKEN` to
+and a simulated sign-in that stores nothing. Set `MOONLY_FARM_FIXTURE_TOKEN` to
 make the fixture require a bearer token too.
 
 ## Building
@@ -80,13 +80,13 @@ pnpm build:app                # packages/app-ui/dist
 ```
 
 The bundle uses relative asset paths. `pnpm build:cli` builds it and copies it
-to `packages/cli/dist/app`, where `lurkloot serve` serves it at `/` (see the
+to `packages/cli/dist/app`, where `moonly-farm serve` serves it at `/` (see the
 [CLI README](../cli/README.md#the-app)). The Docker image ships it the same way.
 
 ## Tests
 
 ```bash
-pnpm --filter @lurkloot/app-ui test
+pnpm --filter @moonly-farm/app-ui test
 ```
 
 The tests run the adapter, the token prompt, polling, the Accounts flows and

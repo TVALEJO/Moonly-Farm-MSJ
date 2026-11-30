@@ -2,13 +2,13 @@ import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { parseHTML } from "linkedom";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { RuntimeMessage, RuntimeSnapshot } from "@lurkloot/shared/messages";
-import type { Platform } from "@lurkloot/shared/models";
-import { DEFAULT_CRITICAL_HEALTH } from "@lurkloot/shared/criticalHealth";
-import { createDemoPopupAdapter, Popup, type PopupAdapter } from "@lurkloot/popup-ui";
+import type { RuntimeMessage, RuntimeSnapshot } from "@moonly-farm/shared/messages";
+import type { Platform } from "@moonly-farm/shared/models";
+import { DEFAULT_CRITICAL_HEALTH } from "@moonly-farm/shared/criticalHealth";
+import { createDemoPopupAdapter, Popup, type PopupAdapter } from "@moonly-farm/popup-ui";
 import { catalogDelay, resetCatalogTracking, waitForCatalog } from "./helpers/popupCatalog";
 
-vi.mock("@lurkloot/locales", async (importOriginal) =>
+vi.mock("@moonly-farm/locales", async (importOriginal) =>
   (await import("./helpers/popupCatalog")).delayedLocales(importOriginal),
 );
 

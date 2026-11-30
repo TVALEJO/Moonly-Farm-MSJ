@@ -1,17 +1,17 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { collectDiscoverySnapshot, DiscoverySnapshotLane } from "@lurkloot/core/discoverySnapshot";
-import { SafeFetchError } from "@lurkloot/core/fetchError";
-import { createKickFetcher, KickDiscoveryState } from "@lurkloot/core/kick";
+import { collectDiscoverySnapshot, DiscoverySnapshotLane } from "@moonly-farm/core/discoverySnapshot";
+import { SafeFetchError } from "@moonly-farm/core/fetchError";
+import { createKickFetcher, KickDiscoveryState } from "@moonly-farm/core/kick";
 import { jsonFetcher, kickAdapter } from "./helpers/adapters";
-import { selectWatchTargetFromSnapshot } from "@lurkloot/core/scheduler";
+import { selectWatchTargetFromSnapshot } from "@moonly-farm/core/scheduler";
 import type {
   ChannelCandidate,
   DropCampaign,
   DropReward,
   ExtensionSettings,
   WatchSession,
-} from "@lurkloot/shared/models";
-import { mergeSettings } from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/models";
+import { mergeSettings } from "@moonly-farm/shared/settings";
 
 const NOW = Date.parse("2026-09-09T10:00:00Z");
 const reward: DropReward = {

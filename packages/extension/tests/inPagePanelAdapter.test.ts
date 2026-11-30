@@ -32,7 +32,7 @@ describe("in-page panel adapter", () => {
     expect(createInPagePanelAdapter()).not.toHaveProperty(member);
   });
 
-  // Omitting these keeps @lurkloot/core out of the panel bundle entirely, which
+  // Omitting these keeps @moonly-farm/core out of the panel bundle entirely, which
   // is why the panel is read-mostly rather than full popup parity.
   it("does not pull in the compatibility registry", () => {
     const adapter = createInPagePanelAdapter();

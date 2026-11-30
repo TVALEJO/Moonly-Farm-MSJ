@@ -17,7 +17,7 @@ import type {
   ExtensionSettings,
   TwitchExtensionProviderId,
   TwitchExtensionSummary,
-} from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/models";
 import type { PopupAdapter } from "./types";
 import { useT } from "./context";
 import { WatchSourcePlace } from "./watchSourcePriority";

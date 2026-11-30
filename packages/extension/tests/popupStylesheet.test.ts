@@ -33,7 +33,7 @@ async function buildPopupCss(): Promise<string> {
 // :dir(rtl) becomes a :lang() list, which never matches a popup that sets only
 // `dir`. Raw Tailwind output would hide that.
 async function lowerAsBuilt(css: string): Promise<string> {
-  const root = await mkdtemp(join(tmpdir(), "lurkloot-popup-css-"));
+  const root = await mkdtemp(join(tmpdir(), "moonly-farm-popup-css-"));
   try {
     const entry = join(root, "popup.css");
     await writeFile(entry, css);

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import type { EngineEvent } from "@lurkloot/shared/events";
-import type { ExtensionSettings } from "@lurkloot/shared/models";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
+import type { EngineEvent } from "@moonly-farm/shared/events";
+import type { ExtensionSettings } from "@moonly-farm/shared/models";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
 import { farming, harness } from "../helpers/backgroundController";
 
 // Points gains on the viewer's channel-points topic become points_earned

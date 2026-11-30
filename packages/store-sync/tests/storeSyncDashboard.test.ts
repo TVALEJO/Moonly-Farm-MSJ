@@ -160,8 +160,8 @@ describe("Chrome Web Store dashboard adapter", () => {
       extensionId,
       timeout: 1_000,
     });
-    const directory = mkdtempSync(join(tmpdir(), "lurkloot-dashboard-fixture-"));
-    const image = join(directory, "lurkloot-01-drops-1280x800.png");
+    const directory = mkdtempSync(join(tmpdir(), "moonly-farm-dashboard-fixture-"));
+    const image = join(directory, "moonly-farm-01-drops-1280x800.png");
     writeFileSync(image, Buffer.from("fixture"));
 
     try {
@@ -288,8 +288,8 @@ describe("Chrome Web Store dashboard adapter", () => {
   it("waits for upload processing and reports a validation error after thumbnail insertion", async () => {
     await page.setContent(fixture.replace("<main>", '<main data-upload-result="delayed-error">'));
     const dashboard = new ChromeWebStoreDashboard({ page, extensionId, timeout: 1_000 });
-    const directory = mkdtempSync(join(tmpdir(), "lurkloot-dashboard-error-"));
-    const image = join(directory, "lurkloot-01-drops-1280x800.png");
+    const directory = mkdtempSync(join(tmpdir(), "moonly-farm-dashboard-error-"));
+    const image = join(directory, "moonly-farm-01-drops-1280x800.png");
     writeFileSync(image, Buffer.from("fixture"));
 
     try {
@@ -308,8 +308,8 @@ describe("Chrome Web Store dashboard adapter", () => {
   it("does not treat a hidden progress element as a completed upload", async () => {
     await page.setContent(fixture.replace("<main>", '<main data-upload-result="hidden-progress">'));
     const dashboard = new ChromeWebStoreDashboard({ page, extensionId, timeout: 1_000 });
-    const directory = mkdtempSync(join(tmpdir(), "lurkloot-dashboard-hidden-progress-"));
-    const image = join(directory, "lurkloot-01-drops-1280x800.png");
+    const directory = mkdtempSync(join(tmpdir(), "moonly-farm-dashboard-hidden-progress-"));
+    const image = join(directory, "moonly-farm-01-drops-1280x800.png");
     writeFileSync(image, Buffer.from("fixture"));
 
     try {
@@ -450,8 +450,8 @@ describe("Chrome Web Store dashboard adapter for new languages", () => {
   it("finds an empty localized group instead of the shared one and fills it", async () => {
     await page.setContent(emptyLocalizedFixture);
     const dashboard = new ChromeWebStoreDashboard({ page, extensionId, timeout: 1_000 });
-    const directory = mkdtempSync(join(tmpdir(), "lurkloot-dashboard-fixture-"));
-    const image = join(directory, "lurkloot-01-drops-1280x800.png");
+    const directory = mkdtempSync(join(tmpdir(), "moonly-farm-dashboard-fixture-"));
+    const image = join(directory, "moonly-farm-01-drops-1280x800.png");
     writeFileSync(image, Buffer.from("fixture"));
 
     try {
@@ -475,7 +475,7 @@ describe("Chrome Web Store dashboard adapter for new languages", () => {
   it("accepts a switch between two empty localized groups once the package summary changes", async () => {
     await page.setContent(`
       <label>Listing language<select><option>English – en (default)</option><option>Japanese – ja</option></select></label>
-      <div><p>Title from package</p><p id="title">Lurkloot - Twitch &amp; Kick Drop Farmer</p></div>
+      <div><p>Title from package</p><p id="title">Moonly Farm - Twitch &amp; Kick Drop Farmer</p></div>
       <div><p>Summary from package</p><p id="summary">Farm Twitch and Kick drops.</p></div>
       <label>Description<textarea>English body</textarea></label>
       <span>Localized screenshots</span>
@@ -488,7 +488,7 @@ describe("Chrome Web Store dashboard adapter for new languages", () => {
       <script>
         document.querySelector("select").addEventListener("change", () => {
           setTimeout(() => {
-            document.querySelector("#title").textContent = "Lurkloot - Twitch & Kick ドロップファーマー";
+            document.querySelector("#title").textContent = "Moonly Farm - Twitch & Kick ドロップファーマー";
             document.querySelector("#summary").textContent = "Twitch と Kick のドロップをファームします。";
           }, 25);
         });

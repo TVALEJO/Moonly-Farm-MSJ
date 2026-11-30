@@ -1,9 +1,9 @@
-import { discoverTwitchExtensionChannels } from "@lurkloot/core/extensions/discovery";
-import { pausedForManualWatch } from "@lurkloot/core/manualWatch";
+import { discoverTwitchExtensionChannels } from "@moonly-farm/core/extensions/discovery";
+import { pausedForManualWatch } from "@moonly-farm/core/manualWatch";
 import {
   twitchExtensionProviderOrigins,
   twitchExtensionProviders,
-} from "@lurkloot/core/extensions/registry";
+} from "@moonly-farm/core/extensions/registry";
 import type {
   ChannelCandidate,
   ExtensionSettings,
@@ -13,10 +13,10 @@ import type {
   TwitchExtensionReport,
   TwitchExtensionSummary,
   WatchSourceId,
-} from "@lurkloot/shared/models";
-import type { EngineEvent } from "@lurkloot/shared/events";
-import type { SettingsPatch } from "@lurkloot/shared/settings";
-import { normalizeWatchSourcePriority } from "@lurkloot/shared/watchSources";
+} from "@moonly-farm/shared/models";
+import type { EngineEvent } from "@moonly-farm/shared/events";
+import type { SettingsPatch } from "@moonly-farm/shared/settings";
+import { normalizeWatchSourcePriority } from "@moonly-farm/shared/watchSources";
 import { createProviderPermissions, type ProviderPermissionPort } from "./permissions";
 import {
   createTwitchExtensionRuntime,

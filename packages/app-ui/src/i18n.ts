@@ -1,11 +1,11 @@
-import { loadCatalog } from "@lurkloot/locales";
+import { loadCatalog } from "@moonly-farm/locales";
 import {
   effectiveLocale,
   isRtlLocale,
   translateFromCatalogs,
   type MessageCatalog,
-} from "@lurkloot/shared/i18n";
-import type { LanguageOverride, SupportedLocale } from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/i18n";
+import type { LanguageOverride, SupportedLocale } from "@moonly-farm/shared/models";
 
 export type Translate = (key: string, substitutions?: string | string[]) => string;
 

@@ -1,5 +1,5 @@
-import type { DiagnosticEvent } from "@lurkloot/shared/events";
-import type { ChannelCandidate, Platform } from "@lurkloot/shared/models";
+import type { DiagnosticEvent } from "@moonly-farm/shared/events";
+import type { ChannelCandidate, Platform } from "@moonly-farm/shared/models";
 
 export const MAX_PENDING_DISCOVERY_SIGNAL_DIAGNOSTICS = 250;
 

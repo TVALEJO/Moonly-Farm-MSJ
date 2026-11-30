@@ -5,9 +5,9 @@ import {
   TWITCH_ALARM_NAME,
   WATCH_ALARM_NAME,
   type CredentialAvailability,
-} from "@lurkloot/core/controller";
-import type { EngineSettings, Platform, SchedulerState } from "@lurkloot/shared/models";
-import type { SettingsPatch } from "@lurkloot/shared/settings";
+} from "@moonly-farm/core/controller";
+import type { EngineSettings, Platform, SchedulerState } from "@moonly-farm/shared/models";
+import type { SettingsPatch } from "@moonly-farm/shared/settings";
 import { loadState, saveState } from "../storage";
 import { toEngineSettings, type CliSettings } from "../settings";
 import type { TransportHandle } from "../transport";
@@ -15,7 +15,7 @@ import type { Logger } from "../logger";
 import { reportCliEvents } from "../events";
 import { subscriptionWaitKeys } from "./status";
 import { createNodeJobScheduler } from "./jobs";
-import { errorMessage } from "@lurkloot/shared/errors";
+import { errorMessage } from "@moonly-farm/shared/errors";
 
 // The controller the loop builds, as handed to a host started beside it.
 export type FarmingController = ReturnType<typeof createBackgroundController<EngineSettings>>;

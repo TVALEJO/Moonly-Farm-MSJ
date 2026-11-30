@@ -95,15 +95,15 @@ jobs:
           OWNER: ${{ github.repository_owner }}
           VERSION: ${{ steps.metadata.outputs.version }}
         run: |
-          image="ghcr.io/$OWNER/lurkloot-cli"
+          image="ghcr.io/$OWNER/moonly-farm-cli"
           registry_token=$(curl --fail --silent --show-error \
             --user "$ACTOR:$GHCR_TOKEN" \
-            "https://ghcr.io/token?service=ghcr.io&scope=repository:$OWNER/lurkloot-cli:pull" \
+            "https://ghcr.io/token?service=ghcr.io&scope=repository:$OWNER/moonly-farm-cli:pull" \
             | jq -er '.token')
           digest=$(curl --fail --silent --show-error --head \
             --header "Authorization: Bearer $registry_token" \
             --header 'Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json' \
-            "https://ghcr.io/v2/$OWNER/lurkloot-cli/manifests/candidate-$VERSION" 2>/dev/null \
+            "https://ghcr.io/v2/$OWNER/moonly-farm-cli/manifests/candidate-$VERSION" 2>/dev/null \
             | tr -d '\r' \
             | sed -n 's/^Docker-Content-Digest: //Ip' || true)
           case "$digest" in
@@ -242,7 +242,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Promote the verified candidate image
         env:
-          IMAGE: ghcr.io/${{ github.repository_owner }}/lurkloot-cli
+          IMAGE: ghcr.io/${{ github.repository_owner }}/moonly-farm-cli
         run: |
           major="${VERSION%%.*}"
           minor="${VERSION%.*}"
@@ -293,7 +293,7 @@ jobs:
           CWS_EXTENSION_ID: ${{ vars.CWS_EXTENSION_ID }}
         run: >-
           node scripts/release/cli.mjs cws-release
-          --version "$VERSION" --package "release-assets/lurkloot-$VERSION-chrome.zip"
+          --version "$VERSION" --package "release-assets/moonly-farm-$VERSION-chrome.zip"
       # Skips while the AMO credentials are unset (before the listing's first manual submission).
       # A version that already exists is left in place, so a rerun after a later failure is safe.
       - name: Publish to Firefox Add-ons
@@ -303,8 +303,8 @@ jobs:
         run: >-
           node scripts/release/cli.mjs amo-release
           --version "$VERSION"
-          --package "release-assets/lurkloot-$VERSION-firefox.zip"
-          --sources "release-assets/lurkloot-$VERSION-firefox-sources.zip"
+          --package "release-assets/moonly-farm-$VERSION-firefox.zip"
+          --sources "release-assets/moonly-farm-$VERSION-firefox-sources.zip"
       - uses: ./.github/actions/deploy-site
         with:
           channel: production
@@ -366,5 +366,5 @@ jobs:
           # branch switch inside sync-branches. Candidate and PR verify jobs already install
           # Chromium; this checkout may be an older release SHA whose defaultVerify does not.
           pnpm install --frozen-lockfile
-          pnpm --filter @lurkloot/extension exec playwright install chromium
+          pnpm --filter @moonly-farm/extension exec playwright install chromium
           node scripts/release/cli.mjs sync-branches --remote origin

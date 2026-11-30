@@ -1,4 +1,4 @@
-import type { ChannelCandidate } from "@lurkloot/shared/models";
+import type { ChannelCandidate } from "@moonly-farm/shared/models";
 import type { HeartbeatResult } from "../../../core/tablessWatch";
 
 export interface TwitchHeartbeatContext {

@@ -5,15 +5,15 @@ import {
   campaignFilterCategories,
   campaignPassesFarmingEligibility,
   campaignSection,
-} from "@lurkloot/shared/campaignFilters";
-import { mergeSettings } from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/campaignFilters";
+import { mergeSettings } from "@moonly-farm/shared/settings";
 import type {
   DropCampaign,
   ExtensionSettings,
   PlatformSettings,
   RewardFilter,
   UnlinkedCampaignMode,
-} from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/models";
 
 const UNLINKED_FARMED = { unlinkedCampaigns: "include" } as const;
 const UNLINKED_LAST = { unlinkedCampaigns: "last" } as const;

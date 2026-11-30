@@ -2,13 +2,13 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { parseHTML } from "linkedom";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createDemoPopupAdapter, Popup, type PopupAdapter } from "@lurkloot/popup-ui";
-import type { OnboardingAudience, PopupInitialState } from "@lurkloot/popup-ui";
-import type { RuntimeMessage, RuntimeSnapshot } from "@lurkloot/shared/messages";
+import { createDemoPopupAdapter, Popup, type PopupAdapter } from "@moonly-farm/popup-ui";
+import type { OnboardingAudience, PopupInitialState } from "@moonly-farm/popup-ui";
+import type { RuntimeMessage, RuntimeSnapshot } from "@moonly-farm/shared/messages";
 import { TOUR_STEPS } from "../../popup-ui/src/onboardingTour.logic";
 import { resetCatalogTracking, waitForCatalog } from "./helpers/popupCatalog";
 
-vi.mock("@lurkloot/locales", async (importOriginal) =>
+vi.mock("@moonly-farm/locales", async (importOriginal) =>
   (await import("./helpers/popupCatalog")).delayedLocales(importOriginal),
 );
 
@@ -147,7 +147,7 @@ describe("onboarding tour host", () => {
     const { adapter } = fakeAdapter();
     const container = await mount(adapter);
     const card = dialog(container);
-    expect(card?.textContent).toContain("Welcome to Lurkloot");
+    expect(card?.textContent).toContain("Welcome to Moonly Farm");
     expect(card?.getAttribute("aria-modal")).toBe("true");
     expect(card?.getAttribute("data-side")).toBe("center");
     expect(container.querySelector("[inert] nav")).not.toBeNull();
@@ -158,9 +158,9 @@ describe("onboarding tour host", () => {
     const { adapter } = fakeAdapter({ pending: "returning" });
     const container = await mount(adapter);
     const card = dialog(container);
-    expect(card?.textContent).toContain("New in Lurkloot: a quick tour");
+    expect(card?.textContent).toContain("New in Moonly Farm: a quick tour");
     expect(card?.textContent).toContain("See what's new and what you might have missed");
-    expect(card?.textContent).not.toContain("Welcome to Lurkloot");
+    expect(card?.textContent).not.toContain("Welcome to Moonly Farm");
     await press(container, "start");
     expect(progress(container)).toBe(`1 / ${TOUR_STEPS.length}`);
     expect(TOUR_STEPS).toHaveLength(12);
@@ -172,7 +172,7 @@ describe("onboarding tour host", () => {
       storedSettings: { languageOverride: "es" },
     });
     const container = await mount(adapter);
-    expect(dialog(container)?.textContent).toContain("Novedades en Lurkloot: un recorrido rápido");
+    expect(dialog(container)?.textContent).toContain("Novedades en Moonly Farm: un recorrido rápido");
   });
 
   it("renders the real frame when onboarding is not pending", async () => {
@@ -325,12 +325,12 @@ describe("onboarding tour host", () => {
       container.querySelector<HTMLButtonElement>('button[data-view="settings"]')!.click(),
     );
     await settle();
-    await act(async () => byText(container, "Reset Lurkloot").click());
+    await act(async () => byText(container, "Reset Moonly Farm").click());
     await settle();
     await act(async () => byText(container, "Reset everything").click());
     await settle();
     expect(fake.resetExtension).toHaveBeenCalledOnce();
-    expect(dialog(container)?.textContent).toContain("Welcome to Lurkloot");
+    expect(dialog(container)?.textContent).toContain("Welcome to Moonly Farm");
     // The wrapped reset armed the tour; nothing asked storage again.
     expect(fake.getPendingOnboarding).toHaveBeenCalledOnce();
   });

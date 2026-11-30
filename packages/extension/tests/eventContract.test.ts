@@ -1,6 +1,6 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
-import type { EngineEvent, StoredEngineEvent } from "@lurkloot/shared/events";
-import type { PlatformAuthHealth } from "@lurkloot/shared/models";
+import type { EngineEvent, StoredEngineEvent } from "@moonly-farm/shared/events";
+import type { PlatformAuthHealth } from "@moonly-farm/shared/models";
 
 describe("engine event contract", () => {
   it("discriminates activity payloads by code", () => {

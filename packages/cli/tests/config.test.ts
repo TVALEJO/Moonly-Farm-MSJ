@@ -7,9 +7,9 @@ import { join, resolve } from "node:path";
 import { parse as parseJsonc } from "jsonc-parser";
 import { defaultConfigJsonc, loadConfig, parseConfig } from "../src/config";
 import { DEFAULT_CLI_SETTINGS } from "../src/settings";
-import { CURRENT_SETTINGS_SCHEMA_VERSION } from "@lurkloot/shared/settingsSchema";
+import { CURRENT_SETTINGS_SCHEMA_VERSION } from "@moonly-farm/shared/settingsSchema";
 
-const CONFIG_PATH = "/tmp/lurkloot/config.json";
+const CONFIG_PATH = "/tmp/moonly-farm/config.json";
 const CLI_PACKAGE_DIR = fileURLToPath(new URL("..", import.meta.url));
 const CLI_PATH = join(CLI_PACKAGE_DIR, "dist/index.mjs");
 const LEGACY_WARNING =
@@ -54,12 +54,12 @@ describe("parseConfig", () => {
   it("defaults to the impersonate transport and <configDir>/auth", () => {
     const config = parseConfig({}, CONFIG_PATH);
     expect(config.transport).toBe("impersonate");
-    expect(config.authDir).toBe(resolve("/tmp/lurkloot", "auth"));
+    expect(config.authDir).toBe(resolve("/tmp/moonly-farm", "auth"));
   });
 
   it("resolves authDir relative to the config file directory", () => {
     const config = parseConfig({ authDir: "creds" }, CONFIG_PATH);
-    expect(config.authDir).toBe(resolve("/tmp/lurkloot", "creds"));
+    expect(config.authDir).toBe(resolve("/tmp/moonly-farm", "creds"));
   });
 
   it("merges settings over the CLI defaults", () => {
@@ -289,7 +289,7 @@ describe("parseConfig", () => {
   });
 
   it("never rewrites the config file while migrating", () => {
-    const dir = mkdtempSync(join(tmpdir(), "lurkloot-config-"));
+    const dir = mkdtempSync(join(tmpdir(), "moonly-farm-config-"));
     const path = join(dir, "config.jsonc");
     writeFileSync(path, '{ "settings": { "watchQueueFallbackOnly": false } }\n');
     const before = readFileSync(path, "utf8");
@@ -306,7 +306,7 @@ describe("parseConfig", () => {
 
 describe("loadConfig", () => {
   it("creates and loads a documented default JSONC config when the file is missing", () => {
-    const dir = mkdtempSync(join(tmpdir(), "lurkloot-config-"));
+    const dir = mkdtempSync(join(tmpdir(), "moonly-farm-config-"));
     try {
       const path = join(dir, "nested", "config.json");
       const config = loadConfig(path);
@@ -328,7 +328,7 @@ describe("loadConfig", () => {
   });
 
   it("accepts comments and trailing commas in an existing config", () => {
-    const dir = mkdtempSync(join(tmpdir(), "lurkloot-config-"));
+    const dir = mkdtempSync(join(tmpdir(), "moonly-farm-config-"));
     try {
       const path = join(dir, "config.jsonc");
       writeFileSync(
@@ -349,7 +349,7 @@ describe("loadConfig", () => {
   });
 
   it("reports a useful location for malformed JSONC", () => {
-    const dir = mkdtempSync(join(tmpdir(), "lurkloot-config-"));
+    const dir = mkdtempSync(join(tmpdir(), "moonly-farm-config-"));
     try {
       const path = join(dir, "config.json");
       writeFileSync(path, '{\n  "transport":,\n}\n');
@@ -360,7 +360,7 @@ describe("loadConfig", () => {
   });
 
   it("keeps the generated template aligned with runtime defaults", () => {
-    const dir = mkdtempSync(join(tmpdir(), "lurkloot-config-"));
+    const dir = mkdtempSync(join(tmpdir(), "moonly-farm-config-"));
     try {
       const path = join(dir, "config.json");
       writeFileSync(path, defaultConfigJsonc());
@@ -420,7 +420,7 @@ describe("loadConfig", () => {
 
 describe("CLI config warning integration", () => {
   it("reports Kick route transitions and one summary from discover --log debug", () => {
-    const dir = mkdtempSync(join(tmpdir(), "lurkloot-discover-routes-"));
+    const dir = mkdtempSync(join(tmpdir(), "moonly-farm-discover-routes-"));
     try {
       const configPath = join(dir, "config.json");
       writeFileSync(
@@ -476,7 +476,7 @@ describe("CLI config warning integration", () => {
     ["run once", ["run", "--once"]],
     ["auth status", ["auth", "status"]],
   ])("emits the legacy warning exactly once for %s", (_name, args) => {
-    const dir = mkdtempSync(join(tmpdir(), "lurkloot-command-"));
+    const dir = mkdtempSync(join(tmpdir(), "moonly-farm-command-"));
     try {
       const result = runCli(writeLegacyConfig(dir), args);
       expect(result.status, result.stderr).toBe(0);
@@ -487,7 +487,7 @@ describe("CLI config warning integration", () => {
   });
 
   it("filters the legacy warning at --log error", () => {
-    const dir = mkdtempSync(join(tmpdir(), "lurkloot-command-"));
+    const dir = mkdtempSync(join(tmpdir(), "moonly-farm-command-"));
     try {
       const result = runCli(writeLegacyConfig(dir), ["validate-config", "--log", "error"]);
       expect(result.status, result.stderr).toBe(0);
@@ -498,7 +498,7 @@ describe("CLI config warning integration", () => {
   });
 
   it("keeps validate-config stdout as valid JSON while warning on stderr", () => {
-    const dir = mkdtempSync(join(tmpdir(), "lurkloot-command-"));
+    const dir = mkdtempSync(join(tmpdir(), "moonly-farm-command-"));
     try {
       const result = runCli(writeLegacyConfig(dir), ["validate-config"]);
       expect(result.status, result.stderr).toBe(0);
@@ -514,7 +514,7 @@ describe("CLI config warning integration", () => {
 
 describe("config export/import", () => {
   it("refuses to export over the active config file and leaves it untouched", () => {
-    const dir = mkdtempSync(join(tmpdir(), "lurkloot-command-"));
+    const dir = mkdtempSync(join(tmpdir(), "moonly-farm-command-"));
     try {
       const configPath = writeLegacyConfig(dir);
       const before = readFileSync(configPath, "utf8");
@@ -528,7 +528,7 @@ describe("config export/import", () => {
   });
 
   it("round-trips settings through export and import", () => {
-    const dir = mkdtempSync(join(tmpdir(), "lurkloot-command-"));
+    const dir = mkdtempSync(join(tmpdir(), "moonly-farm-command-"));
     try {
       const configPath = writeLegacyConfig(dir);
       const exportPath = join(dir, "exported.json");

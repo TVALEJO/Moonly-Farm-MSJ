@@ -1,10 +1,10 @@
-import type { EngineEvent } from "@lurkloot/shared/events";
+import type { EngineEvent } from "@moonly-farm/shared/events";
 import type {
   ChatPresenceStatus,
   EngineSettings,
   Platform,
   SchedulerState,
-} from "@lurkloot/shared/models";
+} from "@moonly-farm/shared/models";
 import { twitchExtensionProvider } from "../extensions/registry";
 import { pausedForManualWatch } from "./manualWatch";
 

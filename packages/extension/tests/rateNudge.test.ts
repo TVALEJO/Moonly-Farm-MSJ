@@ -3,7 +3,7 @@ import {
   reviewStoreLink,
   shouldShowGithubStarNudge,
   shouldShowRateNudge,
-} from "@lurkloot/popup-ui/rateNudge";
+} from "@moonly-farm/popup-ui/rateNudge";
 
 describe("shouldShowRateNudge", () => {
   const now = new Date("2026-06-14T12:00:00.000Z");
@@ -50,7 +50,7 @@ describe("shouldShowGithubStarNudge", () => {
 describe("reviewStoreLink", () => {
   it("sends a host that names no store to the Chrome Web Store", () => {
     const chrome = {
-      href: "https://chromewebstore.google.com/detail/aobaackpofkghaejdnnmpmeaiaoibhdn/reviews",
+      href: "https://github.com/TVAlejo20/Moonly-Farm-MSJ",
       bodyKey: "rateNudgeBody",
     };
     expect(reviewStoreLink(undefined)).toEqual(chrome);
@@ -59,7 +59,7 @@ describe("reviewStoreLink", () => {
 
   it("sends the Firefox build to its Firefox Add-ons reviews, named as such", () => {
     expect(reviewStoreLink("firefox-add-ons")).toEqual({
-      href: "https://addons.mozilla.org/firefox/addon/lurkloot/reviews/",
+      href: "https://addons.mozilla.org/firefox/addon/moonly-farm/reviews/",
       bodyKey: "rateNudgeBodyFirefox",
     });
   });

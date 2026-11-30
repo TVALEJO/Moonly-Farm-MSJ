@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
-import type { TwitchHeartbeatStrategy } from "@lurkloot/core/twitch/heartbeat";
+import type { TwitchHeartbeatStrategy } from "@moonly-farm/core/twitch/heartbeat";
 import {
   createSpadeHeartbeat,
   createTrowelHeartbeat,
   createTwitchHeartbeat,
   isAllowedTwitchUrl,
-} from "@lurkloot/core/twitch/heartbeat";
-import { resolveCompatibility } from "@lurkloot/core";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
+} from "@moonly-farm/core/twitch/heartbeat";
+import { resolveCompatibility } from "@moonly-farm/core";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
 import { twitchAdapter } from "./helpers/adapters";
 
 describe("Twitch heartbeat strategies", () => {

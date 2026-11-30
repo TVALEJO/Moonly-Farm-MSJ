@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
-import "@lurkloot/popup-ui/fonts.css";
-import "@lurkloot/popup-ui/styles.css";
+import "@moonly-farm/popup-ui/fonts.css";
+import "@moonly-farm/popup-ui/styles.css";
 import { PopupApp } from "./app";
 
 // Thin extension bootstrap. All popup UI lives in ./app so it can also be

@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const checker = fileURLToPath(new URL("./check-locales.mjs", import.meta.url));
 
 async function fixture(t, catalogs) {
-  const directory = await mkdtemp(join(tmpdir(), "lurkloot-locales-"));
+  const directory = await mkdtemp(join(tmpdir(), "moonly-farm-locales-"));
   t.after(() => rm(directory, { recursive: true, force: true }));
   for (const [locale, catalog] of Object.entries(catalogs)) {
     await writeFile(join(directory, `${locale}.json`), JSON.stringify(catalog));

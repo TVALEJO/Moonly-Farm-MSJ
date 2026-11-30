@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { DEFAULT_STATE, mergeSchedulerState } from "@lurkloot/core/defaults";
+import { DEFAULT_STATE, mergeSchedulerState } from "@moonly-farm/core/defaults";
 import {
   accrueWatchStreak,
   mergeWatchStreakState,
@@ -11,19 +11,19 @@ import {
   watchStreakPolicy,
   WATCH_STREAK_MAX_ATTEMPTS,
   WATCH_STREAK_RETENTION_MS,
-} from "@lurkloot/core/watchStreaks";
-import { mergePlatformState } from "@lurkloot/core/background/platformState";
+} from "@moonly-farm/core/watchStreaks";
+import { mergePlatformState } from "@moonly-farm/core/background/platformState";
 import {
   applySettingsPatch,
   DEFAULT_SETTINGS,
   mergeSettings,
   WATCH_STREAK_TUNING_BOUNDS,
   type WatchStreakTuning,
-} from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/settings";
 import {
   buildSettingsExportPayload,
   parseSettingsImportPayload,
-} from "@lurkloot/shared/settingsExport";
+} from "@moonly-farm/shared/settingsExport";
 import type {
   ChannelCandidate,
   DropCampaign,
@@ -32,10 +32,10 @@ import type {
   SchedulerState,
   WatchSession,
   WatchStreakState,
-} from "@lurkloot/shared/models";
-import { chooseCampaignDecision } from "@lurkloot/core/scheduler";
-import type { EventEmitter } from "@lurkloot/shared/events";
-import type { IdleWatchlistStreakPlan, WatchStreakVerdict } from "@lurkloot/core/watchStreaks";
+} from "@moonly-farm/shared/models";
+import { chooseCampaignDecision } from "@moonly-farm/core/scheduler";
+import type { EventEmitter } from "@moonly-farm/shared/events";
+import type { IdleWatchlistStreakPlan, WatchStreakVerdict } from "@moonly-farm/core/watchStreaks";
 import {
   runSchedulerTick,
   type SchedulerTestAdapter,

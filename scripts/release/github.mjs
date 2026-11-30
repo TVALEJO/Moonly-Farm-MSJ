@@ -2,7 +2,7 @@ import { candidateMarker, candidateTag, parseCandidateMarker } from "./pipeline.
 import { candidateStatusContext, requiredMainStatusContexts } from "./checks.mjs";
 
 const apiOrigin = "https://api.github.com";
-const statusMarker = "<!-- lurkloot-release-status -->";
+const statusMarker = "<!-- moonly-farm-release-status -->";
 
 export class GitHubClient {
   constructor({ repository, token, fetchImpl = fetch }) {

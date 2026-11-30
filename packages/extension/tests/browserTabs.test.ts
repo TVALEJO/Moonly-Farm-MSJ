@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { EngineEvent } from "@lurkloot/shared/events";
-import type { ChannelCandidate, WatchSession } from "@lurkloot/shared/models";
+import type { EngineEvent } from "@moonly-farm/shared/events";
+import type { ChannelCandidate, WatchSession } from "@moonly-farm/shared/models";
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { activityDiagnostic } from "@lurkloot/core/activityDiagnostics";
+import { activityDiagnostic } from "@moonly-farm/core/activityDiagnostics";
 import {
   cancelTwitchIntegrityAcquisition,
   createTabRegistry,
@@ -21,8 +21,8 @@ import {
   setTwitchIntegrity,
   type TabRegistry,
   type TwitchIntegrityRequest,
-} from "@lurkloot/core/tabRegistry";
-import { fetchKickInBackgroundWith, KickWafBlockedError } from "@lurkloot/core/transport";
+} from "@moonly-farm/core/tabRegistry";
+import { fetchKickInBackgroundWith, KickWafBlockedError } from "@moonly-farm/core/transport";
 import {
   AD_FOCUS_MAX_HOLD_MS,
   applyAdFocusWithBrowser,
@@ -40,12 +40,12 @@ import {
   type PageFetchOptions,
 } from "../src/core/browserTabs";
 import { inspectKickDocument } from "../src/core/kickPageDocument";
-import { isSafeFetchError } from "@lurkloot/core/fetchError";
-import { UnusableWatchTabError } from "@lurkloot/core/watchTabError";
+import { isSafeFetchError } from "@moonly-farm/core/fetchError";
+import { UnusableWatchTabError } from "@moonly-farm/core/watchTabError";
 import {
   KICK_BEARER_NEAR_MISS_CASES,
   KICK_BEARER_POSITIVE_CASES,
-} from "@lurkloot/core/kickBearerCases";
+} from "@moonly-farm/core/kickBearerCases";
 
 // Every test gets its own registry, so no tab state carries over (#598).
 let registry: TabRegistry;
@@ -1513,7 +1513,7 @@ describe("tab manager", () => {
       .mockResolvedValueOnce([
         {
           result: {
-            __lurklootPageFetch: true,
+            __moonly_farmPageFetch: true,
             ok: false,
             error: {
               kind: "security_policy_blocked",
@@ -1571,7 +1571,7 @@ describe("tab manager", () => {
       .mockResolvedValueOnce([
         {
           result: {
-            __lurklootPageFetch: true,
+            __moonly_farmPageFetch: true,
             ok: true,
             data: { id: 42, username: "viewer" },
           },
@@ -2952,7 +2952,7 @@ describe("twitch integrity refresh", () => {
         );
         await vi.waitFor(() => expect(browser.tabs.create).toHaveBeenCalledOnce());
 
-        // Lurkloot's helper tab mints the replacement and wakes the waiter,
+        // Moonly Farm's helper tab mints the replacement and wakes the waiter,
         // but another already-open Twitch tab can immediately issue GQL with
         // the old bundle before the awaiting retry gets its next microtask.
         setTwitchIntegrity(registry, replacement(), { isNew: true, sourceTabId: 32 });

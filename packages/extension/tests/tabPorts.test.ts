@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { KickPageContextRecoveryTracker } from "@lurkloot/core/kick";
+import { KickPageContextRecoveryTracker } from "@moonly-farm/core/kick";
 import {
   createTabRegistry,
   currentManagedPageContextTabs,
   recordManagedPageContextFallback,
   registerManagedPageContextTabs,
   tabClosureOrigin,
-} from "@lurkloot/core/tabRegistry";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
+} from "@moonly-farm/core/tabRegistry";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
 import { createExtensionTabPorts } from "../src/core/tabPorts";
 import { FakeBrowser } from "./helpers/fakeBrowser";
 

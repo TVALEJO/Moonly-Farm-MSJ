@@ -1,7 +1,7 @@
 import { browser } from "wxt/browser";
-import type { ExtensionSettings, Platform, SchedulerState } from "@lurkloot/shared/models";
+import type { ExtensionSettings, Platform, SchedulerState } from "@moonly-farm/shared/models";
 // A constant, not a module with behaviour: this stays a dependency-free bundle.
-import { IDLE_WATCHLIST_LIMIT } from "@lurkloot/shared/settings";
+import { IDLE_WATCHLIST_LIMIT } from "@moonly-farm/shared/settings";
 
 // Stage 1 of the in-page panel: an icon button in the site's own top-right nav,
 // and a draggable window hosting the panel document (entrypoints/inpagePanel),
@@ -9,15 +9,15 @@ import { IDLE_WATCHLIST_LIMIT } from "@lurkloot/shared/settings";
 //
 // This module must stay dependency-free. WXT builds content scripts as a single
 // IIFE bundle (`formats: ["iife"]` in getLibModeConfig), which forces Rollup's
-// inlineDynamicImports, so anything imported here — React, @lurkloot/popup-ui,
+// inlineDynamicImports, so anything imported here — React, @moonly-farm/popup-ui,
 // Tailwind — ships on every twitch.tv and kick.com page load whether or not the
 // panel is ever opened. Rendering the popup in the content script cost 1.2 MB
 // per platform; behind the iframe this bundle stays in single-digit kilobytes.
 // Everything here is styled with hand-written CSS for the same reason.
 
-const BUTTON_ID = "lurkloot-nav-button";
-const CARET_ID = "lurkloot-nav-caret";
-const MENU_ID = "lurkloot-nav-menu";
+const BUTTON_ID = "moonly-farm-nav-button";
+const CARET_ID = "moonly-farm-nav-caret";
+const MENU_ID = "moonly-farm-nav-menu";
 const IDLE_BACKGROUND = "rgba(128,128,128,.22)";
 const HOVER_BACKGROUND = "rgba(128,128,128,.34)";
 
@@ -32,7 +32,7 @@ const CHROME_TEXT = "light-dark(#18181b, #efeff1)";
 const CHROME_MUTED = "light-dark(#53535f, #adadb8)";
 const CHROME_HOVER = "light-dark(rgba(0,0,0,.08), rgba(255,255,255,.12))";
 const PANEL_SURFACE = "light-dark(#ffffff, #18181b)";
-const PANEL_ID = "lurkloot-panel";
+const PANEL_ID = "moonly-farm-panel";
 // Read raw, without the settings migrations: running them here doubled this
 // bundle on every twitch.tv and kick.com page. The panel only reads
 // showInPagePanel and the platform's watchlist channels. Migration 1 (July
@@ -85,7 +85,7 @@ const ANCHORS: Record<Platform, Anchor[]> = {
     // Without the crown, the start of the right-hand icon cluster. Never append
     // to `.top-nav__menu` itself: 7TV inserts its settings button before the
     // last child of `.top-nav__menu.lastChild`, expecting that to be Twitch's
-    // cluster, and ended up inside the Lurkloot button when it was (#1008).
+    // cluster, and ended up inside the Moonly Farm button when it was (#1008).
     {
       find: () =>
         [...document.querySelectorAll(".top-nav__menu")].map((menu) => menu.lastElementChild),
@@ -121,7 +121,7 @@ const BUTTON_METRICS: Record<Platform, { height: number; radius: number; padding
   kick: { height: 36, radius: 6, padding: 14 },
 };
 
-// The Lurkloot mark as a monochrome glyph. Drawn inline (not the packaged
+// The Moonly Farm mark as a monochrome glyph. Drawn inline (not the packaged
 // logo-ring.svg) for two reasons: referencing the file from a content script
 // would mean making it a second web-accessible resource, and the nav's other
 // icons are single-colour, so the gradient logo would look pasted on.
@@ -285,7 +285,7 @@ function ensureButton(): void {
     // resolves itself would burn the one message a real nav change needs.
     if (target === "noMatch")
       warnOnce(
-        "could not find a place in the page nav for the Lurkloot button; the toolbar popup still works",
+        "could not find a place in the page nav for the Moonly Farm button; the toolbar popup still works",
       );
     return;
   }
@@ -372,7 +372,7 @@ let warned = false;
 function warnOnce(message: string): void {
   if (warned) return;
   warned = true;
-  console.warn(`[Lurkloot] ${message}`);
+  console.warn(`[Moonly Farm] ${message}`);
 }
 
 // Exported for tests, which supply their own rendered predicate: the DOM
@@ -418,7 +418,7 @@ function createButton(): HTMLButtonElement {
   // override what the user can actually read. Neither string is localized —
   // this module is dependency-free by design and cannot reach the locale
   // catalogs without pulling the popup bundle into every page load.
-  el.title = message("inPageOpenPanel", "Open Lurkloot");
+  el.title = message("inPageOpenPanel", "Open Moonly Farm");
   el.setAttribute("aria-expanded", "false");
   el.style.cssText = [
     "all:unset",
@@ -472,7 +472,7 @@ function createButton(): HTMLButtonElement {
 /* -------------------------------------------------------------- nav menu */
 
 // Localized through browser.i18n, which is a browser API: it costs this bundle
-// nothing, unlike importing @lurkloot/locales. The English strings are the
+// nothing, unlike importing @moonly-farm/locales. The English strings are the
 // fallback for a catalog that has not materialized.
 function message(key: string, fallback: string, substitution?: string): string {
   const getMessage = browser.i18n?.getMessage as
@@ -534,7 +534,7 @@ async function buildMenu(): Promise<void> {
 
   const items: Array<{ label: string; run(): void }> = [
     {
-      label: message("inPageOpenPanel", "Open Lurkloot"),
+      label: message("inPageOpenPanel", "Open Moonly Farm"),
       run: () => {
         void togglePanel();
       },

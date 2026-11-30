@@ -1,5 +1,5 @@
-import type { CredentialAvailability } from "@lurkloot/core/controller";
-import type { Platform } from "@lurkloot/shared/models";
+import type { CredentialAvailability } from "@moonly-farm/core/controller";
+import type { Platform } from "@moonly-farm/shared/models";
 
 export interface CredentialCookieApi {
   get(details: { url: string; name: string }): Promise<{ value?: string } | null>;

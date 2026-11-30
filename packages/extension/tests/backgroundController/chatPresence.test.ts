@@ -4,10 +4,10 @@ import type {
   ExtensionSettings,
   Platform,
   SchedulerState,
-} from "@lurkloot/shared/models";
-import type { TablessWatchController } from "@lurkloot/core/tablessWatch";
-import { DEFAULT_STATE } from "@lurkloot/core/defaults";
-import { DEFAULT_SETTINGS, type SettingsPatch } from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/models";
+import type { TablessWatchController } from "@moonly-farm/core/tablessWatch";
+import { DEFAULT_STATE } from "@moonly-farm/core/defaults";
+import { DEFAULT_SETTINGS, type SettingsPatch } from "@moonly-farm/shared/settings";
 import {
   advanceToNextHeartbeatDue,
   allDiagnostics,

@@ -1,5 +1,5 @@
-import type { EventEmitter, EngineEvent } from "@lurkloot/shared/events";
-import type { Platform } from "@lurkloot/shared/models";
+import type { EventEmitter, EngineEvent } from "@moonly-farm/shared/events";
+import type { Platform } from "@moonly-farm/shared/models";
 import { emitHostCallbackError } from "./helpers";
 
 // A long-lived observer the controller starts while it is wanted and stops when

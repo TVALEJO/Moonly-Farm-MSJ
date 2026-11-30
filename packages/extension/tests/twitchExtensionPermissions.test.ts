@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { createProviderPermissions } from "../src/extensions/permissions";
-import { twitchExtensionProviders } from "@lurkloot/core/extensions/registry";
+import { twitchExtensionProviders } from "@moonly-farm/core/extensions/registry";
 
 const provider = twitchExtensionProviders[0];
 function setup(grant = true) {

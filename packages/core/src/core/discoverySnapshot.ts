@@ -4,11 +4,11 @@ import type {
   EngineSettings,
   Platform,
   WatchSession,
-} from "@lurkloot/shared/models";
-import { evaluateCampaignFarming } from "@lurkloot/shared/campaignFarming";
-import { campaignForWatching } from "@lurkloot/shared/categories";
+} from "@moonly-farm/shared/models";
+import { evaluateCampaignFarming } from "@moonly-farm/shared/campaignFarming";
+import { campaignForWatching } from "@moonly-farm/shared/categories";
 import type { ChannelCheckRequest, PlatformAdapter } from "../platforms/adapter";
-import { errorMessage } from "@lurkloot/shared/errors";
+import { errorMessage } from "@moonly-farm/shared/errors";
 
 export type ChannelEligibility = true | false | "unknown";
 

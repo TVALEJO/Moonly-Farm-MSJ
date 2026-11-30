@@ -1,4 +1,4 @@
-import type { CoreRuntimeMessage, RuntimeSnapshot } from "@lurkloot/shared/messages";
+import type { CoreRuntimeMessage, RuntimeSnapshot } from "@moonly-farm/shared/messages";
 import type {
   DropCampaign,
   DropReward,
@@ -7,9 +7,9 @@ import type {
   SchedulerState,
   WatchReasonCode,
   WatchSession,
-} from "@lurkloot/shared/models";
-import type { EngineEvent, EventEmitter } from "@lurkloot/shared/events";
-import { reconcileCampaignAfterClaims } from "@lurkloot/shared/rewards";
+} from "@moonly-farm/shared/models";
+import type { EngineEvent, EventEmitter } from "@moonly-farm/shared/events";
+import { reconcileCampaignAfterClaims } from "@moonly-farm/shared/rewards";
 import {
   claimReadyRewards,
   preserveClaimedRewards,

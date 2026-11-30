@@ -100,7 +100,7 @@ export function buildFailureReport(input: FailureReportInput): string {
   const auth = input.state.authHealth[input.platform];
 
   return [
-    "# Lurkloot critical failure report",
+    "# Moonly Farm critical failure report",
     "",
     section(
       "Environment",

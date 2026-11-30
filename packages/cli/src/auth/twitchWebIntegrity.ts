@@ -4,8 +4,8 @@ import {
   integrityExpiry,
   type TwitchIntegrity,
   type TwitchIntegrityRequest,
-} from "@lurkloot/core/twitchIntegrity";
-import { TWITCH_DASHBOARD_QUERY } from "@lurkloot/core/twitch";
+} from "@moonly-farm/core/twitchIntegrity";
+import { TWITCH_DASHBOARD_QUERY } from "@moonly-farm/core/twitch";
 
 export interface KasadaProof {
   workTime: number;

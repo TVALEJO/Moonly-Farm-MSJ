@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import type { PageFetcher } from "@lurkloot/core/adapter";
-import { TwitchDiscoveryState } from "@lurkloot/core/twitch";
-import type { EngineEvent } from "@lurkloot/shared/events";
+import type { PageFetcher } from "@moonly-farm/core/adapter";
+import { TwitchDiscoveryState } from "@moonly-farm/core/twitch";
+import type { EngineEvent } from "@moonly-farm/shared/events";
 import { twitchAdapter } from "./helpers/adapters";
 
 // #679: a subscription reward Twitch credited may not show as earned. Each

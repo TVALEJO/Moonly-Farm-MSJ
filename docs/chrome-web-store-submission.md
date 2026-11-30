@@ -6,8 +6,8 @@ permission justifications). Dashboard item: `aobaackpofkghaejdnnmpmeaiaoibhdn`.
 
 ## 0. Upload the package
 
-- Upload **`packages/extension/.output/lurklootextension-1.3.0-chrome.zip`** under *Package*.
-- (AMO/Firefox: `lurklootextension-1.3.0-firefox.zip` + `lurklootextension-1.3.0-sources.zip`.)
+- Upload **`packages/extension/.output/moonlyfarmextension-1.3.0-chrome.zip`** under *Package*.
+- (AMO/Firefox: `moonlyfarmextension-1.3.0-firefox.zip` + `moonlyfarmextension-1.3.0-sources.zip`.)
 
 ## 1. Default (global) listing — language **English**
 
@@ -15,7 +15,7 @@ The store's default locale is `en` (manifest `default_locale`). Fill the main li
 
 | Field | Value / source |
 |-------|----------------|
-| Name | `Lurkloot - Farm Drops on Twitch & Kick` (manifest `extensionStoreName`) |
+| Name | `Moonly Farm - Farm Drops on Twitch & Kick` (manifest `extensionStoreName`) |
 | Summary (≤132) | From the package: the `extensionDescription` message |
 | Description | `packages/extension/store-descriptions/en.txt` |
 | Category | Productivity |
@@ -32,9 +32,9 @@ carousel, and does not open them at full size. The images therefore carry no log
 
 1. Farm drops without lifting a finger: Twitch and Kick badges, the headline and three short
    steps beside the whole popup at actual size, so users see what they install.
-2. Game priorities: Lurkloot farms every game by default; the real header with its
+2. Game priorities: Moonly Farm farms every game by default; the real header with its
    all-or-selected switch and the games list, enlarged.
-3. Much more than drops: what Lurkloot supports on both platforms, listed once, then what
+3. Much more than drops: what Moonly Farm supports on both platforms, listed once, then what
    each platform adds.
 4. Watchlist: the feature's name (each catalog's `navWatchlist`), how it works in three
    short steps, and what it keeps earning (Twitch channel points, Kick daily rewards and level
@@ -44,7 +44,7 @@ carousel, and does not open them at full size. The images therefore carry no log
 
 `StoreArtwork` frames real demo popup components; shots 02 and 04 crop the popup with scoped
 camera styles. The platform feature tags (`platforms` in `storeArtworkCopy.ts`) and the closing
-statement are editorial artwork; keep them to features Lurkloot actually supports.
+statement are editorial artwork; keep them to features Moonly Farm actually supports.
 Promo tiles have their own composition.
 
 Review at 640×400 and 400×250 as well as the 1280×800 export size. Headlines start at 104px
@@ -63,7 +63,7 @@ locale; see [Syncing the listing](#syncing-the-listing).
 
 - **Single purpose**, **data-usage** answers, **permission justifications**, and **host-permission
   justifications**: copy from `store-readiness.md` (paste-ready).
-- **Privacy policy URL:** `https://lurkloot.jamezrin.com/privacy` (live).
+- **Privacy policy URL:** `https://github.com/TVAlejo20/Moonly-Farm-MSJ/blob/main/privacy-policy.md` (live).
 - **Remote code:** No.
 
 ## 4. Before clicking Publish
@@ -75,8 +75,8 @@ falls back when unhealthy, and confirm reward progress on the platforms' invento
 ## Generating the listing content
 
 Everything the listing says is generated into one directory, the **bundle**, at
-`packages/extension/artifacts/store/` (ignored by git). The generators are specific to Lurkloot; what
-reads the bundle, `@lurkloot/store-sync`, is not. See
+`packages/extension/artifacts/store/` (ignored by git). The generators are specific to Moonly Farm; what
+reads the bundle, `@moonly-farm/store-sync`, is not. See
 [its README](../packages/store-sync/README.md) for the layout, which is the contract between them.
 
 ```bash
@@ -126,7 +126,7 @@ pnpm store:snapshot --locales en es   # retake the dashboard snapshots for the c
 another version than this checkout's, or from a dirty tree (`--allow-version-mismatch`,
 `--allow-dirty`). The shared group is synced only by a run that names no language, or with `--global` or
 `--only global`. Everything else, including the Chrome session, the profile at
-`~/.local/state/lurkloot/cws-chrome-profile`, readback, skipping unchanged screenshots and locked
+`~/.local/state/moonly-farm/cws-chrome-profile`, readback, skipping unchanged screenshots and locked
 listings, is in the [package README](../packages/store-sync/README.md).
 
 `CWS_EXTENSION_ID` and `CWS_PUBLISHER_ID` come from the repository `mise.toml`. Without mise
@@ -141,7 +141,7 @@ Sign in to Google and complete 2FA in the window the first run opens; later runs
 To reuse a Chrome you signed into yourself, start it with the debugging port and the profile:
 
 ```bash
-"$BROWSER" --user-data-dir=~/.local/state/lurkloot/cws-chrome-profile --remote-debugging-port=9333
+"$BROWSER" --user-data-dir=~/.local/state/moonly-farm/cws-chrome-profile --remote-debugging-port=9333
 CWS_CDP_PORT=9333 pnpm store:sync
 ```
 
@@ -153,7 +153,7 @@ until its review ends: `store:sync` says so and changes nothing, and `store:veri
 
 1. In the repository: the catalog `packages/locales/messages/<code>.json` and its wiring, the store
    artwork copy, `store-descriptions/<code>.txt`, and the code in `LOCALES` in
-   `packages/extension/scripts/store/lurkloot.mjs`. `pnpm locales:check` and the i18n test fail if the
+   `packages/extension/scripts/store/moonly-farm.mjs`. `pnpm locales:check` and the i18n test fail if the
    catalogs and `LOCALES` disagree.
 2. Release a package containing the language. The dashboard builds its language list from the uploaded
    package's `_locales`, so the language does not exist there before.

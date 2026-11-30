@@ -1,4 +1,4 @@
-import { isRecord } from "@lurkloot/shared/records";
+import { isRecord } from "@moonly-farm/shared/records";
 import { twitchInventoryCapability, twitchInventoryFieldChecks } from "./capability";
 
 const TWITCH_CAMPAIGN_FIELDS = `{

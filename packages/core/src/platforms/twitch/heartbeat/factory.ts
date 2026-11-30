@@ -1,5 +1,5 @@
-import type { EventEmitter } from "@lurkloot/shared/events";
-import type { LogLevel } from "@lurkloot/shared/logging";
+import type { EventEmitter } from "@moonly-farm/shared/events";
+import type { LogLevel } from "@moonly-farm/shared/logging";
 import type { TwitchHeartbeatId, TwitchIdentity } from "../../../compatibility/types";
 import type { TwitchGqlTransport } from "../index";
 import { createTwitchGqlV1HeartbeatStrategy } from "./gql-v1";

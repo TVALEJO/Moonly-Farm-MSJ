@@ -3,10 +3,10 @@ import {
   DEFAULT_STATE,
   mergeSchedulerState,
   normalizePlatformAuthHealth,
-} from "@lurkloot/core/defaults";
-import { ignoreEvent, type PlatformAdapter } from "@lurkloot/core/adapter";
-import { KickAdapter } from "@lurkloot/core/kick";
-import { applyPlatformAuthHealth } from "@lurkloot/core/authHealth";
+} from "@moonly-farm/core/defaults";
+import { ignoreEvent, type PlatformAdapter } from "@moonly-farm/core/adapter";
+import { KickAdapter } from "@moonly-farm/core/kick";
+import { applyPlatformAuthHealth } from "@moonly-farm/core/authHealth";
 import { testCompatibility } from "./helpers/compatibility";
 
 const KICK_COMPAT = testCompatibility().kick;

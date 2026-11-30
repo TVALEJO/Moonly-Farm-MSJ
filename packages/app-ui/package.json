@@ -1,6 +1,6 @@
 {
-  "name": "@lurkloot/app-ui",
-  "description": "Full-window app UI for lurkloot serve, built from the popup's views.",
+  "name": "@moonly-farm/app-ui",
+  "description": "Full-window app UI for moonly-farm serve, built from the popup's views.",
   "license": "Apache-2.0",
   "type": "module",
   "private": true,
@@ -13,10 +13,10 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@lurkloot/core": "workspace:*",
-    "@lurkloot/locales": "workspace:*",
-    "@lurkloot/popup-ui": "workspace:*",
-    "@lurkloot/shared": "workspace:*",
+    "@moonly-farm/core": "workspace:*",
+    "@moonly-farm/locales": "workspace:*",
+    "@moonly-farm/popup-ui": "workspace:*",
+    "@moonly-farm/shared": "workspace:*",
     "lucide-react": "^1.0.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",

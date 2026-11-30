@@ -2,9 +2,9 @@ import type {
   CoreRuntimeMessage,
   PlaybackControl,
   RuntimeSnapshot,
-} from "@lurkloot/shared/messages";
-import type { EngineSettings, Platform, SchedulerState } from "@lurkloot/shared/models";
-import type { EventEmitter } from "@lurkloot/shared/events";
+} from "@moonly-farm/shared/messages";
+import type { EngineSettings, Platform, SchedulerState } from "@moonly-farm/shared/models";
+import type { EventEmitter } from "@moonly-farm/shared/events";
 import { isPlaybackTelemetryHealthy } from "../core/scheduler";
 import { MANUAL_WATCH_TTL_MS } from "../core/manualWatch";
 import { isTimestampStale } from "../core/timestamps";

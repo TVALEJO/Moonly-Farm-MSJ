@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { EngineEvent } from "@lurkloot/shared/events";
+import type { EngineEvent } from "@moonly-farm/shared/events";
 import {
   cancelTwitchIntegrityAcquisition,
   createTabRegistry,
@@ -8,8 +8,8 @@ import {
   TWITCH_FRESH_MINT_EPISODE_MS,
   twitchMintHeld,
   type TabRegistry,
-} from "@lurkloot/core/tabRegistry";
-import type { TwitchIntegrity } from "@lurkloot/core/twitchIntegrity";
+} from "@moonly-farm/core/tabRegistry";
+import type { TwitchIntegrity } from "@moonly-farm/core/twitchIntegrity";
 import { ensureTwitchIntegrityWithBrowser } from "../src/core/browserTabs";
 
 // #1003: in one user's browser Twitch rejected every token the extension's

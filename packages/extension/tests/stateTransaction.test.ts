@@ -1,19 +1,19 @@
 import { describe, expect, it, vi } from "vitest";
-import { createTabRegistry } from "@lurkloot/core/tabRegistry";
+import { createTabRegistry } from "@moonly-farm/core/tabRegistry";
 import {
   type CommittedChange,
   createStateTransaction,
   isRankingOnlyPatch,
   LockOrderError,
   settingsPatchEffects,
-} from "@lurkloot/core/background/stateTransaction";
+} from "@moonly-farm/core/background/stateTransaction";
 import type {
   ExtensionSettings,
   RewardFilter,
   RewardKind,
   SchedulerState,
-} from "@lurkloot/shared/models";
-import { applySettingsPatch, DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
+} from "@moonly-farm/shared/models";
+import { applySettingsPatch, DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
 import { DEFAULT_STATE } from "../src/core/storage";
 import { createTestLockTracker } from "./helpers/lockTracker";
 

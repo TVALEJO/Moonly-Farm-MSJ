@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { DropCampaign, ExtensionSettings, SchedulerState } from "@lurkloot/shared/models";
-import type { CommittedChange } from "@lurkloot/core/controller";
-import { DEFAULT_SETTINGS } from "@lurkloot/shared/settings";
+import type { DropCampaign, ExtensionSettings, SchedulerState } from "@moonly-farm/shared/models";
+import type { CommittedChange } from "@moonly-farm/core/controller";
+import { DEFAULT_SETTINGS } from "@moonly-farm/shared/settings";
 import { campaign, channel, deferred, farming, harness } from "../helpers/backgroundController";
 
 // Platform locks and state commits: one platform's work does not hold the other's.

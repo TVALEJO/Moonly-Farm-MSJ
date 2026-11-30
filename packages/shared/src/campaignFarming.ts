@@ -235,7 +235,7 @@ export function evaluateCampaignFarming(
 export type CampaignFarmingRejection = Rejection;
 
 // Blockers only the user can clear, on the platform or elsewhere: no setting
-// in Lurkloot makes these campaigns farmable (#677).
+// in Moonly Farm makes these campaigns farmable (#677).
 export const OUTSIDE_ACTION_REJECTION_CODES: ReadonlySet<CampaignFarmingRejectionCode> = new Set([
   "twitch_link_required",
   "reward_prerequisites_unmet",
@@ -243,7 +243,7 @@ export const OUTSIDE_ACTION_REJECTION_CODES: ReadonlySet<CampaignFarmingRejectio
   "action_required",
 ]);
 
-// Every blocker a user would meet in turn, fixing each one Lurkloot can fix
+// Every blocker a user would meet in turn, fixing each one Moonly Farm can fix
 // (#677): the evaluation, replayed with each settings blocker lifted. It ends
 // at a blocker no setting lifts, or once the campaign would be farmable, so a
 // "Pin" or "Include" that is not enough on its own can say what comes next.

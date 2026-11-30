@@ -1,15 +1,15 @@
-// A stand-in for `lurkloot serve`'s control plane, for `pnpm dev:fixture`:
+// A stand-in for `moonly-farm serve`'s control plane, for `pnpm dev:fixture`:
 // the app's look and flows without a CLI, Twitch or Kick. Campaigns and
 // settings come from the popup's own demo data; sign-in is simulated and
 // stores nothing. Answers follow serve's shapes and error codes
 // (packages/cli/src/runtime/controlPlane.ts, controlPlaneAuth.ts).
 //
-// Set LURKLOOT_FIXTURE_TOKEN to make it require `Authorization: Bearer`, as a
+// Set MOONLY_FARM_FIXTURE_TOKEN to make it require `Authorization: Bearer`, as a
 // non-loopback serve does, to try the access token prompt.
-import { createDemoPopupAdapter } from "@lurkloot/popup-ui";
-import type { RuntimeMessage, RuntimeSnapshot } from "@lurkloot/shared/messages";
-import type { ExtensionSettings, Platform } from "@lurkloot/shared/models";
-import { applySettingsPatch } from "@lurkloot/shared/settings";
+import { createDemoPopupAdapter } from "@moonly-farm/popup-ui";
+import type { RuntimeMessage, RuntimeSnapshot } from "@moonly-farm/shared/messages";
+import type { ExtensionSettings, Platform } from "@moonly-farm/shared/models";
+import { applySettingsPatch } from "@moonly-farm/shared/settings";
 
 type Answer = { status: number; body: unknown };
 
@@ -138,7 +138,7 @@ export async function handleFixtureRequest(
   body: unknown,
   authorization?: string,
 ): Promise<Answer> {
-  const token = process.env.LURKLOOT_FIXTURE_TOKEN;
+  const token = process.env.MOONLY_FARM_FIXTURE_TOKEN;
   if (token && authorization !== `Bearer ${token}`)
     return error(401, "unauthorized", "A valid bearer token is required");
   const path = new URL(url, "http://fixture").pathname;

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { DEFAULT_CRITICAL_HEALTH, normalizeCriticalHealth } from "@lurkloot/shared/criticalHealth";
-import { DEFAULT_STATE, mergeSchedulerState } from "@lurkloot/core/defaults";
+import { DEFAULT_CRITICAL_HEALTH, normalizeCriticalHealth } from "@moonly-farm/shared/criticalHealth";
+import { DEFAULT_STATE, mergeSchedulerState } from "@moonly-farm/core/defaults";
 import {
   FAILING_WINDOW_MS,
   MAX_TICK_DELTA_MS,
@@ -12,14 +12,14 @@ import {
   TAB_CHURN_WINDOW_MS,
   recordManagedTabOpen,
   isManagedTabBreakerOpen,
-} from "@lurkloot/core/criticalHealth";
+} from "@moonly-farm/core/criticalHealth";
 import {
   createTabRegistry,
   managedTabBreakerOpen,
   syncManagedTabBreakers,
   type TabRegistry,
-} from "@lurkloot/core/tabRegistry";
-import type { SchedulerState } from "@lurkloot/shared/models";
+} from "@moonly-farm/core/tabRegistry";
+import type { SchedulerState } from "@moonly-farm/shared/models";
 
 const START = Date.parse("2026-07-25T10:00:00.000Z");
 
