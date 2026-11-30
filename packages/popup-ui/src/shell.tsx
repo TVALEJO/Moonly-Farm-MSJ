@@ -301,7 +301,7 @@ export function WorkspaceRail({
           liveView={liveView}
           onViewChange={onViewChange}
         />
-        <div aria-hidden className="mx-2 h-px bg-gradient-to-r from-transparent via-violet-400/25 to-transparent" />
+        <div aria-hidden className="mx-2 h-px bg-gradient-to-r from-transparent via-pink-400/25 to-transparent" />
         <NavGroup
           title="Chat IA"
           items={CHAT_ITEMS}
@@ -428,7 +428,7 @@ function RailLink({
       data-rail-link={linkId}
       onClick={onClick}
       className={cn(
-        "flex w-full items-center gap-2 rounded-xl border border-transparent px-2.5 py-[7px] text-start text-[12px] font-medium text-violet-100/55 outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.97] hover:bg-white/[0.06] hover:text-white focus-visible:ring-2 focus-visible:ring-violet-400/60",
+        "flex w-full items-center gap-2 rounded-xl border border-transparent px-2.5 py-[7px] text-start text-[12px] font-medium text-pink-100/55 outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.97] hover:bg-white/[0.06] hover:text-white focus-visible:ring-2 focus-visible:ring-pink-400/60",
         mode === "collapsed" && "justify-center",
       )}
     >
@@ -482,7 +482,7 @@ function NavGroup({
       {labelKey || title ? (
         <div
           className={cn(
-            "px-2 pb-1 text-[9.5px] font-semibold tracking-[0.12em] text-violet-200/45 uppercase",
+            "px-2 pb-1 text-[9.5px] font-semibold tracking-[0.12em] text-pink-200/45 uppercase",
             RAIL_BLOCK[mode],
           )}
         >
@@ -534,10 +534,10 @@ function NavButton({
       {...attributes}
       onClick={onClick}
       className={cn(
-        "flex w-full items-center gap-2 rounded-xl border px-2.5 py-[7px] text-start text-[12px] font-medium outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-violet-400/60",
+        "flex w-full items-center gap-2 rounded-xl border px-2.5 py-[7px] text-start text-[12px] font-medium outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-pink-400/60",
         selected
           ? "rail-selected border-transparent text-white"
-          : "border-transparent text-violet-100/55 hover:bg-white/[0.06] hover:text-white",
+          : "border-transparent text-pink-100/55 hover:bg-white/[0.06] hover:text-white",
         collapsed && "justify-center",
       )}
     >
@@ -570,7 +570,7 @@ function NavButton({
           className={cn(
             "ms-auto font-mono text-[10.5px] tabular",
             RAIL_INLINE[mode],
-            selected ? "text-violet-100/80" : "text-violet-200/35",
+            selected ? "text-pink-100/80" : "text-pink-200/35",
           )}
         >
           {count}
@@ -618,7 +618,7 @@ function PlatformRail({
               aria-label={details.label}
               data-platform-status={id}
               data-state={status.state}
-              className="flex min-w-0 items-center justify-center gap-1.5 rounded-[9px] border border-transparent px-1.5 py-1 text-[12px] font-semibold text-violet-100/50 outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-violet-400/60 data-[active]:rail-selected data-[active]:text-white"
+              className="flex min-w-0 items-center justify-center gap-1.5 rounded-[9px] border border-transparent px-1.5 py-1 text-[12px] font-semibold text-pink-100/50 outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-pink-400/60 data-[active]:rail-selected data-[active]:text-white"
             >
               <span
                 aria-hidden

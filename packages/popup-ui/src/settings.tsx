@@ -715,7 +715,7 @@ export function GlassTabs<T extends string>({
       role="tablist"
       aria-label={label}
       style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
-      className="sticky top-0 z-20 grid gap-1 rounded-xl border border-violet-500/15 bg-white/80 p-1 shadow-[inset_0_1px_0_rgb(255_255_255/0.6)] backdrop-blur-md dark:border-violet-400/15 dark:bg-[#0d0a24]/80 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]"
+      className="sticky top-0 z-20 grid gap-1 rounded-xl border border-pink-500/15 bg-white/80 p-1 shadow-[inset_0_1px_0_rgb(255_255_255/0.6)] backdrop-blur-md dark:border-pink-400/15 dark:bg-[#1a0a14]/80 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]"
     >
       {tabs.map((entry) => {
         const selected = entry.id === value;
@@ -728,10 +728,10 @@ export function GlassTabs<T extends string>({
             data-settings-tab={entry.id}
             onClick={() => onChange(entry.id)}
             className={cn(
-              "rounded-lg px-2 py-1.5 text-[12px] font-semibold outline-none transition-[background-color,color,transform] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-violet-400/60",
+              "rounded-lg px-2 py-1.5 text-[12px] font-semibold outline-none transition-[background-color,color,transform] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-pink-400/60",
               selected
-                ? "bg-gradient-to-br from-violet-500 to-blue-500 text-white shadow-[0_4px_14px_-6px_rgb(124_58_237/0.8)]"
-                : "text-zinc-500 hover:bg-violet-500/10 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white",
+                ? "bg-gradient-to-br from-pink-500 to-rose-600 text-white shadow-[0_4px_14px_-6px_rgb(212_19_74/0.8)]"
+                : "text-zinc-500 hover:bg-pink-500/10 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white",
             )}
           >
             {entry.label}
@@ -762,7 +762,7 @@ function MoreOptions({
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((current) => !current)}
-        className="flex w-full items-center gap-2 rounded-lg px-1 py-2 text-[12px] font-semibold text-violet-600 outline-none hover:text-violet-500 focus-visible:ring-2 focus-visible:ring-violet-400/60 dark:text-violet-300 dark:hover:text-violet-200"
+        className="flex w-full items-center gap-2 rounded-lg px-1 py-2 text-[12px] font-semibold text-pink-600 outline-none hover:text-pink-500 focus-visible:ring-2 focus-visible:ring-pink-400/60 dark:text-pink-300 dark:hover:text-pink-200"
       >
         <span
           aria-hidden
