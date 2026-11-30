@@ -1,0 +1,322 @@
+import { campaignPassesCategoryFilter, isCampaignCategoryBlocked } from "./categories";
+import type {
+  DropCampaign,
+  DropReward,
+  EngineSettings,
+  RewardFilter,
+  RewardFilterMiss,
+} from "./models";
+import {
+  campaignFilterMiss,
+  campaignRewardFilter,
+  campaignRewardGroup,
+  defaultRewardFilter,
+  isRewardFilterNarrowed,
+  rewardMatchesFilter,
+} from "./rewardFilter";
+import {
+  canClaimReward,
+  isRewardAvailableToEarn,
+  isRewardObtained,
+  isSubscriptionReward,
+  isWatchReward,
+  rewardFeasibility,
+} from "./rewards";
+import { isCampaignUnlinked } from "./unlinkedCampaigns";
+
+export type CampaignFarmingRejectionCode =
+  | "excluded"
+  | "upcoming"
+  | "expired"
+  | "completed"
+  | "unlinked_campaigns_disabled"
+  | "twitch_link_required"
+  | "category_filtered"
+  | "category_blocked"
+  | "not_pinned"
+  | "reward_type_filtered"
+  | "reward_types_obtained"
+  | "no_rewards"
+  | "no_unclaimed_rewards"
+  | "reward_prerequisites_unmet"
+  | "reward_not_started"
+  | "reward_window_ended"
+  | "insufficient_time"
+  | "subscription_required"
+  | "action_required"
+  | "no_farmable_reward";
+
+export type CampaignFarmingEvaluation =
+  | { farmable: true }
+  | {
+      farmable: false;
+      code: CampaignFarmingRejectionCode;
+      rewardId?: string;
+      rewardName?: string;
+      deadline?: string;
+      remainingMinutes?: number;
+      availableMinutes?: number;
+      marginMinutes?: number;
+      // Set only for reward_type_filtered: which half of the filter missed.
+      filteredBy?: RewardFilterMiss;
+    };
+
+export interface CampaignFarmingEvaluationOptions {
+  now?: number;
+}
+
+type Rejection = Extract<CampaignFarmingEvaluation, { farmable: false }>;
+
+function rejected(code: CampaignFarmingRejectionCode): Rejection {
+  return { farmable: false, code };
+}
+
+function rewardRejected(code: CampaignFarmingRejectionCode, reward: DropReward): Rejection {
+  return { farmable: false, code, rewardId: reward.id, rewardName: reward.name };
+}
+
+function parsedTime(value: string | undefined): number | undefined {
+  if (!value) return undefined;
+  const time = Date.parse(value);
+  return Number.isNaN(time) ? undefined : time;
+}
+
+// The rewards the engine farms toward: the matching ones and every reward they
+// wait on (a Twitch precondition), which has to be claimed first. Claiming is
+// not narrowed: a reward that is already claimable is claimed whatever the
+// filter.
+export function rewardsInFarmingScope(
+  campaign: Pick<DropCampaign, "rewards">,
+  filter: RewardFilter,
+): DropReward[] {
+  const byId = new Map(campaign.rewards.map((reward) => [reward.id, reward]));
+  const scoped = new Set<string>();
+  const visit = (reward: DropReward): void => {
+    if (scoped.has(reward.id)) return;
+    scoped.add(reward.id);
+    for (const id of reward.preconditionRewardIds ?? []) {
+      const precondition = byId.get(id);
+      if (precondition) visit(precondition);
+    }
+  };
+  campaign.rewards.filter((reward) => rewardMatchesFilter(reward, filter)).forEach(visit);
+  return campaign.rewards.filter((reward) => scoped.has(reward.id));
+}
+
+// Whether the campaign's Queue group farms nothing (#932) while it is not
+// pinned: then only a pin would farm it, so it is judged by the pinned kinds,
+// the group a pin would move it into, and "not pinned" names exactly the
+// campaigns a pin would start farming (#731).
+function awaitsPin(campaign: DropCampaign, settings: EngineSettings): boolean {
+  const group = campaignRewardGroup(campaign, settings);
+  return group !== "pinned" && campaignRewardFilter(campaign, settings, group).kinds.length === 0;
+}
+
+// The reward filter a campaign is judged by: its Queue group's kinds, or the
+// pinned kinds while its own group farms nothing (awaitsPin).
+export function farmingRewardFilter(
+  campaign: DropCampaign,
+  settings: EngineSettings,
+): RewardFilter {
+  return campaignRewardFilter(
+    campaign,
+    settings,
+    awaitsPin(campaign, settings) ? "pinned" : undefined,
+  );
+}
+
+export function evaluateCampaignFarming(
+  campaign: DropCampaign,
+  settings: EngineSettings,
+  options: CampaignFarmingEvaluationOptions = {},
+): CampaignFarmingEvaluation {
+  const now = options.now ?? Date.now();
+  if (settings.platform[campaign.platform].excludedCampaignIds.includes(campaign.id))
+    return rejected("excluded");
+  if (campaign.status === "upcoming" || campaign.eligibility === "upcoming")
+    return rejected("upcoming");
+  if (campaign.status === "expired" || campaign.eligibility === "expired")
+    return rejected("expired");
+  const campaignEndsAt = parsedTime(campaign.endsAt);
+  if (campaignEndsAt !== undefined && campaignEndsAt < now) return rejected("expired");
+  if (campaign.status === "completed" || campaign.eligibility === "completed")
+    return rejected("completed");
+  const platformSettings = settings.platform[campaign.platform];
+  // Only "skip" refuses an unlinked campaign. "last" keeps it farmable and
+  // leaves its place to the ranking (rankCampaigns).
+  if (isCampaignUnlinked(campaign) && platformSettings.unlinkedCampaigns === "skip") {
+    return rejected("unlinked_campaigns_disabled");
+  }
+  if (isCampaignCategoryBlocked(campaign, platformSettings)) {
+    return rejected("category_blocked");
+  }
+  if (!campaignPassesCategoryFilter(campaign, platformSettings)) {
+    return rejected("category_filtered");
+  }
+  // A campaign without rewards has nothing to filter; it is reported as such.
+  if (campaign.rewards.length === 0 || campaign.eligibility === "no_rewards")
+    return rejected("no_rewards");
+  const filter = farmingRewardFilter(campaign, settings);
+  const filteredBy = campaignFilterMiss(campaign, filter);
+  if (filteredBy) return { farmable: false, code: "reward_type_filtered", filteredBy };
+  const unclaimed = rewardsInFarmingScope(campaign, filter).filter(
+    (reward) => !isRewardObtained(reward),
+  );
+  if (unclaimed.length === 0) {
+    return rejected(
+      isRewardFilterNarrowed(filter, campaign.platform)
+        && campaign.rewards.some((reward) => !isRewardObtained(reward))
+        ? "reward_types_obtained"
+        : "no_unclaimed_rewards",
+    );
+  }
+  // Its own group farms nothing, but the pinned kinds would farm it: "not
+  // pinned", judged after the filter so a campaign no pin would farm says what
+  // misses first (#731).
+  if (awaitsPin(campaign, settings)) return rejected("not_pinned");
+
+  const blockers: Rejection[] = [];
+  for (const reward of unclaimed) {
+    if (reward.preconditionsMet === false) {
+      blockers.push(rewardRejected("reward_prerequisites_unmet", reward));
+      continue;
+    }
+    const startsAt = parsedTime(reward.availableFrom);
+    if (startsAt !== undefined && now < startsAt) {
+      blockers.push(rewardRejected("reward_not_started", reward));
+      continue;
+    }
+    const endsAt = parsedTime(reward.availableUntil);
+    if (endsAt !== undefined && now >= endsAt) {
+      blockers.push(rewardRejected("reward_window_ended", reward));
+      continue;
+    }
+    if (canClaimReward(reward, now)) return { farmable: true };
+    if (isWatchReward(reward) && isRewardAvailableToEarn(reward, now)) {
+      const feasibility = rewardFeasibility(
+        campaign,
+        reward,
+        settings.skipUnfinishableRewards,
+        settings.deadlineSafetyMarginMinutes,
+        now,
+      );
+      if (feasibility.kind !== "insufficient_time") return { farmable: true };
+      blockers.push({
+        ...rewardRejected("insufficient_time", reward),
+        deadline: feasibility.deadline,
+        remainingMinutes: feasibility.remainingMinutes,
+        availableMinutes: feasibility.availableMilliseconds / 60_000,
+        marginMinutes: feasibility.marginMinutes,
+      });
+      continue;
+    }
+    blockers.push(
+      rewardRejected(
+        isSubscriptionReward(reward) ? "subscription_required" : "action_required",
+        reward,
+      ),
+    );
+  }
+
+  const precedence: CampaignFarmingRejectionCode[] = [
+    "reward_prerequisites_unmet",
+    "reward_not_started",
+    "reward_window_ended",
+    "insufficient_time",
+    "subscription_required",
+    "action_required",
+  ];
+  return (
+    precedence.flatMap((code) => blockers.filter((blocker) => blocker.code === code))[0]
+    ?? rejected("no_farmable_reward")
+  );
+}
+
+export type CampaignFarmingRejection = Rejection;
+
+// Blockers only the user can clear, on the platform or elsewhere: no setting
+// in Lurkloot makes these campaigns farmable (#677).
+export const OUTSIDE_ACTION_REJECTION_CODES: ReadonlySet<CampaignFarmingRejectionCode> = new Set([
+  "twitch_link_required",
+  "reward_prerequisites_unmet",
+  "subscription_required",
+  "action_required",
+]);
+
+// Every blocker a user would meet in turn, fixing each one Lurkloot can fix
+// (#677): the evaluation, replayed with each settings blocker lifted. It ends
+// at a blocker no setting lifts, or once the campaign would be farmable, so a
+// "Pin" or "Include" that is not enough on its own can say what comes next.
+// The first entry is always evaluateCampaignFarming's answer.
+export function campaignFarmingBlockers(
+  campaign: DropCampaign,
+  settings: EngineSettings,
+  options: CampaignFarmingEvaluationOptions = {},
+): Rejection[] {
+  const blockers: Rejection[] = [];
+  let current: EngineSettings | undefined = settings;
+  while (current) {
+    const evaluation = evaluateCampaignFarming(campaign, current, options);
+    if (evaluation.farmable) break;
+    blockers.push(evaluation);
+    current = withBlockerLifted(campaign, current, evaluation.code);
+  }
+  return blockers;
+}
+
+// The settings with this campaign's blocker lifted, or undefined when no
+// setting can lift it. Each case clears a blocker evaluateCampaignFarming
+// checks before it, so the replay always moves on.
+function withBlockerLifted(
+  campaign: DropCampaign,
+  settings: EngineSettings,
+  code: CampaignFarmingRejectionCode,
+): EngineSettings | undefined {
+  const withPlatform = (
+    patch: Partial<EngineSettings["platform"][typeof campaign.platform]>,
+  ): EngineSettings => ({
+    ...settings,
+    platform: {
+      ...settings.platform,
+      [campaign.platform]: { ...settings.platform[campaign.platform], ...patch },
+    },
+  });
+  switch (code) {
+    case "excluded":
+      return withPlatform({
+        excludedCampaignIds: settings.platform[campaign.platform].excludedCampaignIds.filter(
+          (id) => id !== campaign.id,
+        ),
+      });
+    case "not_pinned":
+      return withPlatform({
+        campaignPins: [...settings.platform[campaign.platform].campaignPins, campaign.id],
+      });
+    case "reward_type_filtered":
+    case "reward_types_obtained":
+      // The default filter cannot lift a miss it would make itself (a reward of
+      // a kind the platform never farms); ending here keeps the replay finite.
+      // Reset clears every group, so it can lift a miss while any part of the
+      // filter is narrowed.
+      if (
+        !isRewardFilterNarrowed(
+          settings.platform[campaign.platform].rewardFilter,
+          campaign.platform,
+        )
+      )
+        return undefined;
+      return withPlatform({ rewardFilter: defaultRewardFilter(campaign.platform) });
+    case "unlinked_campaigns_disabled":
+      // "Farm last" is the smallest step that farms it: it queues the campaign
+      // without moving it ahead of the linked ones.
+      return withPlatform({ unlinkedCampaigns: "last" });
+    case "category_blocked":
+      return withPlatform({ blockedCategories: [] });
+    case "category_filtered":
+      return withPlatform({ categoryMode: "all" });
+    case "insufficient_time":
+      return { ...settings, skipUnfinishableRewards: false };
+    default:
+      return undefined;
+  }
+}

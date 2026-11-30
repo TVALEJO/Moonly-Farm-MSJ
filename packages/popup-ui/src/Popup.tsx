@@ -1,0 +1,2122 @@
+import type React from "react";
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowLeft, Clock3, RotateCcw, Settings as SettingsIcon } from "lucide-react";
+import type {
+  ActivityPage,
+  ActivitySessionsPage,
+  CategorySearchResult,
+  CliCredentialBlob,
+  DiagnosticsExport,
+  RuntimeSnapshot,
+} from "@lurkloot/shared/messages";
+import type { FarmingSessionSummary } from "@lurkloot/shared/farmingSessions";
+import type { ActivityHistoryRecord } from "@lurkloot/shared/events";
+import type {
+  CategorySelection,
+  ExtensionSettings,
+  LanguageOverride,
+  Platform,
+  TwitchExtensionProviderId,
+  WatchSourceId,
+} from "@lurkloot/shared/models";
+import {
+  applySettingsPatch,
+  DEFAULT_SETTINGS,
+  mergeSettings,
+  type SettingsPatch,
+} from "@lurkloot/shared/settings";
+import {
+  buildSettingsExportPayload,
+  parseSettingsImportPayload,
+} from "@lurkloot/shared/settingsExport";
+import { effectiveLocale, isRtlLocale, type MessageCatalog } from "@lurkloot/shared/i18n";
+import { loadCatalog } from "@lurkloot/locales";
+import { buildFailureReport } from "@lurkloot/shared/failureReport";
+import { subscriptionMarkKey } from "@lurkloot/shared/rewards";
+import {
+  I18nContext,
+  PopupRuntimeContext,
+  RewardLaneContext,
+  SignInActionContext,
+  SubscriptionMarkContext,
+} from "./context";
+import { createTranslator } from "./translator";
+import {
+  WorkspaceRail,
+  viewForHost,
+  viewForPlatform,
+  type PopupHostView,
+  type PopupView,
+} from "./shell";
+import { DEFAULT_HOST_CAPABILITIES, HostCapabilitiesContext } from "./hostCapabilities";
+import { GamesPanel } from "./games";
+import {
+  GITHUB_STAR_NUDGE_MIN_DAYS,
+  PLATFORM_INVENTORY_URLS,
+  PLATFORMS,
+  RATE_NUDGE_MIN_DAYS,
+  SCREENSHOT_VARIANTS,
+  SCREENSHOT_WATCHLIST_LIVE,
+  SELECTED_PLATFORM_KEY,
+} from "./constants";
+import type {
+  CampaignView,
+  GameItem,
+  PopupAdapter,
+  PopupInitialState,
+  ScreenshotVariant,
+  TFunction,
+} from "./types";
+import { type OnboardingAudience, variantShowsPopup } from "./types";
+import {
+  campaignViewFromCampaign,
+  showsSubscriptionChoice,
+  reuseIfUnchanged,
+  reuseUnchangedViews,
+  channelViewFromSession,
+  fallbackGame,
+  gameItemsFromCampaigns,
+  campaignSection,
+  pinCampaignAt,
+  platformPins,
+  rankCampaigns,
+  replacePlatformPins,
+  unpinCampaign,
+  streamerItemFromFallback,
+} from "./viewModels";
+import { IconButton, cn, scrollIntoPanel } from "./primitives";
+import { ActivityLog } from "./activity";
+import { ActivityHostSummary } from "./activitySummary";
+import {
+  advanceActivityRequestScope,
+  applyActivityMutationForRequest,
+  beginActivityMutation,
+  beginDiagnosticsExport,
+  buildActivityExport,
+  buildDiagnosticsExportFilename,
+  createActivityMutationSequence,
+  createActivityRequestScope,
+  createActivityStream,
+  createDiagnosticsExportRequest,
+  isActivityRequestCurrent,
+  isDiagnosticsExportCurrent,
+  type ActivityRequestScope,
+  type ActivityStream,
+} from "./activity.logic";
+import {
+  RateNudge,
+  reviewStoreLink,
+  shouldShowGithubStarNudge,
+  shouldShowRateNudge,
+} from "./rateNudge";
+import { GithubStarNudge } from "./githubStarNudge";
+import { popupNoticeSlot } from "./popupNoticeSlot";
+import { UpdateNotice } from "./updateNotice";
+import { QueuePanel } from "./queue";
+import { blockTogglePatch, favouriteTogglePatch } from "./categoryActions";
+import { CompletedPanel } from "./completed";
+import { CriticalFailurePanel } from "./criticalFailure";
+import { openHttpsLink } from "./links";
+import { IdleWatchlistPanel } from "./idleWatchlist";
+import { AccountProgressSlot } from "./accountProgress";
+import { StatusStrip } from "./statusStrip";
+import { ChatHomeView, ChatMessagesView, ChatSettingsView, openJournal } from "./chat";
+import { ViewToolbarSlotContext } from "./viewToolbar";
+import { CombinedDropsPage, useCombinedDropsViewport } from "./combinedDrops";
+import { AccountChip, WindowHeader, useSidebarCollapsed } from "./windowShell";
+import { automationPresentation, type AutomationPresentation } from "./automationStatus";
+import { changeTwitchExtensionEnabled, TwitchExtensionView } from "./twitchExtensions";
+import { SettingsView } from "./settings";
+import { TipsBanner } from "./tips";
+import { TooltipScope } from "./tooltip";
+import { createDemoPopupAdapter } from "./demo";
+import { OnboardingOverlay } from "./onboardingTour";
+import { dismissesForGood, TOUR_STEPS, type TourAction, tourReducer } from "./onboardingTour.logic";
+
+export function screenshotVariant(id: string | null | undefined): ScreenshotVariant {
+  return SCREENSHOT_VARIANTS[id ?? "drops"] ?? SCREENSHOT_VARIANTS.drops;
+}
+
+// While the tour runs the frame underneath only shows: its overlay, the one
+// thing left interactive, sits above it. Without a tour there is no wrapper,
+// so the frame's DOM (which the store artwork styles as `main > nav`) is as it
+// always was.
+function InertDuringTour({
+  touring,
+  children,
+}: {
+  touring: boolean;
+  children: React.ReactNode;
+}): React.ReactElement {
+  if (!touring) return <>{children}</>;
+  return (
+    <div inert className="contents">
+      {children}
+    </div>
+  );
+}
+
+function isPlatform(value: unknown): value is Platform {
+  return value === "twitch" || value === "kick";
+}
+
+/** What the onboarding tour shows: the destination it points at, and the
+ * overlay it draws over the frame, which itself stays inert underneath. */
+export interface PopupTourFrame {
+  view: PopupView;
+  platform: Platform;
+  settingsFocus?: string;
+  overlay: React.ReactNode;
+}
+
+/** A full-window frame instead of the popup's fixed 720x600 one, for a host
+ * that runs in a whole browser tab (the CLI app). The same views render in
+ * it; the host can add destinations of its own to the rail. */
+export interface PopupWindowFrame {
+  // The host's own destinations, after Activity and Settings in the rail.
+  hostViews?: readonly PopupHostView[];
+  // The host view the status line's Sign in action opens. Without it the
+  // action opens the platform's sign-in page, as in the extension.
+  signInView?: string;
+  // On a wide viewport (COMBINED_DROPS_MEDIA_QUERY), Completed and Games
+  // join the Queue on one drops page, beside the queue instead of behind
+  // their own rail entries. Asking for either view then opens the Queue at
+  // that section. A narrower window keeps the popup's three views.
+  combineDropViews?: boolean;
+  // Where the window remembers whether its sidebar is collapsed.
+  storage?: Pick<Storage, "getItem" | "setItem">;
+  // The host view that manages accounts. With it the header carries an
+  // account chip for the platform shown, beside the platform switch, whose
+  // menu opens that view: where an account will be picked once a platform can
+  // have more than one.
+  accountsView?: string;
+}
+
+// The popup's own frame. Kept as one constant so a test can hold the
+// extension popup to it byte for byte.
+// overflow-clip, not hidden: a hidden box can still be scrolled by script,
+// and nothing may move the frame itself.
+// contain-strict: the frame's size never depends on what is inside it, so
+// a change inside never makes the extension popup re-lay-out and
+// re-measure the whole document to resize its window.
+export const POPUP_FRAME_CLASS =
+  "@container relative flex h-[600px] w-[720px] max-w-full overflow-clip [contain:strict] border border-zinc-200/80 bg-zinc-50 shadow-2xl shadow-black/30 dark:border-zinc-800 dark:bg-zinc-950";
+const WINDOW_FRAME_CLASS =
+  "@container relative flex h-dvh w-full overflow-clip [contain:strict] bg-zinc-50 dark:bg-zinc-950";
+// In the window frame, a view's title row and body share one centred column,
+// so a wide screen gets margins instead of rows stretched edge to edge. The
+// combined drops page is wider by its sidebar.
+const WINDOW_CONTENT_CLASS = "mx-auto w-full max-w-[60rem]";
+const WINDOW_DROPS_CONTENT_CLASS = "mx-auto w-full max-w-[120rem]";
+type CombinedDropSection = "games" | "completed";
+const isCombinedDropSection = (view: PopupView): view is CombinedDropSection =>
+  view === "games" || view === "completed";
+
+/** The popup. A host that can say whether onboarding is pending (only the
+ * extension's toolbar popup) gets the onboarding tour on top of it; previews
+ * and every other host get the frame alone, exactly as before. */
+export function Popup({
+  adapter,
+  initialState,
+  windowFrame,
+}: {
+  adapter: PopupAdapter;
+  initialState?: PopupInitialState;
+  windowFrame?: PopupWindowFrame;
+}): React.ReactElement {
+  if (initialState?.preview || !adapter.getPendingOnboarding) {
+    return <PopupFrame adapter={adapter} initialState={initialState} windowFrame={windowFrame} />;
+  }
+  return (
+    <OnboardingTourHost adapter={adapter} initialState={initialState} windowFrame={windowFrame} />
+  );
+}
+
+// Decides whether the tour shows, and swaps the frame for a demo one while it
+// does. The tour frame talks only to its own demo adapter, so the tour never
+// reads or writes the user's real state; the real frame mounts once it closes.
+function OnboardingTourHost({
+  adapter,
+  initialState,
+  windowFrame,
+}: {
+  adapter: PopupAdapter;
+  initialState?: PopupInitialState;
+  windowFrame?: PopupWindowFrame;
+}): React.ReactElement {
+  const [phase, dispatch] = useReducer(tourReducer, { kind: "loading" });
+  const [audience, setAudience] = useState<OnboardingAudience>("new");
+  // A returning user may already have picked a language; the tour speaks it.
+  const [languageOverride, setLanguageOverride] = useState<LanguageOverride>("browser");
+  // Asked once per popup: a later identity change must not re-arm a tour the
+  // user has just dismissed while the dismissal is still being stored.
+  const pendingAdapterRef = useRef(adapter);
+  useEffect(() => {
+    let cancelled = false;
+    const answer = (pending: OnboardingAudience | null, override?: LanguageOverride) => {
+      if (cancelled) return;
+      if (pending) {
+        setAudience(pending);
+        setLanguageOverride(override ?? "browser");
+      }
+      dispatch(pending ? "arm" : "disarm");
+    };
+    const storedOverride = () =>
+      Promise.resolve()
+        .then(() => pendingAdapterRef.current.getStorage("settings"))
+        .then(
+          (stored) =>
+            mergeSettings(stored.settings as Partial<ExtensionSettings> | undefined)
+              .languageOverride,
+          () => undefined,
+        );
+    Promise.resolve()
+      .then(() => pendingAdapterRef.current.getPendingOnboarding!())
+      .then(
+        async (pending) => answer(pending, pending ? await storedOverride() : undefined),
+        () => answer(null),
+      );
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const onAction = useCallback(
+    (action: TourAction) => {
+      dispatch(action);
+      if (!dismissesForGood(action)) return;
+      // The tour closes whether or not the dismissal is stored.
+      Promise.resolve()
+        .then(() => adapter.dismissPendingOnboarding?.())
+        .catch(() => undefined);
+    },
+    [adapter],
+  );
+
+  // A factory reset brings a fresh install's tour back, in the same popup.
+  const wrappedAdapter = useMemo<PopupAdapter>(() => {
+    const reset = adapter.resetExtension;
+    if (!reset) return adapter;
+    return {
+      ...adapter,
+      resetExtension: async () => {
+        const snapshot = await reset.call(adapter);
+        setAudience("new");
+        setLanguageOverride("browser");
+        dispatch("arm");
+        return snapshot;
+      },
+    };
+  }, [adapter]);
+
+  // One demo adapter for the whole tour: a new one would re-run the frame's
+  // snapshot load and send it back to Twitch mid-step.
+  const tourAdapter = useMemo(
+    () => createDemoPopupAdapter({ scenario: "tour", version: adapter.version }),
+    [adapter.version],
+  );
+
+  // The loading shell, not the real frame: the real frame would flash the
+  // user's data before a tour, and rendering nothing sizes the popup to zero.
+  if (phase.kind === "loading")
+    return <PopupLoadingShell dir="ltr">{adapter.getMessage("loading")}</PopupLoadingShell>;
+  if (phase.kind === "hidden") {
+    return (
+      <PopupFrame
+        key="real"
+        adapter={wrappedAdapter}
+        initialState={initialState}
+        windowFrame={windowFrame}
+      />
+    );
+  }
+
+  const step = phase.kind === "step" ? TOUR_STEPS[phase.index] : undefined;
+  const locale = effectiveLocale(languageOverride, adapter.getUiLanguage());
+  return (
+    <PopupFrame
+      key="tour"
+      adapter={tourAdapter}
+      initialState={{ preview: true, locale }}
+      tour={{
+        view: step?.view ?? "queue",
+        platform: step?.platform ?? "twitch",
+        ...(step?.settingsFocus ? { settingsFocus: step.settingsFocus } : {}),
+        overlay: <OnboardingOverlay phase={phase} audience={audience} onAction={onAction} />,
+      }}
+    />
+  );
+}
+
+// The popup's size and surface before there is anything to show: the frame's
+// own loading state, and the tour host's while it asks whether a tour is due.
+function PopupLoadingShell({
+  dir,
+  children,
+}: {
+  dir: "ltr" | "rtl";
+  children?: React.ReactNode;
+}): React.ReactElement {
+  return (
+    <main
+      dir={dir}
+      className="grid h-[600px] w-[720px] max-w-full place-items-center border border-zinc-200 bg-zinc-50 text-sm font-semibold text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400"
+      data-platform="twitch"
+    >
+      {children}
+    </main>
+  );
+}
+
+export function PopupFrame({
+  adapter,
+  initialState,
+  tour,
+  windowFrame,
+}: {
+  adapter: PopupAdapter;
+  initialState?: PopupInitialState;
+  tour?: PopupTourFrame;
+  windowFrame?: PopupWindowFrame;
+}): React.ReactElement {
+  const preview = initialState?.preview ?? false;
+  const touring = Boolean(tour);
+  const initialVariant = initialState?.variant ?? screenshotVariant("drops");
+  // Live demo channels for any preview that opens on the watchlist, whether the
+  // shot or a `view` override puts it there.
+  const watchlistShot =
+    preview
+    && (initialState?.view
+      ? initialState.view === "watchlist"
+      : variantShowsPopup(initialVariant) && initialVariant.view === "watchlist");
+  const [snapshot, setSnapshot] = useState<RuntimeSnapshot | null>(null);
+  const [overrideCatalog, setOverrideCatalog] = useState<MessageCatalog | undefined>();
+  const [fallbackCatalog, setFallbackCatalog] = useState<MessageCatalog | undefined>();
+  const [platform, setPlatform] = useState<Platform>(
+    preview && variantShowsPopup(initialVariant) ? initialVariant.platform : "twitch",
+  );
+  // One destination at a time. Platform is the other axis and is independent of
+  // it, so every view keeps working on either platform.
+  const hostCapabilities = adapter.hostCapabilities ?? DEFAULT_HOST_CAPABILITIES;
+  const [requestedView, setView] = useState<PopupView>(() => {
+    if (preview && initialState?.view) return initialState.view;
+    if (!preview || !variantShowsPopup(initialVariant)) return "queue";
+    if (initialVariant.view === "settings") return "settings";
+    return initialVariant.view === "watchlist" ? "watchlist" : "queue";
+  });
+  // A view the host cannot show (a Twitch Extension's, without that
+  // capability) resolves to the Queue wherever it came from.
+  const wideViewport = useCombinedDropsViewport();
+  const combineDropViews = Boolean(windowFrame?.combineDropViews) && wideViewport;
+  const [sidebarCollapsed, toggleSidebar] = useSidebarCollapsed(windowFrame?.storage, wideViewport);
+  const viewTheHostShows = viewForHost(requestedView, hostCapabilities);
+  const view: PopupView =
+    combineDropViews && isCombinedDropSection(viewTheHostShows) ? "queue" : viewTheHostShows;
+  // The section of the combined drops page last asked for, and a count, so
+  // asking again focuses it again.
+  const [dropSectionFocus, setDropSectionFocus] = useState<{
+    section: CombinedDropSection;
+    generation: number;
+  }>();
+  // A window widened while Completed or Games is open moves to the combined
+  // page at that section, so narrowing it again lands on the Queue.
+  useEffect(() => {
+    if (!combineDropViews || !isCombinedDropSection(requestedView)) return;
+    const section = requestedView;
+    setDropSectionFocus((current) => ({ section, generation: (current?.generation ?? 0) + 1 }));
+    setView("queue");
+  }, [combineDropViews, requestedView]);
+  useEffect(() => {
+    if (!dropSectionFocus) return;
+    // Both sections are already on screen, each scrolling on its own, so
+    // the one asked for takes focus instead of being scrolled to.
+    document
+      .querySelector<HTMLElement>(`[data-drops-section="${dropSectionFocus.section}"]`)
+      ?.focus({ preventScroll: true });
+  }, [dropSectionFocus]);
+  // One of the host's own destinations, open over the current view. Choosing
+  // any built-in view closes it.
+  const hostViews = windowFrame?.hostViews ?? [];
+  const [hostViewId, setHostViewId] = useState<string | undefined>();
+  const hostView = hostViews.find((entry) => entry.id === hostViewId);
+  const [settingsOpenGeneration, setSettingsOpenGeneration] = useState(0);
+  const [extensionPending, setExtensionPending] = useState(false);
+  const activityOpen = view === "activity" && !hostView;
+  const activityHistory = hostCapabilities.activityHistory;
+  const [activityStream, setActivityStream] = useState<ActivityStream>(createActivityStream);
+  const [activitySessions, setActivitySessions] = useState<FarmingSessionSummary[]>([]);
+  const [diagnosticStream, setDiagnosticStream] = useState<ActivityStream>(createActivityStream);
+  const [reportEvents, setReportEvents] = useState<ActivityHistoryRecord[]>([]);
+  const [showDiagnostics, setShowDiagnostics] = useState(false);
+  const [diagnosticSearchQuery, setDiagnosticSearchQuery] = useState("");
+  const [loadingMoreActivity, setLoadingMoreActivity] = useState(false);
+  const [clearActivityArmed, setClearActivityArmed] = useState(false);
+  const [clearingActivity, setClearingActivity] = useState(false);
+  const [clearActivityFailed, setClearActivityFailed] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const [pendingChangelogVersion, setPendingChangelogVersion] = useState<string>();
+  const [pendingAutomation, setPendingAutomation] = useState<Partial<Record<Platform, boolean>>>(
+    {},
+  );
+  // Request to jump to a campaign in the drops list (expand + scroll). The seq
+  // counter lets repeated clicks on the same campaign re-trigger the effect.
+  const [campaignFocus, setCampaignFocus] = useState<{ id: string; seq: number } | null>(null);
+  // A settings group to scroll to when Settings opens, set only by a link into
+  // Settings (the watch-source chip) so opening Settings from the rail starts
+  // at the top as usual.
+  const [settingsFocus, setSettingsFocus] = useState<string | undefined>(undefined);
+  const [toolbarSlot, setToolbarSlot] = useState<HTMLElement | null>(null);
+  const settingsRef = useRef<ExtensionSettings | null>(null);
+  // The settings storage last confirmed, and the edits still on their way to
+  // it. The popup shows the first with the second replayed on top, so a save
+  // that fails takes back only what it did not store.
+  const committedSettingsRef = useRef<ExtensionSettings | null>(null);
+  const pendingSettingsEditsRef = useRef<{ patch: SettingsPatch }[]>([]);
+  const settingsSaveQueue = useRef<Promise<void>>(Promise.resolve());
+  const snapshotRequestGenerationRef = useRef(0);
+  const activityRequestScopeRef = useRef(createActivityRequestScope(platform));
+  const diagnosticsExportRequestRef = useRef(createDiagnosticsExportRequest(platform));
+  const activityMutationSequenceRef = useRef(createActivityMutationSequence());
+  const diagnosticMutationSequenceRef = useRef(createActivityMutationSequence());
+  const activityClearInFlightRef = useRef(false);
+  const [activityRequestGeneration, setActivityRequestGeneration] = useState(0);
+  const trimmedDiagnosticSearchQuery = diagnosticSearchQuery.trim();
+  const languageOverride =
+    initialState?.locale
+    ?? snapshot?.settings.languageOverride
+    ?? DEFAULT_SETTINGS.languageOverride;
+  const locale = effectiveLocale(languageOverride, adapter.getUiLanguage());
+  const dir: "ltr" | "rtl" = isRtlLocale(locale) ? "rtl" : "ltr";
+  // Stable across renders, and so are the two context values below: every
+  // component reading them re-renders when they change identity, which made
+  // each five-second poll re-render every card and every translated string.
+  const t: TFunction = useMemo(
+    () =>
+      createTranslator({
+        languageOverride,
+        overrideCatalog,
+        fallbackCatalog,
+        getMessage: (key, substitutions) => adapter.getMessage(key, substitutions),
+      }),
+    [languageOverride, overrideCatalog, fallbackCatalog, adapter],
+  );
+  const i18nValue = useMemo(() => ({ t, dir, locale }), [t, dir, locale]);
+  const runtimeValue = useMemo(() => ({ adapter, preview }), [adapter, preview]);
+
+  function invalidateActivityRequests(
+    nextPlatform: Platform = activityRequestScopeRef.current.platform,
+    nextQuery: string = activityRequestScopeRef.current.query,
+  ): ActivityRequestScope {
+    const nextScope = advanceActivityRequestScope(
+      activityRequestScopeRef.current,
+      nextPlatform,
+      nextQuery,
+    );
+    activityRequestScopeRef.current = nextScope;
+    setActivityRequestGeneration(nextScope.generation);
+    setLoadingMoreActivity(false);
+    return nextScope;
+  }
+
+  useEffect(() => {
+    let cancelled = false;
+    void loadCatalog("en").then((catalog) => {
+      if (!cancelled) setFallbackCatalog(catalog);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [adapter]);
+
+  useEffect(() => {
+    let cancelled = false;
+    if (languageOverride === "browser") {
+      setOverrideCatalog(undefined);
+      return () => {
+        cancelled = true;
+      };
+    }
+    void loadCatalog(languageOverride).then((catalog) => {
+      if (!cancelled) setOverrideCatalog(catalog);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [adapter, languageOverride]);
+
+  // Takes `committed` as what storage holds and returns what the popup shows:
+  // it with every edit still saving replayed on top.
+  function adoptCommittedSettings(committed: ExtensionSettings): ExtensionSettings {
+    committedSettingsRef.current = committed;
+    const settings = pendingSettingsEditsRef.current.reduce(
+      (current, edit) => applySettingsPatch(current, edit.patch),
+      committed,
+    );
+    settingsRef.current = settings;
+    return settings;
+  }
+
+  function snapshotWithMergedSettings(nextSnapshot: RuntimeSnapshot): RuntimeSnapshot {
+    return {
+      ...nextSnapshot,
+      settings: adoptCommittedSettings(mergeSettings(nextSnapshot.settings)),
+    };
+  }
+
+  function snapshotPreservingLocalSettings(nextSnapshot: RuntimeSnapshot): RuntimeSnapshot {
+    if (!settingsRef.current) return snapshotWithMergedSettings(nextSnapshot);
+    return { ...nextSnapshot, settings: settingsRef.current };
+  }
+
+  const previewPlatform = variantShowsPopup(initialVariant) ? initialVariant.platform : "twitch";
+
+  useEffect(() => {
+    void Promise.all([
+      adapter.send<RuntimeSnapshot>({ type: "getSnapshot" }),
+      preview
+        ? Promise.resolve({ [SELECTED_PLATFORM_KEY]: previewPlatform })
+        : adapter.getStorage(SELECTED_PLATFORM_KEY),
+    ]).then(([nextSnapshot, stored]) => {
+      const savedPlatform = stored[SELECTED_PLATFORM_KEY];
+      if (isPlatform(savedPlatform)) setPlatform(savedPlatform);
+      setSnapshot(snapshotWithMergedSettings(nextSnapshot));
+    });
+  }, [adapter, previewPlatform, preview]);
+
+  useEffect(() => {
+    if (!watchlistShot || !snapshot) return;
+    scrollIntoPanel(document.getElementById("idle-watchlist"));
+  }, [snapshot, watchlistShot]);
+
+  useEffect(() => {
+    if (preview || !adapter.getPendingChangelogVersion) return;
+    void adapter.getPendingChangelogVersion().then(setPendingChangelogVersion);
+  }, [adapter, preview]);
+
+  useEffect(() => {
+    // The tour's demo answers getActivity, so its Activity step has events.
+    if (!activityOpen || !activityHistory || (preview && !touring) || clearingActivity) return;
+    let cancelled = false;
+    const requestScope = activityRequestScopeRef.current;
+    const refresh = () => {
+      if (
+        activityClearInFlightRef.current
+        || !isActivityRequestCurrent(requestScope, activityRequestScopeRef.current)
+      )
+        return;
+      const refreshRequest = beginActivityMutation(activityMutationSequenceRef.current);
+      void adapter
+        .send<ActivityPage>({
+          type: "getActivity",
+          platform: requestScope.platform,
+          category: "activity",
+          limit: 80,
+        })
+        .then((page) => {
+          if (!cancelled) {
+            setActivityStream((current) =>
+              applyActivityMutationForRequest(
+                current,
+                page,
+                "refresh",
+                requestScope,
+                activityRequestScopeRef.current,
+                activityMutationSequenceRef.current,
+                refreshRequest,
+              ),
+            );
+          }
+        })
+        .catch(() => undefined);
+      // The session summaries the Activity view groups its rows under.
+      void adapter
+        .send<ActivitySessionsPage>({
+          type: "getActivitySessions",
+          platform: requestScope.platform,
+        })
+        .then((page) => {
+          if (!cancelled && isActivityRequestCurrent(requestScope, activityRequestScopeRef.current))
+            setActivitySessions(page?.sessions ?? []);
+        })
+        .catch(() => undefined);
+    };
+    refresh();
+    const interval = setInterval(refresh, 5000);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
+  }, [
+    activityHistory,
+    activityOpen,
+    activityRequestGeneration,
+    adapter,
+    clearingActivity,
+    preview,
+    touring,
+  ]);
+
+  useEffect(() => {
+    if (
+      activityRequestScopeRef.current.platform !== platform
+      || activityRequestScopeRef.current.query
+    ) {
+      invalidateActivityRequests(platform, "");
+    }
+    setActivityStream(createActivityStream());
+    setActivitySessions([]);
+    setDiagnosticStream(createActivityStream());
+    setDiagnosticSearchQuery("");
+    setShowDiagnostics(false);
+    setClearActivityArmed(false);
+    setClearActivityFailed(false);
+  }, [platform]);
+
+  useEffect(() => {
+    if (activityRequestScopeRef.current.query === trimmedDiagnosticSearchQuery) return;
+    invalidateActivityRequests(platform, trimmedDiagnosticSearchQuery);
+    setDiagnosticStream(createActivityStream());
+  }, [platform, trimmedDiagnosticSearchQuery]);
+
+  useEffect(() => {
+    if (!snapshot?.settings.diagnosticLogging) handleShowDiagnosticsChange(false);
+  }, [snapshot?.settings.diagnosticLogging]);
+
+  // The failure report needs recent activity, but the Activity view's stream is
+  // only populated once the user opens that tab — and the panel lives on the
+  // drops tab, so the report would otherwise be emptiest for exactly the user who
+  // is about to file an issue. Fetch a page of our own while the panel is up.
+  const criticalFailureFlagged = snapshot?.state.criticalHealth?.[platform]?.status === "flagged";
+  useEffect(() => {
+    // A host without a history has nothing to fetch; the report goes without.
+    if (!criticalFailureFlagged || preview || !activityHistory) return undefined;
+    let cancelled = false;
+    void adapter
+      .send<ActivityPage>({ type: "getActivity", platform, category: "activity", limit: 40 })
+      .then((page) => {
+        if (!cancelled) setReportEvents(page.events);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [activityHistory, adapter, platform, preview, criticalFailureFlagged]);
+
+  useEffect(() => {
+    if (
+      !activityOpen
+      || !activityHistory
+      || preview
+      || clearingActivity
+      || !showDiagnostics
+      || !snapshot?.settings.diagnosticLogging
+    )
+      return;
+    let cancelled = false;
+    const requestScope = activityRequestScopeRef.current;
+    const refresh = () => {
+      if (
+        activityClearInFlightRef.current
+        || !isActivityRequestCurrent(requestScope, activityRequestScopeRef.current)
+      )
+        return;
+      const refreshRequest = beginActivityMutation(diagnosticMutationSequenceRef.current);
+      void adapter
+        .send<ActivityPage>({
+          type: "getActivity",
+          platform: requestScope.platform,
+          category: "diagnostic",
+          query: requestScope.query || undefined,
+          limit: 80,
+        })
+        .then((page) => {
+          if (!cancelled) {
+            setDiagnosticStream((current) =>
+              applyActivityMutationForRequest(
+                current,
+                page,
+                "refresh",
+                requestScope,
+                activityRequestScopeRef.current,
+                diagnosticMutationSequenceRef.current,
+                refreshRequest,
+              ),
+            );
+          }
+        })
+        .catch(() => undefined);
+    };
+    refresh();
+    const interval = setInterval(refresh, 5000);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
+  }, [
+    activityHistory,
+    activityOpen,
+    activityRequestGeneration,
+    adapter,
+    clearingActivity,
+    preview,
+    showDiagnostics,
+    snapshot?.settings.diagnosticLogging,
+  ]);
+
+  function loadMoreActivity(): void {
+    if (activityClearInFlightRef.current || clearingActivity || loadingMoreActivity) return;
+    const requestScope = activityRequestScopeRef.current;
+    const requests: Promise<void>[] = [];
+    // Only the visible view pages: the toggle switches between the streams
+    // instead of merging them, so paging the hidden one just burns requests.
+    if (!showDiagnostics && activityStream.nextCursor) {
+      const cursor = activityStream.nextCursor;
+      const pageRequest = beginActivityMutation(activityMutationSequenceRef.current);
+      requests.push(
+        adapter
+          .send<ActivityPage>({
+            type: "getActivity",
+            platform: requestScope.platform,
+            category: "activity",
+            cursor,
+            limit: 80,
+          })
+          .then((page) => {
+            setActivityStream((current) =>
+              applyActivityMutationForRequest(
+                current,
+                page,
+                "page",
+                requestScope,
+                activityRequestScopeRef.current,
+                activityMutationSequenceRef.current,
+                pageRequest,
+              ),
+            );
+          }),
+      );
+    }
+    if (showDiagnostics && snapshot?.settings.diagnosticLogging && diagnosticStream.nextCursor) {
+      const cursor = diagnosticStream.nextCursor;
+      const pageRequest = beginActivityMutation(diagnosticMutationSequenceRef.current);
+      requests.push(
+        adapter
+          .send<ActivityPage>({
+            type: "getActivity",
+            platform: requestScope.platform,
+            category: "diagnostic",
+            query: requestScope.query || undefined,
+            cursor,
+            limit: 80,
+          })
+          .then((page) => {
+            setDiagnosticStream((current) =>
+              applyActivityMutationForRequest(
+                current,
+                page,
+                "page",
+                requestScope,
+                activityRequestScopeRef.current,
+                diagnosticMutationSequenceRef.current,
+                pageRequest,
+              ),
+            );
+          }),
+      );
+    }
+    if (requests.length === 0) return;
+    setLoadingMoreActivity(true);
+    void Promise.allSettled(requests).finally(() => {
+      if (isActivityRequestCurrent(requestScope, activityRequestScopeRef.current))
+        setLoadingMoreActivity(false);
+    });
+  }
+
+  function clearActivityHistory(): void {
+    if (activityClearInFlightRef.current) return;
+    if (!clearActivityArmed) {
+      setClearActivityArmed(true);
+      setClearActivityFailed(false);
+      return;
+    }
+    activityClearInFlightRef.current = true;
+    invalidateActivityRequests();
+    setClearingActivity(true);
+    setClearActivityFailed(false);
+    void adapter
+      .send<void>({ type: "clearActivity" })
+      .then(() => {
+        activityClearInFlightRef.current = false;
+        invalidateActivityRequests();
+        setActivityStream(createActivityStream());
+        setActivitySessions([]);
+        setDiagnosticStream(createActivityStream());
+        setDiagnosticSearchQuery("");
+        invalidateActivityRequests(platform, "");
+        setClearActivityArmed(false);
+        setClearingActivity(false);
+      })
+      .catch(() => {
+        activityClearInFlightRef.current = false;
+        setClearActivityArmed(false);
+        setClearActivityFailed(true);
+        setClearingActivity(false);
+      });
+  }
+
+  function dismissUpdateNotice(): void {
+    setPendingChangelogVersion(undefined);
+    void adapter.dismissPendingChangelogVersion?.();
+  }
+
+  // Keep the snapshot (and its Activity log) live while the popup is open, so
+  // background scheduler ticks are reflected without needing a manual refresh.
+  useEffect(() => {
+    if (preview) return;
+    const interval = setInterval(() => {
+      const generation = snapshotRequestGenerationRef.current;
+      void adapter.send<RuntimeSnapshot>({ type: "getSnapshot" }).then(
+        (nextSnapshot) => {
+          if (generation !== snapshotRequestGenerationRef.current) return;
+          // Keep the locally-held settings rather than the refreshed ones so an
+          // in-flight edit is never clobbered mid-typing. The tradeoff: a setting
+          // changed by the background (e.g. startup auto-pausing `running`) is not
+          // reflected until the popup is reopened.
+          setSnapshot((current) => {
+            if (current) {
+              settingsRef.current = current.settings;
+              return { ...nextSnapshot, settings: current.settings };
+            }
+            return snapshotPreservingLocalSettings(nextSnapshot);
+          });
+        },
+        () => undefined,
+      ); // a failed poll keeps the last good snapshot; the next one retries
+    }, 5000);
+    return () => clearInterval(interval);
+  }, [adapter, preview]);
+
+  function selectPlatform(nextPlatform: Platform): void {
+    if (nextPlatform !== activityRequestScopeRef.current.platform) {
+      invalidateActivityRequests(nextPlatform, "");
+      diagnosticsExportRequestRef.current = beginDiagnosticsExport(
+        diagnosticsExportRequestRef.current,
+        nextPlatform,
+      );
+    }
+    setDiagnosticSearchQuery("");
+    setPlatform(nextPlatform);
+    // Extensions are Twitch-only: switching to Kick while standing in that view
+    // would leave the rail pointing at a destination it no longer lists.
+    setView((current: PopupView) => viewForPlatform(current, nextPlatform));
+    if (!preview) void adapter.setStorage({ [SELECTED_PLATFORM_KEY]: nextPlatform });
+  }
+
+  // The tour drives the frame: platform first, since switching platform can
+  // move the view, then the view. It waits for the snapshot, whose load sets
+  // the stored platform and would otherwise undo the tour's.
+  const snapshotLoaded = snapshot !== null;
+  useEffect(() => {
+    if (!tour || !snapshotLoaded) return;
+    if (tour.platform !== platform) selectPlatform(tour.platform);
+    changeView(tour.view, tour.settingsFocus);
+  }, [tour?.platform, tour?.view, tour?.settingsFocus, snapshotLoaded]);
+
+  // Every rail destination goes through here so leaving Activity always settles
+  // its in-flight requests, and entering Settings always rearms the one-shot
+  // export confirmation.
+  function changeView(requested: PopupView, focusGroupId?: string): void {
+    let nextView = requested;
+    if (combineDropViews && isCombinedDropSection(requested)) {
+      nextView = "queue";
+      const section = requested;
+      setDropSectionFocus((current) => ({
+        section,
+        generation: (current?.generation ?? 0) + 1,
+      }));
+    }
+    setSettingsFocus(nextView === "settings" ? focusGroupId : undefined);
+    const leavingHostView = hostView !== undefined;
+    setHostViewId(undefined);
+    if (nextView === view) {
+      if (leavingHostView && nextView === "settings")
+        setSettingsOpenGeneration((current) => current + 1);
+      return;
+    }
+    if (activityOpen) closeActivityView();
+    if (nextView === "settings") setSettingsOpenGeneration((current) => current + 1);
+    setView(nextView);
+  }
+
+  function openHostView(id: string): void {
+    if (activityOpen) closeActivityView();
+    setSettingsFocus(undefined);
+    setHostViewId(id);
+  }
+
+  // The status line's Sign in action, on a host that signs in itself.
+  const signInView = windowFrame?.signInView;
+  // Called through a ref, like the subscription mark below, so the context
+  // value keeps one identity across the five-second poll.
+  const openHostViewRef = useRef(openHostView);
+  openHostViewRef.current = openHostView;
+  const signInAvailable = Boolean(signInView && hostViews.some((entry) => entry.id === signInView));
+  const signInAction = useMemo(
+    () => (signInAvailable && signInView ? () => openHostViewRef.current(signInView) : null),
+    [signInAvailable, signInView],
+  );
+
+  function closeActivityView(): void {
+    if (activityOpen) {
+      invalidateActivityRequests(platform, "");
+      diagnosticsExportRequestRef.current = beginDiagnosticsExport(
+        diagnosticsExportRequestRef.current,
+        platform,
+      );
+    }
+    setClearActivityArmed(false);
+    setClearActivityFailed(false);
+    setDiagnosticSearchQuery("");
+    setDiagnosticStream(createActivityStream());
+  }
+
+  function handleShowDiagnosticsChange(nextShowDiagnostics: boolean): void {
+    if (showDiagnostics && !nextShowDiagnostics) {
+      invalidateActivityRequests(platform, "");
+      diagnosticsExportRequestRef.current = beginDiagnosticsExport(
+        diagnosticsExportRequestRef.current,
+        platform,
+      );
+      setDiagnosticSearchQuery("");
+      setDiagnosticStream(createActivityStream());
+    }
+    setShowDiagnostics(nextShowDiagnostics);
+  }
+
+  async function exportDiagnosticsLog(): Promise<number | undefined> {
+    const downloadFile = adapter.downloadFile;
+    if (!downloadFile) return undefined;
+    const request = beginDiagnosticsExport(diagnosticsExportRequestRef.current, platform);
+    diagnosticsExportRequestRef.current = request;
+    const exportedAt = new Date();
+    const result = await adapter.send<DiagnosticsExport>({
+      type: "exportDiagnostics",
+      platform: request.platform,
+    });
+    if (!isDiagnosticsExportCurrent(request, diagnosticsExportRequestRef.current)) return undefined;
+    downloadFile(
+      buildDiagnosticsExportFilename(request.platform, exportedAt),
+      buildActivityExport(
+        {
+          events: result.events,
+          platform: request.platform,
+          diagnostics: true,
+          coverage: "full",
+          version: adapter.version,
+          userAgent: typeof navigator === "undefined" ? "unknown" : navigator.userAgent,
+          locale,
+          at: exportedAt.toISOString(),
+        },
+        t,
+      ),
+      "text/plain",
+    );
+    return result.events.length;
+  }
+
+  // The provider views drive the same handler the settings list does, with a
+  // pending flag so their toggle cannot be double-fired while the permission
+  // prompt and the tick are in flight.
+  async function changeExtensionEnabled(
+    provider: TwitchExtensionProviderId,
+    enabled: boolean,
+  ): Promise<boolean | void> {
+    if (extensionPending) return;
+    setExtensionPending(true);
+    try {
+      return await setExtensionEnabled(provider, enabled);
+    } finally {
+      setExtensionPending(false);
+    }
+  }
+
+  async function setExtensionEnabled(
+    provider: TwitchExtensionProviderId,
+    enabled: boolean,
+  ): Promise<boolean> {
+    const result = await changeTwitchExtensionEnabled(adapter, provider, enabled);
+    if (enabled && !result) return false;
+    // The background has committed the setting; show it now. The follow-up
+    // tick can take tens of seconds, and the poll never refreshes settings, so
+    // waiting on it would leave the switch greyed out on its old position.
+    const nextSettings = adoptCommittedSettings(
+      applySettingsPatch(committedSettingsRef.current ?? snapshot!.settings, {
+        twitchExtensions: { [provider]: { enabled: result } },
+      } as SettingsPatch),
+    );
+    setSnapshot((current) => (current ? { ...current, settings: nextSettings } : current));
+    const generation = snapshotRequestGenerationRef.current;
+    void adapter.send<RuntimeSnapshot>({ type: "tickNow" }).then(
+      (next) => {
+        if (generation !== snapshotRequestGenerationRef.current) return;
+        setSnapshot(snapshotPreservingLocalSettings(next));
+      },
+      () => undefined,
+    );
+    return result;
+  }
+
+  async function updateSettings(
+    patch: SettingsPatch,
+    options?: { tickAfterSave?: boolean; tickAfterSavePlatforms?: Platform[] },
+  ): Promise<void> {
+    if (!snapshot) return;
+    const settingsPatch = patch;
+    const edit = { patch: settingsPatch };
+    committedSettingsRef.current ??= settingsRef.current ?? snapshot.settings;
+    pendingSettingsEditsRef.current = [...pendingSettingsEditsRef.current, edit];
+    const nextSettings = applySettingsPatch(
+      settingsRef.current ?? snapshot.settings,
+      settingsPatch,
+    );
+    settingsRef.current = nextSettings;
+    setSnapshot((current) => (current ? { ...current, settings: nextSettings } : current));
+    const save = settingsSaveQueue.current
+      .catch(() => undefined)
+      .then(async () => {
+        let saved: RuntimeSnapshot | undefined;
+        let failure: { error: unknown } | undefined;
+        try {
+          saved = await adapter.send<RuntimeSnapshot>({
+            type: "saveSettings",
+            settingsPatch,
+            tickAfterSave: options?.tickAfterSave,
+            tickAfterSavePlatforms: options?.tickAfterSavePlatforms,
+          });
+        } catch (error) {
+          failure = { error };
+          // A failed save may still have stored the edit: the background saves
+          // before it reschedules its jobs, and that can throw. Read back what
+          // storage holds instead of guessing; if that fails too, the edit is
+          // taken as not stored.
+          saved = await adapter
+            .send<RuntimeSnapshot>({ type: "getSnapshot" })
+            .catch(() => undefined);
+        }
+        pendingSettingsEditsRef.current = pendingSettingsEditsRef.current.filter(
+          (pending) => pending !== edit,
+        );
+        const settings = adoptCommittedSettings(
+          saved ? mergeSettings(saved.settings) : committedSettingsRef.current!,
+        );
+        setSnapshot((current) =>
+          saved ? { ...saved, settings } : current ? { ...current, settings } : current,
+        );
+        if (failure) throw failure.error;
+      });
+    settingsSaveQueue.current = save;
+    await save;
+  }
+
+  // Addressed by platform rather than "the selected one": each platform tab now
+  // carries its own switch, so either can be toggled without selecting it first.
+  async function setAutomation(pendingPlatform: Platform, enabled: boolean): Promise<void> {
+    if (!snapshot || pendingAutomation[pendingPlatform] != null) return;
+    setPendingAutomation((current) => ({ ...current, [pendingPlatform]: enabled }));
+    try {
+      setSnapshot(
+        snapshotWithMergedSettings(
+          await adapter.send<RuntimeSnapshot>({
+            type: "setAutomation",
+            platform: pendingPlatform,
+            enabled,
+          }),
+        ),
+      );
+    } catch (error) {
+      console.error("Failed to update automation", error);
+    } finally {
+      setPendingAutomation((current) => {
+        const { [pendingPlatform]: _completed, ...rest } = current;
+        return rest;
+      });
+    }
+  }
+
+  // Undoes the pause caused by manually closing the managed watch tab. Keeps
+  // the user's enabled/running settings untouched — only the pause is cleared.
+  async function resumeAfterManualClose(): Promise<void> {
+    if (!snapshot) return;
+    const resumingPlatform = platform;
+    try {
+      setSnapshot(
+        snapshotWithMergedSettings(
+          await adapter.send<RuntimeSnapshot>({
+            type: "resumeAfterManualClose",
+            platform: resumingPlatform,
+          }),
+        ),
+      );
+    } catch (error) {
+      console.error("Failed to resume farming", error);
+    }
+  }
+
+  async function refreshNow(): Promise<void> {
+    if (!snapshot || refreshing) return;
+    setRefreshing(true);
+    try {
+      setSnapshot(
+        snapshotWithMergedSettings(await adapter.send<RuntimeSnapshot>({ type: "tickNow" })),
+      );
+    } catch (error) {
+      console.error("Failed to refresh the schedule", error);
+    } finally {
+      setRefreshing(false);
+    }
+  }
+
+  async function searchCategories(
+    searchPlatform: Platform,
+    query: string,
+  ): Promise<CategorySelection[]> {
+    const result = await adapter.send<CategorySearchResult>({
+      type: "searchCategories",
+      platform: searchPlatform,
+      query,
+    });
+    return result.categories;
+  }
+
+  // Exports the session credentials the headless CLI's `auth import` consumes.
+  // Gated behind inline confirmation in the settings view; available only when
+  // the host adapter supports credential export (the live extension, not demo).
+  const exportCredentials = adapter.exportCredentials
+    ? async () => {
+        const blob = await adapter.send<CliCredentialBlob>({ type: "exportCliCredentials" });
+        adapter.exportCredentials?.(blob);
+      }
+    : undefined;
+  const resetExtension = adapter.resetExtension
+    ? async () => {
+        await settingsSaveQueue.current.catch(() => undefined);
+        snapshotRequestGenerationRef.current += 1;
+        const nextSnapshot = await adapter.resetExtension!();
+        settingsRef.current = mergeSettings(nextSnapshot.settings);
+        invalidateActivityRequests("twitch");
+        setActivityStream(createActivityStream());
+        setActivitySessions([]);
+        setDiagnosticStream(createActivityStream());
+        setShowDiagnostics(false);
+        setPlatform("twitch");
+        setPendingChangelogVersion(undefined);
+        setSnapshot(snapshotWithMergedSettings(nextSnapshot));
+        setView("queue");
+      }
+    : undefined;
+
+  // What the last render derived from the snapshot. Derivation reruns only
+  // when its inputs changed, and its output keeps every view object that is
+  // unchanged, so memoised rows skip the five-second poll entirely.
+  const derived = useRef<{
+    inputs?: readonly unknown[];
+    campaigns?: CampaignView[];
+    gameMap?: Record<string, GameItem>;
+    subscriptionChoice?: Record<Platform, boolean>;
+  }>({});
+
+  // The mark toggle every campaign card reads from context. Its identity never
+  // changes, so marking one reward does not re-render every memoised card; it
+  // calls the latest render's handler through the ref.
+  const subscriptionMarkHandler = useRef<(campaignId: string, rewardId: string) => void>(
+    () => undefined,
+  );
+  const toggleSubscriptionMark = useMemo(
+    () => (campaignId: string, rewardId: string) =>
+      subscriptionMarkHandler.current(campaignId, rewardId),
+    [],
+  );
+  // The lane picker every reward campaign card reads from context (#904), held
+  // stable the same way.
+  const rewardLaneHandler = useRef<(campaignId: string, track: string, lane: string) => void>(
+    () => undefined,
+  );
+  const selectRewardLane = useMemo(
+    () => (campaignId: string, track: string, lane: string) =>
+      rewardLaneHandler.current(campaignId, track, lane),
+    [],
+  );
+
+  if (!snapshot) {
+    return (
+      <PopupRuntimeContext.Provider value={runtimeValue}>
+        <I18nContext.Provider value={i18nValue}>
+          <PopupLoadingShell dir={dir}>{t("loading")}</PopupLoadingShell>
+        </I18nContext.Provider>
+      </PopupRuntimeContext.Provider>
+    );
+  }
+
+  const settings = mergeSettings(snapshot.settings);
+  rewardLaneHandler.current = (campaignId, track, lane) => {
+    const generation = snapshotRequestGenerationRef.current;
+    void adapter
+      .send<RuntimeSnapshot>({ type: "selectRewardLane", platform, campaignId, track, lane })
+      .then(
+        (next) => {
+          if (generation !== snapshotRequestGenerationRef.current || !next) return;
+          setSnapshot(snapshotPreservingLocalSettings(next));
+        },
+        () => undefined,
+      );
+  };
+  subscriptionMarkHandler.current = (campaignId, rewardId) => {
+    const key = subscriptionMarkKey(campaignId, rewardId);
+    const next = new Set(settings.platform[platform].subscribedRewardMarks ?? []);
+    if (next.has(key)) next.delete(key);
+    else next.add(key);
+    void updateSettings(
+      { platform: { [platform]: { subscribedRewardMarks: [...next] } } },
+      { tickAfterSave: true, tickAfterSavePlatforms: [platform] },
+    );
+  };
+
+  // Downloads the current settings as a portable JSON file. Available only
+  // when the host adapter supports it (the live extension, not the demo).
+  const exportSettings = adapter.exportSettings
+    ? () => adapter.exportSettings?.(buildSettingsExportPayload(settingsRef.current ?? settings))
+    : undefined;
+
+  // Prompts for a settings file, validates/migrates it (never trusting file
+  // contents), and applies the result as a full patch — the same save path
+  // every other settings mutation uses, so it goes through the same queue and
+  // storage lock. Returns false when the user cancels the file picker.
+  const importSettings = adapter.importSettings
+    ? async () => {
+        const raw = await adapter.importSettings!();
+        if (raw == null) return false;
+        const { settings: imported } = parseSettingsImportPayload(raw);
+        await updateSettings(imported as SettingsPatch, { tickAfterSave: true });
+        return true;
+      }
+    : undefined;
+
+  const compatibilityResolution = adapter.resolveCompatibility?.(settings.compatibility);
+  const excludedIds = new Set(settings.platform[platform].excludedCampaignIds);
+  // Every campaign the platform reported, in scheduler order. Each view picks
+  // the sections it owns (campaignSection), so a campaign is never missing from
+  // the popup entirely — it is in the Queue, under Skipped or Upcoming, or in
+  // Completed.
+  const rawCampaigns = rankCampaigns(snapshot.state.campaigns[platform], settings);
+  const session = snapshot.state.sessions[platform];
+  const sessionChannel = channelViewFromSession(session);
+  const criticalFailure = snapshot.state.criticalHealth?.[platform];
+  // Only the flagged platform loses its drops list; the other one keeps working.
+  const criticalFailureReason =
+    settings.criticalFailurePromptEnabled && criticalFailure?.status === "flagged"
+      ? criticalFailure.reason
+      : undefined;
+  // Pins are stored for both platforms in one list, but the Queue only shows
+  // this platform's live ones: its pin positions, its "Unpin all" count, and its
+  // writes leave every other pin alone. A completed or expired campaign has no
+  // pin control, so its pin is out of scope too.
+  const platformCampaignIds = new Set(
+    snapshot.state.campaigns[platform]
+      .filter((campaign) => {
+        const section = campaignSection(campaign, settings);
+        return section !== "completed" && section !== "expired";
+      })
+      .map((campaign) => campaign.id),
+  );
+  const storedPins = settings.platform[platform].campaignPins;
+  const pins = platformPins(storedPins, platformCampaignIds);
+  const savePlatformPins = (next: string[]) =>
+    updateSettings(
+      {
+        platform: {
+          [platform]: { campaignPins: replacePlatformPins(storedPins, platformCampaignIds, next) },
+        },
+      },
+      { tickAfterSave: true, tickAfterSavePlatforms: [platform] },
+    );
+  const derivationInputs = [
+    snapshot.state.campaigns[platform],
+    snapshot.settings,
+    session,
+    platform,
+    t,
+  ] as const;
+  const inputsChanged =
+    !derived.current.inputs
+    || derivationInputs.some((input, index) => input !== derived.current.inputs![index]);
+  const campaigns = inputsChanged
+    ? reuseUnchangedViews(
+        derived.current.campaigns,
+        rawCampaigns.map((campaign, index) =>
+          campaignViewFromCampaign(campaign, index, session, excludedIds.has(campaign.id), {
+            skipUnfinishableRewards: settings.skipUnfinishableRewards,
+            deadlineSafetyMarginMinutes: settings.deadlineSafetyMarginMinutes,
+            settings: {
+              ...settings,
+              platform: {
+                ...settings.platform,
+                [platform]: { ...settings.platform[platform], campaignPins: pins },
+              },
+            },
+          }),
+        ),
+      )
+    : derived.current.campaigns!;
+  const games = gameItemsFromCampaigns(snapshot.state.campaigns[platform], t);
+  // Categories that currently have active drop campaigns, surfaced as one-tap
+  // "Has active drops" suggestions in the category filter editor (zero network).
+  const dropCategorySuggestions: Record<Platform, GameItem[]> = {
+    twitch: gameItemsFromCampaigns(snapshot.state.campaigns.twitch, t),
+    kick: gameItemsFromCampaigns(snapshot.state.campaigns.kick, t),
+  };
+  const gameMap = reuseIfUnchanged(
+    derived.current.gameMap,
+    Object.fromEntries(games.map((game) => [game.id, game])),
+  );
+  // Per platform, whether the reward filter asks about subscription rewards.
+  // Kept by value: Settings rebuilds its registry whenever this changes identity.
+  const subscriptionChoice = reuseIfUnchanged(derived.current.subscriptionChoice, {
+    twitch: showsSubscriptionChoice(
+      snapshot.state.campaigns.twitch,
+      settings.platform.twitch.rewardFilter,
+    ),
+    kick: showsSubscriptionChoice(
+      snapshot.state.campaigns.kick,
+      settings.platform.kick.rewardFilter,
+    ),
+  });
+  derived.current = {
+    inputs: derivationInputs,
+    campaigns,
+    gameMap,
+    subscriptionChoice,
+  };
+  const watchlistChannels = settings.platform[platform].watchlistChannels;
+  const idleWatchlist = watchlistChannels.map((username) =>
+    streamerItemFromFallback(username, session, t),
+  );
+  const screenshotWatchlist = watchlistShot
+    ? idleWatchlist.map((item) => {
+        const live = SCREENSHOT_WATCHLIST_LIVE[item.id];
+        if (!live) return item;
+        return {
+          ...item,
+          name: live.displayName,
+          live: true,
+          viewers: live.viewers,
+          subtitle: live.subtitle,
+        };
+      })
+    : idleWatchlist;
+  const automation = {
+    twitch: pendingAutomation.twitch ?? settings.platform.twitch.enabled,
+    kick: pendingAutomation.kick ?? settings.platform.kick.enabled,
+  };
+  const automationPending: Record<Platform, boolean> = {
+    twitch: pendingAutomation.twitch != null,
+    kick: pendingAutomation.kick != null,
+  };
+  const automationPresentationByPlatform = Object.fromEntries(
+    (Object.keys(PLATFORMS) as Platform[]).map((id) => [
+      id,
+      automationPresentation({
+        platform: id,
+        enabled: automation[id],
+        pending: pendingAutomation[id] != null,
+        authHealth: snapshot.state.authHealth[id],
+        session: snapshot.state.sessions[id],
+        manualClosePaused: Boolean(snapshot.state.manualClosePause?.[id]),
+        manualWatch: snapshot.state.manualWatch?.[id],
+      }),
+    ]),
+  ) as Record<Platform, AutomationPresentation>;
+  const presentation = automationPresentationByPlatform[platform];
+  const activeCampaign = campaigns.find((campaign) => campaign.farmingChannel);
+  const farmingChannel = activeCampaign?.farmingChannel ?? sessionChannel;
+  // Which watch source the platform is on right now, read from the session the
+  // scheduler already reports: a supplemental watch names its provider, a
+  // campaign's channel is Drops, and any other channel came from the watchlist.
+  const liveSource: WatchSourceId | undefined =
+    !automation[platform] || presentation.state !== "running"
+      ? undefined
+      : session.supplementalWatch
+        ? session.supplementalWatch.id === "nopixel" || session.supplementalWatch.id === "fortnite"
+          ? session.supplementalWatch.id
+          : undefined
+        : activeCampaign
+          ? "drops"
+          : farmingChannel
+            ? "watchlist"
+            : undefined;
+  const sourceOrder = settings.platform[platform].watchSourcePriority;
+  // The status strip shows in every view, but only the queue can reveal the
+  // card, so the link goes there first; the queue applies the focus as it opens.
+  const onFarmingTitleClick = activeCampaign
+    ? () => {
+        setCampaignFocus((prev) => ({ id: activeCampaign.id, seq: (prev?.seq ?? 0) + 1 }));
+        changeView("queue");
+      }
+    : undefined;
+  // How many campaigns each game has in play right now, keyed the way a
+  // CategorySelection id compares (lowercased), for the Games view's counts.
+  const gameCampaignCounts = campaigns.reduce<Record<string, number>>((counts, campaign) => {
+    if (campaign.section !== "queue" && campaign.section !== "skipped") return counts;
+    const key = campaign.gameId.toLowerCase();
+    counts[key] = (counts[key] ?? 0) + 1;
+    return counts;
+  }, {});
+  const railCounts: Partial<Record<PopupView, number>> = {
+    queue: campaigns.filter((campaign) => campaign.section === "queue").length,
+    // Both tabs of that view, so the rail's number matches what it opens onto.
+    completed: campaigns.filter(
+      (campaign) => campaign.section === "completed" || campaign.section === "expired",
+    ).length,
+    games:
+      settings.platform[platform].categoryMode === "all"
+        ? dropCategorySuggestions[platform].length
+        : settings.platform[platform].categories.length,
+    watchlist: settings.platform[platform].watchlistChannels.length,
+  };
+  const combinedDropsPage = combineDropViews && view === "queue" && !hostView;
+  const windowContentClass = combinedDropsPage ? WINDOW_DROPS_CONTENT_CLASS : WINDOW_CONTENT_CLASS;
+  // Games and Completed are views of their own in the popup, and the
+  // combined drops page's sidebar in a window frame.
+  const gamesPanel = (
+    // Keyed by platform so a search typed on one platform, and
+    // the results it found, cannot be added to the other's lists.
+    <GamesPanel
+      key={platform}
+      platform={platform}
+      settings={settings}
+      suggestions={dropCategorySuggestions[platform]}
+      campaignCounts={gameCampaignCounts}
+      onCategoryModeChange={(categoryMode) =>
+        void updateSettings(
+          { platform: { [platform]: { categoryMode } } },
+          { tickAfterSave: true, tickAfterSavePlatforms: [platform] },
+        )
+      }
+      onCategoriesChange={(categories) =>
+        void updateSettings(
+          { platform: { [platform]: { categories } } },
+          { tickAfterSave: true, tickAfterSavePlatforms: [platform] },
+        )
+      }
+      onFavouritesChange={(favouriteCategories) =>
+        void updateSettings(
+          { platform: { [platform]: { favouriteCategories } } },
+          { tickAfterSave: true, tickAfterSavePlatforms: [platform] },
+        )
+      }
+      onBlockedChange={(blockedCategories) =>
+        void updateSettings(
+          { platform: { [platform]: { blockedCategories } } },
+          { tickAfterSave: true, tickAfterSavePlatforms: [platform] },
+        )
+      }
+      onSearchCategories={(query) => searchCategories(platform, query)}
+    />
+  );
+  const completedPanel = (
+    <CompletedPanel
+      campaigns={campaigns}
+      gameMap={gameMap}
+      focus={campaignFocus}
+      refreshing={refreshing}
+      onRefreshCampaign={() => refreshNow()}
+    />
+  );
+  const queueContent = (
+    <>
+      {/* Tips are an extension preference: a host without
+      it has no setting to turn them off. */}
+      {hostCapabilities.extensionPreferences && settings.showTips ? (
+        <TipsBanner initialIndex={preview ? 0 : undefined} preview={preview} />
+      ) : null}
+      <QueuePanel
+        campaigns={campaigns}
+        gameMap={gameMap}
+        focus={campaignFocus}
+        refreshing={refreshing}
+        strategy={settings.priorityMode}
+        pinnedCount={pins.length}
+        unlinkedCampaigns={settings.platform[platform].unlinkedCampaigns}
+        platform={platform}
+        rewardFilter={settings.platform[platform].rewardFilter}
+        showSubscriptionChoice={subscriptionChoice[platform]}
+        onRewardFilterChange={(rewardFilter) =>
+          void updateSettings(
+            { platform: { [platform]: { rewardFilter } } },
+            {
+              tickAfterSave: true,
+              tickAfterSavePlatforms: [platform],
+            },
+          )
+        }
+        onStrategyChange={(priorityMode) =>
+          void updateSettings({ priorityMode }, { tickAfterSave: true })
+        }
+        onUnpinAll={() => void savePlatformPins([])}
+        onUnlinkedCampaignsChange={(unlinkedCampaigns) =>
+          void updateSettings(
+            { platform: { [platform]: { unlinkedCampaigns } } },
+            {
+              tickAfterSave: true,
+              tickAfterSavePlatforms: [platform],
+            },
+          )
+        }
+        onRefreshCampaign={() => refreshNow()}
+        onPinChange={(campaignId, position) =>
+          savePlatformPins(
+            position == null
+              ? unpinCampaign(pins, campaignId)
+              : pinCampaignAt(pins, campaignId, position),
+          )
+        }
+        onToggleExclude={(id) => {
+          const next = new Set(settings.platform[platform].excludedCampaignIds);
+          if (next.has(id)) next.delete(id);
+          else next.add(id);
+          return updateSettings(
+            {
+              platform: {
+                [platform]: { excludedCampaignIds: [...next] },
+              },
+            },
+            {
+              tickAfterSave: true,
+              tickAfterSavePlatforms: [platform],
+            },
+          );
+        }}
+        onToggleFavouriteCategory={(category) =>
+          updateSettings(
+            {
+              platform: {
+                [platform]: favouriteTogglePatch(settings.platform[platform], category),
+              },
+            },
+            {
+              tickAfterSave: true,
+              tickAfterSavePlatforms: [platform],
+            },
+          )
+        }
+        onToggleBlockedCategory={(category) =>
+          updateSettings(
+            {
+              platform: {
+                [platform]: blockTogglePatch(settings.platform[platform], category),
+              },
+            },
+            {
+              tickAfterSave: true,
+              tickAfterSavePlatforms: [platform],
+            },
+          )
+        }
+        onOpenGames={() => changeView("games")}
+        onOpenSettings={(groupId) => changeView("settings", groupId)}
+      />
+    </>
+  );
+  const VIEW_TITLE_KEYS: Record<PopupView, string> = {
+    queue: "navQueue",
+    completed: "navCompleted",
+    games: "navGames",
+    watchlist: "navWatchlist",
+    nopixel: "navNoPixel",
+    fortnite: "navFortnite",
+    activity: "activityTitle",
+    settings: "settingsTitle",
+    chat: "",
+    chatMessages: "",
+    chatSettings: "",
+  };
+  const CHAT_TITLES: Partial<Record<PopupView, string>> = {
+    chat: "Chat IA",
+    chatMessages: "Mensajes del bot",
+    chatSettings: "Ajustes del bot",
+  };
+  const viewTitle =
+    !hostView && CHAT_TITLES[view]
+      ? CHAT_TITLES[view]
+      : t(hostView ? hostView.labelKey : combinedDropsPage ? "navGroupDrops" : VIEW_TITLE_KEYS[view]);
+  const updateNotice =
+    pendingChangelogVersion && adapter.changelogUrl
+      ? { version: pendingChangelogVersion, href: adapter.changelogUrl(pendingChangelogVersion) }
+      : undefined;
+  const now = new Date();
+  const reviewStore = reviewStoreLink(adapter.reviewStore);
+  const noticeSlot = popupNoticeSlot({
+    preview,
+    hasUpdateNotice: Boolean(updateNotice),
+    // Both nudges record their answer in the extension's own preferences.
+    showRateNudge:
+      hostCapabilities.extensionPreferences
+      && reviewStore !== null
+      && shouldShowRateNudge(
+        snapshot.state.installedAt,
+        settings.rateNudgeStatus,
+        now,
+        RATE_NUDGE_MIN_DAYS,
+      ),
+    showGithubStarNudge:
+      hostCapabilities.extensionPreferences
+      && shouldShowGithubStarNudge(
+        snapshot.state.installedAt,
+        settings.githubStarNudgeStatus,
+        now,
+        GITHUB_STAR_NUDGE_MIN_DAYS,
+      ),
+  });
+
+  const refreshButton = (
+    <IconButton
+      label={t("refreshSchedule")}
+      onClick={() => void refreshNow()}
+      disabled={refreshing}
+    >
+      <RotateCcw size={16} className={cn(refreshing && "animate-spin")} />
+    </IconButton>
+  );
+  const renderStatusStrip = (inHeader: boolean): React.ReactElement => (
+    <StatusStrip
+      inHeader={inHeader}
+      platform={platform}
+      presentation={presentation}
+      campaign={activeCampaign}
+      farmingChannel={farmingChannel}
+      supplementalName={
+        session.supplementalWatch
+          ? t(session.supplementalWatch.id === "nopixel" ? "navNoPixel" : "navFortnite")
+          : undefined
+      }
+      chatPresence={snapshot.state.chatPresence?.[platform]}
+      accountProgress={
+        <AccountProgressSlot
+          poll={snapshot.state.accountProgress?.[platform]}
+          signedIn={snapshot.state.authHealth[platform].status === "healthy"}
+        />
+      }
+      onCampaignClick={session.supplementalWatch ? undefined : onFarmingTitleClick}
+      onResume={resumeAfterManualClose}
+      enabled={automation[platform]}
+      pending={automationPending[platform]}
+      onToggle={(value) => setAutomation(platform, value)}
+      beforeToggle={inHeader ? refreshButton : undefined}
+    />
+  );
+  return (
+    <PopupRuntimeContext.Provider value={runtimeValue}>
+      <HostCapabilitiesContext.Provider value={hostCapabilities}>
+        <I18nContext.Provider value={i18nValue}>
+          <SubscriptionMarkContext.Provider value={toggleSubscriptionMark}>
+            <RewardLaneContext.Provider value={selectRewardLane}>
+              <SignInActionContext.Provider value={signInAction}>
+                <main
+                  dir={dir}
+                  data-platform={platform}
+                  data-view={hostView ? hostView.id : view}
+                  {...(windowFrame ? { "data-frame": "window" } : {})}
+                  className={windowFrame ? WINDOW_FRAME_CLASS : POPUP_FRAME_CLASS}
+                >
+                  <InertDuringTour touring={touring}>
+                    <TooltipScope>
+                      <WorkspaceRail
+                        view={view}
+                        platform={platform}
+                        counts={railCounts}
+                        sourceOrder={sourceOrder}
+                        liveSource={liveSource}
+                        presentation={automationPresentationByPlatform}
+                        version={adapter.version}
+                        onViewChange={changeView}
+                        onPlatformChange={selectPlatform}
+                        onOpenInventory={() =>
+                          openHttpsLink(PLATFORM_INVENTORY_URLS[platform], adapter.openLink)
+                        }
+                        onOpenJournal={preview ? undefined : openJournal}
+                        onOpenChangelog={
+                          adapter.changelogUrl
+                            ? () =>
+                                openHttpsLink(
+                                  adapter.changelogUrl!(adapter.version),
+                                  adapter.openLink,
+                                )
+                            : undefined
+                        }
+                        hostViews={hostViews}
+                        hostView={hostView?.id}
+                        onHostViewChange={openHostView}
+                        combineDropViews={combineDropViews}
+                        sidebar={
+                          windowFrame
+                            ? { collapsed: sidebarCollapsed, onToggleCollapsed: toggleSidebar }
+                            : undefined
+                        }
+                      />
+
+                      <div className="flex min-w-0 flex-1 flex-col">
+                        {/* The status strip sits above every view, so what is being farmed is
+            never more than a glance away — including from Settings, where the
+            old header hid it entirely. */}
+                        {windowFrame ? (
+                          <WindowHeader
+                            platform={platform}
+                            presentation={automationPresentationByPlatform}
+                            onPlatformChange={selectPlatform}
+                            account={
+                              windowFrame.accountsView ? (
+                                <AccountChip
+                                  platform={platform}
+                                  status={snapshot.state.authHealth[platform]?.status}
+                                  onManage={() => openHostView(windowFrame.accountsView!)}
+                                />
+                              ) : undefined
+                            }
+                            status={renderStatusStrip(true)}
+                          />
+                        ) : (
+                          renderStatusStrip(false)
+                        )}
+
+                        {/* The view's title and its own controls share one row: a view hands
+            them to ViewToolbar, which moves them into the slot here. */}
+                        <div
+                          className={cn(
+                            "flex shrink-0 items-center gap-2 px-3 pt-2.5",
+                            windowFrame && windowContentClass,
+                          )}
+                        >
+                          <h1 className="font-display shrink-0 truncate text-[15px] font-bold tracking-[-0.01em] text-zinc-900 dark:text-zinc-50">
+                            {viewTitle}
+                          </h1>
+                          <div
+                            ref={setToolbarSlot}
+                            data-view-toolbar
+                            className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5"
+                          />
+                          {/* A window frame's refresh sits in its header. */}
+                          {windowFrame ? null : (
+                            <div className="flex shrink-0 items-center gap-0.5">
+                              {refreshButton}
+                            </div>
+                          )}
+                        </div>
+
+                        <ViewToolbarSlotContext.Provider value={toolbarSlot}>
+                          <div
+                            id="popup-platform-panel"
+                            data-scroll-panel={combinedDropsPage ? undefined : ""}
+                            className={cn(
+                              "nice-scroll @container min-h-0 flex-1 text-zinc-700 dark:text-zinc-300",
+                              // The combined drops page fills the window and
+                              // scrolls each of its columns on its own.
+                              combinedDropsPage
+                                ? "flex flex-col overflow-hidden"
+                                : "overflow-y-auto",
+                            )}
+                          >
+                            <div
+                              className={cn(
+                                "space-y-2 p-3 pt-2",
+                                windowFrame && windowContentClass,
+                                combinedDropsPage && "flex min-h-0 flex-1 flex-col",
+                              )}
+                            >
+                              {/* The view itself is swapped outright rather than cross-faded: the
+                rail makes navigation frequent, and an exit animation would hold
+                the outgoing panel on screen every time. Notices below keep their
+                own enter/exit, which is where motion earns its place. */}
+                              <div
+                                className={cn(
+                                  combinedDropsPage
+                                    ? "flex min-h-0 flex-1 flex-col gap-3"
+                                    : "space-y-3",
+                                )}
+                              >
+                                <AnimatePresence initial={false}>
+                                  {noticeSlot === "update" && updateNotice ? (
+                                    <UpdateNotice
+                                      key="update-notice"
+                                      version={updateNotice.version}
+                                      href={updateNotice.href}
+                                      onDismiss={dismissUpdateNotice}
+                                    />
+                                  ) : null}
+                                  {noticeSlot === "rate" && reviewStore ? (
+                                    <RateNudge
+                                      key="rate-nudge"
+                                      store={reviewStore}
+                                      onRate={() =>
+                                        void updateSettings({ rateNudgeStatus: "rated" })
+                                      }
+                                      onDismiss={() =>
+                                        void updateSettings({ rateNudgeStatus: "dismissed" })
+                                      }
+                                    />
+                                  ) : null}
+                                  {noticeSlot === "github-star" ? (
+                                    <GithubStarNudge
+                                      key="github-star-nudge"
+                                      onStar={() =>
+                                        void updateSettings({ githubStarNudgeStatus: "starred" })
+                                      }
+                                      onDismiss={() =>
+                                        void updateSettings({ githubStarNudgeStatus: "dismissed" })
+                                      }
+                                    />
+                                  ) : null}
+                                </AnimatePresence>
+                                {hostView ? (
+                                  <div data-host-view-panel={hostView.id}>{hostView.render()}</div>
+                                ) : view === "chat" ? (
+                                  <ChatHomeView onOpenMessages={() => changeView("chatMessages")} />
+                                ) : view === "chatMessages" ? (
+                                  <ChatMessagesView />
+                                ) : view === "chatSettings" ? (
+                                  <ChatSettingsView />
+                                ) : view === "settings" ? (
+                                  <SettingsView
+                                    suggestions={dropCategorySuggestions}
+                                    onSearchCategories={searchCategories}
+                                    settings={settings}
+                                    onSettingsChange={updateSettings}
+                                    onExtensionEnabledChange={
+                                      adapter.requestTwitchExtensionPermission
+                                        ? setExtensionEnabled
+                                        : undefined
+                                    }
+                                    onExportCredentials={exportCredentials}
+                                    onExportSettings={exportSettings}
+                                    onImportSettings={importSettings}
+                                    onReset={resetExtension}
+                                    exportConfirmationResetKey={settingsOpenGeneration}
+                                    compatibilityRegistry={adapter.compatibilityRegistry}
+                                    compatibilityResolution={compatibilityResolution}
+                                    onOpenGames={(gamesPlatform) => {
+                                      if (gamesPlatform !== platform) selectPlatform(gamesPlatform);
+                                      changeView("games");
+                                    }}
+                                    version={adapter.version}
+                                    focusGroupId={
+                                      preview
+                                      && variantShowsPopup(initialVariant)
+                                      && initialVariant.view === "settings"
+                                        ? "general.drops"
+                                        : settingsFocus
+                                    }
+                                    showSubscriptionChoice={subscriptionChoice}
+                                  />
+                                ) : view === "activity" && !activityHistory ? (
+                                  <ActivityHostSummary
+                                    lastTickAt={snapshot.state.lastTickAt}
+                                    presentation={automationPresentationByPlatform}
+                                    sessions={snapshot.state.sessions}
+                                  />
+                                ) : view === "activity" ? (
+                                  <ActivityLog
+                                    activityEvents={activityStream.events}
+                                    sessions={activitySessions}
+                                    diagnosticEvents={diagnosticStream.events}
+                                    platform={platform}
+                                    lastTickAt={snapshot.state.lastTickAt}
+                                    diagnosticLogging={settings.diagnosticLogging}
+                                    showDiagnostics={showDiagnostics}
+                                    hasMore={Boolean(
+                                      showDiagnostics
+                                        ? diagnosticStream.nextCursor
+                                        : activityStream.nextCursor,
+                                    )}
+                                    clearArmed={clearActivityArmed}
+                                    clearFailed={clearActivityFailed}
+                                    loadingMore={loadingMoreActivity}
+                                    clearing={clearingActivity}
+                                    version={adapter.version}
+                                    locale={locale}
+                                    searchQuery={diagnosticSearchQuery}
+                                    onSearchQueryChange={setDiagnosticSearchQuery}
+                                    searchingDiagnostics={Boolean(trimmedDiagnosticSearchQuery)}
+                                    onShowDiagnosticsChange={handleShowDiagnosticsChange}
+                                    onLoadMore={loadMoreActivity}
+                                    onClear={clearActivityHistory}
+                                    writeClipboard={adapter.writeClipboard}
+                                    onExportAll={
+                                      adapter.downloadFile ? exportDiagnosticsLog : undefined
+                                    }
+                                  />
+                                ) : view === "games" ? (
+                                  gamesPanel
+                                ) : view === "watchlist" ? (
+                                  // Keyed by platform so a half-typed channel cannot survive a
+                                  // platform switch and land in the other platform's list.
+                                  <IdleWatchlistPanel
+                                    key={platform}
+                                    platform={platform}
+                                    streamers={screenshotWatchlist}
+                                    watchOrder={settings.platform[platform].watchSourcePriority}
+                                    onChangeOrder={() =>
+                                      changeView("settings", `${platform}.watchSourcePriority`)
+                                    }
+                                    streaks={
+                                      platform === "twitch"
+                                        ? {
+                                            enabled: new Set(
+                                              settings.platform.twitch.watchlistStreakChannels,
+                                            ),
+                                            statuses:
+                                              snapshot.state.watchStreaks?.twitch?.rows ?? {},
+                                            budgetMinutes:
+                                              settings.platform.twitch.watchStreakBudgetMinutes,
+                                            onToggle: (username, enabled) => {
+                                              const current =
+                                                settings.platform.twitch.watchlistStreakChannels;
+                                              void updateSettings(
+                                                {
+                                                  platform: {
+                                                    twitch: {
+                                                      watchlistStreakChannels: enabled
+                                                        ? [...current, username]
+                                                        : current.filter(
+                                                            (entry) => entry !== username,
+                                                          ),
+                                                    },
+                                                  },
+                                                },
+                                                {
+                                                  tickAfterSave: true,
+                                                  tickAfterSavePlatforms: ["twitch"],
+                                                },
+                                              );
+                                            },
+                                          }
+                                        : undefined
+                                    }
+                                    onChange={(ordered) =>
+                                      updateSettings(
+                                        {
+                                          platform: {
+                                            [platform]: {
+                                              watchlistChannels: ordered.map(
+                                                (streamer) => streamer.id,
+                                              ),
+                                            },
+                                          },
+                                        },
+                                        { tickAfterSave: true, tickAfterSavePlatforms: [platform] },
+                                      )
+                                    }
+                                  />
+                                ) : view === "nopixel" || view === "fortnite" ? (
+                                  <TwitchExtensionView
+                                    providerId={view}
+                                    settings={settings}
+                                    summary={snapshot.state.twitchExtensions?.[view]}
+                                    chatPresence={snapshot.state.chatPresence?.twitch}
+                                    active={
+                                      snapshot.state.sessions.twitch.status === "watching"
+                                      && snapshot.state.sessions.twitch.watchMode === "tabless"
+                                      && snapshot.state.sessions.twitch.supplementalWatch?.id
+                                        === view
+                                    }
+                                    pending={extensionPending}
+                                    onEnabledChange={(enabled) =>
+                                      changeExtensionEnabled(view, enabled)
+                                    }
+                                    onOptionChange={(enabled) =>
+                                      void updateSettings(
+                                        view === "nopixel"
+                                          ? {
+                                              twitchExtensions: {
+                                                nopixel: { autoOpenPacks: enabled },
+                                              },
+                                            }
+                                          : {
+                                              twitchExtensions: {
+                                                fortnite: { allowTakeovers: enabled },
+                                              },
+                                            },
+                                        { tickAfterSave: true, tickAfterSavePlatforms: ["twitch"] },
+                                      )
+                                    }
+                                    onSetup={() =>
+                                      adapter.openLink(
+                                        "https://help.twitch.tv/s/article/how-to-configure-extensions",
+                                      )
+                                    }
+                                    onChangeOrder={() =>
+                                      changeView("settings", "twitch.watchSourcePriority")
+                                    }
+                                  />
+                                ) : criticalFailureReason ? (
+                                  // A flagged platform loses its lists entirely: every drops
+                                  // view would be lying about what is being farmed.
+                                  <CriticalFailurePanel
+                                    platform={platform}
+                                    reason={criticalFailureReason}
+                                    buildReport={() =>
+                                      buildFailureReport({
+                                        platform,
+                                        version: adapter.version,
+                                        userAgent:
+                                          typeof navigator === "undefined"
+                                            ? "unknown"
+                                            : navigator.userAgent,
+                                        locale,
+                                        at: new Date().toISOString(),
+                                        settings,
+                                        state: snapshot.state,
+                                        events:
+                                          reportEvents.length > 0
+                                            ? reportEvents
+                                            : activityStream.events,
+                                      })
+                                    }
+                                    onDismiss={() => {
+                                      void adapter
+                                        .send({ type: "dismissCriticalFailure", platform })
+                                        .then(() => refreshNow())
+                                        .catch(() => undefined);
+                                    }}
+                                    openLink={adapter.openLink}
+                                    writeClipboard={adapter.writeClipboard ?? (async () => false)}
+                                  />
+                                ) : view === "completed" ? (
+                                  completedPanel
+                                ) : combinedDropsPage ? (
+                                  <CombinedDropsPage
+                                    queue={queueContent}
+                                    games={gamesPanel}
+                                    completed={completedPanel}
+                                    queueCount={railCounts.queue}
+                                    gamesCount={railCounts.games}
+                                    completedCount={railCounts.completed}
+                                  />
+                                ) : (
+                                  queueContent
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        </ViewToolbarSlotContext.Provider>
+                      </div>
+                    </TooltipScope>
+                  </InertDuringTour>
+                  {tour?.overlay}
+                </main>
+              </SignInActionContext.Provider>
+            </RewardLaneContext.Provider>
+          </SubscriptionMarkContext.Provider>
+        </I18nContext.Provider>
+      </HostCapabilitiesContext.Provider>
+    </PopupRuntimeContext.Provider>
+  );
+}
