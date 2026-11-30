@@ -1,4 +1,4 @@
-# Building Moonly Farm from source
+# Building Moonly Stream from source
 
 These steps rebuild the Firefox add-on from the sources archive
 (`moonly-farm-X.Y.Z-firefox-sources.zip`) attached to every

@@ -20,7 +20,7 @@ const sections = [
 const steps = [
   {
     title: "Install and stay signed in",
-    body: "Add Moonly Farm from the Chrome Web Store and sign in to Twitch the way you normally would. It rides on that session — there is no Moonly Farm account and no password to hand over.",
+    body: "Add Moonly Stream from the Chrome Web Store and sign in to Twitch the way you normally would. It rides on that session — there is no Moonly Stream account and no password to hand over.",
   },
   {
     title: "Let it read your inventory",
@@ -53,11 +53,11 @@ const games = [
 
 <Base
   sections={sections}
-  title="Farm Twitch Drops Automatically — Free Twitch Drops Farmer | Moonly Farm"
-  description="Moonly Farm is a free, open-source Twitch Drops farmer. It finds every campaign you can still earn, watches an eligible channel for you, switches as campaigns end, and auto-claims drops and channel points — in your browser or headless in Docker."
+  title="Farm Twitch Drops Automatically — Free Twitch Drops Farmer | Moonly Stream"
+  description="Moonly Stream is a free, open-source Twitch Drops farmer. It finds every campaign you can still earn, watches an eligible channel for you, switches as campaigns end, and auto-claims drops and channel points — in your browser or headless in Docker."
   faq={twitchFaqItems}
   breadcrumbs={[
-    { name: "Moonly Farm", href: "/" },
+    { name: "Moonly Stream", href: "/" },
     { name: "Twitch Drops farmer", href: LINKS.twitchFarmer },
   ]}
 >
@@ -68,13 +68,13 @@ const games = [
         <p class="eyebrow">Twitch Drops</p>
         <h1>Farm Twitch Drops Automatically</h1>
         <p class="lp-hero__lede">
-          Moonly Farm is a free, open-source Twitch Drops farmer. It works out which campaigns
+          Moonly Stream is a free, open-source Twitch Drops farmer. It works out which campaigns
           you can still earn, keeps you on a channel that actually counts toward them, and
           claims each reward the moment it unlocks — while you do something else.
         </p>
         <div class="lp-hero__cta">
           <a class="sg-pill sg-pill--lg" href={LINKS.chrome} target="_blank" rel="noopener">
-            Get Moonly Farm — free
+            Get Moonly Stream — free
           </a>
           <a class="sg-pill sg-pill--lg sg-pill--ghost" href="#headless">Run it headless</a>
         </div>
@@ -93,7 +93,7 @@ const games = [
         <p>
           Most manual drop farming goes wrong in the same two places: watching a stream that
           is not actually enrolled in the campaign, and forgetting to claim a reward that
-          finished hours ago. Moonly Farm closes both. It cross-references the campaigns Twitch
+          finished hours ago. Moonly Stream closes both. It cross-references the campaigns Twitch
           is running against the drops already sitting in your inventory, then only spends
           watch time on rewards you have not earned yet.
         </p>
@@ -133,10 +133,10 @@ const games = [
           decoding video nobody is watching.
         </p>
         <p>
-          Moonly Farm's default mode sends the same minute-watched signal Twitch's own player
+          Moonly Stream's default mode sends the same minute-watched signal Twitch's own player
           sends, with no video decoded and no tab open. Your watch time counts, the drop
           progresses, and your machine stays quiet. If that signal ever stops registering
-          progress — Twitch changes things, and this is the honest failure mode — Moonly Farm
+          progress — Twitch changes things, and this is the honest failure mode — Moonly Stream
           notices and falls back to a pinned, muted twitch.tv tab, so an overnight run does
           not silently earn nothing.
         </p>
@@ -152,7 +152,7 @@ const games = [
             <h3>Drops the moment they unlock</h3>
             <p>
               A campaign with one-, three- and five-hour rewards is three separate claims.
-              Moonly Farm claims each as its own requirement is met, so the early tiers land in
+              Moonly Stream claims each as its own requirement is met, so the early tiers land in
               your inventory rather than waiting on the last one.
             </p>
           </article>
@@ -191,7 +191,7 @@ const games = [
           One Chrome Web Store listing covers Chrome, Edge, Brave, Opera and Vivaldi. Firefox
           builds are published on GitHub Releases. The extension asks only for the host
           permissions it needs to reach Twitch and Kick — there is no analytics endpoint and
-          no Moonly Farm server in the path.
+          no Moonly Stream server in the path.
         </p>
 
       </div></div>
@@ -226,7 +226,7 @@ const games = [
         <p class="eyebrow">Coverage</p>
         <h2>Works with any Twitch Drops campaign</h2></div><div class="guide-section-body">
         <p>
-          There is no per-game support list to wait on: Moonly Farm discovers whatever Twitch is
+          There is no per-game support list to wait on: Moonly Stream discovers whatever Twitch is
           running, so a campaign that launched this morning is farmable this morning. That
           includes the titles people search for most —
         </p>
@@ -243,14 +243,14 @@ const games = [
         <p class="eyebrow">Trust</p>
         <h2>Open source, and nothing leaves your machine</h2></div><div class="guide-section-body">
         <p>
-          Moonly Farm never asks for your Twitch password, never exports your cookies, and has
+          Moonly Stream never asks for your Twitch password, never exports your cookies, and has
           no server of its own to send anything to. It runs locally against the session you
           are already signed into. The whole codebase — extension, CLI and shared engine —
           is on <a href={LINKS.github} target="_blank" rel="noopener">GitHub</a> under Apache
           2.0, so the privacy claims are checkable rather than promised.
         </p>
         <p>
-          Being straight about the trade-off: Moonly Farm is unofficial and is not affiliated
+          Being straight about the trade-off: Moonly Stream is unofficial and is not affiliated
           with, endorsed by, or sponsored by Twitch. Automating viewing may run against a
           platform's terms of service, so use it at your own discretion. The
           <a href={LINKS.privacy}> privacy policy</a> spells out exactly what is stored and

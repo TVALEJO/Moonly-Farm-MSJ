@@ -34,7 +34,7 @@ function localeFromUrl(): SupportedLocale | undefined {
 
 export const SCREENSHOT_MODE = URL_PARAMS.get("screenshot") === "store";
 export const PROMO_MODE = URL_PARAMS.get("screenshot") === "promo";
-// Moonly Farm: el popup real con datos de demostración, sin el marco de la tienda (para revisar el diseño).
+// Moonly Stream: el popup real con datos de demostración, sin el marco de la tienda (para revisar el diseño).
 export const POPUP_PREVIEW_MODE = URL_PARAMS.get("screenshot") === "popup";
 export const PROMO_FORMAT: "small" | "marquee" =
   URL_PARAMS.get("format") === "marquee" ? "marquee" : "small";

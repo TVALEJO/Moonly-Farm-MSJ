@@ -22,7 +22,7 @@ export const SHOW_ADVANCED_SETTINGS_KEY = "popup:showAdvancedSettings";
 // the store id so the reviews URL stays correct if the listing slug changes.
 export const CHROME_WEB_STORE_ID = "aobaackpofkghaejdnnmpmeaiaoibhdn";
 export const CHROME_WEB_STORE_URL = `https://chromewebstore.google.com/detail/${CHROME_WEB_STORE_ID}`;
-// Moonly Farm: aún sin ficha en la tienda; las reseñas van al GitHub.
+// Moonly Stream: aún sin ficha en la tienda; las reseñas van al GitHub.
 export const CHROME_WEB_STORE_REVIEW_URL = "https://github.com/TVALEJO/Moonly-Stream";
 // Firefox Add-ons listing for the same nudge in the Firefox build. The slug is
 // the one the listing is created with (docs/store-readiness.md).

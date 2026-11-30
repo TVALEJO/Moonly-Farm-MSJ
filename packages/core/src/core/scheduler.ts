@@ -1721,7 +1721,7 @@ export async function* decidePlatformTick(
   };
 
   try {
-    // The user closed the watch tab Moonly Farm opened. That is an explicit stop
+    // The user closed the watch tab Moonly Stream opened. That is an explicit stop
     // gesture, so stay paused until they resume from the popup rather than
     // recovering on this (or any later) tick. Checked before every other gate
     // so nothing re-opens a tab behind the user's back.

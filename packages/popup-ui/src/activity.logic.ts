@@ -491,7 +491,7 @@ export interface ActivityExportInput {
 // no identity, account or channel information of its own.
 export function buildActivityExport(input: ActivityExportInput, t: TFunction): string {
   const header = [
-    `Moonly Farm ${input.diagnostics ? "diagnostics" : "activity"} log`,
+    `Moonly Stream ${input.diagnostics ? "diagnostics" : "activity"} log`,
     `version: ${input.version}`,
     `platform: ${input.platform}`,
     `locale: ${input.locale}`,

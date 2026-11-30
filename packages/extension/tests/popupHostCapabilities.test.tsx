@@ -103,7 +103,7 @@ describe("popup host capabilities", () => {
     });
   });
 
-  // Moonly Farm: Fortnite/NoPixel salieron del riel; viven en Ajustes → Twitch.
+  // Moonly Stream: Fortnite/NoPixel salieron del riel; viven en Ajustes → Twitch.
 
   it.skip("shows every host-dependent control when the host declares none", async () => {
     const container = await mountPopup(undefined);
@@ -118,7 +118,7 @@ describe("popup host capabilities", () => {
       expect(text, key).toContain(`[${key}]`);
     }
     expect(container.querySelector('[id="settings-section-general.farmingTabs"]')).not.toBeNull();
-    // Moonly Farm: Fortnite y NoPixel son configuración avanzada; sus ajustes se
+    // Moonly Stream: Fortnite y NoPixel son configuración avanzada; sus ajustes se
     // muestran desde el interruptor "Extensiones de Twitch" de Avanzado.
     expect(container.textContent).toContain("Extensiones de Twitch");
     expect(container.querySelector('button[data-view="nopixel"]')).not.toBeNull();

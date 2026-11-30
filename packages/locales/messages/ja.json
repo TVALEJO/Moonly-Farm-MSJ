@@ -1,9 +1,9 @@
 {
   "extensionName": {
-    "message": "Moonly Farm"
+    "message": "Moonly Stream"
   },
   "extensionStoreName": {
-    "message": "Moonly Farm - Twitch & Kick ドロップファーマー"
+    "message": "Moonly Stream - Twitch & Kick ドロップファーマー"
   },
   "extensionDescription": {
     "message": "通常のブラウザセッション、表示されたミュートタブ、オプションの低リソースモードで Twitch と Kick のドロップをファームします。"
@@ -153,7 +153,7 @@
     "message": "要対応"
   },
   "queueActionRequiredHint": {
-    "message": "Moonly Farm の外でサブスク登録などの手順が必要です。ピン留めとお気に入りは順序だけを変えます。"
+    "message": "Moonly Stream の外でサブスク登録などの手順が必要です。ピン留めとお気に入りは順序だけを変えます。"
   },
   "queueUpcoming": {
     "message": "近日開始"
@@ -222,7 +222,7 @@
     "message": "高度な操作"
   },
   "settingsSectionAdvancedActionsDescription": {
-    "message": "Moonly Farm の設定をインポート、エクスポート、またはリセットします。"
+    "message": "Moonly Stream の設定をインポート、エクスポート、またはリセットします。"
   },
   "activityTitle": {
     "message": "アクティビティ"
@@ -303,7 +303,7 @@
     "message": "Twitch と Kick にパネルを表示"
   },
   "inPagePanelDescription": {
-    "message": "twitch.tv と kick.com に Moonly Farm ボタンを追加し、ページ上のパネルでこのポップアップを開きます。"
+    "message": "twitch.tv と kick.com に Moonly Stream ボタンを追加し、ページ上のパネルでこのポップアップを開きます。"
   },
   "tipCampaignPriority": {
     "message": "キャンペーンをドラッグして先頭にピン留めするか、ゲームにスターを付けて常に上位に並べます。それ以外はキューで選んだ順序に従います。"
@@ -321,7 +321,7 @@
     "message": "タブレスモードはリソースを抑え、必要なときだけミュートタブにフォールバックします。"
   },
   "tipCli": {
-    "message": "拡張機能なしで動かしたいですか？Moonly Farm は Docker ベースの CLI でも利用できます。"
+    "message": "拡張機能なしで動かしたいですか？Moonly Stream は Docker ベースの CLI でも利用できます。"
   },
   "tipCliAction": {
     "message": "CLI ガイドを読む"
@@ -342,13 +342,13 @@
     "message": "翻訳ガイドを読む"
   },
   "tourWelcomeTitle": {
-    "message": "Moonly Farm へようこそ"
+    "message": "Moonly Stream へようこそ"
   },
   "tourWelcomeBody": {
-    "message": "Moonly Farm が Twitch と Kick の Drops をバックグラウンドでファームします。仕組みを簡単にご覧になりますか？ ヒント：矢印キーでツアーを移動できます。"
+    "message": "Moonly Stream が Twitch と Kick の Drops をバックグラウンドでファームします。仕組みを簡単にご覧になりますか？ ヒント：矢印キーでツアーを移動できます。"
   },
   "tourWelcomeReturningTitle": {
-    "message": "Moonly Farm の新機能: クイックツアー"
+    "message": "Moonly Stream の新機能: クイックツアー"
   },
   "tourWelcomeReturningBody": {
     "message": "1分足らずで、新しい機能と見逃したかもしれない変更点をご確認いただけます。ヒント：矢印キーでツアーを移動できます。"
@@ -408,7 +408,7 @@
     "message": "ウォッチリスト"
   },
   "tourWatchlistBody": {
-    "message": "ファームできる Drops がないとき、Moonly Farm はこれらのチャンネルを視聴し、Twitch ではチャンネルポイント、Kick では毎日の報酬と視聴ストリークを獲得し続けます。いつ視聴するかは、設定の視聴ソース優先度で決まります。"
+    "message": "ファームできる Drops がないとき、Moonly Stream はこれらのチャンネルを視聴し、Twitch ではチャンネルポイント、Kick では毎日の報酬と視聴ストリークを獲得し続けます。いつ視聴するかは、設定の視聴ソース優先度で決まります。"
   },
   "tourExtensionsTitle": {
     "message": "Twitch エクステンション"
@@ -426,10 +426,10 @@
     "message": "デイリーチャレンジ"
   },
   "tourKickChallengesBody": {
-    "message": "Moonly Farm は Kick のデイリーチャレンジの報酬を代わりに受け取れます。ここでオンまたはオフに切り替えられます。"
+    "message": "Moonly Stream は Kick のデイリーチャレンジの報酬を代わりに受け取れます。ここでオンまたはオフに切り替えられます。"
   },
   "tourActivityTitle": {
-    "message": "Moonly Farm の動き"
+    "message": "Moonly Stream の動き"
   },
   "tourActivityBody": {
     "message": "アクティビティには、すべての報酬の受け取り、チャンネルの切り替え、完了したキャンペーンが記録されるので、離れている間に何が起きたかを確認できます。"
@@ -438,13 +438,13 @@
     "message": "便利な設定"
   },
   "tourSettingsBody": {
-    "message": "Moonly Farm は細かく設定でき、17 の言語に対応しています。検索バーを使うと特定の設定をすぐに見つけられます。ここでは Moonly Farm のリセットや、設定のエクスポートとインポートも行えるため、パソコンやブラウザ間で設定を共有できます。"
+    "message": "Moonly Stream は細かく設定でき、17 の言語に対応しています。検索バーを使うと特定の設定をすぐに見つけられます。ここでは Moonly Stream のリセットや、設定のエクスポートとインポートも行えるため、パソコンやブラウザ間で設定を共有できます。"
   },
   "tourDoneTitle": {
     "message": "準備完了です！さあ、Drops をファームしましょう！"
   },
   "tourDoneBody": {
-    "message": "このブラウザで、Twitch または Kick の公式サイトにサインインしてください。Moonly Farm があなたの認証情報を求めることはありません。その後、ファームしたいプラットフォーム（または両方）をオンにしてください。"
+    "message": "このブラウザで、Twitch または Kick の公式サイトにサインインしてください。Moonly Stream があなたの認証情報を求めることはありません。その後、ファームしたいプラットフォーム（または両方）をオンにしてください。"
   },
   "tourFinish": {
     "message": "さあ、始めよう！"
@@ -834,10 +834,10 @@
     "message": "視聴ソース優先度、デイリーチャレンジ、カテゴリ、除外チャンネル、Kick 互換性。"
   },
   "twitchAdvancedDescription": {
-    "message": "キャンペーンの利用可否と、Moonly Farm が使うハートビートおよびインベントリの通信方式。Twitch が動かなくなったときだけ変更してください。"
+    "message": "キャンペーンの利用可否と、Moonly Stream が使うハートビートおよびインベントリの通信方式。Twitch が動かなくなったときだけ変更してください。"
   },
   "kickAdvancedDescription": {
-    "message": "Moonly Farm が Kick の受け取りリンクを開く方法と、その背後の動作プロファイル。Kick が動かなくなったときだけ変更してください。"
+    "message": "Moonly Stream が Kick の受け取りリンクを開く方法と、その背後の動作プロファイル。Kick が動かなくなったときだけ変更してください。"
   },
   "schedulerIntervalTitle": {
     "message": "スケジューラ間隔"
@@ -1011,7 +1011,7 @@
     "message": "連続視聴の上限時間"
   },
   "watchStreakBudgetDescription": {
-    "message": "Twitchが連続視聴を確認しない場合、Moonly Farm が次に進むまでに連続視聴の行を視聴する時間。"
+    "message": "Twitchが連続視聴を確認しない場合、Moonly Stream が次に進むまでに連続視聴の行を視聴する時間。"
   },
   "watchStreakRetryCooldownTitle": {
     "message": "連続視聴の再試行間隔"
@@ -1107,7 +1107,7 @@
     "message": "$1 のすべてを選択解除"
   },
   "rewardFilterDescription": {
-    "message": "Moonly Farm が $1 でファームするもの。キューのフィルターメニューでも同じ設定を変更できます。"
+    "message": "Moonly Stream が $1 でファームするもの。キューのフィルターメニューでも同じ設定を変更できます。"
   },
   "rewardKindsTitle": {
     "message": "報酬の種類"
@@ -1362,25 +1362,25 @@
     "message": "帰属リンク"
   },
   "githubAttribution": {
-    "message": "GitHub の Moonly Farm"
+    "message": "GitHub の Moonly Stream"
   },
   "githubAttributionShort": {
     "message": "GitHub"
   },
   "chromeWebStoreAttribution": {
-    "message": "Chrome Web Store の Moonly Farm"
+    "message": "Chrome Web Store の Moonly Stream"
   },
   "chromeWebStoreAttributionShort": {
     "message": "Chrome"
   },
   "siteAttribution": {
-    "message": "Moonly Farm ウェブサイト"
+    "message": "Moonly Stream ウェブサイト"
   },
   "siteAttributionShort": {
     "message": "ウェブサイト"
   },
   "updateNoticeTitle": {
-    "message": "Moonly Farm が $1 に更新されました"
+    "message": "Moonly Stream が $1 に更新されました"
   },
   "updateNoticeBody": {
     "message": "新機能と変更点を確認してください。"
@@ -1392,7 +1392,7 @@
     "message": "更新通知を閉じる"
   },
   "rateNudgeTitle": {
-    "message": "Moonly Farm を楽しんでいますか？"
+    "message": "Moonly Stream を楽しんでいますか？"
   },
   "rateNudgeBody": {
     "message": "Chrome Web Store での短いレビューが大きな助けになります。"
@@ -1407,7 +1407,7 @@
     "message": "後で"
   },
   "githubStarNudgeTitle": {
-    "message": "Moonly Farm はオープンソースです"
+    "message": "Moonly Stream はオープンソースです"
   },
   "githubStarNudgeBody": {
     "message": "役に立ったなら GitHub のスターで他の人にも届きます。機能や翻訳などの貢献も歓迎します。"
@@ -1422,7 +1422,7 @@
     "message": "ヘッドレス CLI"
   },
   "cliExportDescription": {
-    "message": "このブラウザのログインセッションを使い、サーバーまたは Docker 上で Moonly Farm CLI によりドロップをファームします。"
+    "message": "このブラウザのログインセッションを使い、サーバーまたは Docker 上で Moonly Stream CLI によりドロップをファームします。"
   },
   "cliExportHint": {
     "message": "Twitch と Kick のセッショントークンをエクスポートし、CLI の「login --import」で再利用できます。ファイルは秘密にしてください — 持っている人はあなたのセッションを使えます。"
@@ -1461,22 +1461,22 @@
     "message": "ファイルを選んでインポート"
   },
   "settingsImportFailed": {
-    "message": "そのファイルは有効な Moonly Farm 設定エクスポートではありません。"
+    "message": "そのファイルは有効な Moonly Stream 設定エクスポートではありません。"
   },
   "settingsExportFailed": {
-    "message": "Moonly Farm は設定をエクスポートできませんでした。もう一度お試しください。"
+    "message": "Moonly Stream は設定をエクスポートできませんでした。もう一度お試しください。"
   },
   "factoryResetTitle": {
-    "message": "Moonly Farm をリセット"
+    "message": "Moonly Stream をリセット"
   },
   "factoryResetHint": {
-    "message": "すべての Moonly Farm 設定、ファーム進捗、アクティビティ履歴を消去します。Twitch と Kick のログイン状態は維持されます。"
+    "message": "すべての Moonly Stream 設定、ファーム進捗、アクティビティ履歴を消去します。Twitch と Kick のログイン状態は維持されます。"
   },
   "factoryResetButton": {
-    "message": "Moonly Farm をリセット"
+    "message": "Moonly Stream をリセット"
   },
   "factoryResetConfirm": {
-    "message": "ファームを停止し、Moonly Farm が開いたタブを閉じ、すべての Moonly Farm データを完全に消去します。Twitch と Kick のログインは維持されます。"
+    "message": "ファームを停止し、Moonly Stream が開いたタブを閉じ、すべての Moonly Stream データを完全に消去します。Twitch と Kick のログインは維持されます。"
   },
   "factoryResetCancel": {
     "message": "キャンセル"
@@ -1488,7 +1488,7 @@
     "message": "リセット中…"
   },
   "factoryResetFailed": {
-    "message": "Moonly Farm は完全にリセットできませんでした。もう一度お試しください。"
+    "message": "Moonly Stream は完全にリセットできませんでした。もう一度お試しください。"
   },
   "factoryResetRetry": {
     "message": "リセットを再試行"
@@ -1629,7 +1629,7 @@
     "message": "タブが開き直され続けた"
   },
   "criticalFailureTitle": {
-    "message": "Moonly Farm が動作を停止しました"
+    "message": "Moonly Stream が動作を停止しました"
   },
   "criticalFailureBodyNoProgress": {
     "message": "エラーが繰り返され、長時間ドロップの進捗がありません。このプラットフォーム側で何かが変わった可能性があり、拡張機能はもうドロップを獲得できません。"
@@ -1770,13 +1770,13 @@
     "message": "Twitch 互換性プロファイル"
   },
   "compatibilityTwitchProfileDescription": {
-    "message": "同梱の Twitch プロファイルを選ぶか、Moonly Farm に自動選択させます。"
+    "message": "同梱の Twitch プロファイルを選ぶか、Moonly Stream に自動選択させます。"
   },
   "compatibilityKickProfileTitle": {
     "message": "Kick 互換性プロファイル"
   },
   "compatibilityKickProfileDescription": {
-    "message": "同梱の Kick プロファイルを選ぶか、Moonly Farm に自動選択させます。"
+    "message": "同梱の Kick プロファイルを選ぶか、Moonly Stream に自動選択させます。"
   },
   "compatibilitySectionTitle": {
     "message": "互換性"
@@ -1902,19 +1902,19 @@
     "message": "Kick がこのブラウザプロファイルを拒否しました。サインインだけでは解決しない場合があります。"
   },
   "authCredentialCheckUnavailable": {
-    "message": "ブラウザセッションを確認できませんでした。Moonly Farm が自動で再試行します。"
+    "message": "ブラウザセッションを確認できませんでした。Moonly Stream が自動で再試行します。"
   },
   "authNetworkTemporarilyUnavailable": {
-    "message": "ネットワークが一時的に利用できません。Moonly Farm が自動で再試行します。"
+    "message": "ネットワークが一時的に利用できません。Moonly Stream が自動で再試行します。"
   },
   "authPlatformTemporarilyUnavailable": {
-    "message": "プラットフォームが一時的に利用できません。Moonly Farm が自動で再試行します。"
+    "message": "プラットフォームが一時的に利用できません。Moonly Stream が自動で再試行します。"
   },
   "automationPausedTabClosed": {
     "message": "一時停止 — タブを閉じました"
   },
   "watchTabClosedPauseDetail": {
-    "message": "ファーム用タブを閉じたため、Moonly Farm はここでのファームを停止しました。"
+    "message": "ファーム用タブを閉じたため、Moonly Stream はここでのファームを停止しました。"
   },
   "resumeFarming": {
     "message": "ファームを再開"
@@ -2127,7 +2127,7 @@
     "message": "現在ライブの $1 キャンペーンはありません。"
   },
   "inPageOpenPanel": {
-    "message": "Moonly Farm を開く"
+    "message": "Moonly Stream を開く"
   },
   "inPageAddToWatchlist": {
     "message": "$1 をウォッチリストに追加"
@@ -2412,7 +2412,7 @@
     "message": "ここにアクティビティの履歴はありません"
   },
   "activityNoHistoryBody": {
-    "message": "Moonly Farm は行ったことをここのログに記録します。閲覧できる履歴ではありません。下には、今実行中の内容が表示されます。"
+    "message": "Moonly Stream は行ったことをここのログに記録します。閲覧できる履歴ではありません。下には、今実行中の内容が表示されます。"
   },
   "activityLastCheck": {
     "message": "最後のチェック"
@@ -2430,7 +2430,7 @@
     "message": "アカウントを管理"
   },
   "appAccountsIntro": {
-    "message": "Moonly Farm を Twitch と Kick にサインインさせます。サインイン情報は、Moonly Farm を実行しているマシン上の Moonly Farm 専用ストアに保存されます。このページがトークンを表示したり保存したりすることはありません。"
+    "message": "Moonly Stream を Twitch と Kick にサインインさせます。サインイン情報は、Moonly Stream を実行しているマシン上の Moonly Stream 専用ストアに保存されます。このページがトークンを表示したり保存したりすることはありません。"
   },
   "appAccountSignedIn": {
     "message": "サインイン済み"
@@ -2448,13 +2448,13 @@
     "message": "今は確認できません"
   },
   "appAccountSourceStored": {
-    "message": "Moonly Farm が保存"
+    "message": "Moonly Stream が保存"
   },
   "appAccountSourceEnvironment": {
     "message": "環境変数から"
   },
   "appAccountEnvironmentNote": {
-    "message": "SA_* 環境変数がこのサインインを提供し続けているため、ここでサインインやサインアウトをしても Moonly Farm は引き続きそれを使用します。変数を削除して Moonly Farm を再起動すると、このページのサインインが使われます。"
+    "message": "SA_* 環境変数がこのサインインを提供し続けているため、ここでサインインやサインアウトをしても Moonly Stream は引き続きそれを使用します。変数を削除して Moonly Stream を再起動すると、このページのサインインが使われます。"
   },
   "appAccountSignOut": {
     "message": "サインアウト"
@@ -2463,7 +2463,7 @@
     "message": "サインアウトしました。"
   },
   "appAccountSignedOutEnvironment": {
-    "message": "サインアウトしましたが、SA_* 環境変数が引き続き Moonly Farm をサインインさせています。"
+    "message": "サインアウトしましたが、SA_* 環境変数が引き続き Moonly Stream をサインインさせています。"
   },
   "appAccountNothingToForget": {
     "message": "削除する保存済みのサインインはありませんでした。"
@@ -2562,7 +2562,7 @@
     "message": "$1 に接続できませんでした。しばらくしてから、もう一度お試しください。"
   },
   "appErrorNetwork": {
-    "message": "Moonly Farm に接続できません。moonly-farm serve はまだ実行中ですか？"
+    "message": "Moonly Stream に接続できません。moonly-farm serve はまだ実行中ですか？"
   },
   "appErrorUnauthorized": {
     "message": "アクセストークンが拒否されました。"
@@ -2571,22 +2571,22 @@
     "message": "リクエストが失敗しました（$1）。"
   },
   "appErrorSettingsUnrepresentable": {
-    "message": "Moonly Farm はこの設定を設定ファイルに保存できません: $1"
+    "message": "Moonly Stream はこの設定を設定ファイルに保存できません: $1"
   },
   "appErrorSettingsInvalid": {
-    "message": "Moonly Farm はこの値を受け付けませんでした: $1"
+    "message": "Moonly Stream はこの値を受け付けませんでした: $1"
   },
   "appErrorSettingsNotSaved": {
-    "message": "Moonly Farm は設定ファイルを更新できませんでした。何も変更されていません。"
+    "message": "Moonly Stream は設定ファイルを更新できませんでした。何も変更されていません。"
   },
   "appErrorUnsupported": {
-    "message": "Moonly Farm はここではその操作を行えません。"
+    "message": "Moonly Stream はここではその操作を行えません。"
   },
   "appConnecting": {
-    "message": "Moonly Farm に接続しています…"
+    "message": "Moonly Stream に接続しています…"
   },
   "appUnreachableTitle": {
-    "message": "Moonly Farm に接続できません"
+    "message": "Moonly Stream に接続できません"
   },
   "appUnreachableBody": {
     "message": "moonly-farm serve で起動してから、もう一度お試しください。"
@@ -2595,7 +2595,7 @@
     "message": "再試行"
   },
   "appConnectionLost": {
-    "message": "Moonly Farm との接続が切れました。再試行しています…"
+    "message": "Moonly Stream との接続が切れました。再試行しています…"
   },
   "appDismiss": {
     "message": "閉じる"
@@ -2604,7 +2604,7 @@
     "message": "アクセストークン"
   },
   "appTokenBody": {
-    "message": "この Moonly Farm にはアクセストークンが必要です。値は MOONLY_FARM_SERVE_TOKEN のものです。このブラウザタブにのみ保持されます。"
+    "message": "この Moonly Stream にはアクセストークンが必要です。値は MOONLY_FARM_SERVE_TOKEN のものです。このブラウザタブにのみ保持されます。"
   },
   "appTokenRejected": {
     "message": "そのトークンは拒否されました。確認してから、もう一度お試しください。"

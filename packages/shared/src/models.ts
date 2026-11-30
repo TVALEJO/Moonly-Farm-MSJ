@@ -369,7 +369,7 @@ export interface ManagedPageContextTab {
 export type SchedulerManagedPageContexts = Partial<Record<Platform, ManagedPageContextTab>>;
 
 // Recorded when the user closes an extension-owned watch tab. Closing the
-// window Moonly Farm opened is the most direct "stop" gesture available, so the
+// window Moonly Stream opened is the most direct "stop" gesture available, so the
 // scheduler treats it as an explicit per-platform pause until the user resumes
 // from the popup. It never touches the user's enabled/running settings.
 export interface ManualClosePauseState {
@@ -490,7 +490,7 @@ export interface CategorySelection {
 export type CategoryMode = "all" | "include";
 
 // Chat presence (docs/superpowers/specs/2026-10-05-chat-presence-design.md):
-// whether Moonly Farm is in the watched channel's chat. Runtime only; attached to
+// whether Moonly Stream is in the watched channel's chat. Runtime only; attached to
 // snapshots, never persisted.
 export type ChatPresenceState = "left" | "joining" | "joined" | "error" | "blocked";
 export type ChatPresenceBlockReason =
@@ -532,7 +532,7 @@ export interface PlatformSettings {
   // list membership it had, so unblocking restores the previous state.
   blockedCategories: CategorySelection[];
   // "<campaignId>:<rewardId>" of subscription rewards the user marked as
-  // subscribed. Moonly Farm then treats that reward's subscription as detected
+  // subscribed. Moonly Stream then treats that reward's subscription as detected
   // (docs/superpowers/specs/2026-10-03-subscription-marks-design.md).
   subscribedRewardMarks?: string[];
   // Join the chat of every channel watched tablessly on this platform, so the
@@ -553,7 +553,7 @@ export interface TwitchPlatformSettings extends PlatformSettings {
   // notification. On by default. Off restores the one-minute ChannelPointsContext
   // alarm as the only dedicated claim trigger. See #529.
   channelPointsPushClaim: boolean;
-  // Watchlist channels whose watch streak Moonly Farm maintains (#897).
+  // Watchlist channels whose watch streak Moonly Stream maintains (#897).
   // Always a subset of watchlistChannels, in no meaningful order: the
   // watchlist's own order decides. Empty by default.
   watchlistStreakChannels: string[];
@@ -715,7 +715,7 @@ export interface ExtensionSettings extends EngineSettings {
   // Extension-only persistence policy. Normal farming activity is always
   // recorded; this opt-in adds lower-level technical diagnostics.
   diagnosticLogging: boolean;
-  // Shows a Moonly Farm button on twitch.tv/kick.com that opens the popup in a
+  // Shows a Moonly Stream button on twitch.tv/kick.com that opens the popup in a
   // draggable panel on the page. On by default, despite injecting UI into a
   // site the user did not ask us to change: the feature exists for people who
   // do not pin the extension and find the toolbar popup awkward to reach, and

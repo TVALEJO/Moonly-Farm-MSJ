@@ -1,6 +1,6 @@
 # Improving translations
 
-Moonly Farm's translations are maintained automatically with AI. Native speakers are welcome to improve wording, clarity, and accuracy through pull requests.
+Moonly Stream's translations are maintained automatically with AI. Native speakers are welcome to improve wording, clarity, and accuracy through pull requests.
 
 ## Improve an existing translation
 
@@ -24,4 +24,4 @@ Moonly Farm's translations are maintained automatically with AI. Native speakers
 3. Commit using the repository's Conventional Commit format, for example `fix(locales): improve Spanish tip wording`.
 4. Open a pull request from your fork to this repository with base branch: `develop`. Explain which locale and message keys you improved.
 
-Thank you for helping make Moonly Farm clearer in every language.
+Thank you for helping make Moonly Stream clearer in every language.

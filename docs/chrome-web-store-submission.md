@@ -15,7 +15,7 @@ The store's default locale is `en` (manifest `default_locale`). Fill the main li
 
 | Field | Value / source |
 |-------|----------------|
-| Name | `Moonly Farm - Farm Drops on Twitch & Kick` (manifest `extensionStoreName`) |
+| Name | `Moonly Stream - Farm Drops on Twitch & Kick` (manifest `extensionStoreName`) |
 | Summary (≤132) | From the package: the `extensionDescription` message |
 | Description | `packages/extension/store-descriptions/en.txt` |
 | Category | Productivity |
@@ -32,9 +32,9 @@ carousel, and does not open them at full size. The images therefore carry no log
 
 1. Farm drops without lifting a finger: Twitch and Kick badges, the headline and three short
    steps beside the whole popup at actual size, so users see what they install.
-2. Game priorities: Moonly Farm farms every game by default; the real header with its
+2. Game priorities: Moonly Stream farms every game by default; the real header with its
    all-or-selected switch and the games list, enlarged.
-3. Much more than drops: what Moonly Farm supports on both platforms, listed once, then what
+3. Much more than drops: what Moonly Stream supports on both platforms, listed once, then what
    each platform adds.
 4. Watchlist: the feature's name (each catalog's `navWatchlist`), how it works in three
    short steps, and what it keeps earning (Twitch channel points, Kick daily rewards and level
@@ -44,7 +44,7 @@ carousel, and does not open them at full size. The images therefore carry no log
 
 `StoreArtwork` frames real demo popup components; shots 02 and 04 crop the popup with scoped
 camera styles. The platform feature tags (`platforms` in `storeArtworkCopy.ts`) and the closing
-statement are editorial artwork; keep them to features Moonly Farm actually supports.
+statement are editorial artwork; keep them to features Moonly Stream actually supports.
 Promo tiles have their own composition.
 
 Review at 640×400 and 400×250 as well as the 1280×800 export size. Headlines start at 104px
@@ -75,7 +75,7 @@ falls back when unhealthy, and confirm reward progress on the platforms' invento
 ## Generating the listing content
 
 Everything the listing says is generated into one directory, the **bundle**, at
-`packages/extension/artifacts/store/` (ignored by git). The generators are specific to Moonly Farm; what
+`packages/extension/artifacts/store/` (ignored by git). The generators are specific to Moonly Stream; what
 reads the bundle, `@moonly-farm/store-sync`, is not. See
 [its README](../packages/store-sync/README.md) for the layout, which is the contract between them.
 

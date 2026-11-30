@@ -1,6 +1,6 @@
 # Installing a pre-release Chrome build
 
-Stable Moonly Farm installs come from the [GitHub Releases](https://github.com/TVALEJO/Moonly-Stream/releases). Candidate builds are published as GitHub **Pre-release** assets while a version is still under review. Those zips are the same Chrome package the store will receive, and you can load them directly in Chrome.
+Stable Moonly Stream installs come from the [GitHub Releases](https://github.com/TVALEJO/Moonly-Stream/releases). Candidate builds are published as GitHub **Pre-release** assets while a version is still under review. Those zips are the same Chrome package the store will receive, and you can load them directly in Chrome.
 
 Do not install the `.crx` asset. Chrome blocks CRX files that did not come from the Chrome Web Store.
 
@@ -19,7 +19,7 @@ A candidate for the same version can be rebuilt before it is published. Re-downl
 1. Go to `chrome://extensions`.
 2. Turn on **Developer mode** (top right).
 3. Click **Load unpacked** and choose the unzipped folder that contains `manifest.json`.
-4. If Moonly Farm from the Chrome Web Store is already installed, disable or remove it so you can tell which copy is running.
+4. If Moonly Stream from the Chrome Web Store is already installed, disable or remove it so you can tell which copy is running.
 
 Chrome may warn on each startup that extensions in developer mode are enabled. That warning is expected for an unpacked load.
 
@@ -29,4 +29,4 @@ The same steps work in other Chromium browsers, using that browser's extensions 
 
 To update, unzip the newer `moonly-farm-X.Y.Z-chrome.zip` over the same folder and click **Reload** on `chrome://extensions`.
 
-To go back to the store build, remove the unpacked extension on `chrome://extensions`, then install Moonly Farm from the [GitHub Releases](https://github.com/TVALEJO/Moonly-Stream/releases). Store updates do not apply to a sideloaded copy.
+To go back to the store build, remove the unpacked extension on `chrome://extensions`, then install Moonly Stream from the [GitHub Releases](https://github.com/TVALEJO/Moonly-Stream/releases). Store updates do not apply to a sideloaded copy.

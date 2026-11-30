@@ -28,7 +28,7 @@ const labels: Record<string, string> = {
   settingsImportConfirm: "This replaces your current settings.",
   settingsImportCancel: "Cancel",
   settingsImportConfirmButton: "Choose file and import",
-  settingsImportFailed: "That file isn't a valid Moonly Farm settings export.",
+  settingsImportFailed: "That file isn't a valid Moonly Stream settings export.",
 };
 
 let root: Root | undefined;
@@ -139,7 +139,7 @@ describe("settings export/import", () => {
     expect(importSettings).toHaveBeenCalledTimes(1);
     expect(container.textContent).not.toContain("This replaces your current settings.");
     expect(container.textContent).not.toContain(
-      "That file isn't a valid Moonly Farm settings export.",
+      "That file isn't a valid Moonly Stream settings export.",
     );
 
     // Confirms the imported settings were actually applied through the normal
@@ -161,7 +161,7 @@ describe("settings export/import", () => {
     act(() => byText(container, "Import settings").click());
     await act(async () => byText(container, "Choose file and import").click());
 
-    expect(container.textContent).toContain("That file isn't a valid Moonly Farm settings export.");
+    expect(container.textContent).toContain("That file isn't a valid Moonly Stream settings export.");
   });
 
   it("opens the file picker but does not save settings when the user cancels it", async () => {
@@ -179,7 +179,7 @@ describe("settings export/import", () => {
     expect(saveSettingsCalls(sentMessages)).toHaveLength(0);
     expect(container.textContent).toContain("This replaces your current settings.");
     expect(container.textContent).not.toContain(
-      "That file isn't a valid Moonly Farm settings export.",
+      "That file isn't a valid Moonly Stream settings export.",
     );
   });
 });

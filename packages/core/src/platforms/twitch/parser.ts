@@ -600,7 +600,7 @@ function selfEvidence(self: TwitchReward["self"]): TwitchSelfEvidence {
 }
 
 // What every Twitch source this check read said about each of a campaign's
-// subscription rewards, for diagnosing a reward Twitch credited that Moonly Farm
+// subscription rewards, for diagnosing a reward Twitch credited that Moonly Stream
 // does not show as earned (#679). Booleans and counts only: never the
 // drop-instance id, which embeds the viewer's user id.
 export function twitchSubscriptionRewardEvidence(

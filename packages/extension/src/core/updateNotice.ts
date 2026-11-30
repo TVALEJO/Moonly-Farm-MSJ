@@ -17,7 +17,7 @@ export async function dismissPendingChangelogVersion(): Promise<void> {
   await browser.storage.local.remove(PENDING_CHANGELOG_VERSION_KEY);
 }
 
-// Moonly Farm: por ahora las novedades viven en el GitHub del proyecto.
+// Moonly Stream: por ahora las novedades viven en el GitHub del proyecto.
 export const MOONLY_GITHUB_URL = "https://github.com/TVALEJO/Moonly-Stream";
 
 export function changelogUrl(_version: string): string {

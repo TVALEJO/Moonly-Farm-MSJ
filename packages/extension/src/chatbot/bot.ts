@@ -1,5 +1,5 @@
 // @ts-nocheck
-// Moonly Farm · Chat IA — bot que escucha el live de Kick y comenta con contexto (Groq).
+// Moonly Stream · Chat IA — bot que escucha el live de Kick y comenta con contexto (Groq).
 // Portado de Kick AI Chat. Usa su propio espacio de datos (prefijo "kac.") y de mensajes (ns: "kac").
 const P = 'kac.';
 const wrapArea = (area) => ({
@@ -520,7 +520,7 @@ async function ensureTab(slug) {
 }
 
 // ---------- Offscreen ----------
-// El audio vive en el documento offscreen compartido con Moonly Farm (socketHost)
+// El audio vive en el documento offscreen compartido con Moonly Stream (socketHost)
 const ensureOffscreen = () => host.ensureDocument();
 const sendOffscreen = (msg) => chrome.runtime.sendMessage({ ...msg, target: 'kac-offscreen', ns: 'kac' });
 

@@ -196,11 +196,11 @@ export type CampaignView = {
   hasSubscriptionRewards: boolean;
   farmingRejection?: Extract<CampaignFarmingEvaluation, { farmable: false }>;
   // What will still block the campaign once the rejection above is fixed in
-  // Moonly Farm, in the order the user would meet it (#677). Empty when fixing it
+  // Moonly Stream, in the order the user would meet it (#677). Empty when fixing it
   // is enough, or there is nothing to fix.
   laterBlockers?: Array<Extract<CampaignFarmingEvaluation, { farmable: false }>>;
   // Nothing in the user's settings holds it back any more: what does is a
-  // blocker only they can clear outside Moonly Farm (a subscription, an account
+  // blocker only they can clear outside Moonly Stream (a subscription, an account
   // link, another action), so the Queue lists it under "Action required", not
   // "Skipped". A campaign their own settings skip stays in Skipped, with
   // `laterBlockers` saying what would still be needed.

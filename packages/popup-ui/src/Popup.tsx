@@ -203,7 +203,7 @@ export interface PopupWindowFrame {
 // a change inside never makes the extension popup re-lay-out and
 // re-measure the whole document to resize its window.
 export const POPUP_FRAME_CLASS =
-  // Moonly Farm: fondo morado profundo; barra y contenido flotan como paneles curvos.
+  // Moonly Stream: fondo morado profundo; barra y contenido flotan como paneles curvos.
   "@container relative flex h-[600px] w-[720px] max-w-full gap-1.5 overflow-clip [contain:strict] bg-[#0f050b] bg-[radial-gradient(90%_60%_at_0%_0%,rgb(212_19_74/0.22),transparent_60%),radial-gradient(80%_60%_at_100%_100%,rgb(255_111_168/0.16),transparent_60%)] p-1.5 shadow-2xl shadow-black/30";
 const WINDOW_FRAME_CLASS =
   "@container relative flex h-dvh w-full overflow-clip [contain:strict] bg-zinc-50 dark:bg-zinc-950";
@@ -1202,7 +1202,7 @@ export function PopupFrame({
     return result.categories;
   }
 
-  // Moonly Farm: con "Mismos juegos en Kick y Twitch" activo, cada cambio
+  // Moonly Stream: con "Mismos juegos en Kick y Twitch" activo, cada cambio
   // en una plataforma se replica en la otra (por nombre).
   type GamesPatch = Partial<Pick<typeof settings.platform.twitch, "categoryMode" | "categories" | "favouriteCategories" | "blockedCategories">>;
   async function saveGames(patch: GamesPatch): Promise<void> {
@@ -1215,7 +1215,7 @@ export function PopupFrame({
     await copyGamesBetweenPlatforms(platform, other, { ...settings.platform[platform], ...patch });
   }
 
-  // Moonly Farm: copia juegos, favoritos, bloqueados y modo de una plataforma a otra.
+  // Moonly Stream: copia juegos, favoritos, bloqueados y modo de una plataforma a otra.
   // Los ids difieren entre Twitch y Kick, así que cada juego se busca por nombre.
   async function copyGamesBetweenPlatforms(
     source: Platform,

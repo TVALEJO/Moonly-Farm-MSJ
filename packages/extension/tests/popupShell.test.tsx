@@ -61,7 +61,7 @@ function panelText(container: Element): string {
 }
 
 describe("popup workspace shell", () => {
-  // Moonly Farm: Fortnite/NoPixel salieron del riel; viven en Ajustes → Twitch.
+  // Moonly Stream: Fortnite/NoPixel salieron del riel; viven en Ajustes → Twitch.
   it.skip("opens on the queue and lists every destination", async () => {
     const container = await mountPopup();
 
@@ -156,7 +156,7 @@ describe("popup workspace shell", () => {
     ).toBe("true");
   });
 
-  // Moonly Farm: Fortnite/NoPixel salieron del riel; viven en Ajustes → Twitch.
+  // Moonly Stream: Fortnite/NoPixel salieron del riel; viven en Ajustes → Twitch.
 
   it.skip("shows the Twitch extension destinations without a beta badge", async () => {
     const container = await mountPopup();
@@ -187,7 +187,7 @@ describe("popup workspace shell", () => {
     expect(container.querySelector<HTMLInputElement>("[data-games-search]")?.value).toBe("");
   });
 
-  // Moonly Farm: Fortnite/NoPixel salieron del riel; viven en Ajustes → Twitch.
+  // Moonly Stream: Fortnite/NoPixel salieron del riel; viven en Ajustes → Twitch.
 
   it.skip("hides the Twitch-only extension destinations on Kick", async () => {
     const container = await mountPopup();
@@ -202,7 +202,7 @@ describe("popup workspace shell", () => {
     expect(rail(container, "fortnite")).toBeNull();
   });
 
-  // Moonly Farm: Fortnite/NoPixel salieron del riel; viven en Ajustes → Twitch.
+  // Moonly Stream: Fortnite/NoPixel salieron del riel; viven en Ajustes → Twitch.
 
   it.skip("leaves a Twitch-only destination when the platform changes under it", async () => {
     const container = await mountPopup();
@@ -217,7 +217,7 @@ describe("popup workspace shell", () => {
     expect(currentView(container)).toBe("queue");
   });
 
-  // Moonly Farm: Fortnite/NoPixel salieron del riel; viven en Ajustes → Twitch.
+  // Moonly Stream: Fortnite/NoPixel salieron del riel; viven en Ajustes → Twitch.
 
   it.skip("does not strand the rail when a Twitch-only destination is left and returned to", async () => {
     const container = await mountPopup();
@@ -273,7 +273,7 @@ describe("popup workspace shell", () => {
     expect(container.querySelector("[data-watch-source-chip]")).toBeNull();
   });
 
-  // Moonly Farm: Fortnite/NoPixel salieron del riel; viven en Ajustes → Twitch.
+  // Moonly Stream: Fortnite/NoPixel salieron del riel; viven en Ajustes → Twitch.
 
   it.skip("jumps to Watch order by scrolling the panel alone, never the popup frame", async () => {
     const container = await mountPopup();
@@ -311,7 +311,7 @@ describe("popup workspace shell", () => {
     expect(container.querySelector("main")?.className).toContain("overflow-clip");
   });
 
-  // Moonly Farm: Fortnite/NoPixel salieron del riel; viven en Ajustes → Twitch.
+  // Moonly Stream: Fortnite/NoPixel salieron del riel; viven en Ajustes → Twitch.
 
   it.skip("says where an extension sits in the watch order, and links to change it", async () => {
     const container = await mountPopup();
@@ -380,9 +380,9 @@ describe("workspace rail sources", () => {
       sourceOrder: ["watch_streaks", "watchlist", "drops", "fortnite", "nopixel"],
     });
     expect(group(container, "navExtensions")).toEqual(["fortnite", "nopixel"]);
-    // Moonly Farm: la lista de visualización va en el grupo Farm, junto a los drops.
+    // Moonly Stream: la lista de visualización va en el grupo Farm, junto a los drops.
     expect(group(container, "Farm")).toEqual(["queue", "completed", "games", "watchlist"]);
-    // Moonly Farm: el grupo Farm (con la lista) va primero, luego las extensiones.
+    // Moonly Stream: el grupo Farm (con la lista) va primero, luego las extensiones.
     expect(sources(container)).toEqual(["watchlist", "fortnite", "nopixel"]);
   });
 

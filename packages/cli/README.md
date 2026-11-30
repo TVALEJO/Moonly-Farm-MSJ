@@ -1,6 +1,6 @@
 # @moonly-farm/cli
 
-A headless command-line / Docker runtime for Moonly Farm. It reuses the browser
+A headless command-line / Docker runtime for Moonly Stream. It reuses the browser
 extension's farming engine (`@moonly-farm/core`) through clean port/adapter seams —
 there is **no faking of `chrome`/`browser` globals**, and **no browser at all**:
 both platforms farm over pure HTTP.
@@ -234,7 +234,7 @@ pnpm cli completion >> ~/.bashrc   # or ~/.zshrc, then restart your shell
 
 ## The app
 
-`moonly-farm serve` also serves the Moonly Farm app: the extension popup's views in a
+`moonly-farm serve` also serves the Moonly Stream app: the extension popup's views in a
 full window, plus an Accounts page that signs in to Twitch and Kick through the
 same flows as `auth`. Start it and open the address it prints:
 

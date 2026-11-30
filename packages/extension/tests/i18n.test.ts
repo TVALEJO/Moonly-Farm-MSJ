@@ -163,11 +163,11 @@ describe("i18n", () => {
       authBrowserProfileBlocked:
         "Kick rejected this browser profile. Signing in alone may not resolve it.",
       authCredentialCheckUnavailable:
-        "Your browser session could not be checked. Moonly Farm will retry automatically.",
+        "Your browser session could not be checked. Moonly Stream will retry automatically.",
       authNetworkTemporarilyUnavailable:
-        "The network is temporarily unavailable. Moonly Farm will retry automatically.",
+        "The network is temporarily unavailable. Moonly Stream will retry automatically.",
       authPlatformTemporarilyUnavailable:
-        "The platform is temporarily unavailable. Moonly Farm will retry automatically.",
+        "The platform is temporarily unavailable. Moonly Stream will retry automatically.",
     };
     const english = readCatalog("en");
 
@@ -451,7 +451,7 @@ describe("i18n", () => {
   it("localizes the manual watch-tab close pause in every catalog", () => {
     const englishMessages: Record<string, string> = {
       automationPausedTabClosed: "Paused — tab closed",
-      watchTabClosedPauseDetail: "You closed the farming tab, so Moonly Farm stopped farming here.",
+      watchTabClosedPauseDetail: "You closed the farming tab, so Moonly Stream stopped farming here.",
       resumeFarming: "Resume farming",
       activityReasonManualTabClose: "farming tab closed",
     };

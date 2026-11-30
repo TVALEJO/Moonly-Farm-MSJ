@@ -198,7 +198,7 @@ export function canMarkSubscription(reward: Pick<DropReward, "requiredSubs" | "s
   );
 }
 
-// Done, as far as Moonly Farm's decisions go: claimed on the platform, or a pure
+// Done, as far as Moonly Stream's decisions go: claimed on the platform, or a pure
 // subscription reward the user marked. A marked reward that also needs watch
 // time is a watch reward instead (rewardRequirementType).
 export function isRewardObtained(

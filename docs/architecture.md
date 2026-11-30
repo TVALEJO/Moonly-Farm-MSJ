@@ -1,6 +1,6 @@
 # Architecture
 
-Moonly Farm is a WXT browser extension that farms Twitch and Kick drops through normal logged-in browser sessions. Tabless watching is the default (`tablessMode: true`): Twitch requests HLS media-segment headers, with the older minute-watched beacons still selectable, and Kick uses a viewer connection, with no stream video. After repeated unhealthy heartbeats, a browser host falls back to a visible muted tab, and that tab plays the stream, so platform ads can run there. The CLI cannot open tabs, so it always watches tabless and retries failed heartbeats in place. The extension does not ask for a password or bypass platform page detection. Session cookies leave the browser only through Settings → Export credentials, a user-confirmed action that writes a local file for the CLI.
+Moonly Stream is a WXT browser extension that farms Twitch and Kick drops through normal logged-in browser sessions. Tabless watching is the default (`tablessMode: true`): Twitch requests HLS media-segment headers, with the older minute-watched beacons still selectable, and Kick uses a viewer connection, with no stream video. After repeated unhealthy heartbeats, a browser host falls back to a visible muted tab, and that tab plays the stream, so platform ads can run there. The CLI cannot open tabs, so it always watches tabless and retries failed heartbeats in place. The extension does not ask for a password or bypass platform page detection. Session cookies leave the browser only through Settings → Export credentials, a user-confirmed action that writes a local file for the CLI.
 
 ## Repository Layout
 
@@ -1102,7 +1102,7 @@ Core is unchanged by any of this: it asks a `WebSocketFactory` for a URL. The CL
   - Categories: a campaign with `categories` matches a stream in any of them. It is blocked only when every one of them is blocked. The scheduler and the discovery lane pass `campaignForWatching` (the allowed categories only) to every channel lookup and check. The per-channel `AvailableDrops` confirmation is skipped, because a sitewide campaign is never listed there.
   - Claims and lanes: a reward group is claimed with `dropInstanceID = user#campaign#group`, and success follows the drops tray's statuses. Groups on a track's lanes earn only on the equipped lane (`trackSelections`). The popup's lane picker sends `selectRewardLane`, which calls `setTrackSelection`. Like Twitch's own Swap list, the picker offers only lanes with a group the drops tray reports `IN_PROGRESS`, and a campaign with none waits on nothing. An account with no badge to evolve gets no progress on any evolution group, so it is offered no lane. Lane ids are opaque and nothing names the badge a lane evolves, so the picker also says a line needs that badge.
 - Channel points claiming uses live Hermes `claim-available` when the advanced setting is on; `ChannelPointsContext` remains the alarm fallback.
-- The same Hermes connection follows the watched channel's `video-playback-by-id.<channelId>` topic while Moonly Farm watches a Twitch channel, whether or not live-event claiming is on (#759). Only `stream-down` and `stream-up` are read. A `stream-down` schedules a Twitch tick 60 s later, because Twitch's stream query still reports a just-ended stream as live for several seconds. Its offline check then carries `offlineConfirmed`, and the watch ends without waiting for `offlineRetryLimit`. A `stream-up` cancels both the scheduled tick and the confirmation.
+- The same Hermes connection follows the watched channel's `video-playback-by-id.<channelId>` topic while Moonly Stream watches a Twitch channel, whether or not live-event claiming is on (#759). Only `stream-down` and `stream-up` are read. A `stream-down` schedules a Twitch tick 60 s later, because Twitch's stream query still reports a just-ended stream as live for several seconds. Its offline check then carries `offlineConfirmed`, and the watch ends without waiting for `offlineRetryLimit`. A `stream-up` cancels both the scheduled tick and the confirmation.
 - While a Twitch Extension provider with `broadcastRefreshEvents` is the tabless watch source (NoPixelV), the same connection follows that extension's `channel-ext-v1.<channelId>-<extensionId>-broadcast` topic (#757). It subscribes as an `extension` subscription carrying the provider session's JWT (`supplementalSources.broadcastToken`), because Hermes refuses the topic as plain `pubsub`. Only message event names are read. One of the provider's refresh events (`cards.giveaway.started`, `cards.giveaway.ended`) calls the host's `supplementalSources.refreshNow`, which refreshes the provider's live session on that channel at once. A refused broadcast topic, like a refused playback topic, leaves the connection and the claims topic up.
 - Tabless watching requests Twitch HLS playlist and media-segment headers while the selected stream is live. The watch alarm records health once a minute. Between those checks the watcher polls every 10 seconds with the broadcast and viewer the last check resolved, so the polls add no `StreamInfo` lookups. A failed `PlaybackAccessToken` request is retried after a minute, doubling up to ten minutes while it keeps failing, so neither the polls nor an integrity rejection can loop. Once a minute the watcher also sends a `minute-watched` event through GraphQL `sendSpadeEvents`, as twitch.tv does. That event earns passive channel points, but it does not credit drops; only the segment requests do (`docs/spikes/twitch-watch-crediting.md`). The July 2026 profile and the Spade or GraphQL heartbeat remain selectable and send only their own minute-watched beacon.
 - The video CDN (`https://*.ttvnw.net/*`) is a required host permission, granted at install like Twitch and Kick, so turning Twitch on never prompts for it.
@@ -1148,7 +1148,7 @@ Stopping behavior depends on ownership and settings:
 
 A Twitch Watchlist row can be opted in to **Maintain watch streak**
 (`platform.twitch.watchlistStreakChannels`, always a subset of the watchlist: removing a
-row clears its opt-in, reordering keeps it, Kick has none). It is best effort. Moonly Farm never
+row clears its opt-in, reordering keeps it, Kick has none). It is best effort. Moonly Stream never
 claims to know the user's streak count.
 
 - **One attempt per account, channel and broadcast.** `packages/core/src/core/watchStreaks.ts`
@@ -1579,13 +1579,13 @@ NoPixelV uses its normal REST watchtime/giveaway protocol. Fortnite uses its nor
 Two halves keep the Chrome Web Store listing in step with the repository. It is operator tooling,
 never shipped in the extension and never run in CI, because it needs a person signed in to Google.
 
-- **Generators** (`packages/extension/scripts/store/`) are specific to Moonly Farm: they photograph the
+- **Generators** (`packages/extension/scripts/store/`) are specific to Moonly Stream: they photograph the
   built popup, copy `store-descriptions/*.txt` and make the promo tiles, and write the results into a
   **bundle** directory (`artifacts/store/`, ignored by git). `store:generate` builds once and runs
   every generator in one process. They are the only code that knows the listing languages
   (`moonly-farm.mjs`) or what a screenshot shows.
 - **`@moonly-farm/store-sync`** (`packages/store-sync/`) is generic: it reads a bundle and drives the
-  Developer Dashboard to match it, then reads the dashboard back. It knows nothing about Moonly Farm.
+  Developer Dashboard to match it, then reads the dashboard back. It knows nothing about Moonly Stream.
 
 The bundle layout is the contract between them
 ([packages/store-sync/README.md](../packages/store-sync/README.md)). The rules that keep it a contract:
@@ -1597,7 +1597,7 @@ The bundle layout is the contract between them
   public API.
 - **A wrapper supplies options, not behaviour.** `scripts/store/cli.mjs` gives `store-sync` the bundle
   directory, the command to rerun, the version the checkout is at and the Chrome profile name. The
-  one Moonly Farm-specific guard, that `store-descriptions/` still matches the bundle's copies, is a
+  one Moonly Stream-specific guard, that `store-descriptions/` still matches the bundle's copies, is a
   `checks` hook the sync calls, not code in it.
 - **A state belongs to the code that writes it.** `bundle.json` is written only by `stampBundle`,
   and producers never hand-write it, so a file nobody stamped is never uploaded. `sync-state.json` is

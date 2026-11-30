@@ -1449,7 +1449,7 @@ export class TwitchAdapter implements PlatformAdapter {
         diagnostic(
           this.emit,
           "warn",
-          `Twitch reported reward group status ${self.status}, which Moonly Farm does not know; groups in it are not farmed`,
+          `Twitch reported reward group status ${self.status}, which Moonly Stream does not know; groups in it are not farmed`,
           "twitch",
         );
       }
@@ -3546,7 +3546,7 @@ export class TwitchAdapter implements PlatformAdapter {
     diagnostic(
       this.emit,
       "warn",
-      `Cannot claim "${reward.name}" yet — Twitch granted nothing because ${campaign.name}'s game account is not linked. Link it at ${url} and Moonly Farm will claim it.`,
+      `Cannot claim "${reward.name}" yet — Twitch granted nothing because ${campaign.name}'s game account is not linked. Link it at ${url} and Moonly Stream will claim it.`,
       "twitch",
     );
   }

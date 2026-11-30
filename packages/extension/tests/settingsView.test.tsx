@@ -72,7 +72,7 @@ const labels: Record<string, string> = {
   unlinkedModeIncludeHint: "Farmed with the rest. Link the account to claim their rewards.",
   rewardFilterTitle: "Rewards to farm",
   rewardFilterDescription:
-    "What Moonly Farm farms on $1. The filter menu in the Queue changes the same setting.",
+    "What Moonly Stream farms on $1. The filter menu in the Queue changes the same setting.",
   rewardKindsTitle: "Reward types",
   rewardKindsDescription: "A reward is farmed if any part of it matches.",
   rewardKindItem: "In-game items",
@@ -147,8 +147,8 @@ const labels: Record<string, string> = {
     "Channel points, category filter, excluded channels, and Twitch compatibility.",
   kickSectionDescription:
     "Daily challenges, category filter, excluded channels, and Kick compatibility.",
-  twitchAdvancedDescription: "Campaign availability and the transports Moonly Farm uses.",
-  kickAdvancedDescription: "How Moonly Farm opens Kick claim links.",
+  twitchAdvancedDescription: "Campaign availability and the transports Moonly Stream uses.",
+  kickAdvancedDescription: "How Moonly Stream opens Kick claim links.",
   categoryModeTitle: "Category filter",
   settingsGamesPointerTitle: "Games and categories",
   settingsGamesPointerDescription:
@@ -352,7 +352,7 @@ describe("deadline feasibility setting", () => {
     const group = container.querySelector<HTMLElement>('[id="settings-group-twitch.rewards"]')!;
     expect(group).not.toBeNull();
     expect(group.textContent).toContain("Rewards to farm");
-    expect(group.textContent).toContain("What Moonly Farm farms on Twitch.");
+    expect(group.textContent).toContain("What Moonly Stream farms on Twitch.");
     // One cell per reward kind and Queue group (#932).
     expect(group.querySelectorAll('[role="checkbox"][data-reward-kind]')).toHaveLength(9);
     // Farming only pins is the grid's empty columns (#932), not a switch.
@@ -399,7 +399,7 @@ describe("deadline feasibility setting", () => {
     expect(kick.querySelector("[data-unlinked-mode]")).not.toBeNull();
     expect(kick.querySelectorAll('[role="checkbox"][data-reward-kind="item"]')).toHaveLength(3);
     expect(kick.querySelector("[data-subscription-mode]")).toBeNull();
-    expect(kick.textContent).toContain("What Moonly Farm farms on Kick.");
+    expect(kick.textContent).toContain("What Moonly Stream farms on Kick.");
   });
 
   it("keeps a narrowed subscription choice in Settings without campaign data", () => {
@@ -518,10 +518,10 @@ describe("settings actions and about", () => {
     const links = [...(about?.querySelectorAll("a") ?? [])].map((link) =>
       link.getAttribute("aria-label"),
     );
-    // Moonly Farm: el proyecto, el original (Moonly Farm) y su sitio.
+    // Moonly Stream: el proyecto, el original (Moonly Stream) y su sitio.
     expect(links).toEqual([
-      "Moonly Farm MSJ en GitHub",
-      "Moonly Farm, el proyecto original, en GitHub",
+      "Moonly Stream en GitHub",
+      "Moonly Stream, el proyecto original, en GitHub",
       "siteAttribution",
     ]);
     expect(container.querySelector("footer")).toBeNull();

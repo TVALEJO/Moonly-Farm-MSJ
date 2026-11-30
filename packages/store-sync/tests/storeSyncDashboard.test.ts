@@ -475,7 +475,7 @@ describe("Chrome Web Store dashboard adapter for new languages", () => {
   it("accepts a switch between two empty localized groups once the package summary changes", async () => {
     await page.setContent(`
       <label>Listing language<select><option>English – en (default)</option><option>Japanese – ja</option></select></label>
-      <div><p>Title from package</p><p id="title">Moonly Farm - Twitch &amp; Kick Drop Farmer</p></div>
+      <div><p>Title from package</p><p id="title">Moonly Stream - Twitch &amp; Kick Drop Farmer</p></div>
       <div><p>Summary from package</p><p id="summary">Farm Twitch and Kick drops.</p></div>
       <label>Description<textarea>English body</textarea></label>
       <span>Localized screenshots</span>
@@ -488,7 +488,7 @@ describe("Chrome Web Store dashboard adapter for new languages", () => {
       <script>
         document.querySelector("select").addEventListener("change", () => {
           setTimeout(() => {
-            document.querySelector("#title").textContent = "Moonly Farm - Twitch & Kick ドロップファーマー";
+            document.querySelector("#title").textContent = "Moonly Stream - Twitch & Kick ドロップファーマー";
             document.querySelector("#summary").textContent = "Twitch と Kick のドロップをファームします。";
           }, 25);
         });

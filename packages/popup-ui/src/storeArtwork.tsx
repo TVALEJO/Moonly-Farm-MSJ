@@ -205,7 +205,7 @@ function ProgressRing(): React.ReactElement {
   );
 }
 
-// What Moonly Farm supports: the features both platforms share once, then what
+// What Moonly Stream supports: the features both platforms share once, then what
 // each platform adds, so the lists do not repeat themselves.
 function PlatformFeatures({
   platforms,
@@ -284,7 +284,7 @@ export function StorePromo({
         }}
       >
         <MoonlyFarmMark size={small ? 28 : 36} />
-        Moonly Farm
+        Moonly Stream
       </div>
       <h1
         data-artwork-heading
