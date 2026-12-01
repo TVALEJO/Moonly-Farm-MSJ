@@ -1,6 +1,6 @@
 {
   "name": "moonly-stream",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Moonly Stream: extensión de Chrome que farmea drops de Twitch y Kick y comenta en el chat de Kick con IA.",
   "license": "Apache-2.0",
   "type": "module",
