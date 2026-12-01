@@ -32,6 +32,9 @@ const { version } = JSON.parse(
   readFileSync(new URL("../../package.json", import.meta.url), "utf8"),
 ) as { version: string };
 
+const MOONLY_PUBLIC_KEY =
+  "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5neGIWMAhAgNo8H2C9N1XGb77bmzXjavoZtQkTWeGNVEDpTPl7snkdR0Yhjb6ehgpC+aJx+Sgdx2P2BUfqFKapNa+7XbTd2DBgadZ9/XiDeljXccbRQKkDs9TV7FoPNwwDoRgR/cfvi5AukQx9ipm/lvMCSBM8ndTNZ5hu1Yg6EmxKGk0Y7p9KuCkzo0RfoWcFvMepenUZsnOu+kXhoMyzLgT1MS6Vmxd5v1cCJ0v4qSJ6j5yexRaD9WWR4gx6By4tnGYk4j4C/nHokuuSO2/iBON8UD2if7Dg2UwA7XXHYrkR2dacylM3Ifv3x7p8UrEWaUm4jZOAH/rw4LV56zXwIDAQAB";
+
 export default defineConfig({
   modules: ["@wxt-dev/module-react"],
   hooks: {
@@ -57,8 +60,14 @@ export default defineConfig({
   manifest: ({ browser }) => ({
     default_locale: "en",
     version,
+    // Moonly Stream: firma fija. Hace que el id sea siempre el mismo
+    // (eodjhmgifkbkmcfcmjamocfcljhkpelh) en cualquier carpeta y PC, así los
+    // ajustes, su respaldo en la cuenta de Google y el ayudante de
+    // actualización siempre reconocen la extensión.
+    ...(browser === "firefox" ? {} : { key: MOONLY_PUBLIC_KEY }),
     name: "Moonly Stream",
-    description: "Farmea drops y recompensas de Twitch y Kick, y comenta en el chat de Kick con IA según lo que pasa en el live.",
+    description:
+      "Farmea drops y recompensas de Twitch y Kick, y comenta en el chat de Kick con IA según lo que pasa en el live.",
     // declarativeNetRequestWithHostAccess (no install warning; acts only on
     // granted hosts): presents the platform's site Origin on the extension's
     // own platform requests and sockets (platformRequestOrigin.ts).
@@ -75,7 +84,7 @@ export default defineConfig({
       "cookies",
       "webRequest",
       "declarativeNetRequestWithHostAccess",
-      ...(browser === "firefox" ? ["webRequestBlocking"] : ["offscreen"]),
+      ...(browser === "firefox" ? ["webRequestBlocking"] : ["offscreen", "nativeMessaging"]),
     ],
     // Optional hosts come only from opted-in Twitch Extension providers
     // (applyProviderOptionalPermissions). Twitch CDN / Kasada is required.
