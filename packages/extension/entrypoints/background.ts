@@ -4,6 +4,7 @@ import { createSocketHostFactory } from "../src/core/socketHostFactory";
 import { SOCKET_HOST_PATH } from "../src/core/socketHost";
 import { installChatBot } from "../src/chatbot/bot";
 import { installSelfUpdate } from "../src/core/selfUpdate";
+import { installSettingsBackup } from "../src/core/settingsBackup";
 import { createAdmittedWebSocketFactory, createSocketAdmission } from "../src/core/socketAdmission";
 import {
   installSocketOriginListener,
@@ -32,7 +33,11 @@ import {
 import { createAlarmJobScheduler } from "../src/core/jobs";
 import { resolveCompatibility } from "@moonly-farm/core";
 import { applySettingsPatch } from "@moonly-farm/shared/settings";
-import { effectiveLocale, translateFromCatalogs, type MessageCatalog } from "@moonly-farm/shared/i18n";
+import {
+  effectiveLocale,
+  translateFromCatalogs,
+  type MessageCatalog,
+} from "@moonly-farm/shared/i18n";
 import { loadCatalog } from "@moonly-farm/locales";
 import type { ExtensionSettings, Platform, SupportedLocale } from "@moonly-farm/shared/models";
 import { driverRewardEvent, type DriverReward } from "../src/extensions/rewardEvents";
@@ -594,6 +599,7 @@ const dispatchRuntimeMessage = createRuntimeMessageDispatcher({
 export default defineBackground(() => {
   installChromeSocketHost();
   if (!import.meta.env.FIREFOX) installSelfUpdate();
+  installSettingsBackup();
   // Moonly Stream · Chat IA (solo Chrome: necesita el documento offscreen para el audio)
   if (chromeOffscreen?.offscreen) {
     installChatBot({
