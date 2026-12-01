@@ -18,7 +18,7 @@ stats-*.json
 # Local reference material (third-party projects, not part of this repo)
 references/
 
-# Per-branch git worktrees (see the Worktrees section in AGENTS.md)
+# Per-branch git worktrees
 .worktrees/
 
 # Build / dist output

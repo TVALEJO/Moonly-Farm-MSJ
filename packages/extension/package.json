@@ -14,15 +14,7 @@
     "zip:firefox": "wxt zip -b firefox",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "kick:inspect": "node scripts/kick-inspect.mjs",
-    "store:generate": "pnpm build && node scripts/store/cli.mjs generate",
-    "store:generate:screenshots": "pnpm build && node scripts/store/cli.mjs generate screenshots",
-    "store:generate:promo": "pnpm build && node scripts/store/cli.mjs generate promo",
-    "store:generate:descriptions": "node scripts/store/cli.mjs generate descriptions",
-    "store:validate": "node scripts/store/cli.mjs validate",
-    "store:sync": "node scripts/store/cli.mjs sync",
-    "store:verify": "node scripts/store/cli.mjs verify",
-    "store:snapshot": "node scripts/store/cli.mjs snapshot"
+    "kick:inspect": "node scripts/kick-inspect.mjs"
   },
   "dependencies": {
     "@dnd-kit/helpers": "^0.5.0",
@@ -31,7 +23,6 @@
     "@moonly-farm/locales": "workspace:*",
     "@moonly-farm/popup-ui": "workspace:*",
     "@moonly-farm/shared": "workspace:*",
-    "@moonly-farm/store-sync": "workspace:*",
     "@vitejs/plugin-react": "^6.0.0",
     "@wxt-dev/module-react": "^1.2.2",
     "lucide-react": "^1.0.0",
