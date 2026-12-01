@@ -125,7 +125,7 @@ export default defineConfig({
     },
     browser_specific_settings: {
       gecko: {
-        id: "moonly-farm@TVALEJO.name",
+        id: "moonly-stream@tvalejo.github.io",
         strict_min_version: "140.0",
         data_collection_permissions: {
           required: ["none"],
@@ -149,6 +149,7 @@ export default defineConfig({
       "BUILDING.md",
       "README.md",
       "LICENSE",
+      "NOTICE",
       "package.json",
       "pnpm-lock.yaml",
       "pnpm-workspace.yaml",
@@ -156,8 +157,6 @@ export default defineConfig({
       "biome.json",
       "mise.toml",
       "packages/cli/package.json",
-      "packages/site/package.json",
-      "packages/store-sync/package.json",
       "packages/{core,shared,locales,popup-ui,extension}/{package.json,tsconfig.json}",
       "packages/{core,shared,popup-ui}/src/**",
       "packages/locales/{src,messages}/**",

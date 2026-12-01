@@ -1,38 +1,27 @@
-# Moonly Stream Privacy Policy
+# Política de privacidad de Moonly Stream
 
-Last updated: October 9, 2026
+Última actualización: 30 de noviembre de 2026
 
-Moonly Stream does not send user data to the developer or analytics services, and does not sell user data. It contacts platforms and opt-in reward providers only to perform the requested farming actions.
+Moonly Stream no tiene servidores propios, no envía tus datos al desarrollador ni a servicios de analítica, y no vende datos.
 
-## Local Storage
+## Qué se guarda en tu PC
 
-The extension stores its settings, scheduler state, campaign progress, managed-tab identifiers, and a compact diagnostic event log locally in the user's browser using extension storage. It also stores a short-lived Twitch "Client-Integrity" token bundle so it can replay the same page-issued headers Twitch requires when claiming a drop; this bundle expires and is refreshed from the user's own Twitch page traffic. All of this data remains on the user's device and is not sent to the developer or to any third-party or analytics service.
+Tus ajustes, el progreso de las campañas, el registro de actividad, las keys de Groq y la Bitácora del Chat IA se guardan solo en el almacenamiento de la extensión dentro de tu navegador. Puedes borrarlos desinstalando la extensión.
 
-The diagnostic event log records the extension's own activity — campaign and reward names and ids, channel names, managed-tab identifiers, reason codes and timings — so a problem can be diagnosed after the fact. It is bounded and pruned automatically, it never contains passwords, cookies or session tokens, and it can be turned off or cleared at any time in the extension. The extension never uploads it. The activity view offers a "Copy log" button that places its contents on the user's clipboard; where the user then pastes it is entirely the user's choice.
+## Twitch y Kick
 
-## Platform Access
+La extensión usa tu sesión ya iniciada en Twitch y Kick para ver campañas, avanzar el progreso, reclamar recompensas y, en Kick, enviar los mensajes del Chat IA. Lee los valores de sesión de cada plataforma solo para hablar con la propia API de esa plataforma. Nunca pide tu contraseña ni envía esos valores a nadie más.
 
-Moonly Stream accesses Twitch and Kick only to provide its core drops-farming functionality: detecting campaigns, checking progress, sending tabless watch heartbeats or managing visible muted watch tabs, and claiming eligible rewards. It also has access to Twitch's video CDN (`ttvnw.net`): when the HLS watch heartbeat is selected, tabless watching requests playlist and media-segment headers from that CDN so progress can advance; it does not download or play the video. It may also contact Twitch's static CDN (`jtvnw.net`) for campaign and channel artwork, Twitch CDN (`twitchcdn.net`, including Kasada) for related first-party services and an explicit CLI credential export, Amazon IVS (`live-video.net`) for Kick livestream and Twitch player media infrastructure, and Twitch Extensions hosts (`ext-twitch.tv`) for extension-adjacent farming surfaces. The extension acts entirely within the user's existing logged-in browser session.
+Las integraciones opcionales de Twitch (NoPixel y Fortnite) vienen apagadas. Si las activas, la extensión se conecta directamente con el servicio de ese juego para ver y reclamar recompensas.
 
-To authorize requests inside that session, the extension reads certain session values on the user's own device:
+## Chat IA (Groq)
 
-- On Twitch, it reads the `auth-token` and `unique_id` cookies and attaches them to Twitch's own API (`gql.twitch.tv`) requests, exactly as the Twitch web client does. It also captures the short-lived `Client-Integrity` token that the user's logged-in Twitch page already sends, and replays it when claiming drops.
-- On Kick, it reads the `session_token` from the Kick page context and uses it as a bearer token for Kick's own API (`web.kick.com`).
+Si activas el Chat IA, la extensión envía a Groq fragmentos de audio del live, el texto del chat reciente y el contexto necesario para escribir un comentario. Usa tus propias keys de Groq, y Groq trata esos datos según su propia política de privacidad.
 
-These values are used only to talk to each platform's own API as the logged-in user. The extension never asks for the user's password. These platform session values are not sent to the developer, analytics services, or optional reward providers. The Kick session token is not persisted; the Twitch integrity bundle is stored only transiently and expires.
+## Código remoto
 
-## Optional Twitch Reward Providers
+La extensión no carga código remoto: todo el código va dentro del paquete instalado.
 
-NoPixelV and Fortnite support are off by default. Enabling either requires an optional permission for its backend: `nopixel.streamingtoolsmith.com` for NoPixelV and `backend.p-n6412w7dsu.exmggames.com` for Fortnite. The extension contacts the enabled provider directly to check reward progress and perform earning actions. Fortnite takeovers require a separate opt-in, also off by default.
+## Contacto
 
-Twitch issues an extension-scoped viewer authorization for the selected channel. The extension sends that authorization to the corresponding provider, as the provider's normal Twitch client does. Depending on account linkage, the provider can identify the viewer and update its reward records. Twitch/Kick login cookies are not sent to these providers. Provider authorizations and vendor device/session properties remain in memory; they are never persisted, exported, logged or included in popup messages. Disabling a provider, revoking access or losing the Twitch session stops its transport.
-
-Moonly Stream does not operate a relay or collect provider activity remotely. Each platform/provider handles requests under its own privacy policy.
-
-## Remote Code
-
-The extension does not use remote code. All extension code is included in the installed extension package.
-
-## Contact
-
-For privacy questions about Moonly Stream, contact the developer at jaime@TVALEJO.name.
+Preguntas sobre privacidad: abre un issue en https://github.com/TVALEJO/Moonly-Stream/issues
