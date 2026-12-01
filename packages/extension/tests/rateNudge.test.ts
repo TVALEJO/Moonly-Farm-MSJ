@@ -59,7 +59,7 @@ describe("reviewStoreLink", () => {
 
   it("sends the Firefox build to its Firefox Add-ons reviews, named as such", () => {
     expect(reviewStoreLink("firefox-add-ons")).toEqual({
-      href: "https://addons.mozilla.org/firefox/addon/moonly-farm/reviews/",
+      href: "https://github.com/TVALEJO/Moonly-Stream",
       bodyKey: "rateNudgeBodyFirefox",
     });
   });

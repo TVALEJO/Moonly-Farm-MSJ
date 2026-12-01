@@ -4,8 +4,6 @@
 **/dist
 packages/extension/.output
 packages/extension/.wxt
-packages/site/dist
-packages/site/.astro
 **/*.log
 .git
 .github
