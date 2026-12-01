@@ -52,12 +52,21 @@ Casi todo pasa en segundo plano, sin video ni anuncios. Si hace falta, abre una 
 
 Úsalo con responsabilidad: comentar de forma automática puede ir contra las reglas de algunos canales o de Kick.
 
-## Instalar
+## Instalar (Mac, con actualización automática)
 
-1. Descarga el `.zip` de la [última versión](https://github.com/TVALEJO/Moonly-Stream/releases/latest) y descomprímelo.
-2. Abre `chrome://extensions` y activa **Modo de desarrollador**.
-3. Pulsa **Cargar descomprimida** y elige la carpeta.
-4. Inicia sesión en Twitch, Kick o ambos, y activa las plataformas en el popup.
+Pega esto en la Terminal una sola vez:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/TVALEJO/Moonly-Stream/main/scripts/mac/instalar.sh | bash
+```
+
+1. Abre `chrome://extensions` y activa **Modo de desarrollador**.
+2. Pulsa **Cargar descomprimida** y elige la carpeta `~/Moonly Stream/extension`.
+3. Inicia sesión en Twitch, Kick o ambos, y activa las plataformas en el popup.
+
+Desde ahí se actualiza sola: cada hora revisa si hay una versión nueva en GitHub, la descarga y la extensión se recarga sin perder tus ajustes. Para quitar la actualización automática: `bash scripts/mac/desinstalar.sh`.
+
+Sin Mac: descarga el `.zip` de la [última versión](https://github.com/TVALEJO/Moonly-Stream/releases/latest), descomprímelo y cárgalo igual (sin actualización automática).
 
 Funciona en Chrome, Edge, Brave, Opera y Vivaldi.
 
