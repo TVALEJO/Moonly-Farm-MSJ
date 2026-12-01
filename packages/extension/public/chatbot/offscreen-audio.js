@@ -41,6 +41,7 @@ let audioWatch = null, lastTime = -1, stuckSince = 0, restarting = false, record
 async function start(c, l) {
   stopAll();
   cfg = c; live = l;
+  keepAlive(true);
   chat = []; mine = []; tracked = []; memory = [];
   startChat();
   schedule(Math.max(10, (MIN_GAP - (Date.now() - lastSentAt)) / 1000 + 1));
@@ -91,7 +92,29 @@ function stopAudio() {
   ringPos = 0; ringFilled = 0; lastTime = -1;
 }
 
+// Mantener despierto el service worker mientras el bot está en un live.
+// Sin esto Chrome lo duerme a los ~30 s cuando el popup está cerrado y los comentarios se pierden.
+let kaPort = null, kaTimer = null;
+function keepAlive(on) {
+  clearInterval(kaTimer); kaTimer = null;
+  try { kaPort?.disconnect(); } catch (_) {}
+  kaPort = null;
+  if (!on) return;
+  const connect = () => {
+    try {
+      kaPort = chrome.runtime.connect({ name: 'kac-keepalive' });
+      kaPort.onDisconnect.addListener(() => { kaPort = null; });
+    } catch (_) { kaPort = null; }
+  };
+  connect();
+  kaTimer = setInterval(() => {
+    if (!kaPort) connect();
+    try { kaPort?.postMessage({ t: Date.now() }); } catch (_) { kaPort = null; }
+  }, 20000);
+}
+
 function stopAll() {
+  keepAlive(false);
   clearTimeout(loopTimer); loopTimer = null;
   clearInterval(audioWatch); audioWatch = null;
   clearInterval(recordTimer); recordTimer = null;
