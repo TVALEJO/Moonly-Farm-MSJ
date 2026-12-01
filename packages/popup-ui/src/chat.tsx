@@ -72,6 +72,8 @@ const CONFIG_KEYS = Object.keys(DEFAULTS) as Array<keyof ChatConfig>;
 interface SentEntry { t: number; text: string; heard?: string; original?: string; channel?: string }
 interface LogEntry { t: number; text: string }
 interface LiveInfo { slug: string; name: string; host?: string | null }
+interface KeyStat { day?: string; calls?: number; invalid?: boolean; remaining?: number | null; limit?: number | null; lastUsed?: number }
+interface KeyPool { dead?: Record<string, number>; stats?: Record<string, KeyStat>; t?: number }
 interface ChatState { live?: LiveInfo | null; status?: string; nextAt?: number; pending?: { text: string } | null; log?: LogEntry[] }
 
 /** Estado del bot leído de chrome.storage, en vivo. */
@@ -79,6 +81,7 @@ export function useChatBot() {
   const api = chromeApi();
   const [cfg, setCfg] = useState<ChatConfig>(DEFAULTS);
   const [state, setState] = useState<ChatState>({});
+  const [keyPool, setKeyPool] = useState<KeyPool>({});
   const [history, setHistory] = useState<SentEntry[]>([]);
   const [usage, setUsage] = useState(0);
   const [ready, setReady] = useState(false);
@@ -99,7 +102,10 @@ export function useChatBot() {
       readUsage(o[P + "usage"]);
       setReady(true);
     });
-    void api.storage.session.get(P + "state").then((o) => setState((o[P + "state"] as ChatState) ?? {}));
+    void api.storage.session.get([P + "state", P + "keyPool"]).then((o) => {
+      setState((o[P + "state"] as ChatState) ?? {});
+      setKeyPool((o[P + "keyPool"] as KeyPool) ?? {});
+    });
     const onLocal = (ch: Record<string, { newValue?: unknown }>) => {
       const patch: Record<string, unknown> = {};
       for (const [k, v] of Object.entries(ch)) {
@@ -113,6 +119,7 @@ export function useChatBot() {
     };
     const onSession = (ch: Record<string, { newValue?: unknown }>) => {
       if (ch[P + "state"]) setState((ch[P + "state"].newValue as ChatState) ?? {});
+      if (ch[P + "keyPool"]) setKeyPool((ch[P + "keyPool"].newValue as KeyPool) ?? {});
     };
     api.storage.local.onChanged.addListener(onLocal);
     api.storage.session.onChanged.addListener(onSession);
@@ -136,7 +143,7 @@ export function useChatBot() {
     [api],
   );
   const todayCount = useMemo(() => history.filter((h) => isToday(h.t)).length, [history]);
-  return { available: Boolean(api?.storage), ready, cfg, state, history, usage, todayCount, save, send };
+  return { available: Boolean(api?.storage), ready, cfg, state, keyPool, history, usage, todayCount, save, send };
 }
 type ChatBot = ReturnType<typeof useChatBot>;
 
@@ -511,12 +518,46 @@ export function ChatMessagesView() {
 // ---------- Ajustes ----------
 const maskKey = (k: string) => `gsk_••••${k.slice(-4)}`;
 
+type KeyHealth = { tone: "ok" | "warn" | "bad" | "idle"; text: string };
+function keyHealth(key: string, pool: KeyPool, now: number): KeyHealth {
+  const id = key.slice(-6);
+  const st = pool.stats?.[id];
+  if (st?.invalid) return { tone: "bad", text: "Inválida" };
+  const until = Object.entries(pool.dead ?? {})
+    .filter(([k, t]) => k.startsWith(id + "|") && t > now)
+    .map(([, t]) => t);
+  const today = st?.day === new Date().toDateString() ? st : undefined;
+  const calls = today?.calls ? ` · ${today.calls} usos hoy` : "";
+  if (until.length) {
+    const mins = Math.max(1, Math.ceil((Math.min(...until) - now) / 60000));
+    return { tone: "warn", text: `Sin cuota en ${until.length === 1 ? "1 modelo" : `${until.length} modelos`} · vuelve en ${mins} min${calls}` };
+  }
+  if (today?.remaining != null && today.limit) {
+    const low = today.remaining / today.limit < 0.1;
+    return { tone: low ? "warn" : "ok", text: `${low ? "Casi sin cuota" : "Activa"} · quedan ${today.remaining} de ${today.limit}${calls}` };
+  }
+  return today?.calls ? { tone: "ok", text: `Activa${calls}` } : { tone: "idle", text: "Sin usar todavía" };
+}
+const HEALTH_DOT: Record<KeyHealth["tone"], string> = {
+  ok: "bg-emerald-500",
+  warn: "bg-amber-500",
+  bad: "bg-rose-500",
+  idle: "bg-zinc-400",
+};
+
 function GroqKeysEditor({ bot }: { bot: ChatBot }) {
   const keys = splitKeys(bot.cfg.groqKey || "");
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [confirmDel, setConfirmDel] = useState<string | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 30000);
+    return () => clearInterval(t);
+  }, []);
+  const health = keys.map((k) => keyHealth(k, bot.keyPool, now));
+  const active = health.filter((h) => h.tone === "ok" || h.tone === "idle").length;
 
   async function add() {
     const k = draft.trim();
@@ -528,7 +569,7 @@ function GroqKeysEditor({ bot }: { bot: ChatBot }) {
     if (err) { setMsg({ ok: false, text: err }); return; }
     await bot.save({ groqKey: [...keys, k].join(", ") });
     setDraft("");
-    setMsg({ ok: true, text: keys.length ? `Key ${keys.length + 1} agregada como respaldo.` : "Key agregada." });
+    setMsg({ ok: true, text: keys.length ? `Key ${keys.length + 1} agregada al pool.` : "Key agregada." });
   }
   async function remove(k: string) {
     setConfirmDel(null);
@@ -545,7 +586,10 @@ function GroqKeysEditor({ bot }: { bot: ChatBot }) {
               <span className="tabular grid h-[20px] w-[20px] shrink-0 place-items-center rounded-full bg-[var(--ink-soft)] font-mono text-[10.5px] font-semibold text-zinc-700 dark:text-zinc-200">{i + 1}</span>
               <div className="min-w-0 flex-1">
                 <div className="truncate font-mono text-[12px] text-zinc-800 dark:text-zinc-100">{maskKey(k)}</div>
-                <div className="text-[10.5px] text-zinc-500 dark:text-zinc-400">{i === 0 ? "Principal" : "Respaldo"}</div>
+                <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-500 dark:text-zinc-400" data-key-health={health[i].tone}>
+                  <span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", HEALTH_DOT[health[i].tone])} aria-hidden />
+                  <span className="truncate" title={health[i].text}>{health[i].text}</span>
+                </div>
               </div>
               {confirmDel === k ? (
                 <div className="flex items-center gap-1.5">
@@ -582,7 +626,7 @@ function GroqKeysEditor({ bot }: { bot: ChatBot }) {
       </div>
       <div className="flex items-center justify-between gap-2">
         <div className={cn("text-[11px]", msg ? (msg.ok ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400") : "text-zinc-500 dark:text-zinc-400")}>
-          {msg ? msg.text : keys.length > 1 ? `${keys.length} keys: se turnan solas cuando una se queda sin cuota.` : "Con 2 o 3 keys el bot funciona todo el día sin pausas."}
+          {msg ? msg.text : keys.length > 1 ? `${active} de ${keys.length} keys disponibles · se reparten el trabajo y se saltan las que no tienen cuota.` : "Con 2 o 3 keys el bot funciona todo el día sin pausas."}
         </div>
         <button type="button" onClick={() => openUrl("https://console.groq.com/keys")} className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-zinc-600 underline-offset-2 hover:underline dark:text-zinc-300">
           Obtener key <ArrowUpRight size={11} />
@@ -644,7 +688,7 @@ export function ChatSettingsView() {
       ) : null}
       {tab === "ai" ? (
       <SettingsSection id="kac-ai" title="Inteligencia artificial" description="Groq transcribe el live y escribe los comentarios.">
-        <FieldRow title="API keys de Groq" description="Gratis. Agrega varias: si una se queda sin cuota, el bot usa la siguiente.">
+        <FieldRow title="API keys de Groq" description="Gratis. Agrega varias: se reparten el trabajo y, si una se queda sin cuota, el bot sigue con las demás.">
           <GroqKeysEditor bot={bot} />
         </FieldRow>
         <div className="flex items-center gap-4 py-2.5">
