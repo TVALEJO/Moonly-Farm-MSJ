@@ -11,11 +11,6 @@ import {
   translateFromCatalogs,
   type MessageCatalog,
 } from "@moonly-farm/shared/i18n";
-import {
-  LOCALES as STORE_LOCALES,
-  SCREENSHOTS as STORE_SCREENSHOTS,
-  // @ts-expect-error The store profile is an executable JavaScript module.
-} from "../scripts/store/moonly-farm.mjs";
 
 // Catalogs live in the single-source @moonly-farm/locales package as <locale>.json.
 const messagesDir = dirname(
@@ -224,20 +219,6 @@ describe("i18n", () => {
       expect(readCatalog(locale)[key]?.message, locale).toBe(name);
     }
     expect(readCatalog("tr").subscriptionCampaigns?.message).toBe("Abonelik kampanyaları");
-  });
-
-  it("captures store artwork for every catalog locale", () => {
-    expect([...(STORE_LOCALES as string[])].sort()).toEqual(localeCodes().sort());
-  });
-
-  it("captures the five reworked screenshot stems", () => {
-    expect(STORE_SCREENSHOTS.map(({ file }: { file: string }) => file)).toEqual([
-      "01-drops",
-      "02-extras",
-      "03-easy",
-      "04-settings",
-      "05-updated",
-    ]);
   });
 
   it("defines subscription drop states with matching placeholders in every catalog", () => {

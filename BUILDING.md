@@ -1,49 +1,28 @@
-# Building Moonly Stream from source
+# Compilar Moonly Stream
 
-These steps rebuild the Firefox add-on from the sources archive
-(`moonly-farm-X.Y.Z-firefox-sources.zip`) attached to every
-[GitHub release](https://github.com/TVALEJO/Moonly-Stream/releases) and uploaded to
-Firefox Add-ons. They produce the same files as the published
-`moonly-farm-X.Y.Z-firefox.zip`.
+## Requisitos
 
-## Requirements
-
-- Linux, macOS or Windows (WSL)
 - [Node.js](https://nodejs.org/) 24
-- [pnpm](https://pnpm.io/) 12.16.1, for example `npm install -g pnpm@12.16.1`
+- [pnpm](https://pnpm.io/) 12, por ejemplo `npm install -g pnpm@12`
 
-The release builds run on `ubuntu-latest` with exactly these versions.
-
-## Build
-
-From the root of the extracted archive:
+## Compilar
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm build:firefox
+pnpm build
 ```
 
-The add-on is written to `packages/extension/.output/firefox-mv2/`. Compare it
-with the contents of the published Firefox zip.
+La extensión de Chrome queda en `packages/extension/.output/chrome-mv3/`. Para instalarla, abre `chrome://extensions`, activa **Modo de desarrollador** y pulsa **Cargar descomprimida**.
 
-`pnpm build` builds the Chrome version into
-`packages/extension/.output/chrome-mv3/` from the same sources.
+## Pruebas
 
-## Layout
+```bash
+pnpm typecheck
+pnpm test
+```
 
-The extension is a pnpm workspace. The add-on bundles these packages:
+## Publicar una versión
 
-- `packages/extension` — the WebExtension: entrypoints, browser adapters, build
-  configuration (`wxt.config.ts`)
-- `packages/core` — the browser-free farming engine
-- `packages/shared` — shared types, settings and messages
-- `packages/locales` — the localized message catalogs
-- `packages/popup-ui` — the React popup
-
-The command-line runtime, the website and the store-listing tooling are not
-part of the add-on. The archive keeps only their `package.json` files, which
-the lockfile needs in order to install.
-
-The add-on downloads and evaluates no remote code. [WXT](https://wxt.dev/)
-bundles and minifies it with Vite, and every dependency is pinned in
-`pnpm-lock.yaml`.
+1. Sube el número en `package.json` (semver: `X.Y.Z`).
+2. Crea el tag `vX.Y.Z` y la release en GitHub.
+3. El workflow **Release** compila la extensión y adjunta `moonly-stream-X.Y.Z-chrome.zip` a la release.
