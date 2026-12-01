@@ -3,6 +3,7 @@ import { KickRealtimeConnection, kickRealtimePost } from "@moonly-farm/core/kick
 import { createSocketHostFactory } from "../src/core/socketHostFactory";
 import { SOCKET_HOST_PATH } from "../src/core/socketHost";
 import { installChatBot } from "../src/chatbot/bot";
+import { installSelfUpdate } from "../src/core/selfUpdate";
 import { createAdmittedWebSocketFactory, createSocketAdmission } from "../src/core/socketAdmission";
 import {
   installSocketOriginListener,
@@ -592,6 +593,7 @@ const dispatchRuntimeMessage = createRuntimeMessageDispatcher({
 
 export default defineBackground(() => {
   installChromeSocketHost();
+  if (!import.meta.env.FIREFOX) installSelfUpdate();
   // Moonly Stream · Chat IA (solo Chrome: necesita el documento offscreen para el audio)
   if (chromeOffscreen?.offscreen) {
     installChatBot({
