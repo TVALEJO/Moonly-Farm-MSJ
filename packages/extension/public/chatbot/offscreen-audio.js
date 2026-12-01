@@ -224,7 +224,7 @@ function startChat() {
         .filter((d) => d.type === 'message' && !isNoise(d))
         .sort((a, b) => new Date(a.created_at) - new Date(b.created_at))
         .slice(-25)
-        .map((d) => ({ user: d.sender?.username || '?', text: String(d.content || '').replace(/\[emote:\d+:([^\]]+)\]/g, '$1').slice(0, 200) }));
+        .map((d) => ({ user: d.sender?.username || '?', t: +new Date(d.created_at) || Date.now(), text: String(d.content || '').replace(/\[emote:\d+:([^\]]+)\]/g, '$1').slice(0, 200) }));
     } catch (_) {}
     wsTimer = setTimeout(poll, 5000);
   };
@@ -233,6 +233,23 @@ function startChat() {
 
 const RISKY = /\b(trag|chup|mam[ao]|verga|pito|pene|culo|cul[eo]|coger|cog[ií]|follar|puta|puto|put[ao]s|sexo|sexual|porno|teta|nalg|v[ae]gina|polla|co[ñn]o|marica|maric[oó]n|negr[ao]s?|retrasad|mog[oó]lic|suicid|matar|violar|viola|droga|nazi|hitler)\w*/i;
 const CONFUSED = /\b(no entiendo|no entend[ií]|no se entiende|qu[eé] significa|qu[eé] quiere decir|qu[eé] dijo|qu[eé] dijiste|qu[eé] es eso|c[oó]mo que|de qu[eé] habla|esa frase|eso de)\b/i;
+// Modismos regionales: el bot escribe en español latino neutro, nunca mexicano ni de España
+const REGIONAL = /(^|[^\p{L}])(w[eu]y|g[uü]e?y|chid[oa]s?|neta|[oó]rale|[aá]ndale|h[ií]jole|no manches|no mames|qu[eé] onda|qu[eé] pedo|a huevo|ch[ao]mba|cuates?|carnal|morr[oa]s?|ching[oó]n|chingad[oa]|pinche|padr[ií]sim[oa]|qu[eé] padre|chafa|nel|sale y vale|vosotros|mola|molan|guay|flipante|t[ií]o|hostia|joder|chaval|mogoll[oó]n)(?=$|[^\p{L}])/iu;
+// ¿Alguien del chat (otro espectador u otro bot) ya dijo algo parecido en los últimos minutos?
+const STOPW = new Set('que los las del con por para una uno unos unas esa ese eso esto esta este muy mas como pero porque cuando donde quien ahora ahi aqui bien mal todo toda todos jaja jajaja jajajaja bro sus tus mis les nos son estan hay fue ser era'.split(' '));
+const words = (t) => String(t).toLowerCase().replace(/\[emote:\d+:[^\]]+\]/g, '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ ]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !STOPW.has(w));
+function similarToChat(text, minutes = 4) {
+  const a = new Set(words(text));
+  if (!a.size) return null;
+  const since = Date.now() - minutes * 60000;
+  return chat.find((c) => {
+    if ((c.t || 0) < since) return false;
+    const b = new Set(words(c.text));
+    if (!b.size) return false;
+    const inter = [...a].filter((w) => b.has(w)).length;
+    return inter >= Math.min(2, a.size) && inter / Math.min(a.size, b.size) >= 0.5;
+  }) || null;
+}
 const KNOWN_BOTS = /bot|nightbot|streamelements|fossabot|moobot|kickbot|botrix/i;
 function isNoise(d) {
   const badges = (d.sender?.identity?.badges || []).map((b) => b.type);
@@ -300,7 +317,8 @@ ${mode === 'audio'
 
 Reglas del comentario:
 - Debe tener sentido para cualquiera que esté viendo el stream en este momento. Nada inventado: si no lo escuchaste, no lo digas.
-- El chat reciente es solo para que entiendas el ambiente. NO copies ni repitas lo que dice el chat, y no respondas a comandos (!tts, etc.) ni a bots.
+- El chat reciente es solo para que entiendas el ambiente. NO copies ni repitas lo que dice el chat, y no respondas a comandos (!tts, etc.) ni a bots. Si alguien del chat ya comentó lo mismo que ibas a decir, di otra cosa o pon "seguro": false.
+- Dialecto OBLIGATORIO: español latinoamericano neutro, entendible en cualquier país (jaja, bro, qué crack, uff, brutal, se pasó). PROHIBIDO cualquier modismo mexicano (wey, güey, neta, chido, órale, no manches, qué onda, padre, chamba, carnal) o de España (tío, mola, guay, vosotros, joder), aunque el streamer los use.
 - LARGO OBLIGATORIO para este mensaje: entre ${style.len[0]} y ${style.len[1]} palabras. Escribe como la gente real en el chat: casi todo en minúsculas, sin punto final, sin signos ¿ ¡, ortografía relajada.
 - ${style.emoji ? `Puedes usar como máximo UN emoji o UN emote (emotes entre llaves, ej. {${live.emotes[0]?.name || 'KEKW'}}). Disponibles: ${emotes || 'ninguno'}` : 'NO uses emojis ni emotes en este mensaje, solo texto.'}
 - Sin hashtags, sin comillas, sin @, no digas que eres IA. NO repitas ni parafrasees tus mensajes anteriores: cada mensaje debe hablar de algo distinto.
@@ -310,6 +328,7 @@ Reglas del comentario:
 - Reacciona a la IDEA general, no repitas palabras sueltas de la transcripción. Si una palabra no existe en español o suena mal transcrita (ej. "zapique"), NO la uses; si el sentido depende de ella, pon "seguro": false.
 - No comentes sobre no entender algo ni sobre frases o palabras raras: si algo de la transcripción no tiene sentido, ignóralo.
 - Nombres: la transcripción escribe mal los nombres de usuario. Si algo suena a un usuario de la lista de "Usuarios del chat", es ese usuario (escríbelo tal cual). No menciones nombres que no estén en esa lista, en el título o claramente dichos por el streamer.
+- Antes de responder, relee el comentario: si no tiene sentido lógico por sí solo, mezcla ideas o suena a frase armada por una máquina, pon "seguro": false.
 - Si no hay nada claro que comentar, pon "seguro": false.`;
 }
 
@@ -331,12 +350,12 @@ function postProcess(raw) {
   const DANGLING = /\b(el|la|los|las|un|una|de|del|que|y|o|a|al|en|con|por|para|mi|tu|su|lo|le|se|me|te|nos|eso de|como|pero|si)$/i;
   if (DANGLING.test(t.replace(/[^\p{L}\s]/gu, '').trim())) return null;   // frase incompleta
   if (!t) return null;
-  if (RISKY.test(t) || CONFUSED.test(t)) return null;
+  if (RISKY.test(t) || CONFUSED.test(t) || REGIONAL.test(t)) return null;
   const banned = (cfg.banned || '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
   if (banned.some((b) => t.toLowerCase().includes(b))) return null;
   if (mine.some((m) => m.toLowerCase() === t.toLowerCase())) return null;
-  // no copiar mensajes del chat
-  if (chat.some((c) => c.text.toLowerCase().trim() === t.toLowerCase())) return null;
+  // no copiar ni decir lo mismo que otro del chat (otros espectadores u otros bots)
+  if (similarToChat(t)) return null;
   return t.slice(0, 120) || null;
 }
 
@@ -466,7 +485,7 @@ async function callGroq(samples) {
     const body = {
       model: m,
       messages: [{ role: 'system', content: systemPrompt('text') }, { role: 'user', content: user }],
-      temperature: 0.8,
+      temperature: 0.7,
       max_completion_tokens: m.includes('gpt-oss') ? 1024 : 300,
       response_format: { type: 'json_object' }
     };
@@ -578,6 +597,7 @@ Si lo escuchado parece LETRA DE UNA CANCIÓN (música de fondo, versos, otro idi
 Si el streamer le habla o le pide algo a una persona concreta (alguien en llamada, su equipo, un amigo), NO respondas como si fueras esa persona ni repitas su petición al chat; reacciona como espectador o responde "no".
 Si el mensaje usa modismos mexicanos (wey, güey, chido, no manches, órale, neta, qué onda) o de España, usa "editar" y pásalo a español latino neutro (jaja, bro, qué crack, uff, brutal).
 Nunca apruebes: citas literales raras, preguntas sobre qué significa algo, comentarios sobre no entender, palabras que no existen.
+Si el mensaje no tiene sentido lógico por sí solo, mezcla dos ideas, tiene errores de concordancia o suena a frase armada por una máquina, y no se puede arreglar con lo escuchado, responde "no". Ante la duda, "no": es mejor no comentar que decir algo sin sentido.
 
 Responde SOLO JSON: {"decision":"ok|editar|no","texto":"...","motivo":"máx 10 palabras"}`;
   for (const m of ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'llama-3.1-8b-instant']) {
@@ -633,6 +653,12 @@ async function tick(manual) {
     if (rev.decision === 'no') { log(`🚫 Revisor: no — "${text}" (${rev.motivo})`); return; }
     if (rev.decision === 'editar') log(`✏️ Revisor corrigió: "${text}" → "${rev.text}" (${rev.motivo})`);
     const finalText = rev.text;
+    if (!manual) {
+      // varios bots en el mismo canal reaccionan al mismo audio: esperar un poco al azar y no repetir lo que otro ya dijo
+      await new Promise((r) => setTimeout(r, 4000 + Math.random() * 14000));
+      const dup = similarToChat(finalText, 2);
+      if (dup) { log(`👥 Descartado: ${dup.user} ya dijo algo parecido ("${dup.text.slice(0, 60)}")`); return; }
+    }
     setStatus(`Conectado a ${live.name}`);
     bg({ type: 'comment', text: finalText, original: text, review: rev.decision, motivo: rev.motivo, latency, transcripcion: out.transcripcion, manual });
   } catch (e) {
