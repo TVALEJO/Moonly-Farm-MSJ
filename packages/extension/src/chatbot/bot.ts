@@ -389,6 +389,11 @@ journalMigrate();
 chrome.runtime.onInstalled.addListener(() => chrome.alarms.create('kac-check', { periodInMinutes: 0.5 }));
 chrome.runtime.onStartup.addListener(() => chrome.alarms.create('kac-check', { periodInMinutes: 0.5 }));
 chrome.alarms.onAlarm.addListener((a) => { if (a.name === 'kac-check') check(); });
+// El documento offscreen abre este puerto mientras hay un live: sus mensajes mantienen vivo el service worker
+chrome.runtime.onConnect.addListener((port) => {
+  if (port.name !== 'kac-keepalive') return;
+  port.onMessage.addListener(() => {});
+});
 chrome.alarms.get('kac-check').then((a) => { if (!a) chrome.alarms.create('kac-check', { periodInMinutes: 0.5 }); });
 
 // ---------- Kick API ----------
