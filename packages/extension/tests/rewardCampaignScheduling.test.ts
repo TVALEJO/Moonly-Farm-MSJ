@@ -101,6 +101,8 @@ describe("reward campaign scheduling (#904)", () => {
   });
 
   it("looks for channels only in the categories the settings allow", async () => {
+    // La campaña de prueba termina el 23 de noviembre de 2026: fijar la fecha para que no caduque.
+    vi.useFakeTimers({ now: T0, toFake: ["Date"] });
     const twitch = adapter(() => [rewardCampaign()]);
     const decision = await chooseCampaignDecision(
       "twitch",

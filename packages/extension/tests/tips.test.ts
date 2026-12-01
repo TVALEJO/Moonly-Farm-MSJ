@@ -83,7 +83,7 @@ describe("TipsBanner", () => {
 
     expect(html).toContain("tipTranslations");
     expect(html).toContain("tipTranslationsAction");
-    expect(html).toContain("https://github.com/TVALEJO/Moonly-Stream/blob/main/docs/translations.md");
+    expect(html).toContain("https://github.com/TVALEJO/Moonly-Stream/tree/main/packages/locales");
     expect(html).toContain('target="_blank"');
     expect(html).toContain('rel="noreferrer"');
   });
@@ -100,17 +100,6 @@ describe("TipsBanner", () => {
     expect(html).toContain("tipCampaignPriority");
     expect(html).not.toContain("tipTranslations");
     expect(html).not.toContain("tipTranslationsAction");
-  });
-
-  it("documents the translation contribution workflow", () => {
-    const guide = readFileSync(
-      resolve(import.meta.dirname, "../../../docs/translations.md"),
-      "utf8",
-    );
-    expect(guide).toContain("# Improving translations");
-    expect(guide).toContain("packages/locales/messages/");
-    expect(guide).toContain("pnpm --filter @moonly-farm/extension test -- tips.test.ts");
-    expect(guide).toContain("base branch: `develop`");
   });
 
   it("is gated by the popup preference and deterministic in previews", () => {

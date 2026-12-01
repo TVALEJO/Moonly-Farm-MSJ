@@ -1,13 +1,5 @@
 Moonly Stream
 Copyright 2026 TVALEJO
 
-Este producto incluye software de Lurkloot (https://github.com/jamezrin/lurkloot),
-Copyright jamezrin, con licencia Apache License 2.0 (ver LICENSE).
-
-Cambios sobre Lurkloot 1.25.0:
-- Nuevo módulo "Chat IA": bot que escucha el live de Kick y comenta en el chat con
-  IA (Groq), con Bitácora de cada streamer (packages/extension/src/chatbot,
-  packages/extension/public/chatbot, packages/extension/entrypoints/kickchat.content.ts,
-  packages/popup-ui/src/chat.tsx).
-- El documento offscreen (socketHost) se comparte con el audio del Chat IA.
-- Grupo "Chat IA" en la barra lateral del popup y nombre "Moonly Stream".
+Parte del código de este proyecto deriva de software de terceros publicado bajo
+la licencia Apache License 2.0, y TVALEJO lo modificó. Ver LICENSE.
