@@ -52,23 +52,33 @@ Casi todo pasa en segundo plano, sin video ni anuncios. Si hace falta, abre una 
 
 Úsalo con responsabilidad: comentar de forma automática puede ir contra las reglas de algunos canales o de Kick.
 
-## Instalar (Mac, con actualización automática)
+## Instalar (se actualiza sola)
 
-Pega esto en la Terminal una sola vez:
+Una sola vez por PC:
+
+**Mac** — en la Terminal:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/TVALEJO/Moonly-Stream/main/scripts/mac/instalar.sh | bash
 ```
 
-1. Abre `chrome://extensions` y activa **Modo de desarrollador**.
-2. Pulsa **Cargar descomprimida** y elige la carpeta `~/Moonly Stream/extension`.
-3. Inicia sesión en Twitch, Kick o ambos, y activa las plataformas en el popup.
+**Windows** — en PowerShell:
 
-Desde ahí se actualiza sola: cada hora revisa si hay una versión nueva en GitHub, la descarga y la extensión se recarga sin perder tus ajustes. Para quitar la actualización automática: `bash scripts/mac/desinstalar.sh`.
+```powershell
+irm https://raw.githubusercontent.com/TVALEJO/Moonly-Stream/main/scripts/windows/instalar.ps1 | iex
+```
 
-Sin Mac: descarga el `.zip` de la [última versión](https://github.com/TVALEJO/Moonly-Stream/releases/latest), descomprímelo y cárgalo igual (sin actualización automática).
+Luego, en Chrome: abre `chrome://extensions`, activa **Modo de desarrollador**, pulsa **Cargar descomprimida** y elige la carpeta que muestra el instalador.
 
-Funciona en Chrome, Edge, Brave, Opera y Vivaldi.
+**Qué pasa después:**
+
+- **Se actualiza sola.** Cada vez que abres Chrome (y cada 30 min) la extensión pregunta a GitHub si hay versión nueva; si la hay, se descarga y la extensión se recarga. Si Chrome está cerrado, una tarea lo revisa cada hora.
+- **Tus ajustes no se pierden.** Juegos, keys de Groq, streamers y ajustes del bot se respaldan en tu cuenta de Google (sincronización de Chrome) y vuelven solos si reinstalas o cambias de PC.
+- **No hay nada que tocar en tu PC.** La extensión vive en una carpeta del sistema (`~/Library/Application Support/Moonly Stream` en Mac, `%LOCALAPPDATA%\Moonly Stream` en Windows).
+
+Para quitarla: `scripts/mac/desinstalar.sh` o `scripts/windows/desinstalar.ps1`.
+
+Funciona en Chrome, Edge, Brave y Vivaldi.
 
 ## Compilar desde el código
 

@@ -8,6 +8,14 @@ Moonly Stream no tiene servidores propios, no envía tus datos al desarrollador 
 
 Tus ajustes, el progreso de las campañas, el registro de actividad, las keys de Groq y la Bitácora del Chat IA se guardan solo en el almacenamiento de la extensión dentro de tu navegador. Puedes borrarlos desinstalando la extensión.
 
+## Respaldo en tu cuenta de Google
+
+Tus ajustes (juegos, plataformas, keys de Groq, streamers y ajustes del bot) se copian en el almacenamiento sincronizado de Chrome, asociado a tu cuenta de Google, para restaurarlos si reinstalas la extensión o cambias de PC. Solo los puede leer esta extensión.
+
+## Actualizaciones
+
+La extensión consulta la última versión publicada en GitHub (api.github.com). Si instalaste el ayudante de actualización, este descarga la versión nueva desde GitHub en tu PC.
+
 ## Twitch y Kick
 
 La extensión usa tu sesión ya iniciada en Twitch y Kick para ver campañas, avanzar el progreso, reclamar recompensas y, en Kick, enviar los mensajes del Chat IA. Lee los valores de sesión de cada plataforma solo para hablar con la propia API de esa plataforma. Nunca pide tu contraseña ni envía esos valores a nadie más.
