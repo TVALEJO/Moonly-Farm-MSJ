@@ -25,7 +25,7 @@ const log = (text) => bg({ type: 'log', text });
 chrome.runtime.onMessage.addListener((msg, _s, reply) => {
   if (msg.target !== 'kac-offscreen') return;
   if (msg.type === 'ping') { reply({ running: !!live }); return; }
-  if (msg.type === 'start') { lastSentAt = msg.lastSentAt || 0; start(msg.cfg, msg.live); }
+  if (msg.type === 'start') { lastSentAt = msg.lastSentAt || 0; restorePool(msg.keyPool); start(msg.cfg, msg.live); }
   else if (msg.type === 'stop') { stopAll(); live = null; }
   else if (msg.type === 'config') { cfg = msg.cfg; schedule(); }
   else if (msg.type === 'hostInfo') { if (live) { live.host = msg.host || live.host; live.hostInfo = msg.info || ''; } }
@@ -367,28 +367,69 @@ const WHISPER_MODELS = ['whisper-large-v3', 'whisper-large-v3-turbo'];   // v3 c
 const LANGS = { spanish: 'es', english: 'en', portuguese: 'pt', french: 'fr', italian: 'it' };
 const HALLUCINATION = /amara\.org|subt[ií]tulos (realizados|por)|gracias por ver|suscr[ií]bete|thanks for watching|♪/i;
 
-// Varias keys (separadas por coma): si una se queda sin cuota en un modelo, usa la siguiente
-const keyDead = {};              // "key|modelo" -> hasta cuándo no usarla
+// ---------- Pool de keys de Groq ----------
+// Las peticiones se reparten entre las keys (una tras otra). Si una se queda sin cuota en un
+// modelo, se salta solo para ese modelo hasta que vuelva. El estado de cada key se guarda en el
+// service worker para mostrarlo en el popup y no perderlo si se reinicia el bot.
+const kid = (k) => k.slice(-6);
+let keyDead = {};                // "id|modelo" -> hasta cuándo no usarla
+let keyStats = {};               // id -> { day, calls, invalid, remaining, limit, lastUsed, warned }
+let keyCursor = 0, reportTimer = null;
 const groqKeys = () => String(cfg?.groqKey || '').split(/[\s,;]+/).filter((k) => /^gsk_/.test(k));
+function restorePool(pool) {
+  keyDead = { ...(pool?.dead || {}) };
+  keyStats = { ...(pool?.stats || {}) };
+}
+function reportPool() {
+  clearTimeout(reportTimer);
+  reportTimer = setTimeout(() => bg({ type: 'keyPool', pool: { dead: keyDead, stats: keyStats, t: Date.now() } }), 500);
+}
+function statFor(key) {
+  const id = kid(key), day = new Date().toDateString();
+  const s = keyStats[id];
+  if (!s || s.day !== day) keyStats[id] = { day, calls: 0, invalid: s?.invalid || false, remaining: null, limit: null, lastUsed: 0, warned: false };
+  return keyStats[id];
+}
 async function groqFetch(path, body, isForm) {
   const model = isForm ? body.get('model') : body.model;
   const keys = groqKeys();
   let last = null;
-  for (let i = 0; i < keys.length; i++) {
-    const key = keys[i], id = key + '|' + model;
+  const first = keyCursor % Math.max(1, keys.length);
+  for (let n = 0; n < keys.length; n++) {
+    const i = (first + n) % keys.length, key = keys[i], id = kid(key) + '|' + model;
     if (keyDead[id] > Date.now()) continue;
+    const st = statFor(key);
+    if (st.invalid && n < keys.length - 1) continue;
     bg({ type: 'apiCall' });
     const r = await fetch(GROQ + path, {
       method: 'POST',
       headers: isForm ? { Authorization: `Bearer ${key}` } : { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       body: isForm ? body : JSON.stringify(body)
     });
-    if (r.status !== 429 && !(r.status === 401 && i < keys.length - 1)) return r;
-    if (r.status === 401) { keyDead[id] = Date.now() + 12 * 3600000; log(`Groq: la key ${i + 1} no es válida, uso la siguiente`); last = r; continue; }
+    st.calls++; st.lastUsed = Date.now();
+    const rem = r.headers.get('x-ratelimit-remaining-requests'), lim = r.headers.get('x-ratelimit-limit-requests');
+    if (rem != null && lim != null) {
+      st.remaining = +rem; st.limit = +lim;
+      if (+lim > 0 && +rem / +lim < 0.1 && !st.warned) { st.warned = true; log(`⚠️ La key ${i + 1} está por quedarse sin cuota diaria (${rem} de ${lim} peticiones)`); }
+    }
+    if (r.status === 401) {
+      st.invalid = true; keyDead[id] = Date.now() + 12 * 3600000;
+      log(`Groq: la key ${i + 1} no es válida${n < keys.length - 1 ? ', uso la siguiente' : ''}`);
+      reportPool(); last = r;
+      if (n < keys.length - 1) continue;
+      return r;
+    }
+    if (r.status !== 429) {
+      st.invalid = false;
+      keyCursor = i + 1;                                   // la próxima petición empieza por la siguiente key
+      reportPool();
+      return r;
+    }
     const daily = /per.?day|\bRPD\b|\bTPD\b|\bASD\b/i.test(await r.clone().text());
-    keyDead[id] = Date.now() + (daily ? 60 : 1) * 60000;
+    const ra = +r.headers.get('retry-after') || 0;
+    keyDead[id] = Date.now() + (daily ? 60 * 60000 : Math.max(60, ra) * 1000);
     if (daily && keys.length > 1) log(`Groq: key ${i + 1} sin cuota en ${model}, paso a la siguiente`);
-    last = r;
+    reportPool(); last = r;
   }
   return last || new Response('{"error":{"message":"all keys limited per day"}}', { status: 429 });
 }
