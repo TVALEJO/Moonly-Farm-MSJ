@@ -481,7 +481,7 @@ async function start(slug, c, cfg) {
   await setState({ live, pending: null });
   await addLog(`🟢 ${live.name} está en vivo: ${live.title}`);
   await ensureOffscreen(true);
-  await sendOffscreen({ type: 'start', cfg, live, lastSentAt: (await kstore.get('lastSentAt')).lastSentAt || 0 });
+  await sendOffscreen({ type: 'start', cfg, live, lastSentAt: (await kstore.get('lastSentAt')).lastSentAt || 0, keyPool: (await ksession.get('keyPool')).keyPool });
   await status(`Conectado a ${live.name}`);
 }
 
@@ -502,7 +502,7 @@ async function ensureRunning(live, cfg) {
   const alive = await sendOffscreen({ type: 'ping' }).catch(() => null);
   if (!alive?.running) {
     await ensureOffscreen(true);
-    await sendOffscreen({ type: 'start', cfg, live, lastSentAt: (await kstore.get('lastSentAt')).lastSentAt || 0 });
+    await sendOffscreen({ type: 'start', cfg, live, lastSentAt: (await kstore.get('lastSentAt')).lastSentAt || 0, keyPool: (await ksession.get('keyPool')).keyPool });
   }
   // la pestaña puede haberse cerrado
   try { await chrome.tabs.get(live.tabId); } catch (_) {
@@ -635,6 +635,10 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
         await addLog(`🛑 Un moderador borró: "${msg.text}" → pausa de 3 min`);
         await status('Pausa de 3 min (mensaje borrado por un moderador)');
         sendOffscreen({ type: 'cooldown', ms: 180000 }).catch(() => {});
+        reply({ ok: true });
+        break;
+      case 'keyPool':
+        await ksession.set({ keyPool: msg.pool });
         reply({ ok: true });
         break;
       case 'apiCall':
