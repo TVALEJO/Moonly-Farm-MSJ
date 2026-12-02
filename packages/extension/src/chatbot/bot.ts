@@ -329,7 +329,7 @@ const DEFAULTS = {
   minInterval: 180,          // segundos entre comentarios (1 cada 3 min)
   maxInterval: 180,
   audioSeconds: 30,
-  maxLatency: 12,             // si la IA tarda más, se descarta
+  maxLatency: 20,             // si la IA tarda más, se descarta (el razonamiento alto tarda más)
   persona: 'Eres un fan habitual del canal, gracioso y con buena onda.',
   language: 'español latinoamericano neutro y general, entendible en cualquier país (jaja, bro, qué crack, uff, qué locura, se pasó, brutal); NADA de modismos mexicanos (wey, chido, no manches, órale, neta) ni de España (vosotros, tío, mola, vale)',
   banned: '',
@@ -341,6 +341,8 @@ const DEFAULTS = {
 const getSettings = async () => {
   const c = { ...DEFAULTS, ...(await kstore.get([...Object.keys(DEFAULTS), 'channels'])) };
   if (c.mode !== 'approve') c.mode = 'auto';
+  // 12 s era el tope de antes; con razonamiento alto la IA tarda más y se descartaría casi todo.
+  if (+c.maxLatency === 12) c.maxLatency = DEFAULTS.maxLatency;
   if (c.language === 'español latinoamericano neutro (modismos latinos como jaja, wey, qué onda, no manches, chido, bro; NUNCA vosotros, tío, mola, vale)') c.language = DEFAULTS.language;   // estilo viejo (mexicano) → neutro
   return c;
 };

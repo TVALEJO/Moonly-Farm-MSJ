@@ -65,7 +65,7 @@ const DEFAULTS: ChatConfig = {
   minInterval: 180,
   maxInterval: 180,
   audioSeconds: 30,
-  maxLatency: 12,
+  maxLatency: 20,
   persona: "Eres un fan habitual del canal, gracioso y con buena onda.",
   language:
     "español latinoamericano neutro y general, entendible en cualquier país (jaja, bro, qué crack, uff, qué locura, se pasó, brutal); NADA de modismos mexicanos (wey, chido, no manches, órale, neta) ni de España (vosotros, tío, mola, vale)",
