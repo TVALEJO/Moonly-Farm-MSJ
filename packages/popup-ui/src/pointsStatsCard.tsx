@@ -19,12 +19,12 @@ const fmt = (n: number) => n.toLocaleString("es");
 export function PointsStatsCard({
   sessions,
   platform,
-  storage,
+  goalStore,
   now = Date.now(),
 }: {
   sessions: readonly FarmingSessionSummary[];
   platform: Platform;
-  storage: {
+  goalStore: {
     getStorage(keys: string): Promise<Record<string, unknown>>;
     setStorage(values: Record<string, unknown>): Promise<void>;
   };
@@ -37,14 +37,14 @@ export function PointsStatsCard({
 
   useEffect(() => {
     let live = true;
-    void storage
+    void goalStore
       .getStorage(POINTS_GOAL_KEY)
       .then((stored) => live && setGoals(normalizeGoals(stored[POINTS_GOAL_KEY])))
       .catch(() => live && setGoals({}));
     return () => {
       live = false;
     };
-  }, [storage]);
+  }, [goalStore]);
 
   const stats = dailyPointsAverage(sessions, platform, now);
   const goal = goals?.[platform];
@@ -56,7 +56,7 @@ export function PointsStatsCard({
     else delete next[platform];
     setGoals(next);
     setEditing(false);
-    await storage.setStorage({ [POINTS_GOAL_KEY]: next }).catch(() => undefined);
+    await goalStore.setStorage({ [POINTS_GOAL_KEY]: next }).catch(() => undefined);
   }
 
   const earned = goal ? pointsSince(sessions, platform, goal.since) : 0;
