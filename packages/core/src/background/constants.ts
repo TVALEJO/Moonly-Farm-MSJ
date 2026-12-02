@@ -17,6 +17,8 @@ export const TWITCH_DROP_CLAIMS_ALARM_NAME = "moonly-farm.twitch-drop-claims";
 export const KICK_DROP_CLAIMS_ALARM_NAME = "moonly-farm.kick-drop-claims";
 export const KICK_CHALLENGES_ALARM_NAME = "moonly-farm.kick-challenges";
 export const ACCOUNT_PROGRESS_ALARM_NAME = "moonly-farm.account-progress";
+// Moonly Stream: canales de Kick que se ven además del farmeo (kickExtraChannels.ts).
+export const KICK_EXTRA_CHANNELS_ALARM_NAME = "moonly-farm.kick-extra-channels";
 export const TWITCH_INTEGRITY_ALARM_NAME = "moonly-farm.twitch-integrity";
 export const TWITCH_INTEGRITY_REFRESH_LEAD_MS = 120_000;
 export const TWITCH_INTEGRITY_REFRESH_JITTER_MAX_MS = 30_000;

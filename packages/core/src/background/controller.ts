@@ -16,6 +16,7 @@ import { createDiscoverySignals } from "./discoverySignals";
 import { createHeartbeatCoordinator } from "./heartbeat";
 import { createFarmingSessions } from "./farmingSessions";
 import { createAccountProgress } from "./accountProgress";
+import { createKickExtraChannels } from "./kickExtraChannels";
 import { createKickRuntime } from "./kickRuntime";
 import { createLifecycle } from "./lifecycle";
 import { createManualWatch } from "./manualWatch";
@@ -44,6 +45,7 @@ export {
   KICK_DROP_CLAIMS_ALARM_NAME,
   KICK_CHALLENGES_ALARM_NAME,
   ACCOUNT_PROGRESS_ALARM_NAME,
+  KICK_EXTRA_CHANNELS_ALARM_NAME,
   TWITCH_INTEGRITY_ALARM_NAME,
   TWITCH_INTEGRITY_REFRESH_LEAD_MS,
   TWITCH_INTEGRITY_REFRESH_JITTER_MAX_MS,
@@ -134,6 +136,7 @@ export function createBackgroundController<S extends EngineSettings = EngineSett
     ...createChatPresence(ports, transaction, { lifecycleSlice }, calls),
     ...createKickRuntime(ports, transaction, { lifecycleSlice }, calls),
     ...createAccountProgress(ports, { lifecycleSlice }, calls),
+    ...createKickExtraChannels(ports, { lifecycleSlice }, calls),
     ...createFarmingSessions(ports, calls),
     ...createAuthHealth(ports, calls),
     ...createManualWatch(ports, { tabRegistry, lifecycleSlice }, calls),

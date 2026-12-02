@@ -569,6 +569,14 @@ export interface TwitchPlatformSettings extends PlatformSettings {
 
 export interface KickPlatformSettings extends PlatformSettings {
   autoClaimChallenges: boolean;
+  // Moonly Stream: canales de Kick que se ven a la vez (1 = solo el del farmeo).
+  // Los extra salen de la lista de canales, en su orden, y se ven sin pestaña.
+  concurrentChannels?: number;
+}
+
+export interface ExtraChannelsState {
+  channels: string[];
+  updatedAt: string;
 }
 
 export interface PlatformSettingsByPlatform {
@@ -761,6 +769,8 @@ export interface SchedulerState {
   // Watch-streak maintenance attempts (#897). Runtime only: never exported
   // with the settings, pruned on every write.
   watchStreaks?: Partial<Record<Platform, WatchStreakState>>;
+  // Moonly Stream: canales que se ven además del canal del farmeo (solo Kick).
+  extraChannels?: Partial<Record<Platform, ExtraChannelsState>>;
   lastTickAt?: string;
   // ISO timestamp recorded once by the background on install; drives the
   // time-based rate/review nudge. Undefined means "unknown" (pre-feature state).

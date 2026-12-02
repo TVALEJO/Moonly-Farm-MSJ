@@ -89,6 +89,8 @@ export function createLifecycle<S extends EngineSettings>(
     | "reconcileFarmingSessions"
     | "cancelHeartbeatPublicationLeases"
     | "ensureAccountProgressJob"
+    | "ensureKickExtraChannelsJob"
+    | "stopKickExtraChannelsInBackground"
     | "ensureHeartbeatJob"
     | "clearHeartbeatOwnership"
     | "clearHeartbeatOwnershipInBackground"
@@ -146,6 +148,8 @@ export function createLifecycle<S extends EngineSettings>(
     abortTwitchChannelPointsClaims,
     cancelHeartbeatPublicationLeases,
     ensureAccountProgressJob,
+    ensureKickExtraChannelsJob,
+    stopKickExtraChannelsInBackground,
     ensureHeartbeatJob,
     clearHeartbeatOwnership,
     clearHeartbeatOwnershipInBackground,
@@ -214,6 +218,7 @@ export function createLifecycle<S extends EngineSettings>(
     await ensureSchedulerAlarms(pollIntervalMinutes);
     await ensureHeartbeatJob();
     await ensureAccountProgressJob();
+    await ensureKickExtraChannelsJob();
   }
 
   // Re-anchors the tick jobs after a settings commit, with no lock held.
@@ -329,6 +334,7 @@ export function createLifecycle<S extends EngineSettings>(
     abortClaimOnlyOperations("Controller shutdown");
     abortKickChallengeClaims("Controller shutdown");
     abortAccountProgressPolls("Controller shutdown");
+    stopKickExtraChannelsInBackground("Controller shutdown");
     abortTwitchChannelPointsClaims("Controller shutdown");
     void clearTwitchIntegrityAlarmBestEffort();
     void clearTwitchChannelPointsAlarmBestEffort();
@@ -357,6 +363,7 @@ export function createLifecycle<S extends EngineSettings>(
       abortClaimOnlyOperations("Host reset");
       abortKickChallengeClaims("Host reset");
       abortAccountProgressPolls("Host reset");
+      stopKickExtraChannelsInBackground("Host reset");
       abortTwitchChannelPointsClaims("Host reset");
       await stopDiscoverySignalControllersAndReport(PLATFORMS);
       await stopTwitchChannelPointsPushAndReport();
