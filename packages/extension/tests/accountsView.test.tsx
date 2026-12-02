@@ -136,6 +136,10 @@ describe("AccountsView", () => {
     const panel = container.querySelector("[data-account-login]")!;
     expect(panel.textContent).toContain("123456");
     expect(panel.textContent).toContain("app de Kick");
+    // QR con el enlace de aprobación, dibujado sin innerHTML.
+    const qr = panel.querySelector("svg[data-qr-code]")!;
+    expect(qr).not.toBeNull();
+    expect(qr.querySelector("path")?.getAttribute("d")?.length).toBeGreaterThan(100);
   });
 
   it("opens an account's settings with Configurar", async () => {

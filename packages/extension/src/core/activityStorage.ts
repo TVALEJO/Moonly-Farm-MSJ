@@ -10,6 +10,7 @@ import type {
 import {
   type FarmingSessionSummary,
   foldSessionEvent,
+  matchesAccount,
   tallyKey,
 } from "@moonly-farm/shared/farmingSessions";
 
@@ -82,7 +83,7 @@ export interface ActivityRepository {
   append(events: readonly EngineEvent[]): Promise<void>;
   importLegacy(events: readonly StoredLegacyEvent[]): Promise<void>;
   load(query: ActivityQuery): Promise<ActivityPage>;
-  loadSessions(platform: Platform): Promise<FarmingSessionSummary[]>;
+  loadSessions(platform: Platform, account?: string): Promise<FarmingSessionSummary[]>;
   exportDiagnostics(platform: Platform): Promise<ActivityHistoryRecord[]>;
   clear(): Promise<void>;
   prune(): Promise<void>;
@@ -233,6 +234,9 @@ class IndexedDbActivityRepository implements ActivityRepository {
         )) as FarmingSessionSummary[];
         for (const summary of stale) {
           const current = summaries.get(summary.id) ?? summary;
+          // Cada cuenta tiene sus propias sesiones: la de una cuenta secundaria
+          // no cierra la de la principal (ni al revés).
+          if (!matchesAccount(current.account, event.account ?? "")) continue;
           if (current.id !== event.data.sessionId && !current.endedAt)
             summaries.set(summary.id, { ...current, endedAt: started });
         }
@@ -256,7 +260,7 @@ class IndexedDbActivityRepository implements ActivityRepository {
     await done;
   }
 
-  async loadSessions(platform: Platform): Promise<FarmingSessionSummary[]> {
+  async loadSessions(platform: Platform, account?: string): Promise<FarmingSessionSummary[]> {
     const database = await this.open();
     const transaction = database.transaction(SESSION_STORE, "readonly");
     const index = transaction.objectStore(SESSION_STORE).index(SESSION_PLATFORM_INDEX);
@@ -272,7 +276,11 @@ class IndexedDbActivityRepository implements ActivityRepository {
           return;
         }
         const session = cursor.value as FarmingSessionSummary;
-        if (!session.endedAt || session.endedAt >= cutoff) sessions.push(session);
+        if (
+          (!session.endedAt || session.endedAt >= cutoff)
+          && matchesAccount(session.account, account)
+        )
+          sessions.push(session);
         cursor.continue();
       };
     });
@@ -332,7 +340,11 @@ class IndexedDbActivityRepository implements ActivityRepository {
           !query.platform || !event.platform || event.platform === query.platform;
         const matchesQuery =
           !normalizedQuery || event.message?.toLowerCase().includes(normalizedQuery) === true;
-        if (matchesPlatform && matchesQuery) {
+        const matchesCuenta = matchesAccount(
+          (event as { account?: string }).account,
+          query.account,
+        );
+        if (matchesPlatform && matchesQuery && matchesCuenta) {
           events.push(event);
           if (events.length === limit + 1) {
             resolve();
@@ -535,8 +547,11 @@ export function loadActivityEvents(query: ActivityQuery): Promise<ActivityPage> 
   return repository.load(query);
 }
 
-export function loadActivitySessions(platform: Platform): Promise<FarmingSessionSummary[]> {
-  return repository.loadSessions(platform);
+export function loadActivitySessions(
+  platform: Platform,
+  account?: string,
+): Promise<FarmingSessionSummary[]> {
+  return repository.loadSessions(platform, account);
 }
 
 export function exportDiagnosticsEvents(platform: Platform): Promise<ActivityHistoryRecord[]> {

@@ -17,6 +17,17 @@ export interface FarmingSessionSummary {
   endedAt?: string;
   tallies: Record<string, TallyEntry>;
   rewardCounts: Partial<Record<RewardCountKey, number>>;
+  // Moonly Stream: cuenta secundaria de la sesión (su nombre). Sin él, la principal.
+  account?: string;
+}
+
+/**
+ * Filtro de cuenta de Actividad. undefined = todas, "" = solo la principal,
+ * "nombre" = solo esa cuenta secundaria.
+ */
+export function matchesAccount(account: string | undefined, filter: string | undefined): boolean {
+  if (filter === undefined) return true;
+  return (account ?? "") === filter;
 }
 
 // Tab open/close is plumbing: it stays in the engine's event contract (the
@@ -56,6 +67,7 @@ export function foldSessionEvent(
     startedAt: event.code === "session_started" ? event.data.startedAt : event.at,
     tallies: {},
     rewardCounts: {},
+    ...(event.account ? { account: event.account } : {}),
   };
   if (event.code === "session_started") {
     return event.data.startedAt < base.startedAt

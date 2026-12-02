@@ -122,6 +122,7 @@ import { IdleWatchlistPanel } from "./idleWatchlist";
 import { AccountProgressSlot } from "./accountProgress";
 import { ChannelPointsBadge } from "./channelPointsBalance";
 import { PointsStatsCard } from "./pointsStatsCard";
+import { ActivityAccountFilter } from "./accounts";
 import { StatusStrip } from "./statusStrip";
 import { ChatHomeView, ChatMessagesView, ChatSettingsView, openJournal } from "./chat";
 import { AccountScopeBanner, AccountsView } from "./accounts";
@@ -2096,6 +2097,12 @@ export function PopupFrame({
                                   />
                                 ) : view === "activity" ? (
                                   <>
+                                    {showDiagnostics || !adapter.accounts ? null : (
+                                      <ActivityAccountFilter
+                                        api={adapter.accounts}
+                                        platform={platform}
+                                      />
+                                    )}
                                     {showDiagnostics ? null : (
                                       <PointsStatsCard
                                         sessions={activitySessions}
