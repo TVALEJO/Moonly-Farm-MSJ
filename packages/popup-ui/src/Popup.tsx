@@ -2100,7 +2100,7 @@ export function PopupFrame({
                                       <PointsStatsCard
                                         sessions={activitySessions}
                                         platform={platform}
-                                        storage={adapter}
+                                        goalStore={adapter}
                                       />
                                     )}
                                     <ActivityLog
