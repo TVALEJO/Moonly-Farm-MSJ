@@ -16,7 +16,8 @@ import {
 } from "@moonly-farm/popup-ui";
 import { SUPPORTED_LOCALES } from "@moonly-farm/shared/settings";
 import type { RuntimeSnapshot } from "@moonly-farm/shared/messages";
-import type { SupportedLocale } from "@moonly-farm/shared/models";
+import type { LanguageOverride, SupportedLocale } from "@moonly-farm/shared/models";
+import { INTRO_SEEN_KEY, WelcomeIntro } from "@moonly-farm/popup-ui";
 import { COMPATIBILITY_REGISTRY, resolveCompatibility } from "@moonly-farm/core";
 import { dismissPendingOnboarding, loadPendingOnboarding } from "../../src/core/onboarding";
 import {
@@ -232,10 +233,51 @@ function LivePopup(): React.ReactElement {
 
   if (!adapter) return <></>;
   return (
-    <Popup
-      key={scope?.id ?? "principal"}
-      adapter={adapter}
-      {...(landing ? { initialState: { view: landing } } : {})}
+    <>
+      <Popup
+        key={scope?.id ?? "principal"}
+        adapter={adapter}
+        {...(landing ? { initialState: { view: landing } } : {})}
+      />
+      <FirstRunIntro />
+    </>
+  );
+}
+
+// Moonly Stream · intro de bienvenida: solo la primera vez que se abre el popup.
+function FirstRunIntro(): React.ReactElement | null {
+  const [show, setShow] = useState(false);
+  const [language, setLanguage] = useState<LanguageOverride>("browser");
+
+  useEffect(() => {
+    void browser.storage.local
+      .get([INTRO_SEEN_KEY, "settings"])
+      .then((stored) => {
+        if (stored[INTRO_SEEN_KEY] === true) return;
+        const saved = (stored.settings as { languageOverride?: LanguageOverride } | undefined)
+          ?.languageOverride;
+        if (saved) setLanguage(saved);
+        setShow(true);
+      })
+      .catch(() => undefined);
+  }, []);
+
+  if (!show) return null;
+  return (
+    <WelcomeIntro
+      language={language}
+      browserLanguage={browser.i18n.getUILanguage()}
+      onLanguageChange={(value) => {
+        setLanguage(value);
+        void POPUP_ADAPTER.send({
+          type: "saveSettings",
+          settingsPatch: { languageOverride: value },
+        }).catch(() => undefined);
+      }}
+      onDone={() => {
+        setShow(false);
+        void browser.storage.local.set({ [INTRO_SEEN_KEY]: true }).catch(() => undefined);
+      }}
     />
   );
 }
