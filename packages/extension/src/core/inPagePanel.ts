@@ -511,7 +511,10 @@ async function buildMenu(): Promise<void> {
   // Recomputed on open: both sites are SPAs, so a channel captured on
   // navigation could be stale by the time the menu is used.
   const channel = channelFromLocation(platform, location.href);
-  const watchlist = await readWatchlist();
+  const [watchlist, points] = await Promise.all([
+    readWatchlist(),
+    channel ? readChannelPoints(channel) : Promise.resolve(undefined),
+  ]);
   // The button can be torn down while that read is in flight (the setting
   // turned off, the scheduler claiming this tab, fullscreen).
   if (!button || !enabled || menu) return;
@@ -559,6 +562,23 @@ async function buildMenu(): Promise<void> {
             },
           },
     );
+  }
+
+  // Moonly Stream: saldo de puntos del canal (solo el que ve el farmeo de Kick).
+  if (points) {
+    const info = document.createElement("div");
+    info.dataset.channelPoints = "";
+    info.setAttribute("role", "presentation");
+    info.textContent = points;
+    info.style.cssText = [
+      "padding:6px 9px 7px",
+      "margin-bottom:2px",
+      `color:${CHROME_MUTED}`,
+      "font:600 12px/1.3 system-ui, sans-serif",
+      "border-bottom:1px solid rgba(128,128,128,.2)",
+      "white-space:nowrap",
+    ].join(";");
+    menu.append(info);
   }
 
   const buttons = items.map((item, index) => {
@@ -631,6 +651,33 @@ function closeMenu(): void {
   menu?.remove();
   menu = undefined;
   syncExpanded();
+}
+
+/** "1.234 puntos · +56 esta sesión", o undefined si no es el canal que se farmea. */
+export function channelPointsLine(
+  state: Partial<SchedulerState> | undefined,
+  forPlatform: Platform,
+  channel: string,
+): string | undefined {
+  const entry = state?.channelPointsBalance?.[forPlatform];
+  if (!entry || entry.balance === undefined || entry.channel !== channel.toLowerCase())
+    return undefined;
+  const gain = entry.sessionStart === undefined ? 0 : entry.balance - entry.sessionStart;
+  const fmt = (n: number) => n.toLocaleString("es");
+  return `${fmt(entry.balance)} puntos${gain > 0 ? ` · +${fmt(gain)} esta sesión` : ""}`;
+}
+
+async function readChannelPoints(channel: string): Promise<string | undefined> {
+  try {
+    const stored = await browser.storage.local.get(STATE_KEY);
+    return channelPointsLine(
+      stored[STATE_KEY] as Partial<SchedulerState> | undefined,
+      platform,
+      channel,
+    );
+  } catch {
+    return undefined;
+  }
 }
 
 async function readWatchlist(): Promise<string[]> {

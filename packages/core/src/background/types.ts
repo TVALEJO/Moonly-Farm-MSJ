@@ -437,6 +437,9 @@ export interface ControllerCalls<S extends EngineSettings> {
   ensureKickExtraChannelsJob(): Promise<void>;
   runKickExtraChannels(): Promise<void>;
   stopKickExtraChannelsInBackground(reason: string): void;
+  // kickChannelPointsBalance.ts
+  ensureKickChannelPointsBalanceJob(): Promise<void>;
+  runKickChannelPointsBalance(): Promise<void>;
 
   // kickRuntime.ts
   abortKickChallengeClaims(reason: string): void;

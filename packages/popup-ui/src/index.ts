@@ -75,3 +75,6 @@ export type {
   AccountsListingView,
   AccountSummaryView,
 } from "./accounts";
+export { ChannelPointsBadge, channelPointsGain } from "./channelPointsBalance";
+export { PointsStatsCard } from "./pointsStatsCard";
+export { POINTS_GOAL_KEY } from "./pointsStats";

@@ -40,6 +40,7 @@ import type { ChatPresenceClient } from "../../core/chatPresence";
 import type { ResolvedCompatibility } from "../../compatibility/types";
 import { createKickClaimCapability } from "./claim/factory";
 import { fetchKickAccountProgress } from "./accountProgress";
+import { fetchKickChannelPoints } from "./channelPoints";
 import type { KickClaimCapability } from "./claim/types";
 import { safeHttpsUrl } from "./claim/types";
 import type { KickClaimState } from "./claim/v2";
@@ -1018,6 +1019,13 @@ export class KickAdapter implements PlatformAdapter {
     signal,
   }: AdapterOperationOptions = {}): Promise<KickAccountProgress | undefined> {
     return fetchKickAccountProgress(this.fetcher, { signal, emit: this.emit });
+  }
+
+  fetchChannelPointsBalance(
+    channel: string,
+    { signal }: AdapterOperationOptions = {},
+  ): Promise<number | undefined> {
+    return fetchKickChannelPoints(this.fetcher, channel, { signal, emit: this.emit });
   }
 
   private warnAccountNotLinked(

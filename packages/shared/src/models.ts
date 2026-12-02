@@ -771,10 +771,25 @@ export interface SchedulerState {
   watchStreaks?: Partial<Record<Platform, WatchStreakState>>;
   // Moonly Stream: canales que se ven además del canal del farmeo (solo Kick).
   extraChannels?: Partial<Record<Platform, ExtraChannelsState>>;
+  // Moonly Stream: saldo de puntos del canal que se está viendo (solo Kick).
+  channelPointsBalance?: Partial<Record<Platform, ChannelPointsBalance>>;
   lastTickAt?: string;
   // ISO timestamp recorded once by the background on install; drives the
   // time-based rate/review nudge. Undefined means "unknown" (pre-feature state).
   installedAt?: string;
+}
+
+// Moonly Stream: saldo de puntos del canal que ve el farmeo. `sessionStart` es
+// el primer saldo leído en este canal durante la sesión de farmeo actual; la
+// ganancia de la sesión es balance - sessionStart.
+export interface ChannelPointsBalance {
+  channel: string;
+  // Estampado en cada intento, aunque falle, para no repetir antes de tiempo.
+  lastCheckedAt: string;
+  balance?: number;
+  sessionStart?: number;
+  sessionId?: string;
+  fetchedAt?: string;
 }
 
 // Account progress is whatever a platform itself tracks for the viewer, so each

@@ -90,6 +90,7 @@ export function createLifecycle<S extends EngineSettings>(
     | "cancelHeartbeatPublicationLeases"
     | "ensureAccountProgressJob"
     | "ensureKickExtraChannelsJob"
+    | "ensureKickChannelPointsBalanceJob"
     | "stopKickExtraChannelsInBackground"
     | "ensureHeartbeatJob"
     | "clearHeartbeatOwnership"
@@ -149,6 +150,7 @@ export function createLifecycle<S extends EngineSettings>(
     cancelHeartbeatPublicationLeases,
     ensureAccountProgressJob,
     ensureKickExtraChannelsJob,
+    ensureKickChannelPointsBalanceJob,
     stopKickExtraChannelsInBackground,
     ensureHeartbeatJob,
     clearHeartbeatOwnership,
@@ -219,6 +221,7 @@ export function createLifecycle<S extends EngineSettings>(
     await ensureHeartbeatJob();
     await ensureAccountProgressJob();
     await ensureKickExtraChannelsJob();
+    await ensureKickChannelPointsBalanceJob();
   }
 
   // Re-anchors the tick jobs after a settings commit, with no lock held.

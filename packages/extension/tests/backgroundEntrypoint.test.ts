@@ -119,6 +119,7 @@ describe("background integrity alarm wiring", () => {
       runKickChallengeClaims: vi.fn(async () => undefined),
       runAccountProgressPolls: vi.fn(async () => undefined),
       runKickExtraChannels: vi.fn(async () => undefined),
+      runKickChannelPointsBalance: vi.fn(async () => undefined),
     };
     const listener = controllerModule.createBackgroundAlarmListener({
       runJob: async (name) => {

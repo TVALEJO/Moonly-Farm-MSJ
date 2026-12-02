@@ -120,6 +120,8 @@ import { CriticalFailurePanel } from "./criticalFailure";
 import { openHttpsLink } from "./links";
 import { IdleWatchlistPanel } from "./idleWatchlist";
 import { AccountProgressSlot } from "./accountProgress";
+import { ChannelPointsBadge } from "./channelPointsBalance";
+import { PointsStatsCard } from "./pointsStatsCard";
 import { StatusStrip } from "./statusStrip";
 import { ChatHomeView, ChatMessagesView, ChatSettingsView, openJournal } from "./chat";
 import { AccountScopeBanner, AccountsView } from "./accounts";
@@ -1825,10 +1827,16 @@ export function PopupFrame({
       }
       chatPresence={snapshot.state.chatPresence?.[platform]}
       accountProgress={
-        <AccountProgressSlot
-          poll={snapshot.state.accountProgress?.[platform]}
-          signedIn={snapshot.state.authHealth[platform].status === "healthy"}
-        />
+        <>
+          <ChannelPointsBadge
+            balance={snapshot.state.channelPointsBalance?.[platform]}
+            signedIn={snapshot.state.authHealth[platform].status === "healthy"}
+          />
+          <AccountProgressSlot
+            poll={snapshot.state.accountProgress?.[platform]}
+            signedIn={snapshot.state.authHealth[platform].status === "healthy"}
+          />
+        </>
       }
       onCampaignClick={session.supplementalWatch ? undefined : onFarmingTitleClick}
       onResume={resumeAfterManualClose}
@@ -2087,36 +2095,45 @@ export function PopupFrame({
                                     sessions={snapshot.state.sessions}
                                   />
                                 ) : view === "activity" ? (
-                                  <ActivityLog
-                                    activityEvents={activityStream.events}
-                                    sessions={activitySessions}
-                                    diagnosticEvents={diagnosticStream.events}
-                                    platform={platform}
-                                    lastTickAt={snapshot.state.lastTickAt}
-                                    diagnosticLogging={settings.diagnosticLogging}
-                                    showDiagnostics={showDiagnostics}
-                                    hasMore={Boolean(
-                                      showDiagnostics
-                                        ? diagnosticStream.nextCursor
-                                        : activityStream.nextCursor,
+                                  <>
+                                    {showDiagnostics ? null : (
+                                      <PointsStatsCard
+                                        sessions={activitySessions}
+                                        platform={platform}
+                                        storage={adapter}
+                                      />
                                     )}
-                                    clearArmed={clearActivityArmed}
-                                    clearFailed={clearActivityFailed}
-                                    loadingMore={loadingMoreActivity}
-                                    clearing={clearingActivity}
-                                    version={adapter.version}
-                                    locale={locale}
-                                    searchQuery={diagnosticSearchQuery}
-                                    onSearchQueryChange={setDiagnosticSearchQuery}
-                                    searchingDiagnostics={Boolean(trimmedDiagnosticSearchQuery)}
-                                    onShowDiagnosticsChange={handleShowDiagnosticsChange}
-                                    onLoadMore={loadMoreActivity}
-                                    onClear={clearActivityHistory}
-                                    writeClipboard={adapter.writeClipboard}
-                                    onExportAll={
-                                      adapter.downloadFile ? exportDiagnosticsLog : undefined
-                                    }
-                                  />
+                                    <ActivityLog
+                                      activityEvents={activityStream.events}
+                                      sessions={activitySessions}
+                                      diagnosticEvents={diagnosticStream.events}
+                                      platform={platform}
+                                      lastTickAt={snapshot.state.lastTickAt}
+                                      diagnosticLogging={settings.diagnosticLogging}
+                                      showDiagnostics={showDiagnostics}
+                                      hasMore={Boolean(
+                                        showDiagnostics
+                                          ? diagnosticStream.nextCursor
+                                          : activityStream.nextCursor,
+                                      )}
+                                      clearArmed={clearActivityArmed}
+                                      clearFailed={clearActivityFailed}
+                                      loadingMore={loadingMoreActivity}
+                                      clearing={clearingActivity}
+                                      version={adapter.version}
+                                      locale={locale}
+                                      searchQuery={diagnosticSearchQuery}
+                                      onSearchQueryChange={setDiagnosticSearchQuery}
+                                      searchingDiagnostics={Boolean(trimmedDiagnosticSearchQuery)}
+                                      onShowDiagnosticsChange={handleShowDiagnosticsChange}
+                                      onLoadMore={loadMoreActivity}
+                                      onClear={clearActivityHistory}
+                                      writeClipboard={adapter.writeClipboard}
+                                      onExportAll={
+                                        adapter.downloadFile ? exportDiagnosticsLog : undefined
+                                      }
+                                    />
+                                  </>
                                 ) : view === "games" ? (
                                   gamesPanel
                                 ) : view === "watchlist" ? (

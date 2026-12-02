@@ -22,6 +22,8 @@ const BACKED_UP_KEYS = [
   "kac.record",
   "kac.pauseLowViewers",
   "kac.minViewers",
+  // Moonly Stream · meta de puntos (Actividad).
+  "moonly.pointsGoal",
 ] as const;
 const META = "backup:meta";
 const CHUNK = "backup:";
