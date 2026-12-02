@@ -527,10 +527,12 @@ async function callGroq(samples) {
       model: m,
       messages: [{ role: 'system', content: systemPrompt('text') }, { role: 'user', content: user }],
       temperature: 0.7,
-      max_completion_tokens: m.includes('gpt-oss') ? 1024 : 300,
+      // El razonamiento alto gasta más tokens antes de responder: margen para que no se corte.
+      max_completion_tokens: m.includes('gpt-oss') ? 4096 : 300,
       response_format: { type: 'json_object' }
     };
-    if (m.includes('gpt-oss')) body.reasoning_effort = 'low';
+    // Razonamiento alto: piensa más antes de escribir el mensaje del chat (mismo modelo gratis de Groq).
+    if (m.includes('gpt-oss')) body.reasoning_effort = 'high';
     r = await groqFetch('/chat/completions', body);
     if (r.status === 429) {                                   // cada modelo tiene su propio límite
       const daily = /per.?day|\bRPD\b|\bTPD\b/i.test(await r.clone().text());
@@ -644,8 +646,9 @@ Responde SOLO JSON: {"decision":"ok|editar|no","texto":"...","motivo":"máx 10 p
   for (const m of ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'llama-3.1-8b-instant']) {
     if (exhausted[m] > Date.now()) continue;
     try {
-      const body = { model: m, temperature: 0, max_completion_tokens: m.includes('gpt-oss') ? 800 : 200, response_format: { type: 'json_object' }, messages: [{ role: 'user', content: prompt }] };
-      if (m.includes('gpt-oss')) body.reasoning_effort = 'low';
+      const body = { model: m, temperature: 0, max_completion_tokens: m.includes('gpt-oss') ? 4096 : 200, response_format: { type: 'json_object' }, messages: [{ role: 'user', content: prompt }] };
+      // El revisor también razona en alto: es quien decide si el mensaje tiene sentido.
+      if (m.includes('gpt-oss')) body.reasoning_effort = 'high';
       const r = await groqFetch('/chat/completions', body);
       if (r.status === 429) { exhausted[m] = Date.now() + 2 * 60000; continue; }
       if (!r.ok) continue;
@@ -687,7 +690,7 @@ async function tick(manual) {
     log(`👂 ${out.transcripcion ? '"' + out.transcripcion.slice(0, 140) + '"' : '(no se entendió el audio)'}`);
     if (!out.transcripcion) { setStatus(`No se entendió el audio, reintento en 1 min`); retrySoon = true; return; }
     if (!out.seguro) { setStatus(`Nada claro que comentar (${latency} ms)`); return; }
-    if (!manual && latency > (+cfg.maxLatency || 12) * 1000) { log(`⏱️ Descartado por lento (${latency} ms)`); return; }
+    if (!manual && latency > (+cfg.maxLatency || 20) * 1000) { log(`⏱️ Descartado por lento (${latency} ms)`); return; }
     const text = postProcess(out.comentario);
     if (!text) { log(`🚫 Descartado por filtros: "${String(out.comentario).slice(0, 80)}"`); return; }
     const rev = await reviewComment(text, out.transcripcion);
