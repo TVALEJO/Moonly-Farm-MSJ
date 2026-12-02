@@ -218,12 +218,19 @@ export type ActivityEventBody =
 // reports events. A string is the session's id; null means the event's
 // platform had no session open; absent means the event predates sessions or
 // has no platform.
-export type ActivitySessionStamp = { sessionId?: string | null };
+export type ActivitySessionStamp = {
+  sessionId?: string | null;
+  // Moonly Stream: la cuenta secundaria que lo generó (su nombre). Sin él, es la
+  // cuenta principal (la sesión del navegador).
+  account?: string;
+};
 
 export type ActivityEvent = ActivityEventBody & ActivitySessionStamp;
 
 export type DiagnosticEvent = {
   category: "diagnostic";
+  // Moonly Stream: cuenta secundaria que lo generó (ver ActivitySessionStamp).
+  account?: string;
   level: LogLevel;
   platform?: Platform;
   message: string;

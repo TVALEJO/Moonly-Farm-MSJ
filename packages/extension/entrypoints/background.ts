@@ -5,6 +5,9 @@ import { SOCKET_HOST_PATH } from "../src/core/socketHost";
 import { installChatBot } from "../src/chatbot/bot";
 import { installSelfUpdate } from "../src/core/selfUpdate";
 import { installSettingsBackup } from "../src/core/settingsBackup";
+import { createAccountsManager, isAccountsMessage } from "../src/accounts/manager";
+import { parseAccountAlarm } from "../src/accounts/runtime";
+import { SecretVault, indexedDbKeyStore } from "../src/accounts/vault";
 import { createAdmittedWebSocketFactory, createSocketAdmission } from "../src/core/socketAdmission";
 import {
   installSocketOriginListener,
@@ -20,7 +23,11 @@ import {
   saveState,
   saveTwitchIntegrity,
 } from "../src/core/storage";
-import type { RuntimeMessage, RuntimeSnapshot } from "@moonly-farm/shared/messages";
+import type {
+  CoreRuntimeMessage,
+  RuntimeMessage,
+  RuntimeSnapshot,
+} from "@moonly-farm/shared/messages";
 import { createBrowserTabs, liveBrowserTabApi } from "../src/core/tabs";
 import { createExtensionTabPorts } from "../src/core/tabPorts";
 import { inspectKickDocument } from "../src/core/kickPageDocument";
@@ -559,6 +566,7 @@ function resetExtension(): Promise<RuntimeSnapshot<ExtensionSettings>> {
     extensionHost.invalidate();
     await controller.prepareForHostReset(async () => {
       kickClaimState.clear();
+      accounts.resetAll();
       await resetStorage();
     });
     refreshToolbarStatus();
@@ -595,6 +603,83 @@ const dispatchRuntimeMessage = createRuntimeMessageDispatcher({
   handleCoreMessage: async (message, sender) =>
     withExtensionSnapshot(await controller.handleMessage(message, sender)),
 });
+
+// Moonly Stream · multicuentas: cuentas secundarias de Twitch y Kick que farmean a
+// la vez que la principal (la sesión del navegador), cada una con sus ajustes.
+let principalKickLogin: { login?: string; at: number } | undefined;
+const accounts = createAccountsManager({
+  storage: browser.storage.local,
+  alarms: browser.alarms,
+  vault: new SecretVault(browser.storage.local, indexedDbKeyStore()),
+  fetch: (url, init) => fetch(url, init),
+  webSocket: () => platformWebSocket,
+  report: (events) => reportEvents(events),
+  notify: async (title, message) => {
+    await browser.notifications.create({
+      type: "basic",
+      iconUrl: browser.runtime.getURL("/icon/128.png"),
+      title,
+      message,
+    });
+  },
+  translate,
+  loadMainSettings: loadSettings,
+  principalLogin: async (platform) => {
+    if (platform === "twitch")
+      return (await browser.cookies.get({ url: "https://www.twitch.tv", name: "login" }))?.value;
+    // Kick no guarda el nombre en una cookie: se pregunta con la sesión del navegador.
+    if (principalKickLogin && Date.now() - principalKickLogin.at < 10 * 60_000)
+      return principalKickLogin.login;
+    const user = await fetchKickInBackground<{ username?: string }>(
+      "https://kick.com/api/v1/user",
+    ).catch(() => undefined);
+    principalKickLogin = { login: user?.username?.toLowerCase(), at: Date.now() };
+    return principalKickLogin.login;
+  },
+  keepAlive: async () => {
+    await browser.storage.session.set({ "moonly.loginHeartbeat": Date.now() });
+  },
+});
+
+// Los mensajes de cuentas solo los puede mandar una página de la extensión (el
+// popup), nunca un content script de twitch.tv o kick.com.
+function fromExtensionPage(sender: { id?: string; url?: string } | undefined): boolean {
+  return (
+    sender?.id === browser.runtime.id && Boolean(sender.url?.startsWith(`${extensionOrigin}/`))
+  );
+}
+
+const ACCOUNT_SCOPE_BLOCKED = new Set([
+  "setTwitchExtensionEnabled",
+  "exportCliCredentials",
+  "resetExtension",
+  "getTabId",
+]);
+
+async function dispatchMessage(
+  message: RuntimeMessage & { accountId?: unknown },
+  sender: { id?: string; url?: string; tab?: { id?: number } } | undefined,
+): Promise<unknown> {
+  if (isAccountsMessage(message)) {
+    if (!fromExtensionPage(sender)) throw new Error("not allowed");
+    return accounts.handleMessage(message);
+  }
+  if (typeof message.accountId === "string") {
+    if (!fromExtensionPage(sender) || ACCOUNT_SCOPE_BLOCKED.has(message.type))
+      throw new Error("not allowed");
+    const { accountId, ...rest } = message;
+    // La actividad es un solo registro; los eventos de cada cuenta van marcados.
+    if (
+      rest.type === "getActivity"
+      || rest.type === "getActivitySessions"
+      || rest.type === "exportDiagnostics"
+      || rest.type === "clearActivity"
+    )
+      return handleActivityMessage(rest as RuntimeMessage);
+    return accounts.handleScopedMessage(accountId, rest as CoreRuntimeMessage);
+  }
+  return dispatchRuntimeMessage(message, sender as Parameters<typeof dispatchRuntimeMessage>[1]);
+}
 
 export default defineBackground(() => {
   installChromeSocketHost();
@@ -672,10 +757,17 @@ export default defineBackground(() => {
   browser.runtime.onStartup.addListener(async () => {
     await controller.handleStartup();
     await reconcileExtensions();
+    await accounts.handleBrowserStartup().catch(() => undefined);
   });
 
   // Las alarmas del Chat IA (kac-*) no son trabajos de Moonly Stream: runBackgroundJob las ignora.
-  browser.alarms.onAlarm.addListener(createBackgroundAlarmListener(controller));
+  // Las de cuentas secundarias (moonly-acct:<id>|<trabajo>) van a su propio motor.
+  const mainAlarmListener = createBackgroundAlarmListener(controller);
+  browser.alarms.onAlarm.addListener((alarm) => {
+    if (parseAccountAlarm(alarm.name)) void accounts.runAlarm(alarm.name).catch(() => undefined);
+    else mainAlarmListener(alarm);
+  });
+  void accounts.init().catch(() => undefined);
 
   async function reconsiderTab(tabId: number, url: string | undefined): Promise<void> {
     if (!url) return;
@@ -724,7 +816,7 @@ export default defineBackground(() => {
   browser.runtime.onMessage.addListener((message: RuntimeMessage, sender, sendResponse) => {
     const ns = (message as { ns?: string } | undefined)?.ns;
     if (ns === "kac" || ns === "kac-host") return false; // mensajes del Chat IA
-    void dispatchRuntimeMessage(message, sender).then(sendResponse, () =>
+    void dispatchMessage(message, sender).then(sendResponse, () =>
       sendResponse(REQUEST_FAILED_RESPONSE),
     );
     return true;
