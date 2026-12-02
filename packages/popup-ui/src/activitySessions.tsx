@@ -378,6 +378,14 @@ function SessionBlock({ block }: { block: Extract<TimelineBlock, { type: "sessio
         <span className="text-[11.5px] font-semibold text-zinc-700 dark:text-zinc-200">
           {block.open ? t("activitySessionCurrent") : sessionTimes(summary)}
         </span>
+        {summary.account ? (
+          <span
+            data-session-account={summary.account}
+            className="truncate rounded-full bg-[var(--accent-soft)] px-1.5 py-px text-[9.5px] font-semibold text-[var(--accent-text)]"
+          >
+            @{summary.account}
+          </span>
+        ) : null}
         <span className="ms-auto shrink-0 text-[10px] text-zinc-500 dark:text-zinc-400">
           {block.open ? (
             <span className="font-semibold text-emerald-600 dark:text-emerald-400">

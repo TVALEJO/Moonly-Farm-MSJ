@@ -171,6 +171,12 @@ export function createAccountsManager(deps: AccountsManagerDeps) {
     return controller;
   }
 
+  /** El nombre de una cuenta secundaria (el que marca sus eventos de Actividad). */
+  async function accountLogin(id: string): Promise<string | undefined> {
+    await init();
+    return running.get(id)?.record.login;
+  }
+
   /** Un mensaje del popup para el motor de una cuenta (ver la vista con ámbito de cuenta). */
   async function handleScopedMessage(id: string, message: CoreRuntimeMessage): Promise<unknown> {
     return (await controllerFor(id)).handleMessage(message);
@@ -385,6 +391,7 @@ export function createAccountsManager(deps: AccountsManagerDeps) {
     runAlarm,
     handleMessage,
     handleScopedMessage,
+    accountLogin,
     resetAll,
   };
 }

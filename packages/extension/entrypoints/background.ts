@@ -688,12 +688,13 @@ async function dispatchMessage(
       throw new Error("not allowed");
     const { accountId, ...rest } = message;
     // La actividad es un solo registro; los eventos de cada cuenta van marcados.
-    if (
-      rest.type === "getActivity"
-      || rest.type === "getActivitySessions"
-      || rest.type === "exportDiagnostics"
-      || rest.type === "clearActivity"
-    )
+    if (rest.type === "getActivity" || rest.type === "getActivitySessions") {
+      // Con una cuenta abierta, la Actividad muestra solo lo suyo.
+      const login = await accounts.accountLogin(accountId);
+      if (!login) throw new Error("not allowed");
+      return handleActivityMessage({ ...rest, account: login } as RuntimeMessage);
+    }
+    if (rest.type === "exportDiagnostics" || rest.type === "clearActivity")
       return handleActivityMessage(rest as RuntimeMessage);
     return accounts.handleScopedMessage(accountId, rest as CoreRuntimeMessage);
   }

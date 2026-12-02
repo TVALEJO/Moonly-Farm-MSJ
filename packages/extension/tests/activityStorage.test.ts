@@ -617,6 +617,32 @@ describe("activity repository", () => {
       });
     });
 
+    it("keeps each account's sessions apart and filters by account", async () => {
+      const at = NOW.toISOString();
+      const earlier = new Date(NOW.getTime() - 3_600_000).toISOString();
+      await repository.append([sessionStarted("main", "twitch", earlier)]);
+      // Una cuenta secundaria empieza su sesión: no cierra la de la principal.
+      await repository.append([
+        { ...sessionStarted("extra", "twitch", at), account: "segunda" } as EngineEvent,
+        { ...pointsEvent("extra", 40), account: "segunda" } as EngineEvent,
+        pointsEvent("main", 10),
+      ]);
+
+      const all = await repository.loadSessions("twitch");
+      expect(all.map((s) => s.id).sort()).toEqual(["extra", "main"]);
+      expect(all.find((s) => s.id === "main")?.endedAt).toBeUndefined();
+
+      expect((await repository.loadSessions("twitch", "")).map((s) => s.id)).toEqual(["main"]);
+      const [extra] = await repository.loadSessions("twitch", "segunda");
+      expect(extra).toMatchObject({ id: "extra", account: "segunda" });
+      expect(extra?.tallies["channel_points:77"]?.total).toBe(40);
+
+      const rows = await repository.load({ category: "activity", account: "segunda" });
+      expect(rows.events.map((e) => (e as { sessionId?: string }).sessionId)).toEqual(["extra"]);
+      const principal = await repository.load({ category: "activity", account: "" });
+      expect(principal.events.map((e) => (e as { sessionId?: string }).sessionId)).toEqual(["main"]);
+    });
+
     it("counts both of two concurrent writes to one session", async () => {
       await repository.append([sessionStarted("s1", "twitch", NOW.toISOString())]);
       await Promise.all([

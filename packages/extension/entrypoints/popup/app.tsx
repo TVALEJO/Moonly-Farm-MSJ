@@ -195,7 +195,11 @@ function accountsApi(
 
 function LivePopup(): React.ReactElement {
   const [scope, setScope] = useState<AccountScope | null | undefined>(undefined);
-  const [landing, setLanding] = useState<"settings" | "accounts" | undefined>(undefined);
+  const [landing, setLanding] = useState<"settings" | "accounts" | "activity" | undefined>(
+    undefined,
+  );
+  // Filtro de cuenta de Actividad en la principal (undefined = todas las cuentas).
+  const [activityAccount, setActivityAccount] = useState<string | undefined>(undefined);
 
   useEffect(() => {
     void (async () => {
@@ -226,16 +230,34 @@ function LivePopup(): React.ReactElement {
       setScope(next);
     };
     const api = accountsApi(POPUP_ADAPTER, scope ?? undefined, openScope);
-    return scope
-      ? scopedPopupAdapter(POPUP_ADAPTER, scope, api)
-      : { ...POPUP_ADAPTER, accounts: api };
-  }, [scope]);
+    if (scope) return scopedPopupAdapter(POPUP_ADAPTER, scope, api);
+    const base: PopupAdapter = POPUP_ADAPTER;
+    return {
+      ...base,
+      // Cada lectura de Actividad lleva el filtro de cuenta elegido.
+      send: <T,>(message: Parameters<PopupAdapter["send"]>[0]) =>
+        base.send<T>(
+          activityAccount !== undefined
+            && (message.type === "getActivity" || message.type === "getActivitySessions")
+            ? ({ ...message, account: activityAccount } as typeof message)
+            : message,
+        ),
+      accounts: {
+        ...api,
+        ...(activityAccount !== undefined ? { activityAccount } : {}),
+        setActivityAccount: (next: string | undefined) => {
+          setLanding("activity");
+          setActivityAccount(next);
+        },
+      },
+    };
+  }, [scope, activityAccount]);
 
   if (!adapter) return <></>;
   return (
     <>
       <Popup
-        key={scope?.id ?? "principal"}
+        key={scope?.id ?? `principal:${activityAccount ?? "*"}`}
         adapter={adapter}
         {...(landing ? { initialState: { view: landing } } : {})}
       />

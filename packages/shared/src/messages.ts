@@ -51,7 +51,7 @@ export type RuntimeMessage =
   | CoreRuntimeMessage
   | { type: "setTwitchExtensionEnabled"; provider: TwitchExtensionProviderId; enabled: boolean }
   | ({ type: "getActivity" } & ActivityQuery)
-  | { type: "getActivitySessions"; platform: Platform }
+  | { type: "getActivitySessions"; platform: Platform; account?: string }
   | { type: "exportDiagnostics"; platform: Platform }
   | { type: "clearActivity" }
   | { type: "resetExtension" }
@@ -94,6 +94,8 @@ export interface PlaybackControl {
 
 export interface ActivityQuery {
   platform?: Platform;
+  // Moonly Stream: ver matchesAccount (undefined = todas, "" = la principal).
+  account?: string;
   category: EventCategory;
   query?: string;
   cursor?: string;

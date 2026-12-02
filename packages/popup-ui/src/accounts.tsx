@@ -18,6 +18,7 @@ import type { Platform } from "@moonly-farm/shared/models";
 import { PLATFORMS } from "./constants";
 import { cn, Pill, Toggle } from "./primitives";
 import { ProxyCard, type ProxyHostApi } from "./proxy";
+import { QrCode } from "./qrCode";
 
 // Moonly Stream · Multicuentas.
 //
@@ -76,6 +77,12 @@ export interface AccountsHostApi {
   scope?: AccountScope;
   /** Proxy residencial (solo Chrome). */
   proxy?: ProxyHostApi;
+  /**
+   * Filtro de cuenta de Actividad (solo en la cuenta principal): undefined =
+   * todas, "" = solo la principal, "nombre" = esa cuenta secundaria.
+   */
+  activityAccount?: string;
+  setActivityAccount?(account: string | undefined): void;
 }
 
 const PLATFORM_ORDER: Platform[] = ["twitch", "kick"];
@@ -380,7 +387,8 @@ function LoginPanel({
               {platform === "kick" ? (
                 <>
                   <li>
-                    Abre el enlace en tu <b>móvil</b>, en la app de Kick con la <b>otra</b> cuenta.
+                    Escanea el QR (o abre el enlace) en tu <b>móvil</b>, en la app de Kick con la{" "}
+                    <b>otra</b> cuenta.
                   </li>
                   <li>Confirma que el código coincide.</li>
                 </>
@@ -394,6 +402,18 @@ function LoginPanel({
                 </>
               )}
             </ol>
+            {platform === "kick" ? (
+              <div className="mt-3 flex items-center gap-3 rounded-xl bg-white p-2.5 ring-1 ring-zinc-200 dark:bg-zinc-950 dark:ring-white/[0.08]">
+                <QrCode
+                  value={waiting.verificationUrl}
+                  label="Código QR para aprobar la cuenta desde el móvil"
+                />
+                <p className="text-[11px] leading-snug text-zinc-600 dark:text-zinc-300">
+                  Escanéalo con la <b>cámara del móvil</b>: se abre en la app de Kick, donde tienes
+                  que estar con la <b>otra</b> cuenta.
+                </p>
+              </div>
+            ) : null}
             <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-white px-3 py-2.5 ring-1 ring-zinc-200 dark:bg-zinc-950 dark:ring-white/[0.08]">
               <span className="font-mono text-[22px] font-bold tracking-[0.18em] text-zinc-900 dark:text-white">
                 {waiting.userCode}
@@ -434,8 +454,8 @@ function LoginPanel({
             </div>
             {platform === "kick" ? (
               <p className="mt-2 text-[10.5px] leading-snug text-zinc-500">
-                Copia el enlace y envíalo a tu móvil (por ejemplo, a tu propio chat). Kick no tiene
-                página para aprobarlo desde el ordenador.
+                ¿Sin cámara? Copia el enlace y envíalo a tu móvil (por ejemplo, a tu propio chat).
+                Kick no tiene página para aprobarlo desde el ordenador.
               </p>
             ) : null}
           </>
@@ -712,6 +732,68 @@ export function AccountScopeBanner({
       >
         <ArrowLeft size={12} /> Principal
       </button>
+    </div>
+  );
+}
+
+/** Fichas para ver la Actividad de todas las cuentas, solo la principal o una extra. */
+export function ActivityAccountFilter({
+  api,
+  platform,
+}: {
+  api: AccountsHostApi;
+  platform: Platform;
+}): React.ReactElement | null {
+  const [logins, setLogins] = useState<string[] | undefined>();
+  useEffect(() => {
+    let live = true;
+    void api
+      .list()
+      .then((listing) => {
+        if (live)
+          setLogins(listing.accounts.filter((a) => a.platform === platform).map((a) => a.login));
+      })
+      .catch(() => live && setLogins([]));
+    return () => {
+      live = false;
+    };
+  }, [api, platform]);
+  const set = api.setActivityAccount;
+  // Sin cuentas extra (y sin un filtro puesto) no hay nada que elegir.
+  if (!set || !logins || (logins.length === 0 && api.activityAccount === undefined)) return null;
+  const options: Array<{ value: string | undefined; label: string }> = [
+    { value: undefined, label: "Todas" },
+    { value: "", label: "Principal" },
+    ...logins.map((login) => ({ value: login, label: `@${login}` })),
+  ];
+  return (
+    <div
+      data-activity-account-filter
+      role="radiogroup"
+      aria-label="Cuenta"
+      className="mb-2 flex flex-wrap gap-1"
+    >
+      {options.map((option) => {
+        const active = api.activityAccount === option.value;
+        return (
+          <button
+            key={option.value ?? "*"}
+            type="button"
+            role="radio"
+            aria-checked={active}
+            data-activity-account={option.value ?? "*"}
+            onClick={() => !active && set(option.value)}
+            className={cn(
+              "rounded-full px-2.5 py-1 text-[10.5px] font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-pink-400/60",
+              active
+                ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900"
+                : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-white/[0.06] dark:text-zinc-300",
+            )}
+          >
+            {option.label}
+          </button>
+        );
+      })}
     </div>
   );
 }

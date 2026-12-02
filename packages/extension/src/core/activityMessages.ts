@@ -13,7 +13,7 @@ import type {
 
 interface ActivityMessageRepository {
   load(query: ActivityQuery): Promise<ActivityPage>;
-  loadSessions(platform: Platform): Promise<FarmingSessionSummary[]>;
+  loadSessions(platform: Platform, account?: string): Promise<FarmingSessionSummary[]>;
   exportDiagnostics(platform: Platform): Promise<ActivityHistoryRecord[]>;
   clear(): Promise<void>;
 }
@@ -46,7 +46,11 @@ export function createActivityMessageHandler(repository: ActivityMessageReposito
       return repository.load(query);
     }
     if (message.type === "getActivitySessions") {
-      return { sessions: await repository.loadSessions(message.platform) };
+      return {
+        sessions: await (message.account === undefined
+          ? repository.loadSessions(message.platform)
+          : repository.loadSessions(message.platform, message.account)),
+      };
     }
     if (message.type === "exportDiagnostics") {
       return { events: await repository.exportDiagnostics(message.platform) };
