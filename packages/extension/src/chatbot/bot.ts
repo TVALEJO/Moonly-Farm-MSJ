@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { DEFAULT_MIN_VIEWERS, INITIAL_VIEWER_GATE, nextViewerGate } from './viewerGate';
 // Moonly Stream · Chat IA — bot que escucha el live de Kick y comenta con contexto (Groq).
 // Portado de Kick AI Chat. Usa su propio espacio de datos (prefijo "kac.") y de mensajes (ns: "kac").
 const P = 'kac.';
@@ -332,7 +333,9 @@ const DEFAULTS = {
   persona: 'Eres un fan habitual del canal, gracioso y con buena onda.',
   language: 'español latinoamericano neutro y general, entendible en cualquier país (jaja, bro, qué crack, uff, qué locura, se pasó, brutal); NADA de modismos mexicanos (wey, chido, no manches, órale, neta) ni de España (vosotros, tío, mola, vale)',
   banned: '',
-  record: true               // guardar transcripciones y resúmenes (bitácora)
+  record: true,              // guardar transcripciones y resúmenes (bitácora)
+  pauseLowViewers: true,     // dejar de escribir si el directo baja de minViewers
+  minViewers: DEFAULT_MIN_VIEWERS
 };
 
 const getSettings = async () => {
@@ -448,7 +451,23 @@ async function check() {
       return;
     }
 
-    if (st.live?.slug === found.slug) {
+    // Pausar si bajan los espectadores: varias lecturas seguidas y un margen para volver.
+    const sameLive = st.live?.slug === found.slug;
+    const minViewers = Math.max(0, Number(cfg.minViewers) || DEFAULT_MIN_VIEWERS);
+    const viewers = Number(found.c.livestream?.viewer_count);
+    const prevGate = sameLive && st.viewerGate ? st.viewerGate : INITIAL_VIEWER_GATE;
+    const gate = nextViewerGate(prevGate, Number.isFinite(viewers) ? viewers : undefined, {
+      enabled: cfg.pauseLowViewers !== false, minViewers, now: Date.now()
+    });
+    if (gate.paused !== prevGate.paused) {
+      await addLog(gate.paused
+        ? `⏸️ En pausa: ${viewers} espectadores (mínimo ${minViewers})`
+        : `▶️ Vuelve a escribir: ${viewers} espectadores`);
+      if (!gate.paused) sendOffscreen({ type: 'cooldown', ms: 0 }).catch(() => {});
+    }
+    await setState({ viewerGate: gate });
+
+    if (sameLive) {
       // vigilante: si el ciclo de comentarios no se reprogramó a tiempo, reiniciar el offscreen
       if (st.nextAt && Date.now() > st.nextAt + 150000) {
         await addLog('♻️ El bot se trabó, reiniciándolo');
@@ -460,6 +479,11 @@ async function check() {
     } else {
       if (st.live) await stop('Cambiando de canal');
       await start(found.slug, found.c, cfg);
+    }
+    if (gate.paused) {
+      // El offscreen no genera comentarios mientras dure la pausa (ahorra Groq).
+      sendOffscreen({ type: 'cooldown', ms: 60000 }).catch(() => {});
+      await status(`En pausa: ${gate.viewers} espectadores (mínimo ${minViewers})`);
     }
   } finally { checking = false; }
 }
@@ -595,6 +619,11 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
     const cfg = await getSettings();
     switch (msg.type) {
       case 'comment': {
+        if ((await getState()).viewerGate?.paused) {
+          await addLog('⏸️ Descartado: el bot está en pausa por pocos espectadores');
+          reply({ ok: false });
+          break;
+        }
         const { lastSentAt = 0 } = await kstore.get('lastSentAt');
         if (Date.now() - lastSentAt < 180000) {
           await addLog(`⏳ Descartado: aún no pasan 3 min desde el último mensaje`);

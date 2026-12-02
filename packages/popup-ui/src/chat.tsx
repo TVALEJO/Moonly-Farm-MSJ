@@ -53,6 +53,8 @@ export interface ChatConfig {
   language: string;
   banned: string;
   record: boolean;
+  pauseLowViewers: boolean;
+  minViewers: number;
 }
 const DEFAULTS: ChatConfig = {
   channels: [],
@@ -69,7 +71,11 @@ const DEFAULTS: ChatConfig = {
     "español latinoamericano neutro y general, entendible en cualquier país (jaja, bro, qué crack, uff, qué locura, se pasó, brutal); NADA de modismos mexicanos (wey, chido, no manches, órale, neta) ni de España (vosotros, tío, mola, vale)",
   banned: "",
   record: true,
+  pauseLowViewers: true,
+  minViewers: 100,
 };
+// "Pausar si bajan los espectadores": valor recomendado.
+const DEFAULT_MIN_VIEWERS = 100;
 const CONFIG_KEYS = Object.keys(DEFAULTS) as Array<keyof ChatConfig>;
 
 interface SentEntry {
@@ -107,6 +113,7 @@ interface ChatState {
   nextAt?: number;
   pending?: { text: string } | null;
   log?: LogEntry[];
+  viewerGate?: { paused: boolean; viewers?: number };
 }
 
 /** Estado del bot leído de chrome.storage, en vivo. */
@@ -457,6 +464,11 @@ export function ChatHomeView({ onOpenSettings }: { onOpenSettings(): void }) {
               ) : (
                 <Pill tone="outline">Esperando live</Pill>
               )}
+              {on && live && state.viewerGate?.paused ? (
+                <Pill tone="warning">
+                  Pausa: {state.viewerGate.viewers ?? "?"} espectadores (mín. {cfg.minViewers})
+                </Pill>
+              ) : null}
               {otherHost ? (
                 <span className="truncate text-[11px] text-zinc-500 dark:text-zinc-400">
                   Transmite {live!.host}
@@ -1182,6 +1194,34 @@ export function ChatSettingsView({ kickChannels }: { kickChannels?: KickChannels
                 />
               </div>
             </FieldRow>
+            <SettingRow
+              title="Pausar si bajan los espectadores"
+              description="Deja de escribir cuando el directo baja del mínimo y vuelve solo cuando lo supera (con margen, para no ir y venir)."
+              checked={cfg.pauseLowViewers !== false}
+              onChange={(v) => void bot.save({ pauseLowViewers: v })}
+            />
+            {cfg.pauseLowViewers !== false ? (
+              <FieldRow
+                title="Mínimo de espectadores"
+                description={`Recomendado: ${DEFAULT_MIN_VIEWERS}.`}
+              >
+                <CommitInput
+                  type="number"
+                  min={0}
+                  value={cfg.minViewers}
+                  onCommit={num("minViewers", 0)}
+                />
+                {Number(cfg.minViewers) !== DEFAULT_MIN_VIEWERS ? (
+                  <p
+                    role="note"
+                    className="mt-1.5 rounded-lg bg-amber-50 px-2.5 py-1.5 text-[11px] leading-snug text-amber-800 dark:bg-amber-500/10 dark:text-amber-300"
+                  >
+                    Cambiaste el valor recomendado: asumes la responsabilidad. En directos pequeños
+                    los mensajes automáticos se notan más y es más fácil que te baneen.
+                  </p>
+                ) : null}
+              </FieldRow>
+            ) : null}
             <FieldRow title="Personalidad" description="Cómo habla el bot en el chat.">
               <CommitInput
                 multiline
