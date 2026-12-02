@@ -17,6 +17,7 @@
     "cli": "node packages/cli/dist/index.mjs",
     "build:all": "pnpm -r build",
     "zip": "pnpm --filter @moonly-farm/extension zip",
+    "package:chrome": "bash scripts/empaquetar.sh",
     "zip:firefox": "pnpm --filter @moonly-farm/extension zip:firefox",
     "test": "pnpm -r --if-present test",
     "typecheck": "pnpm -r typecheck",
