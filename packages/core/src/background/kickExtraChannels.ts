@@ -30,7 +30,10 @@ export const KICK_EXTRA_CHANNEL_COOLDOWN_MS = 5 * 60 * 1000;
 export const KICK_EXTRA_CHANNEL_CHECKS_PER_RUN = 8;
 
 export const KICK_EXTRA_CHANNELS_JOBS: Readonly<Record<string, BackgroundJob>> = {
-  [KICK_EXTRA_CHANNELS_ALARM_NAME]: { run: (runner) => runner.runKickExtraChannels() },
+  [KICK_EXTRA_CHANNELS_ALARM_NAME]: {
+    run: (runner) => runner.runKickExtraChannels(),
+    requires: "kickExtras",
+  },
 };
 
 /** Cuántos canales extra se quieren ahora: 0 si Kick está apagado o sin sesión. */

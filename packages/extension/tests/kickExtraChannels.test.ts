@@ -6,7 +6,11 @@ import {
   kickExtraChannelSlots,
 } from "@moonly-farm/core/kickExtraChannels";
 import type { TablessWatchController } from "@moonly-farm/core/tablessWatch";
-import { DEFAULT_ENGINE_SETTINGS, mergeEngineSettings } from "@moonly-farm/shared/settings";
+import {
+  DEFAULT_ENGINE_SETTINGS,
+  kickConcurrentChannels,
+  mergeEngineSettings,
+} from "@moonly-farm/shared/settings";
 import type { EngineSettings, SchedulerState } from "@moonly-farm/shared/models";
 
 function settingsWith(kick: Partial<EngineSettings["platform"]["kick"]>): EngineSettings {
@@ -47,7 +51,9 @@ function stateWith(primary?: string): SchedulerState {
 
 describe("kick concurrent channels setting", () => {
   it("defaults to one channel and clamps to the supported range", () => {
-    expect(mergeEngineSettings(undefined).platform.kick.concurrentChannels).toBe(1);
+    // Sin elegir no se guarda (así no entra en los ajustes del CLI) y vale 1.
+    expect(mergeEngineSettings(undefined).platform.kick.concurrentChannels).toBeUndefined();
+    expect(kickConcurrentChannels(mergeEngineSettings(undefined))).toBe(1);
     expect(settingsWith({ concurrentChannels: 9 }).platform.kick.concurrentChannels).toBe(4);
     expect(settingsWith({ concurrentChannels: 0 }).platform.kick.concurrentChannels).toBe(1);
   });

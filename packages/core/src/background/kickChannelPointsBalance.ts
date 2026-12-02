@@ -23,6 +23,7 @@ export const KICK_CHANNEL_POINTS_JOB_PERIOD_MINUTES = 1;
 export const KICK_CHANNEL_POINTS_BALANCE_JOBS: Readonly<Record<string, BackgroundJob>> = {
   [KICK_CHANNEL_POINTS_BALANCE_ALARM_NAME]: {
     run: (runner) => runner.runKickChannelPointsBalance(),
+    requires: "kickExtras",
   },
 };
 

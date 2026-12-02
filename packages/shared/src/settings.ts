@@ -175,7 +175,6 @@ export const DEFAULT_ENGINE_SETTINGS: EngineSettings = {
       subscribedRewardMarks: [],
       autoClaimChallenges: true,
       alwaysEnterChat: false,
-      concurrentChannels: 1,
     },
   },
   compatibility: {
@@ -342,12 +341,18 @@ export function mergeEngineSettings(value: Partial<EngineSettings> | undefined):
           platform?.kick?.autoClaimChallenges,
           DEFAULT_ENGINE_SETTINGS.platform.kick.autoClaimChallenges,
         ),
-        concurrentChannels: clampInteger(
-          platform?.kick?.concurrentChannels,
-          1,
-          KICK_CONCURRENT_CHANNELS_MAX,
-          1,
-        ),
+        // Solo se guarda si el usuario lo eligió (ausente = 1): así no entra en
+        // los ajustes del CLI, que no ve canales extra.
+        ...(platform?.kick?.concurrentChannels === undefined
+          ? {}
+          : {
+              concurrentChannels: clampInteger(
+                platform.kick.concurrentChannels,
+                1,
+                KICK_CONCURRENT_CHANNELS_MAX,
+                1,
+              ),
+            }),
       },
     },
     compatibility: {
