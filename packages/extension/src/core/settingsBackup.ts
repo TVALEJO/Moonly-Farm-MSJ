@@ -20,6 +20,8 @@ const BACKED_UP_KEYS = [
   "kac.language",
   "kac.banned",
   "kac.record",
+  "kac.pauseLowViewers",
+  "kac.minViewers",
 ] as const;
 const META = "backup:meta";
 const CHUNK = "backup:";
