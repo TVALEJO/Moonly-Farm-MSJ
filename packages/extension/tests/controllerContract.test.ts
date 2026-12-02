@@ -3,6 +3,7 @@ import {
   BACKGROUND_JOBS,
   ACCOUNT_PROGRESS_ALARM_NAME,
   KICK_EXTRA_CHANNELS_ALARM_NAME,
+  KICK_CHANNEL_POINTS_BALANCE_ALARM_NAME,
   KICK_ALARM_NAME,
   KICK_CHALLENGES_ALARM_NAME,
   KICK_DROP_CLAIMS_ALARM_NAME,
@@ -393,6 +394,7 @@ describe.each(CAPABILITY_SETS)("background controller contract: $name host", (ca
       WATCH_ALARM_NAME,
       ACCOUNT_PROGRESS_ALARM_NAME,
       KICK_EXTRA_CHANNELS_ALARM_NAME,
+      KICK_CHANNEL_POINTS_BALANCE_ALARM_NAME,
     ];
 
     // Behavior change (#590): the CLI registers the one-minute channel-points

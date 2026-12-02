@@ -6,6 +6,7 @@ import { DROP_CLAIM_JOBS } from "./claimService";
 import { HEARTBEAT_JOBS } from "./heartbeat";
 import { KICK_RUNTIME_JOBS } from "./kickRuntime";
 import { KICK_EXTRA_CHANNELS_JOBS } from "./kickExtraChannels";
+import { KICK_CHANNEL_POINTS_BALANCE_JOBS } from "./kickChannelPointsBalance";
 import type { HostCapabilities } from "./hostPorts";
 import { TWITCH_INTEGRITY_JOBS } from "./twitchIntegrity";
 
@@ -53,6 +54,7 @@ export interface JobRunner {
   runKickChallengeClaims(): Promise<void>;
   runAccountProgressPolls(): Promise<void>;
   runKickExtraChannels(): Promise<void>;
+  runKickChannelPointsBalance(): Promise<void>;
   runTwitchIntegrityRefresh(): Promise<void>;
 }
 
@@ -75,6 +77,7 @@ export const BACKGROUND_JOBS: Readonly<Record<string, BackgroundJob>> = {
   ...TWITCH_INTEGRITY_JOBS,
   ...ACCOUNT_PROGRESS_JOBS,
   ...KICK_EXTRA_CHANNELS_JOBS,
+  ...KICK_CHANNEL_POINTS_BALANCE_JOBS,
 };
 
 export function jobIsInert(name: string, capabilities: HostCapabilities): boolean {

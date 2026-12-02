@@ -159,6 +159,12 @@ export interface PlatformAdapter {
   fetchAccountProgress?(
     options?: AdapterOperationOptions,
   ): Promise<PlatformAccountProgress | undefined>;
+  // Moonly Stream: saldo de puntos de canal del usuario en ese canal. Undefined
+  // si la plataforma respondió sin un número legible.
+  fetchChannelPointsBalance?(
+    channel: string,
+    options?: AdapterOperationOptions,
+  ): Promise<number | undefined>;
   // Live search of the platform's categories/games, powering the "Farm only these
   // categories" picker in Settings. Returns id + name (+ box art) matches.
   searchCategories?(query: string): Promise<CategorySelection[]>;
