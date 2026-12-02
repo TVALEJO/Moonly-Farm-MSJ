@@ -66,6 +66,8 @@ export {
 } from "./activityRewards";
 // Moonly Stream · Multicuentas
 export { AccountsView, AccountScopeBanner } from "./accounts";
+export { ProxyCard } from "./proxy";
+export type { ProxyHostApi, ProxyStatusView, ProxyTestView, ProxyConfigView } from "./proxy";
 export type {
   AccountLoginStatus,
   AccountScope,

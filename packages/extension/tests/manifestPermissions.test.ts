@@ -42,7 +42,13 @@ describe("extension host permissions", () => {
     expect(source).toContain('"declarativeNetRequestWithHostAccess"');
     expect(source).not.toMatch(/"declarativeNetRequest"/);
     // Firefox only: its rules skip the background page's sockets (#792).
-    expect(source).toContain('...(browser === "firefox" ? ["webRequestBlocking"] : ["offscreen", "nativeMessaging"])');
+    expect(source).toContain(
+      '...(browser === "firefox" ? ["webRequestBlocking"] : ["offscreen", "nativeMessaging"])',
+    );
+    // Proxy residencial: solo Chrome.
+    expect(source).toContain(
+      '...(browser === "firefox" ? [] : ["proxy", "webRequestAuthProvider"])',
+    );
   });
 
   it("scopes the in-page panel to the Twitch and Kick host wildcards", () => {

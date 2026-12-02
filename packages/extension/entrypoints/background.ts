@@ -6,6 +6,7 @@ import { installChatBot } from "../src/chatbot/bot";
 import { installSelfUpdate } from "../src/core/selfUpdate";
 import { installSettingsBackup } from "../src/core/settingsBackup";
 import { createAccountsManager, isAccountsMessage } from "../src/accounts/manager";
+import { createProxyManager, isProxyMessage } from "../src/proxy/proxyManager";
 import { parseAccountAlarm } from "../src/accounts/runtime";
 import { SecretVault, indexedDbKeyStore } from "../src/accounts/vault";
 import { createAdmittedWebSocketFactory, createSocketAdmission } from "../src/core/socketAdmission";
@@ -607,10 +608,12 @@ const dispatchRuntimeMessage = createRuntimeMessageDispatcher({
 // Moonly Stream · multicuentas: cuentas secundarias de Twitch y Kick que farmean a
 // la vez que la principal (la sesión del navegador), cada una con sus ajustes.
 let principalKickLogin: { login?: string; at: number } | undefined;
+// Una sola bóveda: dos instancias podrían crear dos claves a la vez.
+const secretVault = new SecretVault(browser.storage.local, indexedDbKeyStore());
 const accounts = createAccountsManager({
   storage: browser.storage.local,
   alarms: browser.alarms,
-  vault: new SecretVault(browser.storage.local, indexedDbKeyStore()),
+  vault: secretVault,
   fetch: (url, init) => fetch(url, init),
   webSocket: () => platformWebSocket,
   report: (events) => reportEvents(events),
@@ -641,6 +644,18 @@ const accounts = createAccountsManager({
   },
 });
 
+// Moonly Stream · proxy residencial (solo Chrome). Las credenciales comparten la
+// bóveda cifrada de las cuentas.
+const chromeProxySettings = import.meta.env.FIREFOX
+  ? undefined
+  : (globalThis as { chrome?: { proxy?: { settings?: unknown } } }).chrome?.proxy?.settings;
+const proxy = createProxyManager({
+  storage: browser.storage.local,
+  vault: secretVault,
+  proxySettings: chromeProxySettings as Parameters<typeof createProxyManager>[0]["proxySettings"],
+  fetch: (url, init) => fetch(url, init),
+});
+
 // Los mensajes de cuentas solo los puede mandar una página de la extensión (el
 // popup), nunca un content script de twitch.tv o kick.com.
 function fromExtensionPage(sender: { id?: string; url?: string } | undefined): boolean {
@@ -663,6 +678,10 @@ async function dispatchMessage(
   if (isAccountsMessage(message)) {
     if (!fromExtensionPage(sender)) throw new Error("not allowed");
     return accounts.handleMessage(message);
+  }
+  if (isProxyMessage(message)) {
+    if (!fromExtensionPage(sender)) throw new Error("not allowed");
+    return proxy.handleMessage(message);
   }
   if (typeof message.accountId === "string") {
     if (!fromExtensionPage(sender) || ACCOUNT_SCOPE_BLOCKED.has(message.type))
@@ -768,6 +787,46 @@ export default defineBackground(() => {
     else mainAlarmListener(alarm);
   });
   void accounts.init().catch(() => undefined);
+
+  // Proxy: credenciales en el desafío del proxy. Se registra arriba del todo para
+  // que siga activo cada vez que el service worker despierta.
+  const chromeWebRequest = (
+    globalThis as {
+      chrome?: {
+        webRequest?: {
+          onAuthRequired?: {
+            addListener(
+              cb: (details: never, callback?: (response: unknown) => void) => void,
+              filter: { urls: string[] },
+              spec: string[],
+            ): void;
+          };
+          onCompleted?: {
+            addListener(cb: (d: { requestId: string }) => void, f: { urls: string[] }): void;
+          };
+          onErrorOccurred?: {
+            addListener(cb: (d: { requestId: string }) => void, f: { urls: string[] }): void;
+          };
+        };
+      };
+    }
+  ).chrome?.webRequest;
+  if (chromeProxySettings && chromeWebRequest?.onAuthRequired) {
+    chromeWebRequest.onAuthRequired.addListener(
+      (details, callback) => {
+        void proxy
+          .authFor(details)
+          .catch(() => undefined)
+          .then((response) => callback?.(response ?? {}));
+      },
+      { urls: ["<all_urls>"] },
+      ["asyncBlocking"],
+    );
+    const done = (d: { requestId: string }) => proxy.requestFinished(d.requestId);
+    chromeWebRequest.onCompleted?.addListener(done, { urls: ["<all_urls>"] });
+    chromeWebRequest.onErrorOccurred?.addListener(done, { urls: ["<all_urls>"] });
+    void proxy.apply().catch(() => undefined);
+  }
 
   async function reconsiderTab(tabId: number, url: string | undefined): Promise<void> {
     if (!url) return;

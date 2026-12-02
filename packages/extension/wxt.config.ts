@@ -85,6 +85,9 @@ export default defineConfig({
       "webRequest",
       "declarativeNetRequestWithHostAccess",
       ...(browser === "firefox" ? ["webRequestBlocking"] : ["offscreen", "nativeMessaging"]),
+      // Proxy residencial (Chrome): chrome.proxy aplica el PAC y
+      // webRequestAuthProvider deja dar las credenciales en onAuthRequired.
+      ...(browser === "firefox" ? [] : ["proxy", "webRequestAuthProvider"]),
     ],
     // Optional hosts come only from opted-in Twitch Extension providers
     // (applyProviderOptionalPermissions). Twitch CDN / Kasada is required.

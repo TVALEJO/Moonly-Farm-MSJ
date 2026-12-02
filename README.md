@@ -58,6 +58,14 @@ El botón de cuentas (abajo a la izquierda, junto a Ajustes) gestiona cuentas ex
 
 Límites reales: Chrome solo tiene una sesión por plataforma, así que las cuentas extra no abren pestañas ni usan el bot; en Twitch reclaman drops sin el token de integridad de la página, y Twitch puede rechazar algunos reclamos (los vuelve a intentar).
 
+### Proxy residencial (Colombia)
+
+En *Multicuentas → Proxy residencial* (solo Chrome) pones el proveedor (Bright Data, Oxylabs, Decodo, IPRoyal o personalizado), host, puerto, usuario y contraseña, y eliges si usarlo en Twitch, Kick o ambos. **Probar conexión** muestra la IP y el país de salida.
+
+- Solo Twitch y Kick van por el proxy; el resto de tu navegación va directa.
+- Límites de Chrome: es **un proxy para todo el navegador**, así que se elige por plataforma, no por cuenta (la principal y las extra de una plataforma salen por la misma IP). SOCKS5 con usuario y contraseña no funciona: usa HTTP/HTTPS. Si otra extensión controla el proxy, Chrome no deja usar este.
+- Si el proxy cae, Twitch/Kick no cargan (tu IP real no se filtra). La contraseña se guarda cifrada y no entra en el respaldo de Google.
+
 ## Chat IA
 
 - Escucha el audio del live de Kick, lee el chat y comenta como mínimo cada 3 minutos, en español latino neutro.
