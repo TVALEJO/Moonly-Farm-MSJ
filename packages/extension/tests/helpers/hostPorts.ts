@@ -129,6 +129,7 @@ export function mockedCapabilities<S extends EngineSettings>(
     supplementalSources: mocks.selectSupplementalWatchTarget !== undefined,
     // Extension-shaped mocks (with tabs) join chat like the extension does.
     chatPresence: browserTabs,
+    kickExtras: browserTabs,
   };
 }
 

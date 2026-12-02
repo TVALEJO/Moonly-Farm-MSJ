@@ -44,6 +44,9 @@ export interface HostCapabilities {
   // adapters create the clients, so a platform whose adapter offers none (Kick
   // on the CLI) still reports alwaysEnterChat as having no effect.
   readonly chatPresence: boolean;
+  // Moonly Stream: trabajos propios de Kick (varios canales a la vez y saldo de
+  // puntos del canal). La extensión y sus cuentas secundarias; el CLI no.
+  readonly kickExtras: boolean;
 }
 
 export const EXTENSION_CAPABILITIES: HostCapabilities = {
@@ -51,6 +54,7 @@ export const EXTENSION_CAPABILITIES: HostCapabilities = {
   twitchIntegrityCapture: true,
   supplementalSources: true,
   chatPresence: true,
+  kickExtras: true,
 };
 
 export const CLI_CAPABILITIES: HostCapabilities = {
@@ -58,6 +62,7 @@ export const CLI_CAPABILITIES: HostCapabilities = {
   twitchIntegrityCapture: false,
   supplementalSources: false,
   chatPresence: true,
+  kickExtras: false,
 };
 
 // Generic over the host's settings type `S`, which must satisfy the engine

@@ -103,12 +103,14 @@ describe("host capabilities", () => {
       twitchIntegrityCapture: true,
       supplementalSources: true,
       chatPresence: true,
+      kickExtras: true,
     });
     expect(CLI_CAPABILITIES).toEqual({
       browserTabs: false,
       twitchIntegrityCapture: false,
       supplementalSources: false,
       chatPresence: true,
+      kickExtras: false,
     });
   });
 

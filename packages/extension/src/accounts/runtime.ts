@@ -223,7 +223,8 @@ export function createAccountController(
     );
 
   return createBackgroundController<ExtensionSettings>({
-    capabilities: CLI_CAPABILITIES,
+    // Sin pestañas, como el CLI, pero con los trabajos propios de Kick (varios canales).
+    capabilities: { ...CLI_CAPABILITIES, kickExtras: true },
     storage: {
       loadSettings,
       saveSettings,
