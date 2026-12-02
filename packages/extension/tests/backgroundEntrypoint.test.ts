@@ -101,9 +101,12 @@ describe("background integrity alarm wiring", () => {
   });
 
   it("registers the behavioral named-alarm dispatcher", () => {
-    expect(alarmListener).toContain(
-      "browser.alarms.onAlarm.addListener(createBackgroundAlarmListener(controller));",
+    expect(source).toContain(
+      "const mainAlarmListener = createBackgroundAlarmListener(controller);",
     );
+    // Las alarmas de cuentas secundarias van a su motor; el resto, al principal.
+    expect(alarmListener).toContain("if (parseAccountAlarm(alarm.name))");
+    expect(alarmListener).toContain("else mainAlarmListener(alarm);");
   });
 
   it("behaviorally dispatches named alarms and ignores unrelated alarms", () => {

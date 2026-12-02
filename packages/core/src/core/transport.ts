@@ -81,6 +81,9 @@ export async function fetchTwitchInBackgroundWith<T>(
   url: string,
   init?: RequestInit,
   identity: TwitchRequestIdentity = defaultTwitchRequestIdentity,
+  // false: nunca envía las cookies del navegador (cuentas secundarias de Moonly
+  // Stream, que se autentican solo con su propio token).
+  sendCookies = true,
 ): Promise<T> {
   const headers = new Headers(init?.headers ?? {});
   const isGql = url.includes("gql.twitch.tv");
@@ -110,7 +113,11 @@ export async function fetchTwitchInBackgroundWith<T>(
 
   let response: Response;
   try {
-    response = await fetch(url, { ...init, headers, credentials: anonymous ? "omit" : "include" });
+    response = await fetch(url, {
+      ...init,
+      headers,
+      credentials: anonymous || !sendCookies ? "omit" : "include",
+    });
   } catch (error) {
     const message = error instanceof Error ? error.message : "network error";
     if (isGql) return twitchGqlErrorEnvelope(`request failed (${message})`, 0, "", headers) as T;
