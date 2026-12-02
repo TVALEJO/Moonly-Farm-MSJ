@@ -51,6 +51,7 @@ export const SCHEDULER_STATE_MERGE = {
   manualClosePause: "optionalPlatform",
   gamification: "optionalPlatform",
   accountProgress: "optionalPlatform",
+  extraChannels: "optionalPlatform",
   campaignSearchBackoffs: "optionalPlatform",
   deadlineInfeasibleRewardIds: "optionalPlatform",
   watchStreaks: "watchStreaks",

@@ -433,6 +433,11 @@ export interface ControllerCalls<S extends EngineSettings> {
   ensureAccountProgressJob(): Promise<void>;
   runAccountProgressPolls(): Promise<void>;
 
+  // kickExtraChannels.ts
+  ensureKickExtraChannelsJob(): Promise<void>;
+  runKickExtraChannels(): Promise<void>;
+  stopKickExtraChannelsInBackground(reason: string): void;
+
   // kickRuntime.ts
   abortKickChallengeClaims(reason: string): void;
   clearKickChallengeJobBestEffort(): Promise<void>;

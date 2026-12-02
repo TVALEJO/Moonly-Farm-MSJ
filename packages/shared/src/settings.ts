@@ -111,6 +111,19 @@ export function normalizeWatchStreakTuning(
 
 // The engine-contract defaults: the universal subset every host shares.
 // chrome.alarms floors periodInMinutes at 1, so sub-minute values are inert.
+// Moonly Stream: tope de canales de Kick a la vez (el del farmeo + extras). Más
+// conexiones simultáneas suben el riesgo de que Kick limite la cuenta.
+export const KICK_CONCURRENT_CHANNELS_MAX = 4;
+
+export function kickConcurrentChannels(settings: EngineSettings): number {
+  return clampInteger(
+    settings.platform.kick.concurrentChannels,
+    1,
+    KICK_CONCURRENT_CHANNELS_MAX,
+    1,
+  );
+}
+
 export const POLL_INTERVAL_MIN_MINUTES = 1;
 export const POLL_INTERVAL_MAX_MINUTES = 60;
 
@@ -162,6 +175,7 @@ export const DEFAULT_ENGINE_SETTINGS: EngineSettings = {
       subscribedRewardMarks: [],
       autoClaimChallenges: true,
       alwaysEnterChat: false,
+      concurrentChannels: 1,
     },
   },
   compatibility: {
@@ -327,6 +341,12 @@ export function mergeEngineSettings(value: Partial<EngineSettings> | undefined):
         autoClaimChallenges: booleanOr(
           platform?.kick?.autoClaimChallenges,
           DEFAULT_ENGINE_SETTINGS.platform.kick.autoClaimChallenges,
+        ),
+        concurrentChannels: clampInteger(
+          platform?.kick?.concurrentChannels,
+          1,
+          KICK_CONCURRENT_CHANNELS_MAX,
+          1,
         ),
       },
     },
