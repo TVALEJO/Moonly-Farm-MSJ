@@ -53,7 +53,8 @@ El botón de cuentas (abajo a la izquierda, junto a Ajustes) gestiona cuentas ex
 
 - **Cuenta principal:** la sesión del navegador. Es la única que usa el bot de Chat IA.
 - **Cuentas extra:** farmean a la vez que la principal, sin pestañas, cada una con sus propios juegos, canales y filtros. Con *Configurar* el popup entero pasa a esa cuenta; la franja de arriba te devuelve a la principal.
-- **Añadir una cuenta no cierra tu sesión.** Twitch: abre `twitch.tv/activate` con la otra cuenta (en el móvil o en incógnito) y escribe el código. Kick: abre el enlace en el móvil, en la app de Kick con la otra cuenta, y confirma el código.
+- **Añadir una cuenta no cierra tu sesión.** Twitch: abre `twitch.tv/activate` con la otra cuenta (en el móvil o en incógnito) y escribe el código. Kick: escanea el QR con el móvil (o abre el enlace), en la app de Kick con la otra cuenta, y confirma el código.
+- **Actividad por cuenta:** en *Actividad* eliges ver todas las cuentas, solo la principal o una extra; cada sesión lleva la etiqueta de su cuenta.
 - **Seguridad:** el acceso de cada cuenta extra se guarda cifrado (AES-GCM, clave no extraíble) solo en este navegador. No se sube a tu cuenta de Google ni aparece en los registros. Si reinstalas la extensión, tendrás que volver a añadirlas.
 
 Límites reales: Chrome solo tiene una sesión por plataforma, así que las cuentas extra no abren pestañas ni usan el bot; en Twitch reclaman drops sin el token de integridad de la página, y Twitch puede rechazar algunos reclamos (los vuelve a intentar).
