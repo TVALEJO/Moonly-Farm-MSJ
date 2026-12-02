@@ -80,6 +80,25 @@ Para quitarla: `scripts/mac/desinstalar.sh` o `scripts/windows/desinstalar.ps1`.
 
 Funciona en Chrome, Edge, Brave y Vivaldi.
 
+### ⚠️ No borres la carpeta de la extensión
+
+Con **Cargar descomprimida** el navegador **no copia** la extensión: solo guarda la ruta de la carpeta y lee los archivos de ahí cada vez que arranca. Si borras o mueves esa carpeta, la extensión deja de funcionar. Es así en todos los navegadores Chromium y no se puede cambiar desde el código.
+
+Por eso el instalador la deja en una carpeta fija del sistema que no tienes que tocar (ver arriba). Es la forma recomendada.
+
+### Instalación manual con el ZIP (sin instalador)
+
+Si prefieres no usar el instalador:
+
+1. Descarga `moonly-stream-X.Y.Z-chrome.zip` de la [última versión](https://github.com/TVALEJO/Moonly-Stream/releases/latest).
+2. **Antes de cargarla**, descomprímelo en una carpeta que no vayas a borrar, por ejemplo `Documentos/Moonly Stream` (no en Descargas ni en el Escritorio).
+3. En `chrome://extensions` activa **Modo de desarrollador**, pulsa **Cargar descomprimida** y elige la carpeta `moonly-stream-X.Y.Z` (la que tiene `manifest.json`).
+4. Para actualizar a mano: borra el **contenido** de esa misma carpeta, pon dentro los archivos de la versión nueva y pulsa ↻ en la tarjeta de la extensión. Usa siempre la misma carpeta.
+
+Sin instalador **no hay actualización automática** (la extensión no puede escribir en su propia carpeta; lo hace el ayudante del instalador).
+
+**Si ya la borraste:** quita la extensión rota en `chrome://extensions` y vuelve a cargarla desde una carpeta fija. Tus ajustes vuelven solos si tienes la sincronización de Chrome activada (la extensión siempre tiene el mismo id, así que encuentra su respaldo). Sin sincronización, usa *Ajustes → Acciones avanzadas → Exportar configuración* antes de quitarla (guarda los ajustes de farmeo; los del Chat IA, como las keys de Groq y los canales, solo vuelven con la sincronización).
+
 ## Compilar desde el código
 
 ```bash
@@ -88,6 +107,14 @@ cd packages/extension && pnpm build
 ```
 
 La extensión queda en `packages/extension/.output/chrome-mv3`. Más detalles en [BUILDING.md](BUILDING.md).
+
+Para generar el mismo zip que se publica en las releases (comprueba que la versión del manifest coincide con el `package.json` raíz y que lleva la `key` fija):
+
+```bash
+pnpm package:chrome
+```
+
+Sale en `dist/moonly-stream-X.Y.Z-chrome.zip`. No lo subas a mano: al publicar la release `vX.Y.Z`, el workflow **Release** ejecuta este mismo script y lo adjunta.
 
 ## Privacidad
 
