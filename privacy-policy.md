@@ -26,6 +26,10 @@ Las integraciones opcionales de Twitch (NoPixel y Fortnite) vienen apagadas. Si 
 
 Si añades cuentas extra, la extensión guarda su acceso (el token que te da Twitch o Kick al aprobar el código) cifrado con AES-GCM en el almacenamiento de la extensión, con una clave que solo puede usar el navegador. Ese token no se copia al respaldo de tu cuenta de Google ni a los registros, y solo se envía a Twitch (id.twitch.tv, gql.twitch.tv) o a Kick (kick.com) para farmear con esa cuenta. Al quitar una cuenta se borran su token, sus ajustes y su estado.
 
+## Proxy residencial
+
+Si configuras un proxy, el usuario y la contraseña se guardan cifrados igual que los tokens de las cuentas extra y solo se envían a ese proxy cuando lo pide. Solo el tráfico de Twitch y Kick pasa por él; tu proveedor de proxy ve a qué dominios de esas plataformas te conectas. La prueba de conexión pide `kick.com/cdn-cgi/trace` para leer la IP de salida.
+
 ## Chat IA (Groq)
 
 Si activas el Chat IA, la extensión envía a Groq fragmentos de audio del live, el texto del chat reciente y el contexto necesario para escribir un comentario. Usa tus propias keys de Groq, y Groq trata esos datos según su propia política de privacidad.

@@ -17,6 +17,7 @@ import {
 import type { Platform } from "@moonly-farm/shared/models";
 import { PLATFORMS } from "./constants";
 import { cn, Pill, Toggle } from "./primitives";
+import { ProxyCard, type ProxyHostApi } from "./proxy";
 
 // Moonly Stream · Multicuentas.
 //
@@ -73,6 +74,8 @@ export interface AccountsHostApi {
   /** Cambia el popup a esa cuenta (null = la principal). */
   openScope(scope: AccountScope | null): void;
   scope?: AccountScope;
+  /** Proxy residencial (solo Chrome). */
+  proxy?: ProxyHostApi;
 }
 
 const PLATFORM_ORDER: Platform[] = ["twitch", "kick"];
@@ -655,6 +658,8 @@ export function AccountsView({
           <Plus size={14} /> Añadir cuenta de {PLATFORMS[platform].label}
         </button>
       ) : null}
+
+      {api.proxy && listing ? <ProxyCard api={api.proxy} /> : null}
 
       <p className="flex items-start gap-1.5 px-1 text-[10.5px] leading-snug text-zinc-500">
         <ShieldCheck size={12} className="mt-px shrink-0 text-emerald-500" />

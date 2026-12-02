@@ -176,6 +176,18 @@ function accountsApi(
     remove: (id) => send({ type: "accounts:remove", id }),
     setFarming: (id, enabled) => send({ type: "accounts:setFarming", id, enabled }),
     openScope,
+    // El proxy es del navegador entero: solo se toca desde la cuenta principal.
+    ...(import.meta.env.FIREFOX || scope
+      ? {}
+      : {
+          proxy: {
+            get: () => send({ type: "proxy:get" }),
+            save: (config, credentials) =>
+              send({ type: "proxy:save", config, ...(credentials ? { credentials } : {}) }),
+            test: () => send({ type: "proxy:test" }),
+            clearCredentials: () => send({ type: "proxy:clearCredentials" }),
+          },
+        }),
     ...(scope ? { scope } : {}),
   };
 }
