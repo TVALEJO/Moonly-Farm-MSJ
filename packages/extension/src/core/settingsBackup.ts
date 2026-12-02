@@ -23,8 +23,48 @@ const BACKED_UP_KEYS = [
 ] as const;
 const META = "backup:meta";
 const CHUNK = "backup:";
-const CHUNK_CHARS = 7000; // chrome.storage.sync admite ~8 KB por elemento
+// Límites de chrome.storage.sync. Chrome mide cada elemento como los bytes UTF-8 de
+// su clave más JSON.stringify(valor): las comillas del JSON se escapan (" → \")
+// y los acentos ocupan 2 bytes, así que contar caracteres no basta.
+export const SYNC_ITEM_BYTES = 8192;
+export const SYNC_TOTAL_BYTES = 102_400;
+const KEY_RESERVE_BYTES = 32; // "backup:NN" con margen
 const DEBOUNCE_MS = 10_000;
+
+const encoder = new TextEncoder();
+const utf8Bytes = (s: string): number => encoder.encode(s).length;
+
+/** Bytes que ocupa un carácter (punto de código) dentro de JSON.stringify(trozo). */
+function escapedBytes(ch: string): number {
+  const c = ch.codePointAt(0) ?? 0;
+  if (c >= 0x20 && c < 0x80) return ch === '"' || ch === "\\" ? 2 : 1;
+  return utf8Bytes(JSON.stringify(ch)) - 2;
+}
+
+/**
+ * Parte el texto en trozos cuyo JSON.stringify no pase de `maxValueBytes`.
+ * Nunca corta un par sustituto (emojis), así que unir los trozos da el texto exacto.
+ */
+export function splitForSync(text: string, maxValueBytes: number): string[] {
+  const chunks: string[] = [];
+  let current = "";
+  let size = 2; // las comillas del JSON
+  for (const ch of text) {
+    const cost = escapedBytes(ch);
+    if (size + cost > maxValueBytes && current) {
+      chunks.push(current);
+      current = "";
+      size = 2;
+    }
+    current += ch;
+    size += cost;
+  }
+  if (current) chunks.push(current);
+  return chunks;
+}
+
+const itemBytes = (key: string, value: unknown): number =>
+  utf8Bytes(key) + utf8Bytes(JSON.stringify(value));
 
 let timer: ReturnType<typeof setTimeout> | undefined;
 let lastJson = "";
@@ -37,12 +77,20 @@ async function snapshot(): Promise<string> {
 export async function writeBackup(): Promise<void> {
   const json = await snapshot();
   if (json === lastJson || json === "{}") return;
-  const chunks: Record<string, string> = {};
-  const n = Math.ceil(json.length / CHUNK_CHARS);
-  for (let i = 0; i < n; i++)
-    chunks[CHUNK + i] = json.slice(i * CHUNK_CHARS, (i + 1) * CHUNK_CHARS);
+  const parts = splitForSync(json, SYNC_ITEM_BYTES - KEY_RESERVE_BYTES);
+  const n = parts.length;
+  const items: Record<string, unknown> = { [META]: { n, t: Date.now() } };
+  parts.forEach((part, i) => {
+    items[CHUNK + i] = part;
+  });
+  const total = Object.entries(items).reduce((sum, [k, v]) => sum + itemBytes(k, v), 0);
+  if (total > SYNC_TOTAL_BYTES) {
+    // Escribirlo fallaría entero; se conserva el respaldo anterior.
+    console.warn(`Moonly: el respaldo de ajustes (${total} B) supera la cuota de sincronización`);
+    return;
+  }
   const old = ((await browser.storage.sync.get(META))[META] as { n?: number } | undefined)?.n ?? 0;
-  await browser.storage.sync.set({ ...chunks, [META]: { n, t: Date.now() } });
+  await browser.storage.sync.set(items);
   const stale = [];
   for (let i = n; i < old; i++) stale.push(CHUNK + i);
   if (stale.length) await browser.storage.sync.remove(stale);
@@ -74,12 +122,16 @@ async function restoreIfFresh(): Promise<void> {
   browser.runtime.reload();
 }
 
+function logBackupError(error: unknown): void {
+  console.warn("Moonly: no se pudo respaldar los ajustes", error);
+}
+
 export function installSettingsBackup(): void {
   browser.runtime.onInstalled.addListener((details) => {
     if (details.reason === "install") void restoreIfFresh().catch(() => undefined);
     // Al actualizarse, respaldar los ajustes que ya tenía (versiones de antes no respaldaban).
     if (details.reason === "update")
-      setTimeout(() => void writeBackup().catch(() => undefined), 5_000);
+      setTimeout(() => void writeBackup().catch(logBackupError), 5_000);
   });
   browser.storage.onChanged.addListener((changes, area) => {
     if (area !== "local") return;
@@ -88,7 +140,7 @@ export function installSettingsBackup(): void {
     if (timer !== undefined) clearTimeout(timer);
     timer = setTimeout(() => {
       timer = undefined;
-      void writeBackup().catch(() => undefined);
+      void writeBackup().catch(logBackupError);
     }, DEBOUNCE_MS);
   });
 }
