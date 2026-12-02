@@ -1,6 +1,6 @@
 # Política de privacidad de Moonly Stream
 
-Última actualización: 30 de noviembre de 2026
+Última actualización: 2 de diciembre de 2026
 
 Moonly Stream no tiene servidores propios, no envía tus datos al desarrollador ni a servicios de analítica, y no vende datos.
 
@@ -21,6 +21,10 @@ La extensión consulta la última versión publicada en GitHub (api.github.com).
 La extensión usa tu sesión ya iniciada en Twitch y Kick para ver campañas, avanzar el progreso, reclamar recompensas y, en Kick, enviar los mensajes del Chat IA. Lee los valores de sesión de cada plataforma solo para hablar con la propia API de esa plataforma. Nunca pide tu contraseña ni envía esos valores a nadie más.
 
 Las integraciones opcionales de Twitch (NoPixel y Fortnite) vienen apagadas. Si las activas, la extensión se conecta directamente con el servicio de ese juego para ver y reclamar recompensas.
+
+## Multicuentas
+
+Si añades cuentas extra, la extensión guarda su acceso (el token que te da Twitch o Kick al aprobar el código) cifrado con AES-GCM en el almacenamiento de la extensión, con una clave que solo puede usar el navegador. Ese token no se copia al respaldo de tu cuenta de Google ni a los registros, y solo se envía a Twitch (id.twitch.tv, gql.twitch.tv) o a Kick (kick.com) para farmear con esa cuenta. Al quitar una cuenta se borran su token, sus ajustes y su estado.
 
 ## Chat IA (Groq)
 

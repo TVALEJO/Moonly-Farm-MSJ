@@ -122,8 +122,10 @@ import { IdleWatchlistPanel } from "./idleWatchlist";
 import { AccountProgressSlot } from "./accountProgress";
 import { StatusStrip } from "./statusStrip";
 import { ChatHomeView, ChatMessagesView, ChatSettingsView, openJournal } from "./chat";
+import { AccountScopeBanner, AccountsView } from "./accounts";
 const GAMES_SHARED_KEY = "moonly.gamesShared";
-const CHAT_VIEWS: readonly string[] = ["chat", "chatMessages", "chatSettings"];
+// Vistas sin la franja de estado del farmeo (Chat IA y Multicuentas).
+const CHAT_VIEWS: readonly string[] = ["chat", "chatMessages", "chatSettings", "accounts"];
 import { ViewToolbarSlotContext } from "./viewToolbar";
 import { CombinedDropsPage, useCombinedDropsViewport } from "./combinedDrops";
 import { AccountChip, WindowHeader, useSidebarCollapsed } from "./windowShell";
@@ -410,7 +412,8 @@ export function PopupFrame({
   // it, so every view keeps working on either platform.
   const hostCapabilities = adapter.hostCapabilities ?? DEFAULT_HOST_CAPABILITIES;
   const [requestedView, setView] = useState<PopupView>(() => {
-    if (preview && initialState?.view) return initialState.view;
+    // Moonly Stream: al cambiar de cuenta, el anfitrión abre una vista concreta.
+    if (initialState?.view) return initialState.view;
     if (!preview || !variantShowsPopup(initialVariant)) return "queue";
     if (initialVariant.view === "settings") return "settings";
     return initialVariant.view === "watchlist" ? "watchlist" : "queue";
@@ -908,6 +911,9 @@ export function PopupFrame({
   }, [adapter, preview]);
 
   function selectPlatform(nextPlatform: Platform): void {
+    // Con una cuenta secundaria abierta, el popup se queda en su plataforma.
+    const scope = adapter.accounts?.scope;
+    if (scope && nextPlatform !== scope.platform) return;
     if (nextPlatform !== activityRequestScopeRef.current.platform) {
       invalidateActivityRequests(nextPlatform, "");
       diagnosticsExportRequestRef.current = beginDiagnosticsExport(
@@ -1204,7 +1210,12 @@ export function PopupFrame({
 
   // Moonly Stream: con "Mismos juegos en Kick y Twitch" activo, cada cambio
   // en una plataforma se replica en la otra (por nombre).
-  type GamesPatch = Partial<Pick<typeof settings.platform.twitch, "categoryMode" | "categories" | "favouriteCategories" | "blockedCategories">>;
+  type GamesPatch = Partial<
+    Pick<
+      typeof settings.platform.twitch,
+      "categoryMode" | "categories" | "favouriteCategories" | "blockedCategories"
+    >
+  >;
   async function saveGames(patch: GamesPatch): Promise<void> {
     await updateSettings(
       { platform: { [platform]: patch } },
@@ -1220,14 +1231,21 @@ export function PopupFrame({
   async function copyGamesBetweenPlatforms(
     source: Platform,
     target: Platform,
-    fromOverride?: Pick<typeof settings.platform.twitch, "categoryMode" | "categories" | "favouriteCategories" | "blockedCategories">,
+    fromOverride?: Pick<
+      typeof settings.platform.twitch,
+      "categoryMode" | "categories" | "favouriteCategories" | "blockedCategories"
+    >,
   ): Promise<string> {
     const from = fromOverride ?? settings.platform[source];
     const to = settings.platform[target];
     const key = (name: string) => name.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
     const known = new Map<string, CategorySelection>();
     for (const entry of [
-      ...dropCategorySuggestions[target].map((game) => ({ id: game.id, name: game.name, imageUrl: game.imageUrl })),
+      ...dropCategorySuggestions[target].map((game) => ({
+        id: game.id,
+        name: game.name,
+        imageUrl: game.imageUrl,
+      })),
       ...to.categories,
       ...to.favouriteCategories,
       ...to.blockedCategories,
@@ -1261,7 +1279,11 @@ export function PopupFrame({
     const categories = await mapList(from.categories);
     const favouriteCategories = await mapList(from.favouriteCategories);
     const blockedCategories = await mapList(from.blockedCategories);
-    const total = new Set([...from.categories, ...from.favouriteCategories, ...from.blockedCategories].map((c) => key(c.name))).size;
+    const total = new Set(
+      [...from.categories, ...from.favouriteCategories, ...from.blockedCategories].map((c) =>
+        key(c.name),
+      ),
+    ).size;
     const sourceLabel = PLATFORMS[source].label;
     // Si no se encontró ninguno (p. ej. sin conexión) no se toca la lista actual.
     if (total > 0 && missing.length >= total) {
@@ -1270,7 +1292,12 @@ export function PopupFrame({
     await updateSettings(
       {
         platform: {
-          [target]: { categoryMode: from.categoryMode, categories, favouriteCategories, blockedCategories },
+          [target]: {
+            categoryMode: from.categoryMode,
+            categories,
+            favouriteCategories,
+            blockedCategories,
+          },
         },
       },
       { tickAfterSave: true, tickAfterSavePlatforms: [target] },
@@ -1606,7 +1633,9 @@ export function PopupFrame({
         } catch {
           // Sin almacenamiento: vale solo mientras el popup está abierto.
         }
-        return next ? copyGamesBetweenPlatforms(platform, platform === "twitch" ? "kick" : "twitch") : Promise.resolve("");
+        return next
+          ? copyGamesBetweenPlatforms(platform, platform === "twitch" ? "kick" : "twitch")
+          : Promise.resolve("");
       }}
     />
   );
@@ -1726,16 +1755,24 @@ export function PopupFrame({
     chat: "",
     chatMessages: "",
     chatSettings: "",
+    accounts: "",
   };
   const CHAT_TITLES: Partial<Record<PopupView, string>> = {
     chat: "Chat IA",
     chatMessages: "Mensajes del bot",
     chatSettings: "Ajustes del bot",
+    accounts: "Multicuentas",
   };
   const viewTitle =
     !hostView && CHAT_TITLES[view]
       ? CHAT_TITLES[view]
-      : t(hostView ? hostView.labelKey : combinedDropsPage ? "navGroupDrops" : VIEW_TITLE_KEYS[view]);
+      : t(
+          hostView
+            ? hostView.labelKey
+            : combinedDropsPage
+              ? "navGroupDrops"
+              : VIEW_TITLE_KEYS[view],
+        );
   const updateNotice =
     pendingChangelogVersion && adapter.changelogUrl
       ? { version: pendingChangelogVersion, href: adapter.changelogUrl(pendingChangelogVersion) }
@@ -1828,6 +1865,7 @@ export function PopupFrame({
                         onViewChange={changeView}
                         onPlatformChange={selectPlatform}
                         showExtensions={false}
+                        showAccounts={Boolean(adapter.accounts)}
                         onOpenInventory={() =>
                           openHttpsLink(PLATFORM_INVENTORY_URLS[platform], adapter.openLink)
                         }
@@ -1855,8 +1893,8 @@ export function PopupFrame({
                       <div
                         className={cn(
                           "flex min-w-0 flex-1 flex-col",
-                          !windowFrame &&
-                            "overflow-hidden rounded-[18px] border border-zinc-200/70 bg-zinc-50 shadow-[0_8px_30px_-12px_rgb(163_18_63/0.55)] dark:border-white/[0.07] dark:bg-zinc-950",
+                          !windowFrame
+                            && "overflow-hidden rounded-[18px] border border-zinc-200/70 bg-zinc-50 shadow-[0_8px_30px_-12px_rgb(163_18_63/0.55)] dark:border-white/[0.07] dark:bg-zinc-950",
                         )}
                       >
                         {/* The status strip sits above every view, so what is being farmed is
@@ -1878,10 +1916,19 @@ export function PopupFrame({
                             }
                             status={renderStatusStrip(true)}
                           />
-                        ) : CHAT_VIEWS.includes(view) ? null : (
-                          // El estado del farmeo no aplica a las vistas del Chat IA.
-                          renderStatusStrip(false)
-                        )}
+                        ) : null}
+                        {adapter.accounts?.scope ? (
+                          <AccountScopeBanner
+                            scope={adapter.accounts.scope}
+                            onExit={() => adapter.accounts?.openScope(null)}
+                          />
+                        ) : null}
+                        {windowFrame
+                          ? null
+                          : CHAT_VIEWS.includes(view)
+                            ? null
+                            : // El estado del farmeo no aplica a las vistas del Chat IA.
+                              renderStatusStrip(false)}
 
                         {/* The view's title and its own controls share one row: a view hands
             them to ViewToolbar, which moves them into the slot here. */}
@@ -1977,8 +2024,26 @@ export function PopupFrame({
                                   <ChatHomeView onOpenSettings={() => changeView("chatSettings")} />
                                 ) : view === "chatMessages" ? (
                                   <ChatMessagesView />
+                                ) : view === "accounts" && adapter.accounts ? (
+                                  <AccountsView
+                                    api={adapter.accounts}
+                                    initialPlatform={platform}
+                                    openLink={(url) => openHttpsLink(url, adapter.openLink)}
+                                    copy={(text) =>
+                                      adapter.writeClipboard?.(text) ?? Promise.resolve(false)
+                                    }
+                                  />
                                 ) : view === "chatSettings" ? (
-                                  <ChatSettingsView />
+                                  <ChatSettingsView
+                                    kickChannels={{
+                                      value: settings.platform.kick.concurrentChannels ?? 1,
+                                      watching: snapshot.state.extraChannels?.kick?.channels ?? [],
+                                      onChange: (concurrentChannels) =>
+                                        void updateSettings({
+                                          platform: { kick: { concurrentChannels } },
+                                        }),
+                                    }}
+                                  />
                                 ) : view === "settings" ? (
                                   <SettingsView
                                     suggestions={dropCategorySuggestions}

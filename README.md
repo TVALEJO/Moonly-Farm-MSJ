@@ -43,6 +43,21 @@ Inicias sesión en Twitch o Kick como siempre, activas la plataforma y lo dejas 
 
 Casi todo pasa en segundo plano, sin video ni anuncios. Si hace falta, abre una pestaña silenciada de ese canal.
 
+### Varios canales de Kick a la vez
+
+En *Ajustes del bot → Bot → Varios canales* eliges cuántos canales de Kick ver a la vez (1 a 4). Los extra salen de tu lista de canales de Kick, en su orden, y se ven sin pestaña para sumar puntos en todos. El bot de Chat IA sigue escuchando un solo canal. Más canales a la vez = más riesgo de que Kick limite la cuenta.
+
+## Multicuentas
+
+El botón de cuentas (abajo a la izquierda, junto a Ajustes) gestiona cuentas extra **por plataforma**: Twitch y Kick tienen listas separadas.
+
+- **Cuenta principal:** la sesión del navegador. Es la única que usa el bot de Chat IA.
+- **Cuentas extra:** farmean a la vez que la principal, sin pestañas, cada una con sus propios juegos, canales y filtros. Con *Configurar* el popup entero pasa a esa cuenta; la franja de arriba te devuelve a la principal.
+- **Añadir una cuenta no cierra tu sesión.** Twitch: abre `twitch.tv/activate` con la otra cuenta (en el móvil o en incógnito) y escribe el código. Kick: abre el enlace en el móvil, en la app de Kick con la otra cuenta, y confirma el código.
+- **Seguridad:** el acceso de cada cuenta extra se guarda cifrado (AES-GCM, clave no extraíble) solo en este navegador. No se sube a tu cuenta de Google ni aparece en los registros. Si reinstalas la extensión, tendrás que volver a añadirlas.
+
+Límites reales: Chrome solo tiene una sesión por plataforma, así que las cuentas extra no abren pestañas ni usan el bot; en Twitch reclaman drops sin el token de integridad de la página, y Twitch puede rechazar algunos reclamos (los vuelve a intentar).
+
 ## Chat IA
 
 - Escucha el audio del live de Kick, lee el chat y comenta como mínimo cada 3 minutos, en español latino neutro.

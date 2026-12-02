@@ -13,6 +13,7 @@ import {
   SlidersHorizontal,
   ListChecks,
   Package,
+  UsersRound,
   Settings as SettingsIcon,
   Sparkles,
   Trophy,
@@ -44,7 +45,9 @@ export type PopupView =
   // Moonly Stream · Chat IA
   | "chat"
   | "chatMessages"
-  | "chatSettings";
+  | "chatSettings"
+  // Moonly Stream · Multicuentas
+  | "accounts";
 
 export const POPUP_VIEWS: PopupView[] = [
   "queue",
@@ -58,6 +61,7 @@ export const POPUP_VIEWS: PopupView[] = [
   "chat",
   "chatMessages",
   "chatSettings",
+  "accounts",
 ];
 
 interface NavItem {
@@ -143,6 +147,13 @@ const FOOTER_ITEMS: NavItem[] = [
   { view: "activity", labelKey: "navActivity", icon: Clock3 },
   { view: "settings", labelKey: "navSettings", icon: SettingsIcon },
 ];
+// Moonly Stream: Multicuentas, a la derecha de Ajustes cuando el anfitrión lo ofrece.
+const ACCOUNTS_ITEM: NavItem = {
+  view: "accounts",
+  labelKey: "navAccounts",
+  label: "Multicuentas",
+  icon: UsersRound,
+};
 
 /** A destination a host adds to the rail, after Activity and Settings: the
  * CLI app's Accounts, for one. The host renders it inside the frame, so it can
@@ -199,6 +210,7 @@ export function WorkspaceRail({
   onHostViewChange,
   combineDropViews = false,
   showExtensions = true,
+  showAccounts = false,
   sidebar,
 }: {
   view: PopupView;
@@ -227,6 +239,8 @@ export function WorkspaceRail({
   combineDropViews?: boolean;
   // Moonly Stream: el grupo Extensiones (Fortnite, NoPixel) solo aparece si hay alguna activa.
   showExtensions?: boolean;
+  // Moonly Stream: muestra el botón de Multicuentas en la fila inferior.
+  showAccounts?: boolean;
   // Set in a window frame: the rail is its collapsible sidebar.
   sidebar?: RailSidebar;
 }): React.ReactElement {
@@ -252,8 +266,8 @@ export function WorkspaceRail({
           "rail flex shrink-0 flex-col gap-3 px-2 text-zinc-400",
           sidebar && "border-e border-[var(--rail-edge)]",
           // Moonly Stream: en el popup la barra es un panel de cristal con esquinas curvas.
-          mode === "auto" &&
-            "@[560px]:w-[188px] w-[56px] rounded-[18px] border border-white/[0.08] py-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]",
+          mode === "auto"
+            && "@[560px]:w-[188px] w-[56px] rounded-[18px] border border-white/[0.08] py-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]",
           // The sidebar's brand row is as tall as the window's header beside it.
           mode === "expanded" && "nice-scroll w-[220px] overflow-y-auto pb-3",
           mode === "collapsed" && "nice-scroll w-[60px] overflow-y-auto pb-3",
@@ -284,7 +298,10 @@ export function WorkspaceRail({
         <NavGroup
           // Moonly Stream: un solo grupo "Farm" con los drops y la lista de visualización.
           title="Farm"
-          items={[...(combineDropViews ? COMBINED_DROPS_ITEMS : DROPS_ITEMS), ...inWatchOrder(OTHER_ITEMS)]}
+          items={[
+            ...(combineDropViews ? COMBINED_DROPS_ITEMS : DROPS_ITEMS),
+            ...inWatchOrder(OTHER_ITEMS),
+          ]}
           view={currentView}
           platform={platform}
           counts={counts}
@@ -294,14 +311,19 @@ export function WorkspaceRail({
         <NavGroup
           labelKey="navExtensions"
           tourId="rail-extensions"
-          items={hostCapabilities.twitchExtensions && showExtensions ? inWatchOrder(EXTENSION_ITEMS) : []}
+          items={
+            hostCapabilities.twitchExtensions && showExtensions ? inWatchOrder(EXTENSION_ITEMS) : []
+          }
           view={currentView}
           platform={platform}
           counts={counts}
           liveView={liveView}
           onViewChange={onViewChange}
         />
-        <div aria-hidden className="mx-2 h-px bg-gradient-to-r from-transparent via-pink-400/25 to-transparent" />
+        <div
+          aria-hidden
+          className="mx-2 h-px bg-gradient-to-r from-transparent via-pink-400/25 to-transparent"
+        />
         <NavGroup
           title="Chat IA"
           items={CHAT_ITEMS}
@@ -322,8 +344,15 @@ export function WorkspaceRail({
           <div
             data-rail-footer
             className={cn(
-              "rail-glass flex gap-0.5 rounded-xl p-1",
-              mode === "expanded" ? "flex-col" : "@[560px]:flex-row flex-col",
+              "rail-glass gap-0.5 rounded-xl p-1",
+              // En fila, cada botón ocupa una columna igual (inventario, actividad,
+              // ajustes y, si está, Multicuentas).
+              mode === "expanded"
+                ? "flex flex-col"
+                : cn(
+                    "flex flex-col @[560px]:grid",
+                    showAccounts ? "@[560px]:grid-cols-4" : "@[560px]:grid-cols-3",
+                  ),
             )}
           >
             {/* The platform's own inventory page: a way out of the popup rather than
@@ -331,7 +360,7 @@ export function WorkspaceRail({
             <RailLink label={t("openInventory")} icon={Package} onClick={onOpenInventory} />
             <NavGroup
               row={mode !== "expanded"}
-              items={FOOTER_ITEMS}
+              items={showAccounts ? [...FOOTER_ITEMS, ACCOUNTS_ITEM] : FOOTER_ITEMS}
               view={currentView}
               platform={platform}
               counts={counts}
@@ -477,7 +506,7 @@ function NavGroup({
     <div
       data-rail-group={labelKey || title}
       data-tour={tourId}
-      className={cn("flex gap-0.5", row ? "@[560px]:flex-row flex-1 flex-col" : "flex-col")}
+      className={cn("flex gap-0.5", row ? "@[560px]:contents flex-1 flex-col" : "flex-col")}
     >
       {labelKey || title ? (
         <div

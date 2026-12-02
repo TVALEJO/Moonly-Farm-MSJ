@@ -2,9 +2,12 @@ import { requestTwitchExtensionGrant } from "../../src/extensions/grantCompletio
 import { createRuntimeRequestSender } from "../../src/core/runtimeRequests";
 import { browser } from "wxt/browser";
 import type React from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Popup,
   StoreArtwork,
+  type AccountScope,
+  type AccountsHostApi,
   StorePromo,
   createDemoPopupAdapter,
   openHttpsLink,
@@ -22,6 +25,7 @@ import {
   loadPendingChangelogVersion,
 } from "../../src/core/updateNotice";
 import { EXTENSION_REVIEW_STORE } from "../../src/core/reviewStore";
+import { scopedPopupAdapter } from "../../src/accounts/popupScope";
 
 const URL_PARAMS = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
 
@@ -151,6 +155,79 @@ export const POPUP_ADAPTER: PopupAdapter =
       })
     : createExtensionPopupAdapter();
 
+// Moonly Stream · Multicuentas. El popup puede mostrar la cuenta principal (la
+// sesión del navegador) o una cuenta secundaria; la elegida se recuerda mientras
+// el navegador sigue abierto (storage.session).
+const ACCOUNT_SCOPE_KEY = "popup:accountScope";
+
+function accountsApi(
+  base: PopupAdapter,
+  scope: AccountScope | undefined,
+  openScope: (scope: AccountScope | null) => void,
+): AccountsHostApi {
+  // Los mensajes de cuentas van siempre al gestor, nunca a una cuenta concreta.
+  const send = <T,>(message: { type: string; [key: string]: unknown }) =>
+    base.send<T>(message as never);
+  return {
+    list: () => send({ type: "accounts:list" }),
+    startLogin: (platform) => send({ type: "accounts:startLogin", platform }),
+    loginStatus: () => send({ type: "accounts:loginStatus" }),
+    cancelLogin: () => send({ type: "accounts:cancelLogin" }),
+    remove: (id) => send({ type: "accounts:remove", id }),
+    setFarming: (id, enabled) => send({ type: "accounts:setFarming", id, enabled }),
+    openScope,
+    ...(scope ? { scope } : {}),
+  };
+}
+
+function LivePopup(): React.ReactElement {
+  const [scope, setScope] = useState<AccountScope | null | undefined>(undefined);
+  const [landing, setLanding] = useState<"settings" | "accounts" | undefined>(undefined);
+
+  useEffect(() => {
+    void (async () => {
+      const stored = (await browser.storage.session.get(ACCOUNT_SCOPE_KEY))[ACCOUNT_SCOPE_KEY] as
+        | AccountScope
+        | null
+        | undefined;
+      if (!stored) return null;
+      // La cuenta pudo borrarse mientras el popup estaba cerrado.
+      const listing = await POPUP_ADAPTER.send<{
+        accounts: Array<{ id: string; needsLogin: boolean }>;
+      }>({
+        type: "accounts:list",
+      } as never);
+      return listing.accounts.some((a) => a.id === stored.id && !a.needsLogin) ? stored : null;
+    })()
+      .then((valid) => setScope(valid))
+      .catch(() => setScope(null));
+  }, []);
+
+  const adapter = useMemo(() => {
+    if (scope === undefined) return undefined;
+    const openScope = (next: AccountScope | null) => {
+      void browser.storage.session
+        .set({ [ACCOUNT_SCOPE_KEY]: next ?? null })
+        .catch(() => undefined);
+      setLanding(next ? "settings" : "accounts");
+      setScope(next);
+    };
+    const api = accountsApi(POPUP_ADAPTER, scope ?? undefined, openScope);
+    return scope
+      ? scopedPopupAdapter(POPUP_ADAPTER, scope, api)
+      : { ...POPUP_ADAPTER, accounts: api };
+  }, [scope]);
+
+  if (!adapter) return <></>;
+  return (
+    <Popup
+      key={scope?.id ?? "principal"}
+      adapter={adapter}
+      {...(landing ? { initialState: { view: landing } } : {})}
+    />
+  );
+}
+
 export function PopupApp(): React.ReactElement {
   if (PROMO_MODE) {
     return <StorePromo format={PROMO_FORMAT} locale={POPUP_LOCALE} />;
@@ -189,5 +266,5 @@ export function PopupApp(): React.ReactElement {
     );
   }
 
-  return <Popup adapter={POPUP_ADAPTER} />;
+  return <LivePopup />;
 }

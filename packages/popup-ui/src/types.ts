@@ -1,4 +1,9 @@
-import type { CliCredentialBlob, RuntimeMessage, RuntimeSnapshot } from "@moonly-farm/shared/messages";
+import type { AccountsHostApi } from "./accounts";
+import type {
+  CliCredentialBlob,
+  RuntimeMessage,
+  RuntimeSnapshot,
+} from "@moonly-farm/shared/messages";
 import type {
   CampaignLaneChoice,
   CategorySelection,
@@ -241,6 +246,8 @@ export type OnboardingAudience = "new" | "returning";
 export type ReviewStore = "chrome-web-store" | "firefox-add-ons";
 
 export interface PopupAdapter {
+  // Moonly Stream · Multicuentas. Solo la extensión real lo ofrece.
+  accounts?: AccountsHostApi;
   requestTwitchExtensionPermission?(provider: TwitchExtensionProviderId): Promise<boolean>;
   version: string;
   send<T>(message: RuntimeMessage): Promise<T>;
@@ -294,7 +301,8 @@ export interface PopupInitialState {
   preview?: boolean;
   locale?: SupportedLocale | null;
   variant?: ScreenshotVariant;
-  // Preview only: open on this view instead of the variant's. The landing page
-  // uses it to show real panels (games, watchlist…) beside its copy.
+  // Open on this view instead of the variant's. The landing page uses it to show
+  // real panels (games, watchlist…) beside its copy; the extension, to land on
+  // an account's settings when the popup switches to it (Multicuentas).
   view?: PopupView;
 }
