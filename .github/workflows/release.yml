@@ -26,13 +26,8 @@ jobs:
         run: |
           VERSION=$(node -p "require('./package.json').version")
           test "v$VERSION" = "${{ github.event.release.tag_name }}" || { echo "package.json dice $VERSION y el tag es ${{ github.event.release.tag_name }}"; exit 1; }
-      - run: pnpm build
-      - name: Empaquetar
-        run: |
-          VERSION=$(node -p "require('./package.json').version")
-          mkdir -p dist/stage
-          cp -R packages/extension/.output/chrome-mv3 "dist/stage/moonly-stream-$VERSION"
-          (cd dist/stage && zip -qr "../moonly-stream-$VERSION-chrome.zip" "moonly-stream-$VERSION")
+      - name: Compilar y empaquetar
+        run: bash scripts/empaquetar.sh
       - name: Adjuntar a la release
         env:
           GH_TOKEN: ${{ github.token }}
