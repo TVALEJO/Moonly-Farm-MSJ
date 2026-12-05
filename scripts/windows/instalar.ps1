@@ -5,6 +5,8 @@
 # - Crea una tarea que revisa al iniciar sesión y cada hora, por si Chrome estaba cerrado.
 # Uso (PowerShell): irm https://raw.githubusercontent.com/TVALEJO/Moonly-Stream/main/scripts/windows/instalar.ps1 | iex
 $ErrorActionPreference = 'Stop'
+# PowerShell 5.1 no siempre usa TLS 1.2 y GitHub lo exige.
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 $ExtId = 'eodjhmgifkbkmcfcmjamocfcljhkpelh'
 $HostName = 'com.tvalejo.moonly_stream'
 $Dest = Join-Path $env:LOCALAPPDATA 'Moonly Stream'
@@ -14,6 +16,7 @@ New-Item -ItemType Directory -Force -Path $Ext | Out-Null
 # --- Actualizador ---
 $updater = @'
 $ErrorActionPreference = 'Stop'
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 $Dest = Join-Path $env:LOCALAPPDATA 'Moonly Stream'
 $Ext = Join-Path $Dest 'extension'
 $Log = Join-Path $Dest 'actualizar.log'
@@ -25,7 +28,7 @@ if (Test-Path $Lock) {
 }
 New-Item -ItemType Directory -Path $Lock | Out-Null
 try {
-  try { $rel = Invoke-RestMethod -Headers @{ Accept = 'application/vnd.github+json' } -Uri 'https://api.github.com/repos/TVALEJO/Moonly-Stream/releases/latest' }
+  try { $rel = Invoke-RestMethod -UseBasicParsing -Headers @{ Accept = 'application/vnd.github+json' } -Uri 'https://api.github.com/repos/TVALEJO/Moonly-Stream/releases/latest' }
   catch { Log 'sin conexión con GitHub'; exit 0 }
   $tag = ($rel.tag_name -replace '^v', '')
   $asset = $rel.assets | Where-Object { $_.name -like '*-chrome.zip' } | Select-Object -First 1
@@ -84,7 +87,10 @@ $hostJsonPath = Join-Path $Dest "$HostName.json"
   path = (Join-Path $Dest 'ayudante.bat')
   type = 'stdio'
   allowed_origins = @("chrome-extension://$ExtId/")
-} | ConvertTo-Json | Set-Content -Path $hostJsonPath -Encoding UTF8
+} | ConvertTo-Json | ForEach-Object {
+  # Sin BOM: Chrome puede no leer el registro del ayudante si empieza con BOM.
+  [IO.File]::WriteAllText($hostJsonPath, $_, (New-Object Text.UTF8Encoding $false))
+}
 foreach ($b in @('Google\Chrome', 'Chromium', 'BraveSoftware\Brave-Browser', 'Microsoft\Edge', 'Vivaldi')) {
   $key = "HKCU:\Software\$b\NativeMessagingHosts\$HostName"
   New-Item -Path $key -Force | Out-Null
