@@ -27,6 +27,7 @@ import {
 } from "../../src/core/updateNotice";
 import { EXTENSION_REVIEW_STORE } from "../../src/core/reviewStore";
 import { scopedPopupAdapter } from "../../src/accounts/popupScope";
+import { isNewer, UPDATE_STATUS_KEY, type UpdateStatus } from "../../src/core/selfUpdate";
 
 const URL_PARAMS = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
 
@@ -66,6 +67,15 @@ export function createExtensionPopupAdapter(): PopupAdapter {
     openLink: (url) => openHttpsLink(url, (safeUrl) => void browser.tabs.create({ url: safeUrl })),
     reviewStore: EXTENSION_REVIEW_STORE,
     getPendingChangelogVersion: loadPendingChangelogVersion,
+    // Moonly Stream: versión nueva que no se instaló sola (selfUpdate.ts).
+    getUpdateProblem: async () => {
+      const status = (await browser.storage.local.get(UPDATE_STATUS_KEY))[UPDATE_STATUS_KEY] as
+        | UpdateStatus
+        | undefined;
+      const current = browser.runtime.getManifest().version;
+      if (!status || !isNewer(status.latest, current)) return undefined;
+      return { latest: status.latest, current, problem: status.problem };
+    },
     dismissPendingChangelogVersion,
     changelogUrl,
     getPendingOnboarding: loadPendingOnboarding,

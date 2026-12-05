@@ -113,6 +113,7 @@ import {
 import { GithubStarNudge } from "./githubStarNudge";
 import { popupNoticeSlot } from "./popupNoticeSlot";
 import { UpdateNotice } from "./updateNotice";
+import { detectDesktop, UpdateProblemNotice, type UpdateProblemView } from "./updateProblem";
 import { QueuePanel } from "./queue";
 import { blockTogglePatch, favouriteTogglePatch } from "./categoryActions";
 import { CompletedPanel } from "./completed";
@@ -472,6 +473,7 @@ export function PopupFrame({
   const [clearActivityFailed, setClearActivityFailed] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [pendingChangelogVersion, setPendingChangelogVersion] = useState<string>();
+  const [updateProblem, setUpdateProblem] = useState<UpdateProblemView>();
   const [pendingAutomation, setPendingAutomation] = useState<Partial<Record<Platform, boolean>>>(
     {},
   );
@@ -608,6 +610,10 @@ export function PopupFrame({
   useEffect(() => {
     if (preview || !adapter.getPendingChangelogVersion) return;
     void adapter.getPendingChangelogVersion().then(setPendingChangelogVersion);
+    void adapter
+      .getUpdateProblem?.()
+      .then(setUpdateProblem)
+      .catch(() => undefined);
   }, [adapter, preview]);
 
   useEffect(() => {
@@ -1994,6 +2000,18 @@ export function PopupFrame({
                                     : "space-y-3",
                                 )}
                               >
+                                {updateProblem ? (
+                                  <UpdateProblemNotice
+                                    status={updateProblem}
+                                    desktop={detectDesktop(navigator.userAgent)}
+                                    copy={(text) =>
+                                      navigator.clipboard.writeText(text).then(
+                                        () => true,
+                                        () => false,
+                                      )
+                                    }
+                                  />
+                                ) : null}
                                 <AnimatePresence initial={false}>
                                   {noticeSlot === "update" && updateNotice ? (
                                     <UpdateNotice

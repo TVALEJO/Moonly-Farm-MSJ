@@ -12,6 +12,41 @@ const DISK_ALARM = "moonly-self-update";
 const HOST = "com.tvalejo.moonly_stream";
 const LATEST = "https://api.github.com/repos/TVALEJO/Moonly-Stream/releases/latest";
 
+// Por qué una versión nueva no se pudo instalar sola. El popup lo muestra con
+// los pasos para arreglarlo; se borra en cuanto la extensión está al día.
+export const UPDATE_STATUS_KEY = "moonly.updateStatus";
+export type UpdateProblem = "no-helper" | "wrong-folder" | "helper-failed";
+export interface UpdateStatus {
+  latest: string;
+  current: string;
+  problem: UpdateProblem;
+  at: string;
+}
+
+/**
+ * El problema según lo que respondió el ayudante. `filesChanged` dice si los
+ * archivos de la carpeta que Chrome carga cambiaron tras la actualización.
+ */
+export function diagnoseUpdate(input: {
+  latest: string;
+  current: string;
+  helperError?: string;
+  reply?: { ok?: boolean; version?: string };
+  filesChanged: boolean;
+}): UpdateProblem | undefined {
+  if (input.helperError !== undefined) {
+    // Chrome no encuentra el ayudante: la extensión no se instaló con el instalador.
+    return /not found|forbidden|not allowed|access/i.test(input.helperError)
+      ? "no-helper"
+      : "helper-failed";
+  }
+  if (!input.reply?.ok) return "helper-failed";
+  if (input.filesChanged) return undefined;
+  // El ayudante dejó la versión nueva en su carpeta, pero Chrome carga otra.
+  if (input.reply.version && isNewer(input.reply.version, input.current)) return "wrong-folder";
+  return "helper-failed";
+}
+
 export function isNewer(remote: string, local: string): boolean {
   const a = remote
     .replace(/^v/, "")
@@ -35,15 +70,41 @@ async function isUnpacked(): Promise<boolean> {
   }
 }
 
-async function reloadIfFilesChanged(): Promise<void> {
+/** Recarga si los archivos en disco son de otra versión. Devuelve si lo hizo. */
+async function reloadIfFilesChanged(): Promise<boolean> {
   try {
-    if (!(await isUnpacked())) return;
+    if (!(await isUnpacked())) return false;
     const r = await fetch(new URL("/manifest.json", location.origin), { cache: "no-store" });
     const onDisk = ((await r.json()) as { version?: string }).version;
-    if (onDisk && onDisk !== browser.runtime.getManifest().version) browser.runtime.reload();
+    if (onDisk && onDisk !== browser.runtime.getManifest().version) {
+      browser.runtime.reload();
+      return true;
+    }
   } catch {
     // Archivos a medio copiar: se reintenta en la próxima vuelta.
   }
+  return false;
+}
+
+async function recordProblem(status: UpdateStatus | undefined): Promise<void> {
+  if (!status) {
+    await browser.storage.local.remove(UPDATE_STATUS_KEY);
+    return;
+  }
+  const previous = (await browser.storage.local.get(UPDATE_STATUS_KEY))[UPDATE_STATUS_KEY] as
+    | UpdateStatus
+    | undefined;
+  await browser.storage.local.set({ [UPDATE_STATUS_KEY]: status });
+  // Un aviso del sistema por versión y problema; el popup lo sigue mostrando.
+  if (previous?.latest === status.latest && previous.problem === status.problem) return;
+  await browser.notifications
+    .create("moonly-update-problem", {
+      type: "basic",
+      iconUrl: browser.runtime.getURL("/icon/128.png"),
+      title: `Moonly Stream ${status.latest} no se pudo instalar sola`,
+      message: "Abre la extensión: te digo qué hacer (es un paso, una sola vez).",
+    })
+    .catch(() => undefined);
 }
 
 export async function checkForUpdate(): Promise<void> {
@@ -54,14 +115,29 @@ export async function checkForUpdate(): Promise<void> {
       headers: { Accept: "application/vnd.github+json" },
     });
     if (!r.ok) return;
-    const tag = String(((await r.json()) as { tag_name?: string }).tag_name ?? "");
-    if (!tag || !isNewer(tag, browser.runtime.getManifest().version)) return;
-    const reply = (await browser.runtime.sendNativeMessage(HOST, { cmd: "update" })) as
-      | { ok?: boolean }
-      | undefined;
-    if (reply?.ok) await reloadIfFilesChanged();
+    const latest = String(((await r.json()) as { tag_name?: string }).tag_name ?? "").replace(
+      /^v/,
+      "",
+    );
+    const current = browser.runtime.getManifest().version;
+    if (!latest || !isNewer(latest, current)) {
+      await recordProblem(undefined);
+      return;
+    }
+    let reply: { ok?: boolean; version?: string } | undefined;
+    let helperError: string | undefined;
+    try {
+      reply = (await browser.runtime.sendNativeMessage(HOST, { cmd: "update" })) as typeof reply;
+    } catch (error) {
+      helperError = error instanceof Error ? error.message : String(error);
+    }
+    const filesChanged = reply?.ok ? await reloadIfFilesChanged() : false;
+    const problem = diagnoseUpdate({ latest, current, helperError, reply, filesChanged });
+    await recordProblem(
+      problem ? { latest, current, problem, at: new Date().toISOString() } : undefined,
+    );
   } catch {
-    // Sin ayudante instalado o sin conexión: la tarea programada lo hará más tarde.
+    // Sin conexión con GitHub: se reintenta en la próxima vuelta.
   }
 }
 

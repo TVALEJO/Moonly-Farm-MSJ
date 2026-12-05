@@ -79,3 +79,5 @@ export { ChannelPointsBadge, channelPointsGain } from "./channelPointsBalance";
 export { PointsStatsCard } from "./pointsStatsCard";
 export { POINTS_GOAL_KEY } from "./pointsStats";
 export { INTRO_SEEN_KEY, LOGO_PINK, WelcomeIntro } from "./welcomeIntro";
+export { UpdateProblemNotice, detectDesktop } from "./updateProblem";
+export type { UpdateProblemView } from "./updateProblem";
